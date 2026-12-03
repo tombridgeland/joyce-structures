@@ -1,0 +1,923 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs}
+\usepackage[a4paper,margin=1.15in]{geometry}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\bC}{\mathbb{C}}
+\newcommand{\bZ}{\mathbb{Z}}
+\newcommand{\bQ}{\mathbb{Q}}
+\newcommand{\bP}{\mathbb{P}}
+\newcommand{\cC}{\mathscr{C}}
+\newcommand{\cP}{\mathscr{P}}
+\newcommand{\cU}{\mathscr{U}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\Lie}{\mathcal{L}}
+\newcommand{\e}{\epsilon}
+\newcommand{\la}{\lambda}
+\newcommand{\ka}{\kappa}
+\newcommand{\vth}{\vartheta}
+\newcommand{\vp}{\varphi}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\pii}{2\pi i}
+\newcommand{\pr}{\varpi}
+\newcommand{\del}{\partial}
+\newcommand{\half}{\tfrac12}
+\newcommand{\Xb}{\bar X}
+\newcommand{\Thb}{\bar\Theta}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Ham}{Ham}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\Quad}{Quad}
+
+\begin{document}
+
+\title[Poisson Joyce structures on spaces of quadratic differentials]{Poisson Joyce structures on spaces of\\ meromorphic quadratic differentials}
+
+% \author{}  % to be filled in
+\date{1 December 2026}
+
+\begin{abstract}
+We show that the isomonodromic deformations of pencils of opers with apparent singularities define a Poisson Joyce structure on the space of meromorphic quadratic differentials with simple zeros and poles of prescribed orders at least two, on Riemann surfaces of arbitrary genus; holomorphic differentials are included. The structure is multivalued in general: its non-linear connection is defined on the space of pencils, and the periods of a meromorphic differential on the spectral curve define a local biholomorphism from this space to the quotient of the tangent bundle of the space of differentials by a lattice of translations.
+\end{abstract}
+
+\maketitle
+\section{Introduction}
+
+A Joyce structure on a complex manifold $M$ is a pencil of flat non-linear connections on the tangent bundle of $M$, subject to conditions of periodicity, homogeneity and parity. Such structures are expected to exist on spaces of stability conditions of three-dimensional Calabi--Yau categories and to encode their Donaldson--Thomas invariants \cite{BGeomDT,BTwistor}. When the skew form which enters the definition is allowed to be degenerate one obtains the Poisson Joyce structures of \cite[Chapter~I]{B}. Spaces of meromorphic quadratic differentials with simple zeros on Riemann surfaces are spaces of stability conditions \cite{BS}, and a construction of Joyce structures on them, by isomonodromic deformation of pencils of opers with apparent singularities, was proposed in \cite[\S4]{BTau} and \cite[\S4]{BDM}. The cases treated so far are the holomorphic differentials \cite{BJQ} and several classes of differentials on the Riemann sphere \cite{BM,BDM,Moy}, \cite[Chapter~VI]{B}. In this paper the construction is carried out in general: for differentials on curves of arbitrary genus with poles of arbitrary orders $m_i\ge2$, and with arbitrary residues at the poles of even order.
+
+\subsection{Poisson Joyce structures}\label{ss:pjs}
+We recall the definition from \cite[Chapter~I, \S2]{B}. Let $M$ be a complex manifold of dimension $n$. A \emph{period structure} on $M$ is a local system $\Gamma$ of free abelian groups of rank $n$ on $M$ together with a homomorphism of sheaves $\Gamma\to\cO_M$, $\gamma\mapsto z_\gamma$, the \emph{central charge}, such that for every local basis $(\gamma_1,\dots,\gamma_n)$ of $\Gamma$ the functions $z_i=z_{\gamma_i}$ form a system of local coordinates on $M$. Such a basis is called a \emph{frame}. The vector fields $\del/\del z_i$ are the flat sections of a flat torsion-free connection $\nabla$ on $T_M$, and $Z=\sum_iz_i\,\del/\del z_i$ is a vector field on $M$, the Euler vector field, which does not depend on the frame.
+
+Let $\pi\colon X=T_M\to M$ be the tangent bundle. A tangent vector $u$ at $b\in M$ is determined by the homomorphism $\gamma\mapsto u(z_\gamma)$, so that $X_b=\Hom(\Gamma_b,\bC)$, and a local section $\gamma$ of $\Gamma$ defines a function $\theta_\gamma$ on $X$ which is linear on the fibres. A frame gives coordinates $(z_i,\theta_i)$ on $X$, with $\theta_i=\theta_{\gamma_i}$, in which the point $(z,\theta)$ is the tangent vector $\sum_i\theta_i\,\del/\del z_i$ at $z$. A vector field $u$ on $M$ has a \emph{vertical lift} $v_u$ and a $\nabla$-\emph{horizontal lift} $u^H$ to $X$; in the coordinates of a frame
+\begin{equation}\label{e:lifts}
+v_u=\sum_iu(z_i)\,\frac{\del}{\del\theta_i},\qquad u^H=\sum_iu(z_i)\,\frac{\del}{\del z_i}.
+\end{equation}
+We put $E=Z^H=\sum_iz_i\,\del/\del z_i$, and write $\iota\colon X\to X$ for the involution which acts by $-1$ on the fibres of $\pi$.
+
+Suppose given in addition a locally constant skew-symmetric form $\langle-,-\rangle\colon\Gamma\times\Gamma\to\bZ$, which may be degenerate. The fibres of $\pi$ carry the translation-invariant Poisson bracket with $\{\theta_\gamma,\theta_{\gamma'}\}=\pii\langle\gamma,\gamma'\rangle$, and for a function $f$ on an open subset of $X$ we write $\Ham_f$ for the vertical vector field with $\Ham_f(g)=\{f,g\}$. A local section $\gamma$ of $\Gamma$ defines a translation $t_\gamma\colon\theta\mapsto\theta+\pii\langle\gamma,-\rangle$ of the fibres of $\pi$, and we put
+\[
+X^\#=X\big/\{t_\gamma:\gamma\in\Gamma\},
+\]
+a bundle of abelian groups over $M$.
+
+A (non-linear) \emph{connection} on a holomorphic submersion $p\colon Y\to M$ is a map of bundles $h\colon p^*(T_M)\to T_Y$ with $p_*\circ h=1$; we write $h_u$ for the lift of a vector field $u$ on $M$. It is \emph{flat} if its image is an involutive sub-bundle of $T_Y$. A connection $h$ on $\pi\colon X\to M$ determines the pencil of connections $h_\e=h+\e^{-1}v$, $\e\in\bC^*$.
+
+\begin{definition}[{\cite[Chapter~I, Definition 2.2]{B}}]\label{d:pjs}
+A \emph{Poisson Joyce structure} on $M$ consists of a period structure on $M$, a locally constant skew form on its lattice $\Gamma$, and a connection $h$ on $\pi\colon X\to M$, such that
+\begin{itemize}[leftmargin=3.2em]
+\item[(J0)] for every $\e\in\bC^*$ the connection $h_\e=h+\e^{-1}v$ is flat;
+\item[(J1)] for every vector field $u$ on $M$ the vertical vector field $h_u-u^H$ is, locally on $X$, of the form $\Ham_f$;
+\item[(J2)] $h$ is invariant under the translations $t_\gamma$, for all local sections $\gamma$ of\/ $\Gamma$;
+\item[(J3)] $h_{[Z,u]}=[E,h_u]$ for every vector field $u$ on $M$;
+\item[(J4)] $h$ is invariant under the involution $\iota$.
+\end{itemize}
+\end{definition}
+
+In the examples the connection $h$ is meromorphic: it is holomorphic on the complement of a closed analytic subset of $X$ which is preserved by the translations $t_\gamma$, by $\iota$ and by the flow of $E$ \cite[Chapter~I, \S2.3]{B}. Axiom (J2) says that $h$ descends to a connection on $X^\#\to M$.
+
+\subsection{Multivalued structures}\label{ss:multi}
+The vector fields $v_u$, $u^H$ and $E$ on $X$ and the fibrewise Poisson bracket are invariant under all translations of the fibres of $\pi$ by $\nabla$-flat sections of $T_M$, as one sees from \eqref{e:lifts}, and $\iota$ normalises the group of these translations. Hence all of them descend to $X^\#$, and can be pulled back along any local biholomorphism with target $X^\#$. The structures constructed in this paper are of the following kind.
+
+\begin{definition}\label{d:multi}
+A \emph{multivalued Poisson Joyce structure} on $M$ consists of a period structure on $M$, a locally constant skew form on its lattice $\Gamma$, a complex manifold $Y$ with a local biholomorphism $\Theta\colon Y\to X^\#$ and a holomorphic involution $\iota_Y$ satisfying $\Theta\circ\iota_Y=\iota\circ\Theta$, and a holomorphic connection $h$ on the submersion $\pi\circ\Theta\colon Y\to M$, such that the axioms \textup{(J0)}, \textup{(J1)}, \textup{(J3)} and \textup{(J4)} hold on $Y$, where $v_u$, $u^H$, $E$ and the bracket are understood to be the pull-backs by $\Theta$ of the corresponding objects on $X^\#$, and $\iota$ is replaced by $\iota_Y$.
+\end{definition}
+
+If\/ $\Theta$ is the inclusion of an open subset, this is a Poisson Joyce structure on $M$ whose connection is holomorphic on that subset: axiom (J2) holds because $h$ is given on a subset of $X^\#$. In general $\Theta$ need not be injective, and the connection is a multivalued object on $X^\#$.
+
+\subsection{The result}\label{ss:result}
+Let $g\ge0$ and let $m=(m_1,\dots,m_l)$ be a collection of $l\ge0$ integers $m_i\ge2$. Put $n_i=\lceil m_i/2\rceil$ and assume that
+\begin{equation}\label{e:stable}
+2g-2+\sum_{i=1}^ln_i>0 .
+\end{equation}
+We consider compact Riemann surfaces $C$ of genus $g$ with a meromorphic quadratic differential $Q_0$ which has simple zeros and $l$ poles, of orders $m_1,\dots,m_l$. Let $M$ be a complex manifold carrying a family of such differentials which is locally universal, in the sense that the periods of the tautological one-form $\la=\sqrt{Q_0}$ on the spectral curve $\Sigma_b$ of the differential are local coordinates on $M$ (Assumption \ref{a:M}; such manifolds are the charts of the moduli space of these differentials, see Section \ref{ss:families}). The anti-invariant homology groups $\Gamma_b=H_1(\Sigma_b^\circ,\bZ)^-$ of the punctured spectral curves, the periods of $\la$ and the intersection form define a period structure and a skew form on $M$, of rank $2d$ with $d=3g-3+\sum_in_i$; the dimension of $M$ is $n=2d+e$, where $e$ is the number of even $m_i$.
+
+A \emph{pencil of opers} over a point $b=(C,Q_0)$ of $M$ is a pair $(Q_1,Q_2)$ consisting of a meromorphic quadratic differential and a meromorphic projective connection on $C$ such that the equations
+\[
+y''=Q(\e)\,y,\qquad Q(\e)=\e^{-2}Q_0+\e^{-1}Q_1+Q_2,\qquad\e\in\bC^*,
+\]
+have $d$ apparent singularities at points $q_1,\dots,q_d$ of $C$ not depending on $\e$, and satisfy suitable conditions at the poles of $Q_0$ (Definition \ref{d:pencil}). The pencils whose apparent singularities are in general position form a complex manifold $\pr\colon\cP\to M$ of dimension $2n$ (Section \ref{ss:space}). On $\cP$ there are
+\begin{itemize}[leftmargin=2em]
+\item for each $\e\in\bC^*$, the distribution $L(\e)\subset T_\cP$ of the \emph{isomonodromic} tangent vectors: those along which the equation $y''=Q(\e)y$ is preserved by a meromorphic lift of the vector to the family of curves which has at most simple poles at the $q_I$ (Definition \ref{d:iso});
+\item the involution $\iota_\cP(Q_1,Q_2)=(-Q_1,Q_2)$;
+\item the map $\Thb\colon\cP\to\Xb:=X/\pi i\,\Gamma^\vee$, where $\Gamma^\vee=\Hom(\Gamma,\bZ)$ acts on the fibres of $X$ by translations, which sends a pencil over $b$ to the homomorphism $\gamma\mapsto\oint_\gamma\vth$ modulo $\pi i$ given by the periods of the meromorphic differential $\vth=-Q_1/2\la$ on $\Sigma_b$ (Section \ref{s:theta}).
+\end{itemize}
+Since $\pii\langle\gamma,-\rangle\in\pi i\,\Gamma^\vee$, the quotient map $X\to\Xb$ factors through a covering map $X^\#\to\Xb$, and the objects $v_u$, $u^H$, $E$, the bracket and $\iota$ descend to $\Xb$ as they do to $X^\#$.
+
+\begin{theorem}\label{t:main}
+Let $(g,m)$ satisfy \eqref{e:stable} and let $M$ be as above.
+\begin{itemize}[leftmargin=2.4em]
+\item[(i)] The map $\Thb\colon\cP\to\Xb$ is a local biholomorphism which commutes with the projections to $M$, and $\Thb\circ\iota_\cP=\iota\circ\Thb$.
+\item[(ii)] For every $\e\in\bC^*$ the distribution $L(\e)$ is an involutive holomorphic sub-bundle of\/ $T_\cP$, and it is the image of the connection $h+\e^{-1}v$ on $\pr\colon\cP\to M$, where $h$ is a holomorphic connection which does not depend on $\e$ and $v$ is the pull-back by $\Thb$ of the vertical lift.
+\item[(iii)] The connection $h$ satisfies \textup{(J1)}, \textup{(J3)} and \textup{(J4)}, where $u^H$, $E$ and the bracket are the pull-backs by $\Thb$ of the corresponding objects on $\Xb$ and $\iota$ is replaced by $\iota_\cP$.
+\end{itemize}
+Consequently, if\/ $Y=\cP\times_{\Xb}X^\#$, with $\Theta\colon Y\to X^\#$ the projection, $\iota_Y=\iota_\cP\times\iota$, and $h_Y$ the pull-back of $h$ along the covering map $Y\to\cP$, then $(Y,\Theta,\iota_Y,h_Y)$ is a multivalued Poisson Joyce structure on $M$.
+\end{theorem}
+
+For $m=\emptyset$ and $g\ge2$ the form is non-degenerate and the base is the space of holomorphic quadratic differentials with simple zeros considered in \cite{BJQ}; part (ii) contains in particular the statement that the isomonodromic flows have the form $h+\e^{-1}v$ in that case.
+
+We do not determine the image of\/ $\Thb$, and we do not study the behaviour of $h$ along the loci which are excluded in the definition of\/ $\cP$, where apparent singularities collide, meet a zero or a pole of $Q_0$, or lie on the divisor \eqref{e:thetadiv}.
+
+\subsection{Outline}
+Section \ref{s:quad} contains the facts about quadratic differentials which are used: the lattices, charts in which $Q_0$ has a normal form at its poles, and the derivatives of periods. Pencils of opers and the manifold $\cP$ are introduced in Section \ref{s:pencils}. Part (ii) of Theorem \ref{t:main} is proved in Section \ref{s:iso}: the existence and uniqueness of the isomonodromic lifts and their dependence on $\e$ (Theorem \ref{t:flows}) follow from the vanishing of the cohomology of a line bundle of degree $g-1$ on $C$, which is the condition of general position, and the involutivity (Proposition \ref{p:inv}) from a computation with Lie brackets of lifts. The map $\Thb$ is studied in Section \ref{s:theta}. Axiom (J1) is proved in Section \ref{s:ham}, using the closed two-form defined by the intersection pairing on the spectral curve of $Q(\e)$, an idea due to Moy \cite{Moy}: the contraction of this form with an isomonodromic vector vanishes on the vertical vectors, and its restriction to the fibres of\/ $\pr$ has constant coefficients in the coordinates given by $\Thb$. The symmetries are treated in Section \ref{s:sym}, where the proof of Theorem \ref{t:main} is completed.
+\section{Quadratic differentials}\label{s:quad}
+
+\subsection{Differentials and spectral curves}\label{ss:spectral}
+Throughout, $g\ge0$ and $m=(m_1,\dots,m_l)$, $l\ge0$, $m_i\ge2$, are fixed and satisfy \eqref{e:stable}. We put
+\[
+n_i=\lceil m_i/2\rceil,\qquad b_i=m_i+1-n_i=\lfloor m_i/2\rfloor+1,
+\]
+so that $b_i=n_i$ if $m_i$ is odd and $b_i=n_i+1$ if $m_i$ is even. Let $e$ be the number of even $m_i$, and
+\begin{equation}\label{e:dims}
+d=3g-3+\sum_in_i,\qquad n=6g-6+\sum_i(m_i+1)=2d+e .
+\end{equation}
+A \emph{differential of type $(g,m)$} is a triple $(C,P,Q_0)$ consisting of a compact connected Riemann surface $C$ of genus $g$, a collection $P=(P_1,\dots,P_l)$ of distinct points of $C$, and a meromorphic quadratic differential $Q_0$ on $C$ which is holomorphic on $C\setminus P$, has a pole of order $m_i$ at $P_i$, and has only simple zeros. The number of zeros is $4g-4+\sum_im_i$, and one checks that it is positive when \eqref{e:stable} holds. Condition \eqref{e:stable} says that the line bundle $T_C(-\sum_in_iP_i)$ has negative degree; hence
+\begin{equation}\label{e:rr}
+\begin{gathered}
+H^0\big(C,T_C(-\textstyle\sum_in_iP_i)\big)=0,\qquad H^1\big(C,K_C^2(\textstyle\sum_in_iP_i)\big)=0,\\
+\dim H^0\big(C,K_C^2(\textstyle\sum_in_iP_i)\big)=d,
+\end{gathered}
+\end{equation}
+by Serre duality and the Riemann--Roch theorem.
+
+The \emph{spectral curve} of the differential is the double cover $\rho\colon\Sigma\to C$ on which $\sqrt{Q_0}$ is single-valued: a compact connected Riemann surface with an involution $\sigma$ and a meromorphic one-form $\la$ such that $\la^2=\rho^*Q_0$ and $\sigma^*\la=-\la$. It is branched over the zeros of $Q_0$ and over the poles of odd order, so that its genus is $4g-3+\sum_in_i=g+d$ by the Riemann--Hurwitz formula. In a local coordinate $x$ on $C$ we write $Q_0=Q_0(x)\,\dd x^2$ and $\la=y\,\dd x$ with $y^2=Q_0(x)$. Over a pole $P_j$ of even order there are two points $P_j^\pm$ of\/ $\Sigma$; the labelling is a choice, and
+\begin{equation}\label{e:mass}
+\mu_j:=\Res_{P_j^+}\la=-\Res_{P_j^-}\la
+\end{equation}
+is called the \emph{mass} at $P_j$. We put $\Sigma^\circ=\Sigma\setminus\rho^{-1}(P)$ and
+\begin{equation}\label{e:Gamma}
+\Gamma=H_1(\Sigma^\circ,\bZ)^-=\{\gamma\in H_1(\Sigma^\circ,\bZ):\sigma_*\gamma=-\gamma\},\qquad z_\gamma=\oint_\gamma\la\quad(\gamma\in\Gamma),
+\end{equation}
+and we equip $\Gamma$ with the restriction of the intersection form of\/ $\Sigma^\circ$. For a point $s$ of\/ $\Sigma$ let $\alpha_s$ be the class of a small positively oriented loop around $s$. For each pole $P_j$ of even order the class $\delta_j=\alpha_{P_j^+}-\alpha_{P_j^-}$ lies in $\Gamma$, and $z_{\delta_j}=4\pi i\,\mu_j$.
+
+\begin{lemma}[cf.\ {\cite[Lemmas 2.2, 2.3]{BS}}]\label{l:lattice}
+\textup{(i)} The group $\Gamma$ is free of rank $n$.
+
+\textup{(ii)} The inclusion $\Sigma^\circ\subset\Sigma$ induces a surjection $\Gamma\otimes\bQ\to H_1(\Sigma,\bQ)^-$, under which the form on $\Gamma$ is the pull-back of the intersection form of\/ $\Sigma$. The latter is non-degenerate on $H_1(\Sigma,\bQ)^-$, which has dimension $2d$.
+
+\textup{(iii)} The kernel $K$ of the form on $\Gamma$ has rank $e$, and the classes $\delta_j$ form a basis of $K\otimes\bQ$.
+\end{lemma}
+\begin{proof}
+Put $C^\circ=C\setminus P$. The transfer shows that $\rho_*\colon H_1(\Sigma^\circ,\bQ)\to H_1(C^\circ,\bQ)$ is surjective with kernel the $(-1)$-eigenspace of $\sigma_*$, and similarly for $\Sigma\to C$. Hence $\Gamma$, which is a subgroup of a free abelian group, has rank $b_1(\Sigma^\circ)-b_1(C^\circ)$. The surface $\Sigma^\circ$ is the complement of $2e+(l-e)$ points in a surface of genus $g+d$, so for $l\ge1$ this number is $2(g+d)+e+l-1-(2g+l-1)=2d+e$, and for $l=0$ it is $2(g+d)-2g=2d$. This proves (i) and the last statement of (ii). The map $H_1(\Sigma^\circ,\bQ)\to H_1(\Sigma,\bQ)$ is surjective and commutes with $\sigma_*$, hence it is surjective on the $(-1)$-eigenspaces; intersection numbers of cycles in $\Sigma^\circ$ can be computed in $\Sigma$; and since $\sigma$ preserves the intersection form of\/ $\Sigma$, its two eigenspaces in $H_1(\Sigma,\bQ)$ are orthogonal, so the form is non-degenerate on each. This proves (ii), and shows that $K\otimes\bQ$ is the $(-1)$-eigenspace of $\sigma_*$ in the kernel of $H_1(\Sigma^\circ,\bQ)\to H_1(\Sigma,\bQ)$. This kernel is spanned by the classes $\alpha_s$, $s\in\rho^{-1}(P)$, which $\sigma_*$ permutes and whose only relation is $\sum_s\alpha_s=0$. An element $\sum_sc_s\alpha_s$ is anti-invariant modulo this relation if and only if $c_s+c_{\sigma(s)}$ does not depend on $s$; subtracting a multiple of the relation we may assume that $c_s+c_{\sigma(s)}=0$ for all $s$, and then the element is $\sum_jc_{P_j^+}\delta_j$. The $\delta_j$ are linearly independent, which proves (iii).
+\end{proof}
+
+\subsection{Families and the period structure}\label{ss:families}
+A \emph{family of differentials of type $(g,m)$} over a complex manifold $B$ consists of a proper holomorphic submersion $\cC\to B$ whose fibres $C_b$ are compact connected Riemann surfaces of genus $g$, disjoint holomorphic sections $P_1,\dots,P_l$, and a meromorphic section $Q_0$ of the square of the relative canonical bundle, such that $(C_b,P(b),Q_0|_{C_b})$ is a differential of type $(g,m)$ for every $b\in B$. The spectral curves $\Sigma_b$ then form a family of compact Riemann surfaces over $B$, the groups $\Gamma_b$ of \eqref{e:Gamma} form a local system $\Gamma$ with a locally constant skew form, and for a local section $\gamma$ of\/ $\Gamma$ the period $z_\gamma$ is a holomorphic function on $B$.
+
+\begin{assumption}\label{a:M}
+$M$ is a complex manifold with a family $(\cC\to M,P,Q_0)$ of differentials of type $(g,m)$ such that for every local basis $(\gamma_1,\dots,\gamma_n)$ of\/ $\Gamma$ the functions $z_{\gamma_1},\dots,z_{\gamma_n}$ are local coordinates on $M$.
+\end{assumption}
+
+Under this assumption, which is in force from now on, $\Gamma$ and $\gamma\mapsto z_\gamma$ form a period structure on $M$ in the sense of Section \ref{ss:pjs}, and the intersection form is a locally constant skew form on its lattice. In particular $\dim M=n$, and for $b\in M$
+\begin{equation}\label{e:TM}
+T_bM\longrightarrow\Hom(\Gamma_b,\bC),\qquad u\longmapsto\big(\gamma\mapsto u(z_\gamma)\big),
+\end{equation}
+is an isomorphism. By Lemma \ref{l:lattice} the form has rank $2d$ and the functions $z_{\delta_j}=4\pi i\,\mu_j$ are Casimirs of the Poisson structure of $M$. A frame $(\gamma_1,\dots,\gamma_{2d},\gamma^0_1,\dots,\gamma^0_e)$ of\/ $\Gamma$ is \emph{adapted} if the $\gamma^0_\mu$ form a basis of $K$; adapted frames exist locally, since $K$ is a saturated subgroup.
+
+For $m\ne\emptyset$ the differentials of type $(g,m)$ are the GMN differentials of \cite[Definition 2.1]{BS} which have no simple poles: among the types for which such differentials exist, condition \eqref{e:stable} excludes exactly the types $(4)$ and $(2,2)$ in genus $0$, which are excluded there. They are parametrised by a complex orbifold $\Quad(g,m)$, which is either empty or connected of dimension $n$ \cite[Proposition 2.4]{BS}; in \cite{BS} the poles are not labelled, which makes no difference locally. If\/ $(g,m)$ is not one of the six exceptional polar types of \cite[Lemma 2.6]{BS}, the space $\Quad^\Gamma(g,m)$ of framed differentials, an unbranched cover of\/ $\Quad(g,m)$, is a complex manifold, and the period map $\Quad^\Gamma(g,m)\to\Hom_\bZ(\Gamma,\bC)$ is a local isomorphism of complex manifolds \cite[Theorem 4.12]{BS}; thus Assumption \ref{a:M} holds for the universal families over small open subsets of this manifold. The exceptional types with all $m_i\ge2$ are $(5)$, $(6)$ and $(3,3)$ in genus $0$ and $(2)$ in genus $1$; for these the generic differential has non-trivial automorphisms. A criterion for Assumption \ref{a:M} which applies to every type, including the exceptional ones and $m=\emptyset$, is given in Corollary \ref{c:euler}(i): the assumption holds for a family over a base of dimension $n$ if and only if the family is effective. All the constructions of this paper are local on $M$ and compatible with isomorphisms of families, so nothing is lost by working over a manifold.
+
+\subsection{Relative charts and lifts}\label{ss:lifts}
+The constructions of this subsection and of Sections \ref{ss:normal} and \ref{ss:periods} do not use the hypothesis on the periods in Assumption \ref{a:M}, and apply to any family of differentials of type $(g,m)$.
+
+A \emph{relative coordinate} is a holomorphic function $x$ on an open subset $\cU$ of\/ $\cC$ such that $\cU\to M\times\bC$, $c\mapsto(\pi(c),x(c))$ is an open embedding, where $\pi\colon\cC\to M$ is the projection. Since all the statements to be proved are local on $M$, we may replace $M$ by a small open subset whenever convenient, and we fix a covering of\/ $\cC$ by finitely many relative charts $(\cU_\alpha,x_\alpha)$, an \emph{atlas}.
+
+Let $T$ be a complex manifold with a holomorphic map $T\to M$, and $\cC_T=T\times_M\cC$ the induced family of curves, with the induced atlas; for $t\in T$ we write $C_t$ for the fibre and $U_\alpha=\cU_\alpha\cap C_t$. Relative tensors on $\cC_T$ are described in the chart $\alpha$ by coefficients which are functions of $t$ and $x_\alpha$: thus a relative meromorphic quadratic differential is $\vp=\vp_\alpha(t,x_\alpha)\,\dd x_\alpha^2$. Let $t\in T$ and $\xi\in T_tT$, with image $u\in T_bM$. We write $\xi_\alpha(F)$ for the derivative along $\xi$ of a function $F$ of $(t,x_\alpha)$ at fixed $x_\alpha$, a function on $U_\alpha$, and apply $\xi_\alpha$ to relative tensors coefficientwise: $\xi_\alpha(\vp)=\xi_\alpha(\vp_\alpha)\,\dd x_\alpha^2$. In other words $\xi_\alpha$ is the lift of\/ $\xi$ to a vector field along $U_\alpha$ which annihilates $x_\alpha$, and $\xi_\alpha(\vp)$ is the Lie derivative of\/ $\vp$ along it. On $U_\alpha\cap U_\beta$ the difference
+\begin{equation}\label{e:KS}
+u_{\alpha\beta}:=\xi_\alpha-\xi_\beta
+\end{equation}
+is a holomorphic vector field tangent to $C_t$, which depends only on $u$; these vector fields form the \emph{Kodaira--Spencer cocycle} of $u$ with respect to the atlas. For a relative quadratic differential
+\begin{equation}\label{e:LieKS}
+\xi_\alpha(\vp)-\xi_\beta(\vp)=\Lie_{u_{\alpha\beta}}\vp\qquad\text{on }U_\alpha\cap U_\beta,
+\end{equation}
+where for a vector field $a=a(x)\,\del_x$ on an open subset of a Riemann surface and a quadratic differential $\vp=\vp(x)\,\dd x^2$ the Lie derivative is $\Lie_a\vp=(a\vp'+2a'\vp)\,\dd x^2$.
+
+\begin{definition}\label{d:lift}
+A \emph{lift} of\/ $\xi\in T_tT$ is a collection $\Xi=(\xi_\alpha-A_\alpha)_\alpha$, where $A_\alpha$ is a meromorphic vector field on $U_\alpha$ and $A_\alpha-A_\beta=u_{\alpha\beta}$ on $U_\alpha\cap U_\beta$. For a relative meromorphic quadratic differential $\vp$ on $\cC_T$ we put
+\begin{equation}\label{e:Liephi}
+\Lie_\Xi\vp=\xi_\alpha(\vp)-\Lie_{A_\alpha}\vp\qquad\text{on }U_\alpha .
+\end{equation}
+\end{definition}
+
+By \eqref{e:LieKS} the right-hand sides of \eqref{e:Liephi} agree on overlaps, so $\Lie_\Xi\vp$ is a meromorphic quadratic differential on $C_t$. A lift is a meromorphic section over $C_t$ of the tangent bundle of\/ $\cC_T$ which projects to $\xi$; we say that it is holomorphic at a point, or has a pole there, if this is so for the $A_\alpha$. Two lifts of\/ $\xi$ differ by a meromorphic vector field on $C_t$. If\/ $\xi$ is a holomorphic vector field on $T$ and the $A_\alpha$ are meromorphic functions on $\cU_\alpha\times_MT$, then $\Xi$ is a meromorphic vector field on $\cC_T$ and \eqref{e:Liephi} is the Lie derivative along it. For two such vector fields
+\begin{equation}\label{e:bracket}
+[\Xi,\Xi']=\big([\xi,\xi']_\alpha-A''_\alpha\big)_\alpha,\qquad A''_\alpha=\xi_\alpha(A'_\alpha)-\xi'_\alpha(A_\alpha)-[A_\alpha,A'_\alpha],
+\end{equation}
+where $[a,a']=(aa'_x-a_xa')\,\del_x$ is the bracket of vector fields on the curve; this is a lift of\/ $[\xi,\xi']$.
+
+\subsection{Normal forms at the poles}\label{ss:normal}
+The following lemma is the classical local normal form of a quadratic differential at a pole \cite[\S6]{St}, with parameters.
+
+\begin{lemma}\label{l:normal}
+Let $P=P_i$ be one of the sections, of order $m=m_i$. Locally on $M$ there is a relative coordinate $x$ on a neighbourhood of\/ $P$ in $\cC$, vanishing on $P$, such that
+\begin{equation}\label{e:normal}
+Q_0=\begin{cases}x^{-m}\,\dd x^2&\text{if\/ $m$ is odd,}\\[2pt]\big(x^{-k}+\mu\,x^{-1}\big)^2\,\dd x^2&\text{if\/ $m=2k\ge4$,}\\[2pt]\mu^2x^{-2}\,\dd x^2&\text{if\/ $m=2$,}\end{cases}
+\end{equation}
+where $\mu$ is a holomorphic function on $M$. For even $m$ we label the points over $P$ so that at $P^+$ we have $\la=(x^{-k}+\mu x^{-1})\,\dd x$ if\/ $m=2k\ge4$ and $\la=\mu\,x^{-1}\dd x$ if\/ $m=2$; then $\mu$ is the mass \eqref{e:mass}.
+\end{lemma}
+\begin{proof}
+Let $z$ be a relative coordinate vanishing on $P$, and write $Q_0=z^{-m}G\,\dd z^2$ with $G$ holomorphic and $G\ne0$ on $P$. All the choices below can be made holomorphically in the point of $M$, locally.
+
+If $m=2$, let $\mu$ be a square root of $G|_P$, write $\sqrt{G}=\mu(1+z\,g_1)$ and put $x=z\exp\int_0^zg_1\,\dd z$; then $\mu\,\dd x/x=\sqrt{G}\,\dd z/z$.
+
+If $m$ is odd, expand $\sqrt G=\sum_{j\ge0}g_jz^j$. Then $z^{-m/2}\sqrt G\,\dd z=\dd\big(z^{1-m/2}H\big)$ with $H=\sum_jg_jz^j/(j+1-\frac m2)$, and $x=z\,\big((1-\frac m2)H\big)^{-2/(m-2)}$ satisfies $x^{1-m/2}=(1-\frac m2)\,z^{1-m/2}H$, hence $x^{-m/2}\,\dd x=z^{-m/2}\sqrt G\,\dd z$.
+
+If $m=2k\ge4$, expand $\sqrt G=\sum_jg_jz^j$ and put $\mu=g_{k-1}$. Then $z^{-k}\sqrt G\,\dd z=\dd\big(z^{1-k}H\big)+\mu\,\dd z/z$ with $H=\sum_{j\ne k-1}g_jz^j/(j+1-k)$. We look for $x=z\tau$ with
+\[
+\frac{\tau^{1-k}}{1-k}+\mu\,z^{k-1}\log\tau=H .
+\]
+On $P$ this reads $\tau^{1-k}=g_0$, and the derivative of the left-hand side with respect to $\tau$ is $\tau^{-k}\ne0$ there, so by the implicit function theorem there is a holomorphic solution $\tau$. Multiplying this equation by $z^{1-k}$ and adding $\mu\log z$ gives $x^{1-k}/(1-k)+\mu\log x=z^{1-k}H+\mu\log z$, and differentiating, $(x^{-k}+\mu x^{-1})\,\dd x=z^{-k}\sqrt G\,\dd z$.
+\end{proof}
+
+A coordinate as in the lemma will be called a \emph{normal-form coordinate} at $P_i$. It is not unique, but the next lemma shows that the conditions we impose in terms of it do not depend on the choice.
+
+\begin{lemma}\label{l:pole}
+Let $x$ be a normal-form coordinate at $P=P_i$, and $b\in M$.
+\begin{itemize}[leftmargin=2.4em]
+\item[(i)] For $u\in T_bM$ the derivative of\/ $Q_0$ at fixed $x$ is
+\[
+u_x(Q_0)=\begin{cases}0&\text{if\/ $m_i$ is odd,}\\[2pt]2u(\mu)\,x^{-1}\big(x^{-k}+\mu x^{-1}\big)\,\dd x^2&\text{if\/ $m_i=2k\ge4$,}\\[2pt]2\mu\,u(\mu)\,x^{-2}\,\dd x^2&\text{if\/ $m_i=2$,}\end{cases}
+\]
+and has a pole of order at most $b_i$ at $P$.
+\item[(ii)] Let $a$ be a holomorphic vector field on a neighbourhood of\/ $P$ in $C_b$ which vanishes at $P$. If\/ $a$ vanishes to order at least $n_i$ at $P$, then $\Lie_aQ_0$ has a pole of order at most $n_i$ at $P$. Otherwise $\Lie_aQ_0$ has a pole of order greater than $b_i$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+(i) is immediate from \eqref{e:normal}. For (ii) write $a=\sum_{j\ge j_0}a_jx^j\,\del_x$ with $a_{j_0}\ne0$, $j_0\ge1$, and note that $\Lie_{x^j\del_x}(x^{-m}\dd x^2)=(2j-m)\,x^{j-1-m}\,\dd x^2$. In each case of \eqref{e:normal}, $Q_0=x^{-m}G\,\dd x^2$ with $G$ holomorphic and non-zero at $x=0$. If $j_0<n_i$ then $2j_0<m$, so the leading term of\/ $\Lie_aQ_0$ is a non-zero multiple of $x^{j_0-1-m}$, and $m+1-j_0>m+1-n_i=b_i$. Let $j_0\ge n_i$. If $m$ is odd, the pole of\/ $\Lie_aQ_0$ has order at most $m+1-n_i=n_i$. If $m=2k\ge4$, then $Q_0=(x^{-2k}+2\mu x^{-k-1}+\mu^2x^{-2})\,\dd x^2$; the term with $j=k$ does not contribute to $\Lie_a(x^{-2k}\dd x^2)$, which therefore has a pole of order at most $k$, and the Lie derivatives of the other two terms have poles of order at most $2\le k$. If $m=2$ then $\Lie_a(x^{-2}\dd x^2)=\sum_{j\ge1}a_j(2j-2)x^{j-3}\,\dd x^2$ has at most a simple pole.
+\end{proof}
+
+\begin{definition}\label{d:admP}
+Let $T\to M$ be as in Section \ref{ss:lifts}, $\xi\in T_tT$, and let $\Xi$ be a lift of\/ $\xi$ which is holomorphic near $P_i$. We say that $\Xi$ is \emph{admissible at $P_i$} if, in a normal-form coordinate $x$ at $P_i$, $\Xi=\xi_x-A\,\del_x$ with $A$ vanishing to order at least $n_i$ at $P_i$.
+\end{definition}
+
+Here $\xi_x$ is tangent to the section $P_i=\{x=0\}$, and $\Lie_\Xi Q_0=u_x(Q_0)-\Lie_AQ_0$. So by Lemma \ref{l:pole} the lift $\Xi$ is admissible at $P_i$ if and only if it is tangent to $P_i$ and $\Lie_\Xi Q_0$ has a pole of order at most $b_i$ at $P_i$. In particular the notion does not depend on the choice of the normal-form coordinate, and it is unchanged if\/ $Q_0$ is multiplied by a non-zero constant.
+
+An atlas is \emph{adapted} if each section $P_i$ meets exactly one of its charts, and the coordinate of that chart is a normal-form coordinate at $P_i$. Adapted atlases exist locally on $M$, and from now on all atlases are adapted.
+
+\subsection{Derivatives of periods}\label{ss:periods}
+Let $T\to M$ be as in Section \ref{ss:lifts} and let $\vp$ be a relative meromorphic quadratic differential on $\cC_T$ which does not vanish identically on any fibre. For $t\in T$ let $\Sigma_t^\vp\to C_t$ be the double cover on which $\Psi=\sqrt{\vp}$ is a single-valued meromorphic one-form; locally $\Psi=\eta\,\dd x$ with $\eta^2=\vp(x)$. A closed curve $\gamma$ in $\Sigma^\vp_{t_0}$ which avoids the zeros and poles of\/ $\vp$ can be transported by continuity to the nearby fibres, and $\oint_\gamma\Psi$ is then a holomorphic function near $t_0$. For a lift $\Xi=(\xi_\alpha-A_\alpha)$ of\/ $\xi\in T_{t_0}T$ we put
+\begin{equation}\label{e:LiePsi}
+\Lie_\Xi\Psi=\frac{\Lie_\Xi\vp}{2\Psi}=\xi_\alpha(\Psi)-\dd\big(\Psi(A_\alpha)\big),\qquad\xi_\alpha(\Psi)=\frac{\xi_\alpha(\vp)}{2\Psi},
+\end{equation}
+a meromorphic one-form on $\Sigma^\vp_{t_0}$; here $\Psi(A_\alpha)=\eta A_\alpha$ is the contraction, and the second expression follows from $\Lie_{A}\vp=2\eta\,(A\eta)'\,\dd x^2$.
+
+\begin{lemma}\label{l:GM}
+In this situation, if\/ $\Xi$ is holomorphic along $\rho(\gamma)$, then
+\[
+\xi\Big(\oint_\gamma\Psi\Big)=\oint_\gamma\Lie_\Xi\Psi .
+\]
+\end{lemma}
+\begin{proof}
+Divide $\gamma$ into consecutive arcs $\gamma_1,\dots,\gamma_N$, with $\gamma_k$ running from $s_{k-1}$ to $s_k$ ($s_N=s_0$), such that $\rho(\gamma_k)\subset U_{\alpha_k}$. Let $t(\tau)$ be a curve in $T$ with $t(0)=t_0$ and $t'(0)=\xi$. For small $\tau$ let $\gamma_k^\tau$ be the arc in the fibre over $t(\tau)$ with the same $x_{\alpha_k}$-coordinates as $\gamma_k$. Its end point and the initial point of\/ $\gamma_{k+1}^\tau$ have the same $x_{\alpha_k}$- and $x_{\alpha_{k+1}}$-coordinates as $s_k$, respectively, so by \eqref{e:KS} they differ to first order in $\tau$ by $-\tau\,u_{\alpha_k\alpha_{k+1}}(s_k)$. Joining them by short arcs we obtain a closed curve homologous to the transport of\/ $\gamma$, and
+\[
+\xi\Big(\oint_\gamma\Psi\Big)=\sum_k\int_{\gamma_k}\xi_{\alpha_k}(\Psi)-\sum_k\Psi\big(u_{\alpha_k\alpha_{k+1}}\big)(s_k).
+\]
+On the other hand, by \eqref{e:LiePsi} and $A_\alpha-A_\beta=u_{\alpha\beta}$,
+\begin{align*}
+\oint_\gamma\Lie_\Xi\Psi&=\sum_k\int_{\gamma_k}\xi_{\alpha_k}(\Psi)-\sum_k\Big(\Psi(A_{\alpha_k})(s_k)-\Psi(A_{\alpha_k})(s_{k-1})\Big)\\
+&=\sum_k\int_{\gamma_k}\xi_{\alpha_k}(\Psi)-\sum_k\Psi\big(A_{\alpha_k}-A_{\alpha_{k+1}}\big)(s_k),
+\end{align*}
+which is the same.
+\end{proof}
+
+We apply this first to $T=M$ and $\vp=Q_0$, so that $\Sigma^\vp_b=\Sigma_b$ and $\Psi=\la$.
+
+\begin{lemma}\label{l:trivial}
+Let $(\cC\to B,P,Q_0)$ be a family of differentials of type $(g,m)$ over a complex manifold $B$, let $b\in B$, $u\in T_bB$ and $c\in\bC$, and suppose that $u(z_\gamma)=c\,z_\gamma$ for all $\gamma\in\Gamma_b$. Then $u$ has a unique lift $\hat u$ which is holomorphic on $C_b$, tangent to the sections $P_i$, and satisfies $\Lie_{\hat u}Q_0=2c\,Q_0$.
+\end{lemma}
+\begin{proof}
+Choose an effective divisor $D$ on $C_b$, disjoint from the zeros and poles of\/ $Q_0$, such that $H^1(C_b,T_{C_b}(D))=0$. Then the Kodaira--Spencer cocycle of $u$ is the coboundary of a cochain of sections of\/ $T_{C_b}(D)$, that is, $u$ has a lift $\Upsilon=(u_\alpha-B_\alpha)$ which is holomorphic away from $D$. By Lemma \ref{l:GM} the meromorphic one-form $\Phi=\Lie_\Upsilon\la-c\,\la$ on $\Sigma_b$ satisfies $\oint_\gamma\Phi=u\big(\oint_\gamma\la\big)-c\oint_\gamma\la$ for every closed curve $\gamma$ in $\Sigma_b^\circ\setminus\rho^{-1}(D)$ which avoids the zeros of\/ $\la$; such curves represent all homology classes. Since $\sigma^*\la=-\la$, the period of\/ $\la$ along $\gamma$ is $\half z_{\gamma-\sigma_*\gamma}$, so all these integrals vanish, and $\Phi=\dd F$ for a holomorphic function $F$ on $\Sigma_b^\circ\setminus\rho^{-1}(D)$, which is unique if we require $\sigma^*F=-F$. Put $f_\alpha=F+\la(B_\alpha)$ on $\rho^{-1}(U_\alpha)\cap\Sigma_b^\circ$. By \eqref{e:LiePsi}
+\begin{equation}\label{e:dfalpha}
+\dd f_\alpha=u_\alpha(\la)-c\,\la=\frac{u_\alpha(Q_0)-2c\,Q_0}{2\la},\qquad f_\alpha-f_\beta=\la(u_{\alpha\beta}),
+\end{equation}
+so $f_\alpha$ is holomorphic at the points over $D$ as well, and $\sigma^*f_\alpha=-f_\alpha$. Let $w_\alpha$ be the vector field on $U_\alpha\setminus P$ with $\la(w_\alpha)=f_\alpha$; it is holomorphic at the zeros of\/ $Q_0$, where $y$ is a local coordinate on $\Sigma_b$ and $f_\alpha$ is an odd function of $y$. By \eqref{e:dfalpha}, $w_\alpha-w_\beta=u_{\alpha\beta}$ and $\Lie_{w_\alpha}Q_0=2\la\,\dd(\la(w_\alpha))=u_\alpha(Q_0)-2c\,Q_0$.
+
+It remains to examine $w_\alpha$ at a pole $P=P_i$, in the adapted chart with normal-form coordinate $x$. By Lemma \ref{l:pole}(i) and \eqref{e:dfalpha}, and since $u(\mu)=c\,\mu$ at a pole of even order because $z_{\delta_j}=4\pi i\,\mu_j$, we have $\dd f_\alpha=-c\,x^{-m/2}\dd x$ if $m$ is odd, $\dd f_\alpha=-c\,x^{-k}\dd x$ at $P^+$ if $m=2k\ge4$, and $\dd f_\alpha=0$ if $m=2$. Hence, with a constant $c_+$,
+\[
+w_\alpha=\frac{2c}{m-2}\,x\,\del_x,\qquad w_\alpha=\frac{c\,x/(k-1)+c_+x^k}{1+\mu x^{k-1}}\,\del_x,\qquad w_\alpha=\frac{c_+}{\mu}\,x\,\del_x
+\]
+in the three cases (for odd $m$ there is no constant of integration because $f_\alpha$ is anti-invariant). Thus $w_\alpha$ is holomorphic and vanishes at $P$, and $\hat u=(u_\alpha-w_\alpha)$ has the required properties. If\/ $\hat u'$ is another such lift then $a=\hat u-\hat u'$ is a holomorphic vector field on $C_b$ with $\Lie_aQ_0=0$, so $\la(a)$ is constant on $\Sigma_b$; it vanishes at the zeros of\/ $Q_0$, of which there is at least one, so $a=0$.
+\end{proof}
+
+A family is called \emph{effective} at $b$ if no non-zero $u\in T_bB$ has a holomorphic lift $\hat u$, tangent to the sections $P_i$, with $\Lie_{\hat u}Q_0=0$.
+
+\begin{corollary}\label{c:euler}
+\textup{(i)} A family of differentials of type $(g,m)$ over a manifold of dimension $n$ satisfies Assumption \ref{a:M} if and only if it is effective at every point.
+
+\textup{(ii)} Under Assumption \ref{a:M} there is a unique holomorphic vector field $\hat Z$ on $\cC$ which lifts the Euler vector field $Z$ of\/ $M$, is tangent to the sections $P_i$, and satisfies $\Lie_{\hat Z}Q_0=2Q_0$.
+\end{corollary}
+\begin{proof}
+(i) If\/ $\hat u$ is a holomorphic lift of $u$ with $\Lie_{\hat u}Q_0=0$ then $u(z_\gamma)=\oint_\gamma\Lie_{\hat u}\la=0$ for all $\gamma$ by Lemma \ref{l:GM}, and conversely by Lemma \ref{l:trivial} with $c=0$. So the family is effective at $b$ if and only if the map \eqref{e:TM} is injective, and both of its sides have dimension $n$ by Lemma \ref{l:lattice}.
+
+(ii) Since $Z(z_\gamma)=z_\gamma$, Lemma \ref{l:trivial} with $c=1$ gives the lift at each point of $M$. It depends holomorphically on the point, because the function $F$ in the proof does, being unique.
+\end{proof}
+\section{Pencils of opers}\label{s:pencils}
+
+\subsection{Projective connections}\label{ss:proj}
+A \emph{meromorphic projective connection} $Q$ on a Riemann surface assigns to each local coordinate $x$ a meromorphic function $Q_x$, in such a way that for two coordinates
+\begin{equation}\label{e:projtransf}
+Q_x=Q_{\tilde x}\cdot\Big(\frac{\dd\tilde x}{\dd x}\Big)^2-\frac12\{\tilde x,x\},
+\end{equation}
+where $\{\tilde x,x\}$ is the Schwarzian derivative. This is the condition for the equation $y''=Q_x\,y$ to be independent of the coordinate when $y$ is regarded as a section of $K^{-1/2}$. The difference of two projective connections is a quadratic differential; the sum of a projective connection and a quadratic differential is a projective connection; the order of a pole of\/ $Q$, and the leading coefficient at a pole of order two, do not depend on the coordinate. Projective connections which are holomorphic exist on every Riemann surface.
+
+For a vector field $a=a(x)\,\del_x$ and a projective connection $Q$ we put
+\begin{equation}\label{e:Lieproj}
+\Lie_aQ=\big(a\,Q_x'+2a'\,Q_x-\half a'''\big)\,\dd x^2 .
+\end{equation}
+This is a quadratic differential which does not depend on the coordinate: it is the derivative at $s=0$ of the pull-back of\/ $Q$ by the flow $x\mapsto x+s\,a(x)+O(s^2)$ of $a$, computed from \eqref{e:projtransf}. For two vector fields $a=a(x)\,\del_x$ and $b=b(x)\,\del_x$, with $[a,b]=(ab'-a'b)\,\del_x$,
+\begin{equation}\label{e:cocycle}
+\Lie_{[a,b]}Q=\Lie_a\big(\Lie_bQ\big)-\Lie_b\big(\Lie_aQ\big),
+\end{equation}
+where the outer Lie derivatives are those of quadratic differentials. This follows from the same identity for quadratic differentials in place of\/ $Q$, together with the identity
+\[
+(ab'-a'b)'''=\big(a\,b''''+2a'\,b'''\big)-\big(b\,a''''+2b'\,a'''\big)
+\]
+for the terms in \eqref{e:Lieproj} which involve third derivatives.
+
+Let $T\to M$ be as in Section \ref{ss:lifts}, and let $Q$ be a relative meromorphic projective connection on $\cC_T$, given in the charts by functions $Q_\alpha(t,x_\alpha)$ satisfying \eqref{e:projtransf}. For $\xi\in T_tT$ we put $\xi_\alpha(Q)=\xi_\alpha(Q_\alpha)\,\dd x_\alpha^2$. Differentiating \eqref{e:projtransf} along $\xi$ one finds, as in \eqref{e:LieKS},
+\begin{equation}\label{e:LieKSproj}
+\xi_\alpha(Q)-\xi_\beta(Q)=\Lie_{u_{\alpha\beta}}Q\qquad\text{on }U_\alpha\cap U_\beta,
+\end{equation}
+and therefore, for a lift $\Xi=(\xi_\alpha-A_\alpha)$ of\/ $\xi$,
+\begin{equation}\label{e:LieXiQ}
+\Lie_\Xi Q:=\xi_\alpha(Q)-\Lie_{A_\alpha}Q\qquad\text{on }U_\alpha
+\end{equation}
+is a well-defined meromorphic quadratic differential on $C_t$. If\/ $S$ is another relative projective connection then $\Lie_\Xi Q-\Lie_\Xi S=\Lie_\Xi(Q-S)$, the right-hand side being \eqref{e:Liephi}.
+
+\begin{lemma}\label{l:brackets}
+Let $\xi,\xi'$ be holomorphic vector fields on $T$ with lifts $\Xi,\Xi'$ which are meromorphic vector fields on $\cC_T$, and let $Q$ be a relative meromorphic projective connection. Then
+\[
+\Lie_{[\Xi,\Xi']}Q=\Lie_\Xi\big(\Lie_{\Xi'}Q\big)-\Lie_{\Xi'}\big(\Lie_\Xi Q\big).
+\]
+\end{lemma}
+\begin{proof}
+In a chart, with the notation of \eqref{e:bracket} and writing $\xi,\xi'$ for $\xi_\alpha,\xi'_\alpha$, we have $\xi(\Lie_{A'}Q)=\Lie_{\xi(A')}Q+\Lie_{A'}(\xi(Q))$, where in the last term $\Lie_{A'}$ is the Lie derivative of a quadratic differential. Hence
+\[
+\Lie_\Xi\big(\Lie_{\Xi'}Q\big)=\xi\xi'(Q)-\Lie_{\xi(A')}Q-\Lie_{A'}(\xi(Q))-\Lie_A(\xi'(Q))+\Lie_A\big(\Lie_{A'}Q\big).
+\]
+Antisymmetrising and using \eqref{e:cocycle} gives $[\xi,\xi'](Q)-\Lie_{\xi(A')-\xi'(A)-[A,A']}Q$, which is $\Lie_{[\Xi,\Xi']}Q$ by \eqref{e:bracket}.
+\end{proof}
+
+\begin{lemma}\label{l:apparent}
+Let $Q$ be a meromorphic projective connection near a point $q$ of a Riemann surface, and $h$ a local coordinate centred at $q$. The following are equivalent:
+\begin{itemize}[leftmargin=2.4em]
+\item[(a)] the equation $y''=Q\,y$ has two solutions near $q$ of the form $h^{-1/2}f_1$, $h^{3/2}f_2$ with $f_1,f_2$ holomorphic and non-zero at $q$;
+\item[(b)] $Q_h=\dfrac{3}{4h^2}-\dfrac{\nu}{h}+\nu^2+O(h)$ for some $\nu\in\bC$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+Write $Q_h=\sum_{k\ge-2}c_kh^k$. The exponents at $q$ are $-\frac12$ and $\frac32$ if and only if $c_{-2}=\frac34$. Substituting $y=h^{-1/2}\sum_{k\ge0}y_kh^k$ with $y_0=1$ gives $k(k-2)\,y_k=\sum_{j=1}^kc_{j-2}\,y_{k-j}$ for $k\ge1$. For $k=1$ this is $y_1=-c_{-1}$, and for $k=2$ it is the condition $c_0=c_{-1}^2$, which is necessary and sufficient for the existence of a solution without logarithmic terms; the remaining coefficients are then determined once $y_2$ is chosen. With $\nu=-c_{-1}$ this is (b).
+\end{proof}
+
+If these conditions hold we say that $Q$ has an \emph{apparent singularity} at $q$. Condition (a) does not involve the coordinate. The number $\nu$ does: by \eqref{e:projtransf}, if\/ $\tilde h=c_1h+c_2h^2+O(h^3)$ is another coordinate then
+\begin{equation}\label{e:nutransf}
+\tilde\nu=c_1^{-1}\big(\nu+\tfrac32\,c_2/c_1\big).
+\end{equation}
+
+\subsection{Pencils}\label{ss:pencils}
+Let $(C,P,Q_0)$ be a differential of type $(g,m)$, with spectral curve $\Sigma$, and recall that $d=3g-3+\sum_in_i$.
+
+\begin{definition}\label{d:pencil}
+A \emph{pencil of opers} over $(C,P,Q_0)$ is a pair $(Q_1,Q_2)$ consisting of a meromorphic quadratic differential $Q_1$ and a meromorphic projective connection $Q_2$ on $C$, such that the projective connections
+\[
+Q(\e)=\e^{-2}Q_0+\e^{-1}Q_1+Q_2,\qquad\e\in\bC^*,
+\]
+have the following properties.
+\begin{itemize}[leftmargin=3.2em]
+\item[(O1)] There are $d$ distinct points $q_1,\dots,q_d$ of\/ $C\setminus P$ such that $Q_1$ and $Q_2$ are holomorphic on $C\setminus(P\cup\{q_1,\dots,q_d\})$ and $Q(\e)$ has an apparent singularity at each $q_I$, for every $\e\in\bC^*$.
+\item[(O2)] At $P_i$ the differential $Q_1$ has a pole of order at most $b_i$, and $Q_2$ has a pole of order at most $n_i$ if\/ $m_i\ge3$ and of order at most $2$ if\/ $m_i=2$.
+\item[(O3)] If\/ $m_i=2$, the leading coefficient of\/ $Q_2$ at $P_i$ is $\ka^2-\frac14$, where $\ka=\Res_{P_i^+}(-Q_1/2\la)$.
+\end{itemize}
+\end{definition}
+
+By Lemma \ref{l:apparent}, in a local coordinate $h$ centred at $q_I$ condition (O1) says that
+\begin{equation}\label{e:O1}
+Q_1=\Big(-\frac{p_I}{h}+2p_Ir_I+O(h)\Big)\dd h^2,\qquad Q_2=\frac{3}{4h^2}-\frac{r_I}{h}+r_I^2+O(h),\qquad p_I^2=Q_0(q_I),
+\end{equation}
+for some numbers $p_I,r_I$, where $Q_0=Q_0(h)\,\dd h^2$; then $Q(\e)$ has the form of Lemma \ref{l:apparent}(b) with
+\begin{equation}\label{e:nu}
+\nu_I(\e)=\e^{-1}p_I+r_I .
+\end{equation}
+Indeed the coefficient of $h^{-1}$ in $Q(\e)$ is a polynomial of degree one in $\e^{-1}$, which we write as $-\nu_I(\e)$ with $\nu_I$ as in \eqref{e:nu}, and the constant term is $\nu_I(\e)^2$ for all $\e$ if and only if the three relations contained in \eqref{e:O1} hold. The covector $p_I\,\dd h$ at $q_I$ does not depend on the coordinate, and $r_I$ transforms as in \eqref{e:nutransf}. If\/ $Q_0(q_I)\ne0$ we write $q_I^+$ for the point of\/ $\Sigma$ over $q_I$ at which $\la=p_I\,\dd h$, and $q_I^-=\sigma(q_I^+)$.
+
+To a pencil we attach the meromorphic differential
+\begin{equation}\label{e:vth}
+\vth=-\frac{Q_1}{2\la}
+\end{equation}
+on $\Sigma$; locally $\vth=-Q_1(x)\,\dd x/2y$. For each pole $P_j$ of even order the \emph{angle} of the pencil at $P_j$ is
+\begin{equation}\label{e:angle}
+\ka_j=\Res_{P_j^+}\vth,\qquad\text{and we put}\qquad c_j(\e)=\e^{-1}\mu_j-\ka_j .
+\end{equation}
+
+\begin{lemma}\label{l:vth}
+Let $(Q_1,Q_2)$ be a pencil with $Q_0(q_I)\ne0$ for all $I$. Then $\sigma^*\vth=-\vth$; the differential $\vth$ is holomorphic on $\Sigma^\circ\setminus\{q_I^\pm\}$, has simple poles with residues $\pm\frac12$ at the points $q_I^\pm$, is holomorphic at the points over the poles of odd order, and has at most simple poles, with residues $\pm\ka_j$, at the points $P_j^\pm$ over a pole of even order. In a normal-form coordinate at a pole $P_j$ of even order $m_j$,
+\begin{equation}\label{e:Q1top}
+Q_1=\begin{cases}\big(-2\ka_j\,x^{-k-1}+O(x^{-k})\big)\,\dd x^2&\text{if\/ $m_j=2k\ge4$,}\\[2pt]\big(-2\mu_j\ka_j\,x^{-2}+O(x^{-1})\big)\,\dd x^2&\text{if\/ $m_j=2$,}\end{cases}
+\end{equation}
+and if\/ $m_j=2$ the leading coefficient of\/ $Q(\e)$ at $P_j$ is $c_j(\e)^2-\frac14$.
+\end{lemma}
+\begin{proof}
+At a zero of\/ $Q_0$ the function $y$ is a local coordinate on $\Sigma$ and $\dd x/y$ is holomorphic. At $q_I^+$ we have $y=p_I+O(h)$, so $\vth=(\frac1{2h}+O(1))\,\dd h$ by \eqref{e:O1}. At a pole of odd order $m=2k-1$, with $x=t^2$ for a local coordinate $t$ on $\Sigma$, the differential $\dd x/y$ vanishes to order $2k$ in $t$ and $Q_1$ has a pole of order at most $2k$ in $t$. At a pole of even order $m=2k$, $Q_1/y$ has a pole of order at most $b_j-k=1$, and comparing residues in a normal-form coordinate gives \eqref{e:Q1top}. For $m_j=2$ the leading coefficients of\/ $Q_0,Q_1,Q_2$ are then $\mu_j^2$, $-2\mu_j\ka_j$ and $\ka_j^2-\frac14$, by (O3).
+\end{proof}
+
+\subsection{The space of pencils}\label{ss:space}
+For a pencil over $b\in M$ with apparent singularities $q_1,\dots,q_d$ consider the line bundle
+\[
+N=K_{C_b}^2\big(\textstyle\sum_in_iP_i-\sum_Iq_I\big)
+\]
+on $C_b$. Its degree is $g-1$, so $\chi(N)=0$, and by \eqref{e:rr} the condition $H^0(C_b,N)=0$ says that no non-zero section of $K^2(\sum_in_iP_i)$ vanishes at all the $q_I$. The configurations $(q_I)$ for which it fails form the divisor
+\begin{equation}\label{e:thetadiv}
+\big\{(q_1,\dots,q_d):H^0\big(C_b,K_{C_b}^2(\textstyle\sum_in_iP_i-\sum_Iq_I)\big)\ne0\big\},
+\end{equation}
+the zero locus of the determinant of the evaluation map $H^0(C_b,K^2(\sum_in_iP_i))\to\bigoplus_IK^2|_{q_I}$.
+
+\begin{definition}\label{d:P}
+$\cP$ is the set of all pencils of opers $(Q_1,Q_2)$ over points $b$ of\/ $M$ whose apparent singularities satisfy
+\begin{equation}\label{e:generic}
+Q_0(q_I)\ne0\ \text{ for all }I,\qquad\text{and}\qquad H^0\big(C_b,K_{C_b}^2(\textstyle\sum_in_iP_i-\sum_Iq_I)\big)=0 .
+\end{equation}
+We write $\pr\colon\cP\to M$ for the projection.
+\end{definition}
+
+\begin{proposition}\label{p:charts}
+\textup{(i)} Let $b\in M$ and let $q_1,\dots,q_d$ be distinct points of\/ $C_b\setminus P$ satisfying \eqref{e:generic}, with local coordinates $h_I$ centred at $q_I$. For every choice of square roots $p_I$ of\/ $Q_0(q_I)$ and of numbers $r_I\in\bC$ $(1\le I\le d)$ and $\ka_j\in\bC$ (one for each pole of even order) there is a unique pencil of opers over $b$ with apparent singularities $q_I$ which satisfies \eqref{e:O1} and has the angles $\ka_j$.
+
+\textup{(ii)} The set $\cP$ has a unique structure of complex manifold of dimension $2n$ for which $\pr$ is holomorphic and the functions $x_I(q_I)$, $r_I$, $\ka_j$, defined locally by means of relative coordinates $x_I$ near the $q_I$ and a labelling of the points $P_j^\pm$, form together with the coordinates of\/ $M$ a system of local coordinates. The map $\pr$ is a surjective submersion, and $(Q_1,Q_2)$ is a pair of relative meromorphic objects on the family $\cC_\cP$ which depend holomorphically on the point of\/ $\cP$.
+\end{proposition}
+\begin{proof}
+(i) By \eqref{e:rr} and the exact sequences defined by the principal parts, there is a meromorphic quadratic differential on $C_b$ which is holomorphic away from the $q_I$ and $P_i$, has a simple pole with principal part $-p_I\,\dd h_I^2/h_I$ at $q_I$, a pole of order at most $b_i$ at $P_i$, and the leading term \eqref{e:Q1top} at the poles of even order. The differentials with these properties form an affine space over $H^0(C_b,K^2(\sum_in_iP_i))$, and assigning to such a differential its constant terms at the $q_I$ in the coordinates $h_I$ is an affine map to $\bC^d$ whose linear part is the evaluation map. By \eqref{e:generic} and \eqref{e:rr} the latter is an isomorphism, so there is exactly one $Q_1$ satisfying the first relation of \eqref{e:O1}. Similarly, the projective connections which are holomorphic away from the $q_I$ and $P_i$, have double poles with leading coefficient $\frac34$ at the $q_I$, and satisfy (O2) and (O3) at the $P_i$, form an affine space over $H^0(C_b,K^2(\sum_in_iP_i+\sum_Iq_I))$, of dimension $2d$; it is not empty because holomorphic projective connections exist and $H^1(C_b,K^2(\sum_in_iP_i+\sum_Iq_I))=0$. The map which assigns to such a connection the coefficients of $h_I^{-1}$ and $h_I^0$ at the points $q_I$ is affine, with linear part the map
+\[
+H^0\big(C_b,K^2(\textstyle\sum_in_iP_i+\sum_Iq_I)\big)\longrightarrow\bigoplus_IK^2(q_I)/K^2(-q_I)
+\]
+between spaces of dimension $2d$, whose kernel is $H^0(C_b,N)=0$. So there is exactly one $Q_2$ satisfying the second relation of \eqref{e:O1}.
+
+(ii) By (i), in a neighbourhood of a given pencil the pencils are in bijection with an open subset of\/ $M\times\bC^{2d+e}$ by the functions indicated: the conditions \eqref{e:generic} are open, and $p_I$ is determined by $q_I$ and by continuity. A change of the relative coordinates $x_I$ or of the labellings changes these functions by a biholomorphic map, by \eqref{e:nutransf} and because exchanging $P_j^+$ and $P_j^-$ replaces $(\mu_j,\ka_j)$ by $(-\mu_j,-\ka_j)$. The spaces of sections used in (i) are the fibres of holomorphic vector bundles over the space of configurations $(b,q_I)$, by the base change theorem, and the linear maps depend holomorphically on $(b,q_I)$, so the solution $(Q_1,Q_2)$ depends holomorphically on the coordinates. Since $2d+e=n$, the dimension is $2n$. Finally $\pr$ is surjective because for every $b$ there are configurations satisfying \eqref{e:generic}: the points $q_I$ can be chosen successively, each outside the common zeros of the sections of $K^2(\sum_in_iP_i)$ vanishing at the previous ones.
+\end{proof}
+
+We use the notation of the proposition for the local coordinates $(b,q_I,r_I,\ka_j)$ on $\cP$, writing $q_I$ for $x_I(q_I)$; the $p_I$ are then holomorphic functions with $p_I^2=Q_0(q_I)$, and $\nu_I(\e)=\e^{-1}p_I+r_I$, $c_j(\e)=\e^{-1}\mu_j-\ka_j$ are local functions on $\cP$ for each $\e$.
+\section{The isomonodromic connection}\label{s:iso}
+
+In this section we apply the constructions of Sections \ref{ss:lifts} and \ref{ss:proj} to $T=\cP$. For a pencil $w\in\cP$ over $b\in M$ we write $C_w=C_b$ for the corresponding fibre of\/ $\cC_\cP$ and $q_1,\dots,q_d$ for its apparent singularities. By Proposition \ref{p:charts}, for each $\e\in\bC^*$ the pencil defines a relative meromorphic projective connection $Q(\e)=\e^{-2}Q_0+\e^{-1}Q_1+Q_2$ on $\cC_\cP$.
+
+\subsection{Admissible lifts}
+\begin{lemma}\label{l:adm}
+Let $w\in\cP$ and $\xi\in T_w\cP$. There is a unique lift $\Xi^\xi$ of\/ $\xi$ which is holomorphic on $C_w\setminus\{q_1,\dots,q_d\}$, has at most simple poles at the points $q_I$, and is admissible at each $P_i$. In an adapted atlas $\Xi^\xi=(\xi_\alpha-A_\alpha)$, where the cochain $A=(A_\alpha)$ depends only on $w$ and on $u=\pr_*\xi$, and is linear in $u$. If\/ $\xi$ is a holomorphic vector field on an open subset of\/ $\cP$, then $\Xi^\xi$ is a meromorphic vector field on the corresponding open subset of\/ $\cC_\cP$.
+\end{lemma}
+\begin{proof}
+Consider the line bundle $\cT=T_C(\sum_Iq_I-\sum_in_iP_i)$ on $C=C_w$. In an adapted atlas the Kodaira--Spencer cocycle $(u_{\alpha\beta})$ of $u$ is a \v{C}ech cocycle with values in $\cT$, because the intersections of two charts do not meet $P$; and by Definition \ref{d:admP} the lifts of\/ $\xi$ with the required properties are the collections $(\xi_\alpha-A_\alpha)$ in which $A$ is a cochain of sections of\/ $\cT$ with coboundary $(u_{\alpha\beta})$. The degree of\/ $\cT$ is $2-2g+d-\sum_in_i=g-1$, so $\chi(\cT)=0$, and $H^1(C,\cT)$ is dual to $H^0(C,K_C\otimes\cT^{-1})=H^0(C,N)$, which vanishes by \eqref{e:generic}. Hence $H^0(C,\cT)=H^1(C,\cT)=0$. The sets $U_\alpha$ are non-compact Riemann surfaces, so the covering is acyclic for coherent sheaves, and there is exactly one such cochain $A$. It depends only on $w$ and $u$, linearly on $u$. The last statement follows from the same argument for the family $\cC_\cP$ over a small Stein open subset of\/ $\cP$, the direct images of the corresponding sheaf of relative vector fields being zero by the base change theorem.
+\end{proof}
+
+We call $\Xi^\xi$ the \emph{admissible lift} of\/ $\xi$, and $A=A^u$ its cochain. In a relative coordinate $x$ near $q_I$, with $h=x-x(q_I)$, we write
+\begin{equation}\label{e:Aexp}
+A=\Big(\frac{f_I}{h}+a_{0,I}+a_{1,I}\,h+a_{2,I}\,h^2+O(h^3)\Big)\del_x ;
+\end{equation}
+the coefficients are linear in $u$.
+
+\begin{definition}\label{d:iso}
+Let $\e\in\bC^*$. A tangent vector $\xi\in T_w\cP$ is \emph{isomonodromic} for $\e$ if
+\begin{equation}\label{e:isodef}
+\Lie_{\Xi^\xi}Q(\e)=0\qquad\text{and}\qquad\xi\big(c_j(\e)\big)=0\ \text{ for every pole $P_j$ of even order,}
+\end{equation}
+where $c_j(\e)=\e^{-1}\mu_j-\ka_j$ as in \eqref{e:angle}. We write $L(\e)_w\subset T_w\cP$ for the subspace of these vectors.
+\end{definition}
+
+In a chart the first condition is the equation $\xi_\alpha(Q)=A_\alpha Q'+2A_\alpha'Q-\half A_\alpha'''$ for $Q=Q(\e)$, which goes back to Fuchs: it is the condition for the compatibility of $y''=Qy$ with the equation $\xi_\alpha(y)=A_\alpha y'-\half A_\alpha'y$ for the variation of the solutions, so that the monodromy and Stokes data of the equation are constant along curves in $\cP$ whose tangent vectors are isomonodromic; the numbers $c_j(\e)$ are the exponents of formal monodromy at the poles of even order. This interpretation is not used below. The proof of Theorem \ref{t:flows} will show that the second condition of \eqref{e:isodef} follows from the first, except at a pole of order two at points of\/ $\cP$ where $c_j(\e)=0$.
+
+\subsection{The local equations}
+\begin{lemma}\label{l:local}
+Let $\xi\in T_w\cP$, let $x$ be a relative coordinate near $q_I$ and $h=x-x(q_I)$, and write the admissible lift as in \eqref{e:Aexp} and $Q(\e)=\frac{3}{4h^2}-\frac{\nu}{h}+\nu^2+\beta\,h+O(h^2)$, with $\nu=\nu_I(\e)$. Put $\dot q=\xi(q_I)$ and $\dot\nu=\xi(\nu_I(\e))$. Then, with $f=f_I$ and $a_k=a_{k,I}$,
+\begin{multline*}
+\Lie_{\Xi^\xi}Q(\e)=\tfrac32\big(\dot q-2f\nu+a_0\big)h^{-3}-\nu\big(\dot q-2f\nu+a_0\big)h^{-2}-\big(\dot\nu-f\beta-a_1\nu+\tfrac32a_2\big)h^{-1}\\
++\big(2\nu\dot\nu-\beta\dot q-a_0\beta-2a_1\nu^2+3a_2\nu\big)+O(h).
+\end{multline*}
+In particular $\Lie_{\Xi^\xi}Q(\e)$ is holomorphic at $q_I$ if and only if
+\begin{equation}\label{e:flow}
+\xi(q_I)=2f_I\,\nu_I(\e)-a_{0,I},\qquad\xi\big(\nu_I(\e)\big)=f_I\,\beta_I(\e)+a_{1,I}\,\nu_I(\e)-\tfrac32\,a_{2,I},
+\end{equation}
+and in that case it vanishes at $q_I$.
+\end{lemma}
+\begin{proof}
+On $\cP$ we have $Q(\e)=\frac{3}{4h^2}-\frac{\nu}{h}+G$ with $G$ holomorphic in $x$ and in the point of\/ $\cP$, and $h=x-x(q_I)$. Hence the derivative at fixed $x$ is
+\[
+\xi_x\big(Q(\e)\big)=\tfrac32\,\dot q\,h^{-3}-\nu\,\dot q\,h^{-2}-\dot\nu\,h^{-1}+\big(2\nu\dot\nu-\beta\dot q\big)+O(h).
+\]
+On the other hand, for $A$ as in \eqref{e:Aexp} a direct computation gives
+\begin{multline*}
+A\,Q'+2A'\,Q-\half A'''=\big(3f\nu-\tfrac32a_0\big)h^{-3}+\big(a_0\nu-2f\nu^2\big)h^{-2}+\big(\tfrac32a_2-f\beta-a_1\nu\big)h^{-1}\\
++\big(a_0\beta+2a_1\nu^2-3a_2\nu\big)+O(h),
+\end{multline*}
+the terms in $h^{-4}$ cancelling. The difference is the expression in the statement. If the coefficients of $h^{-3}$ and $h^{-1}$ vanish, then so do the coefficient of $h^{-2}$ and the constant term.
+\end{proof}
+
+\subsection{Existence and uniqueness of the isomonodromic lifts}
+Let $u$ be a tangent vector of\/ $M$ at $b$ and $w\in\pr^{-1}(b)$. We write $\beta_I(\e)=\e^{-2}Q_0'(q_I)+\e^{-1}\beta_I^{(1)}+\beta_I^{(2)}$ for the coefficient of $h$ in $Q(\e)$ at $q_I$, where $Q_0=Q_0(x)\,\dd x^2$ and $\beta^{(1)}_I,\beta^{(2)}_I$ are the coefficients of $h$ in $Q_1$ and $Q_2$, and $u_x(Q_0)(q_I)$ for the value at $q_I$ of the derivative of\/ $Q_0(x)$ along $u$ at fixed $x$.
+
+\begin{theorem}\label{t:flows}
+Let $w\in\cP$, $b=\pr(w)$, $u\in T_bM$ and $\e\in\bC^*$. There is a unique vector $\xi_u(\e)\in T_w\cP$ which is isomonodromic for $\e$ and satisfies $\pr_*\xi_u(\e)=u$. Moreover
+\[
+\xi_u(\e)=h_u+\e^{-1}v_u,
+\]
+where $h_u,v_u\in T_w\cP$ do not depend on $\e$, are linear in $u$ and depend holomorphically on $w$, with $\pr_*h_u=u$ and $\pr_*v_u=0$. In local coordinates $(b,q_I,r_I,\ka_j)$ and with the notation \eqref{e:Aexp} for the cochain $A^u$,
+\begin{equation}\label{e:h}
+h_u(q_I)=2f_Ir_I-a_{0,I},\qquad h_u(r_I)=f_I\,\beta_I^{(2)}+a_{1,I}\,r_I-\tfrac32\,a_{2,I},\qquad h_u(\ka_j)=0,
+\end{equation}
+and
+\begin{equation}\label{e:v}
+\begin{gathered}
+v_u(q_I)=2f_Ip_I,\qquad v_u(\ka_j)=u(\mu_j),\\
+v_u(r_I)=f_I\,\beta_I^{(1)}+a_{1,I}\,p_I-\frac{u_x(Q_0)(q_I)+Q_0'(q_I)\,h_u(q_I)}{2p_I}.
+\end{gathered}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Let $\xi\in T_w\cP$ with $\pr_*\xi=u$, and let $\Xi=\Xi^\xi$; its cochain is $A^u$. The meromorphic quadratic differential $R=\Lie_\Xi Q(\e)$ on $C_b$ is holomorphic away from the points $q_I$ and $P_i$. We first determine its poles at the $P_i$. Let $x$ be a normal-form coordinate at $P_i$, so that $\Xi=\xi_x-A\,\del_x$ with $A$ vanishing to order $n_i$ at $P_i$, and $R=\xi_x(Q(\e))-\Lie_AQ(\e)$. By Lemma \ref{l:pole}(ii), $\Lie_AQ_0$ has a pole of order at most $n_i$. If\/ $m_i\ge3$, then by (O2) the pole of\/ $\Lie_AQ_1$ has order at most $b_i+1-n_i\le n_i$ and that of\/ $\Lie_AQ_2$ has order at most $1$. If\/ $m_i=2$ then $Q(\e)=\gamma\,x^{-2}+O(x^{-1})$ and $A=a_1x+O(x^2)$, and the terms in $x^{-2}$ of $A\,Q'$ and $2A'\,Q$ cancel, so $\Lie_AQ(\e)$ has at most a simple pole. Thus in all cases $\Lie_AQ(\e)$ has a pole of order at most $n_i$, and it remains to consider $\xi_x(Q(\e))=\e^{-2}u_x(Q_0)+\e^{-1}\xi_x(Q_1)+\xi_x(Q_2)$. If\/ $m_i$ is odd, $u_x(Q_0)=0$ by Lemma \ref{l:pole}(i), and the other two terms have poles of order at most $b_i=n_i$ by (O2). If\/ $m_i=2k\ge4$, then by Lemma \ref{l:pole}(i), \eqref{e:Q1top} and (O2)
+\[
+\xi_x\big(Q(\e)\big)=\big(2\e^{-2}u(\mu_j)-2\e^{-1}\xi(\ka_j)\big)\,x^{-k-1}+O(x^{-k})=2\e^{-1}\,\xi\big(c_j(\e)\big)\,x^{-k-1}+O(x^{-k}),
+\]
+and if\/ $m_i=2$ then $\xi_x(Q(\e))=2c_j(\e)\,\xi\big(c_j(\e)\big)\,x^{-2}+O(x^{-1})$ by Lemma \ref{l:vth}. Hence:
+\begin{itemize}[leftmargin=2.4em]
+\item[(a)] if\/ $\xi(c_j(\e))=0$ for all poles of even order, then $R$ has a pole of order at most $n_i$ at each $P_i$;
+\item[(b)] conversely, if\/ $R=0$ then $\xi(c_j(\e))=0$ for all poles of even order, except possibly for those of order two at which $c_j(\e)=0$.
+\end{itemize}
+Now a quadratic differential which is holomorphic on $C_b\setminus(P\cup\{q_I\})$, has poles of order at most $n_i$ at the $P_i$, and is holomorphic and vanishes at the $q_I$, is a section of\/ $N=K^2(\sum_in_iP_i-\sum_Iq_I)$, and $H^0(C_b,N)=0$ by \eqref{e:generic}. Since $\xi(\mu_j)=u(\mu_j)$, the second condition of \eqref{e:isodef} is the condition \eqref{e:kadot} below. By (a) and Lemma \ref{l:local}, $\xi$ is therefore isomonodromic for $\e$ if and only if
+\begin{equation}\label{e:kadot}
+\xi(\ka_j)=\e^{-1}u(\mu_j)\quad\text{for every pole }P_j\text{ of even order}
+\end{equation}
+and the equations \eqref{e:flow} hold for all $I$. In the coordinates $(b,q_I,r_I,\ka_j)$ these equations determine $\xi$ uniquely: the base component is $u$, the components $\xi(q_I)$ and $\xi(\ka_j)$ are given by the first equation of \eqref{e:flow} and by \eqref{e:kadot}, and $\xi(r_I)=\xi(\nu_I(\e))-\e^{-1}\xi(p_I)$, where $\xi(p_I)$ is determined by differentiating $p_I^2=Q_0(q_I)$:
+\begin{equation}\label{e:pdot}
+2p_I\,\xi(p_I)=u_x(Q_0)(q_I)+Q_0'(q_I)\,\xi(q_I).
+\end{equation}
+This proves the existence and uniqueness of\/ $\xi_u(\e)$. It is linear in $u$ and holomorphic in $w$ because $A^u$ is.
+
+For the dependence on $\e$ substitute $\nu_I(\e)=\e^{-1}p_I+r_I$ and the expansion of\/ $\beta_I(\e)$ in \eqref{e:flow}. The first equation gives $\xi(q_I)=\e^{-1}\cdot2f_Ip_I+(2f_Ir_I-a_{0,I})$, and then by \eqref{e:pdot}
+\[
+\e^{-1}\xi(p_I)=\e^{-2}f_I\,Q_0'(q_I)+\e^{-1}\,\frac{u_x(Q_0)(q_I)+Q_0'(q_I)\,(2f_Ir_I-a_{0,I})}{2p_I}.
+\]
+The second equation of \eqref{e:flow} gives $\xi(\nu_I(\e))=\e^{-2}f_I\,Q_0'(q_I)+\e^{-1}\big(f_I\beta_I^{(1)}+a_{1,I}p_I\big)+\big(f_I\beta_I^{(2)}+a_{1,I}r_I-\frac32a_{2,I}\big)$. In the difference $\xi(r_I)=\xi(\nu_I(\e))-\e^{-1}\xi(p_I)$ the terms in $\e^{-2}$ cancel, and together with \eqref{e:kadot} we obtain $\xi_u(\e)=h_u+\e^{-1}v_u$ with $h_u$ and $v_u$ given by \eqref{e:h} and \eqref{e:v}.
+\end{proof}
+
+Thus for each $\e\in\bC^*$ the spaces $L(\e)_w$ are the fibres of a holomorphic sub-bundle $L(\e)\subset T_\cP$ of rank $n$, the image of the connection $h+\e^{-1}v$ on $\pr\colon\cP\to M$, where $h\colon u\mapsto h_u$ is a holomorphic connection and $v\colon u\mapsto v_u$ is a map from $\pr^*(T_M)$ to the vertical tangent bundle. The connection $h$ will be called the \emph{isomonodromic connection}. By definition the functions $c_j(\e)$ of \eqref{e:angle} are constant along $L(\e)$.
+
+\subsection{Involutivity}
+\begin{proposition}\label{p:inv}
+For every $\e\in\bC^*$ the sub-bundle $L(\e)$ is involutive; more precisely $[\xi_u(\e),\xi_{u'}(\e)]=\xi_{[u,u']}(\e)$ for all holomorphic vector fields $u,u'$ on an open subset of\/ $M$.
+\end{proposition}
+\begin{proof}
+Let $\xi=\xi_u(\e)$ and $\xi'=\xi_{u'}(\e)$, with admissible lifts $\Xi,\Xi'$; by Lemma \ref{l:adm} these are meromorphic vector fields on $\cC_\cP$, and $\Lie_\Xi Q(\e)=\Lie_{\Xi'}Q(\e)=0$. By \eqref{e:bracket} the bracket $[\Xi,\Xi']$ is a lift of\/ $[\xi,\xi']$, and $\Lie_{[\Xi,\Xi']}Q(\e)=0$ by Lemma \ref{l:brackets}. Moreover $[\xi,\xi']$ annihilates the functions $c_j(\e)$, because $\xi$ and $\xi'$ do. Since $\pr_*[\xi,\xi']=[u,u']$, it suffices by Theorem \ref{t:flows} to show that $[\Xi,\Xi']$ is the admissible lift of\/ $[\xi,\xi']$.
+
+Its cochain is $A''_\alpha=\xi_\alpha(A'_\alpha)-\xi'_\alpha(A_\alpha)-[A_\alpha,A'_\alpha]$, which is holomorphic away from the $q_I$. In the chart at $P_i$, the functions $A_\alpha$ and $A'_\alpha$ of the normal-form coordinate $x$ vanish to order $n_i$ at $x=0$ at every point of\/ $\cP$; hence so do their derivatives at fixed $x$, and $[A_\alpha,A'_\alpha]$ vanishes to order $2n_i-1\ge n_i$. So $[\Xi,\Xi']$ is admissible at $P_i$. Near $q_I$ write $A=f/h+\cdots$ and $A'=f'/h+\cdots$ with $h=x-x(q_I)$. The derivatives at fixed $x$ have poles of order at most two, and so has $[A,A']$, the terms in $h^{-3}$ of $AA'_x$ and $A_xA'$ being equal. So $A''=\frac{g}{h^2}+O(h^{-1})$. If $g\ne0$, then $\Lie_{A''}Q(\e)$ has the leading term
+\[
+\big(-\tfrac32-3+12\big)\,g\,h^{-5}=\tfrac{15}{2}\,g\,h^{-5},
+\]
+whereas $[\xi,\xi']_x(Q(\e))$ has a pole of order at most three at $q_I$; this contradicts $\Lie_{[\Xi,\Xi']}Q(\e)=0$. Hence $A''$ has at most simple poles at the $q_I$, and $[\Xi,\Xi']$ is the admissible lift.
+\end{proof}
+
+Theorem \ref{t:flows} and Proposition \ref{p:inv} prove part (ii) of Theorem \ref{t:main}, except for the identification of $v$ with the pull-back of the vertical lift, which is Corollary \ref{c:etale} below.
+\section{The period map of a pencil}\label{s:theta}
+
+Let $w\in\cP$ be a pencil over $b\in M$, and $\vth=\vth_w$ the differential \eqref{e:vth} on $\Sigma_b$. By Lemma \ref{l:vth} it is holomorphic on $\Sigma_b^\circ\setminus\{q_I^\pm\}$, and its integral around each of the points $q_I^\pm$ is $\pm\pi i$. A class $\gamma\in\Gamma_b=H_1(\Sigma_b^\circ,\bZ)^-$ is represented by a closed curve $\tilde\gamma$ in $\Sigma_b^\circ\setminus\{q_I^\pm\}$, which may be taken to avoid the zeros of\/ $\la$, and two such curves differ in homology by an integral combination of small loops around the points $q_I^\pm$. Hence
+\begin{equation}\label{e:theta}
+\theta_w(\gamma):=\oint_{\tilde\gamma}\vth_w\ \bmod\pi i
+\end{equation}
+is a well-defined homomorphism $\theta_w\colon\Gamma_b\to\bC/\pi i\,\bZ$. Since $\Gamma_b$ is free, such homomorphisms are the points of the fibre over $b$ of the quotient $\Xb=X/\pi i\,\Gamma^\vee$ of\/ $X=T_M$ by the lattice $\pi i\,\Gamma^\vee=\Hom(\Gamma,\pi i\,\bZ)$ of translations of the fibres $X_b=\Hom(\Gamma_b,\bC)$. We obtain a map
+\begin{equation}\label{e:Thb}
+\Thb\colon\cP\to\Xb,\qquad w\mapsto\theta_w,
+\end{equation}
+which commutes with the projections to $M$. Locally on $\cP$ the curves $\tilde\gamma$ can be chosen to depend continuously on $w$, and then $\theta_\gamma(w)=\oint_{\tilde\gamma}\vth_w$ is a holomorphic function for each local section $\gamma$ of\/ $\Gamma$, additive in $\gamma$ if the curves are chosen suitably; these functions are the pull-backs by $\Thb$ of local branches of the functions $\theta_\gamma$ of Section \ref{ss:pjs}, and are determined up to additive constants in $\pi i\,\bZ$. For a pole $P_j$ of even order, Lemma \ref{l:vth} gives
+\begin{equation}\label{e:thetadelta}
+\theta_{\delta_j}=4\pi i\,\ka_j ,
+\end{equation}
+in the same way as $z_{\delta_j}=4\pi i\,\mu_j$.
+
+\begin{proposition}\label{p:vertical}
+Let $w\in\cP$, $b=\pr(w)$ and $u\in T_bM$, and let $(u_\alpha-A_\alpha)$ be the lift of $u$ along $C_b$ defined by the cochain $A=A^u$ of Lemma \ref{l:adm}. Then the derivative of\/ $\vth$ along the vertical vector $v_u$ of Theorem \ref{t:flows} is
+\begin{equation}\label{e:vvth}
+v_u(\vth)=\frac{u_\alpha(Q_0)-\Lie_{A_\alpha}Q_0}{2\la}=u_\alpha(\la)-\dd\big(\la(A_\alpha)\big),
+\end{equation}
+and $v_u(\theta_\gamma)=u(z_\gamma)$ for every local section $\gamma$ of\/ $\Gamma$.
+\end{proposition}
+\begin{proof}
+Let $\Xi=(\xi_\alpha-A_\alpha)$ be the admissible lift of\/ $\xi=\xi_u(\e)=h_u+\e^{-1}v_u$. The equation $\Lie_\Xi Q(\e)=0$ reads
+\[
+\big((h_u)_\alpha+\e^{-1}v_u\big)\big(\e^{-2}Q_0+\e^{-1}Q_1+Q_2\big)=\e^{-2}\Lie_{A_\alpha}Q_0+\e^{-1}\Lie_{A_\alpha}Q_1+\Lie_{A_\alpha}Q_2,
+\]
+where the vertical vector $v_u$ acts at fixed points of\/ $C_b$, and it holds for all $\e\in\bC^*$ with $h_u$, $v_u$ and $A$ independent of\/ $\e$. Since $Q_0$ depends only on the point of\/ $M$, we have $v_u(Q_0)=0$ and $(h_u)_\alpha(Q_0)=u_\alpha(Q_0)$, and the terms in $\e^{-2}$ give $u_\alpha(Q_0)+v_u(Q_1)=\Lie_{A_\alpha}Q_0$. Dividing by $-2\la$ gives the first equality in \eqref{e:vvth}, and the second is \eqref{e:LiePsi}. Since $v_u$ is vertical, $v_u(\theta_\gamma)=\oint_{\tilde\gamma}v_u(\vth)$, and by Lemma \ref{l:GM}, applied to $T=M$, $\vp=Q_0$ and the lift $(u_\alpha-A_\alpha)$ of $u$, which is holomorphic away from the $q_I$ and the $P_i$, the right-hand side of \eqref{e:vvth} has the integral $u(z_\gamma)$ along $\tilde\gamma$.
+\end{proof}
+
+\begin{corollary}\label{c:etale}
+The map $\Thb\colon\cP\to\Xb$ is a local biholomorphism, and for every vector field $u$ on $M$ the vector field $v_u$ on $\cP$ is the pull-back by $\Thb$ of the vertical lift of $u$. In terms of a frame $(\gamma_i)$ of\/ $\Gamma$, the functions $z_i=z_{\gamma_i}\circ\pr$ and $\theta_i=\theta_{\gamma_i}$ are local coordinates on $\cP$, in which
+\begin{equation}\label{e:vcoord}
+v_u=\sum_iu(z_i)\,\frac{\del}{\del\theta_i}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+By Proposition \ref{p:vertical} and the isomorphism \eqref{e:TM}, the map $u\mapsto v_u$ from $T_bM$ to the tangent space of the fibre $\pr^{-1}(b)$ at $w$ is injective. Both spaces have dimension $n$, so it is an isomorphism, and the differentials of the $n$ functions $\theta_i$ restrict to a basis of the cotangent space of the fibre, by \eqref{e:TM} again. Hence $(z_i,\theta_i)$ are local coordinates on $\cP$, which means that $\Thb$ is a local biholomorphism, and \eqref{e:vcoord} holds because $v_u$ is vertical and $v_u(\theta_i)=u(z_i)$. By \eqref{e:lifts} this is the pull-back of the vertical lift.
+\end{proof}
+
+In the coordinates $(z_i,\theta_i)$ the pull-backs by $\Thb$ of the horizontal lift of a vector field $u$ on $M$ and of the Euler vector field are
+\begin{equation}\label{e:uH}
+u^H=\sum_iu(z_i)\,\frac{\del}{\del z_i},\qquad E=\sum_iz_i\,\frac{\del}{\del z_i},
+\end{equation}
+and we write
+\begin{equation}\label{e:N}
+h_u=u^H+N_u,\qquad N_u=\sum_iN_u^i\,\frac{\del}{\del\theta_i},
+\end{equation}
+for the isomonodromic connection; $N_u$ is a vertical vector field on $\cP$.
+\section{The Hamiltonian property}\label{s:ham}
+
+In this section we prove that the isomonodromic connection satisfies axiom (J1):
+
+\begin{proposition}\label{p:J1}
+For every holomorphic vector field $u$ on an open subset of\/ $M$, the vertical vector field $N_u=h_u-u^H$ of \eqref{e:N} is, locally on $\cP$, of the form $\Ham_f$ for the pull-back by $\Thb$ of the fibrewise Poisson bracket of Section \ref{ss:pjs}.
+\end{proposition}
+
+\subsection{Reformulation}\label{ss:reform}
+Fix a point $w_0\in\cP$ over $b_0\in M$, and an adapted frame of\/ $\Gamma$ near $b_0$ (Section \ref{ss:families}),
+\[
+(\gamma_1,\dots,\gamma_{2d},\gamma^0_1,\dots,\gamma^0_e).
+\]
+Let $(z_i,z^0_\mu,\theta_i,\theta^0_\mu)$ be the corresponding coordinates on $\cP$ near $w_0$ given by Corollary \ref{c:etale}. Here and below $i,j,k,l$ run from $1$ to $2d$ and $\mu$ from $1$ to $e$. By Lemma \ref{l:lattice} the matrix $I=(\langle\gamma_k,\gamma_l\rangle)$ is invertible; let $J=I^{-1}$. The bracket is $\{\theta_k,\theta_l\}=\pii\,I_{kl}$, the functions $\theta^0_\mu$ being Casimirs, so that
+\begin{equation}\label{e:Hamcoord}
+\Ham_f=\pii\sum_{k,l}I_{kl}\,\frac{\del f}{\del\theta_k}\,\frac{\del}{\del\theta_l}.
+\end{equation}
+The submanifolds of a fibre of\/ $\pr$ on which the $\theta^0_\mu$ are constant will be called \emph{leaf-fibres}; by Lemma \ref{l:lattice}(iii) and \eqref{e:thetadelta} they are the loci in the fibres on which the angles $\ka_j$ are constant, and the $\theta_i$ are coordinates on them.
+
+\begin{lemma}\label{l:reform}
+\textup{(i)} $N_u(\theta^0_\mu)=0$ for all $\mu$, that is, $N_u=\sum_kN_u^k\,\del/\del\theta_k$ is tangent to the leaf-fibres.
+
+\textup{(ii)} $N_u$ is locally of the form $\Ham_f$ if and only if
+\begin{equation}\label{e:closed}
+\frac{\del}{\del\theta_i}\Big(\sum_kN_u^kJ_{kj}\Big)=\frac{\del}{\del\theta_j}\Big(\sum_kN_u^kJ_{ki}\Big)\qquad\text{for all }i,j .
+\end{equation}
+\end{lemma}
+\begin{proof}
+(i) By Lemma \ref{l:lattice}(iii) each $\gamma^0_\mu$ is a rational combination of the classes $\delta_j$, so by \eqref{e:thetadelta} the function $\theta^0_\mu$ is, up to an additive constant, a combination of the angles $\ka_j$. Now $h_u(\ka_j)=0$ by \eqref{e:h} and $u^H(\theta^0_\mu)=0$ by \eqref{e:uH}. (ii) By (i) and \eqref{e:Hamcoord}, $N_u=\Ham_f$ if and only if $\del f/\del\theta_l=(\pii)^{-1}\sum_kN_u^kJ_{kl}$ for all $l$. A function $f$ with these derivatives along the leaf-fibres exists locally, depending holomorphically on the remaining coordinates, if and only if \eqref{e:closed} holds.
+\end{proof}
+
+We shall use the bilinear relations of Riemann in the following form \cite[\S III.3]{FK}. Let $S$ be a compact Riemann surface of genus $\hat g$ with a symplectic basis $(A_i,B_i)$ of $H_1(S,\bZ)$, and let $a,a'$ be meromorphic differentials on $S$ of the second kind, that is, with all residues zero. Then
+\begin{equation}\label{e:RBR}
+\sum_{i=1}^{\hat g}\Big(\oint_{A_i}a\oint_{B_i}a'-\oint_{B_i}a\oint_{A_i}a'\Big)=\pii\sum_{s\in S}\Res_s\Big(\Big(\int a\Big)\,a'\Big),
+\end{equation}
+where $\int a$ denotes a primitive of $a$ near $s$; the residue does not depend on the choice of the primitive.
+
+The local computations are based on the following lemma.
+
+\begin{lemma}\label{l:residue}
+Let $\eta=s\,h^{-1}+c_0+c_1h+\cdots$ be a meromorphic function of\/ $h$ near $h=0$ whose coefficients $c_0,c_1,\dots$ depend holomorphically on parameters, with $s\ne0$ constant, let $q$ be a holomorphic function of the parameters, and consider the one-forms $\omega=\eta(x-q)\,\dd x$. For a tangent vector $V$ of the parameter space let $V(\omega)$ be the derivative of\/ $\omega$ along $V$ at fixed $x$. Then, with $h=x-q$,
+\begin{equation}\label{e:primitive}
+\int V(\omega)=-V(q)\,\eta+V(c_0)\,h+\half V(c_1)\,h^2+O(h^3)
+\end{equation}
+up to an additive constant; in particular $V(\omega)$ has a pole of order at most two at $x=q$, with residue zero, and for two tangent vectors
+\begin{equation}\label{e:resVV}
+\Res_{x=q}\Big(\Big(\int V(\omega)\Big)\,V'(\omega)\Big)=s\,\big(V'(q)\,V(c_0)-V(q)\,V'(c_0)\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+A primitive of\/ $\omega$ is $s\log h+c_0h+\half c_1h^2+\cdots$, and differentiating it at fixed $x$ gives \eqref{e:primitive}. Differentiating \eqref{e:primitive} with respect to $x$ gives $V'(\omega)=\big(-V'(q)\,\eta_h+V'(c_0)+O(h)\big)\dd x$. In the product, $\eta\,\eta_h=\half(\eta^2)_h$ has residue zero; the residue of $\eta\cdot(V'(c_0)+O(h))$ is $s\,V'(c_0)$; and the residue of $(V(c_0)h+O(h^2))\cdot\eta_h$ is $-s\,V(c_0)$. This gives \eqref{e:resVV}.
+\end{proof}
+
+\subsection{The symplectic form of the leaf-fibres}
+\begin{lemma}\label{l:fibre}
+Let $V,V'$ be vertical tangent vectors of\/ $\cP$ at a point $w$ near $w_0$ which are tangent to the leaf-fibre through $w$. Then, in local coordinates $(b,q_I,r_I,\ka_j)$,
+\[
+\sum_{k,l}J_{kl}\,V(\theta_k)\,V'(\theta_l)=-\pii\sum_{I=1}^d\big(V(q_I)\,V'(r_I)-V'(q_I)\,V(r_I)\big).
+\]
+\end{lemma}
+\begin{proof}
+Let $b=\pr(w)$. Along the fibre $\pr^{-1}(b)$ the curve $\Sigma_b$ and the form $\la$ are fixed, and the derivative of the differential $\vth$ at a fixed point of\/ $\Sigma_b$ is $V(\vth)=-V(Q_1)/2\la$. We claim that $V(\vth)$ is a differential of the second kind on $\Sigma_b$ which is holomorphic away from the points $q_I^\pm$. Indeed $\dd x/y$ is holomorphic at the zeros of\/ $Q_0$. At $P_i$ the pole of $V(Q_1)$ has order at most $n_i$: for odd $m_i$ this is (O2), and for even $m_i$ it follows from \eqref{e:Q1top}, since $V(\ka_j)=0$ and $V(\mu_j)=0$. As $y$ has a pole of order $m_i/2$ at $P_i$, the quotient $V(Q_1)/2\la$ is holomorphic at the points over $P_i$ (if\/ $m_i=2k-1$ is odd, $\dd x/y$ vanishes to order $2k$ in a local coordinate $t$ of\/ $\Sigma_b$ with $t^2=x$, and $V(Q_1)$ has a pole of order at most $2k$ in $t$). At $q_I^+$ we have, by \eqref{e:O1},
+\begin{equation}\label{e:vthexp}
+\vth=\Big(\frac{1}{2h}+c_0+O(h)\Big)\dd x,\qquad c_0=-r_I-\frac{Q_0'(q_I)}{4p_I^2},\qquad h=x-q_I,
+\end{equation}
+so Lemma \ref{l:residue} applies with $s=\frac12$, and the expansion at $q_I^-$ is the negative of this one. This proves the claim. Since $V(\vth)$ has no residues, $V(\theta_\gamma)=\oint_\gamma V(\vth)$ depends only on the image of\/ $\gamma$ in $H_1(\Sigma_b,\bZ)$.
+
+Let $\Pi(a,a')$ denote the left-hand side of \eqref{e:RBR} for $S=\Sigma_b$. If\/ $(e_k)$ is any basis of $H_1(\Sigma_b,\bQ)$, with intersection matrix $\hat I$, then $\Pi(a,a')=-\sum_{k,l}(\hat I^{-1})_{kl}\oint_{e_k}a\oint_{e_l}a'$: this holds for a symplectic basis, and the right-hand side does not depend on the basis. By Lemma \ref{l:lattice}(ii) we may take for $(e_k)$ the images of\/ $\gamma_1,\dots,\gamma_{2d}$ followed by a basis of $H_1(\Sigma_b,\bQ)^+$; then $\hat I$ is the direct sum of\/ $I$ and another matrix, and the periods of the anti-invariant differentials $V(\vth)$, $V'(\vth)$ along invariant classes vanish. Hence
+\[
+\Pi\big(V(\vth),V'(\vth)\big)=-\sum_{k,l}J_{kl}\,V(\theta_k)\,V'(\theta_l).
+\]
+On the other hand, by \eqref{e:RBR} and \eqref{e:resVV}, and because the contributions of\/ $q_I^+$ and $q_I^-$ are equal,
+\begin{align*}
+\Pi\big(V(\vth),V'(\vth)\big)&=\pii\sum_I\big(V'(q_I)\,V(c_0)-V(q_I)\,V'(c_0)\big)\\
+&=\pii\sum_I\big(V(q_I)\,V'(r_I)-V'(q_I)\,V(r_I)\big),
+\end{align*}
+where we used that on the fibre the second term of $c_0$ in \eqref{e:vthexp} is a function of\/ $q_I$ alone.
+\end{proof}
+
+\subsection{A closed two-form}\label{ss:Omega}
+Replacing $M$ by a small neighbourhood of\/ $b_0$, we choose a holomorphic family $S_0$ of holomorphic projective connections on the fibres of\/ $\cC\to M$. (Such families exist locally on $M$: the Schwarzian derivatives of the transition functions of a relative atlas define a class in $H^1(\cC,K^2_{\cC/M})$ whose vanishing is equivalent to the existence of\/ $S_0$; for $M$ Stein this group is the space of sections of the vector bundle $R^1\pi_*K^2_{\cC/M}$, which commutes with base change; and the restriction of the class to each fibre vanishes, because holomorphic projective connections exist on every compact Riemann surface.) Near every point of\/ $\cC$ there is a relative coordinate in which the coefficient of\/ $S_0$ vanishes identically, namely the quotient of two solutions of\/ $y''=S_0\,y$ depending holomorphically on the point of\/ $M$; we call such a coordinate \emph{$S_0$-projective}.
+
+For $\e\in\bC^*$ let
+\[
+\vp(\e)=Q(\e)-S_0=\e^{-2}Q_0+\e^{-1}Q_1+(Q_2-S_0),
+\]
+a relative meromorphic quadratic differential on $\cC_\cP$.
+
+\begin{lemma}\label{l:regular}
+There are a neighbourhood $W_0$ of\/ $w_0$ in $\cP$ and $\e_0>0$ such that for all $w\in W_0$ and $0<|\e|<\e_0$ the differential $\vp(\e)$ on $C_w$ has only simple zeros and has a pole of order exactly $m_i$ at each $P_i$.
+\end{lemma}
+\begin{proof}
+Consider $\tilde\vp_\e=\e^2\vp(\e)=Q_0+\e\,Q_1+\e^2(Q_2-S_0)$ on $C_w$. Choose disjoint closed coordinate discs around the zeros of\/ $Q_0$, around the points $P_i$ (with normal-form coordinate $x$), and discs $D_I=\{|h|\le\delta\}$ around the points $q_I$. On the complement of the interiors of these discs $\tilde\vp_\e/Q_0\to1$ uniformly as $\e\to0$, so $\tilde\vp_\e$ has no zeros there for small $\e$. Near $P_i$ the functions $x^{m_i}Q_1$ and $x^{m_i}(Q_2-S_0)$ are holomorphic by (O2), so $x^{m_i}\tilde\vp_\e\to x^{m_i}Q_0$ uniformly, and the limit has no zeros; hence for small $\e$ there are no zeros in the disc around $P_i$ and the pole has order $m_i$. In the disc around a zero of\/ $Q_0$, which is simple, $\tilde\vp_\e\to Q_0$ uniformly, so for small $\e$ there is exactly one zero, and it is simple. In $D_I$ the function $g_\e=h^2\tilde\vp_\e$ is holomorphic, $g_\e(0)=\frac34\e^2$, and $g_\e\to h^2Q_0$ uniformly, so for small $\e$ it has exactly two zeros in $D_I$. By \eqref{e:O1}, $\e^{-2}g_\e(\e\tau)\to p_I^2\tau^2-p_I\tau+\frac34$ uniformly for $\tau$ in a compact set, and this polynomial has two distinct roots, its discriminant being $-2p_I^2\ne0$. Hence the two zeros are simple. All the estimates are uniform for $w$ in a neighbourhood of\/ $w_0$.
+\end{proof}
+
+For $w\in W_0$ and $0<|\e|<\e_0$ let $\Sigma_w(\e)\to C_w$ be the double cover defined by $\vp(\e)$ as in Section \ref{ss:periods}, a compact Riemann surface, and $\Psi=\sqrt{\vp(\e)}$ the meromorphic one-form on it, locally $\Psi=\eta\,\dd x$. As $w$ varies these surfaces form a family of compact Riemann surfaces of constant genus. We write $q_I^\pm$ for the two points over $q_I$.
+
+\begin{lemma}\label{l:Psi}
+Let $w\in W_0$ and $0<|\e|<\e_0$.
+\begin{itemize}[leftmargin=2.4em]
+\item[(a)] At $q_I^\pm$, in a relative coordinate $x$ and with $h=x-q_I$, we have $\eta=\pm(s\,h^{-1}+c_0+c_1h+O(h^2))$ with $s=\frac{\sqrt3}{2}$ and $c_0=-\nu_I(\e)/2s$. If\/ $x$ is $S_0$-projective then $c_1=c_0^2/s$.
+\item[(b)] At the point over a pole $P_i$ of odd order, in a normal-form coordinate $x=t^2$, $\Psi=\big(2\e^{-1}t^{1-m_i}+G\big)\,\dd t$.
+\item[(c)] At the points over a pole $P_j$ of even order, in a normal-form coordinate $x$,
+\[
+\Psi=\begin{cases}\pm\big(\e^{-1}x^{-k}+c_j(\e)\,x^{-1}+G\big)\,\dd x&\text{if\/ $m_j=2k\ge4$,}\\[3pt]\pm\Big(\sqrt{c_j(\e)^2-\tfrac14}\;x^{-1}+G\Big)\,\dd x&\text{if\/ $m_j=2$.}\end{cases}
+\]
+\end{itemize}
+In \textup{(b)} and \textup{(c)}, $G$ denotes a function which is holomorphic in $t$, respectively $x$, and in $w$.
+\end{lemma}
+\begin{proof}
+(a) By \eqref{e:O1} and \eqref{e:nu}, $\eta^2=\frac{3}{4h^2}-\frac{\nu_I(\e)}{h}+\big(\nu_I(\e)^2-S_0(q_I)\big)+O(h)$, where $S_0(x)$ is the coefficient of\/ $S_0$. Comparing coefficients gives $s^2=\frac34$, $2sc_0=-\nu_I(\e)$ and $c_0^2+2sc_1=\nu_I(\e)^2-S_0(q_I)$. If $S_0(x)\equiv0$ the last equation reads $c_0^2+2sc_1=4s^2c_0^2=3c_0^2$, that is, $c_1=c_0^2/s$.
+
+(b), (c) Suppose first that $m_i\ge3$, and write $\vp(\e)=\e^{-2}Q_0\,(1+\e g_1+\e^2g_2)$ with $g_1=Q_1/Q_0$ and $g_2=(Q_2-S_0)/Q_0$. By (O2) these functions are holomorphic near $P_i$ and vanish there, to orders at least $m_i-b_i=n_i-1$ and $m_i-n_i$. Hence $\Psi=\e^{-1}\la\,(1+G_1)$ near the points over $P_i$, where $G_1=(1+\e g_1+\e^2g_2)^{1/2}-1$ is holomorphic and vanishes to order at least $n_i-1$ at $P_i$. If\/ $m_i=2k-1$ then $\la=2t^{1-m_i}\dd t$ and $G_1=O(t^{2k-2})$, so $\la\,G_1$ is holomorphic. If\/ $m_i=2k\ge4$ then $\la=\pm(x^{-k}+\mu_jx^{-1})\,\dd x$, and $g_2=O(x^k)$, $g_1^2=O(x^{2k-2})=O(x^k)$, $g_1=-2\ka_jx^{k-1}+O(x^k)$ by \eqref{e:Q1top}; so $G_1=-\e\ka_jx^{k-1}+O(x^k)$ and $\e^{-1}\la\,G_1=\pm(-\ka_jx^{-1}+O(1))\,\dd x$, which gives the formula since $c_j(\e)=\e^{-1}\mu_j-\ka_j$. If\/ $m_j=2$ then $\vp(\e)=(c_j(\e)^2-\frac14)\,x^{-2}(1+x\,g)\,\dd x^2$ with $g$ holomorphic, by Lemma \ref{l:vth}, and $c_j(\e)^2\ne\frac14$ by Lemma \ref{l:regular}.
+\end{proof}
+
+Fix $\e$ with $0<|\e|<\e_0$, and let
+\[
+\Lambda=\{w\in W_0:c_j(\e)(w)=c_j(\e)(w_0)\text{ for every pole }P_j\text{ of even order}\}.
+\]
+This is a closed submanifold of\/ $W_0$ of codimension $e$, since $c_j(\e)=\e^{-1}\mu_j-\ka_j$ and the $\ka_j$ are part of a coordinate system. By Definition \ref{d:iso} the vector fields $\xi_u(\e)$ are tangent to $\Lambda$. The vertical tangent vectors of\/ $\Lambda$ are the vertical vectors $V$ with $V(\ka_j)=0$ for all $j$, that is, those tangent to the leaf-fibres.
+
+\begin{lemma}\label{l:secondkind}
+Let $w\in\Lambda$.
+\begin{itemize}[leftmargin=2.4em]
+\item[(i)] If\/ $V\in T_w\Lambda$ is vertical, then the derivative $V(\Psi)=V(\vp(\e))/2\Psi$ of\/ $\Psi$ at fixed points of\/ $C_w$ is a meromorphic differential of the second kind on $\Sigma_w(\e)$, holomorphic away from the points $q_I^\pm$.
+\item[(ii)] If\/ $\xi=\xi_u(\e)$ at $w$, with admissible lift $\Xi=(\xi_\alpha-A_\alpha)$, then
+\begin{equation}\label{e:Ru}
+\Lie_\Xi\Psi=\frac{R_u}{2\Psi},\qquad R_u:=\Lie_{A_\alpha}S_0-u_\alpha(S_0),
+\end{equation}
+where $R_u$ is a meromorphic quadratic differential on $C_w$ which is holomorphic away from the $q_I$; and $\Lie_\Xi\Psi$ is a meromorphic differential of the second kind on $\Sigma_w(\e)$, holomorphic away from the points $q_I^\pm$. In an $S_0$-projective coordinate near $q_I$, with the notation \eqref{e:Aexp}, $R_u=\big(3f_I\,h^{-4}+O(1)\big)\,\dd x^2$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+(i) At a zero of\/ $\vp(\e)$ the function $\eta$ is a local coordinate on $\Sigma_w(\e)$ and $\dd x/\eta$ is holomorphic. At the points over $P_i$, Lemma \ref{l:Psi}(b),(c) shows that $\Psi$ is the sum of a term which is constant along the vertical vectors of\/ $\Lambda$, since these annihilate $\mu_j$ and $c_j(\e)$, and of a holomorphic term; so $V(\Psi)$ is holomorphic there. At $q_I^\pm$ the statement follows from Lemma \ref{l:Psi}(a) and Lemma \ref{l:residue}.
+
+(ii) Since $\Lie_\Xi Q(\e)=0$, we have $\Lie_\Xi\vp(\e)=-\Lie_\Xi S_0=\Lie_{A_\alpha}S_0-\xi_\alpha(S_0)$ by \eqref{e:LieXiQ}, and $\xi_\alpha(S_0)=u_\alpha(S_0)$ because $S_0$ is defined on $\cC$. This gives \eqref{e:Ru}, by \eqref{e:LiePsi}. The cochain $A$ is holomorphic away from the $q_I$ and $S_0$ is holomorphic, so $R_u$ is holomorphic away from the $q_I$, and $R_u/2\Psi$ is holomorphic at the zeros of\/ $\vp(\e)$ and at the points over the $P_i$, where $\Psi$ has poles. In an $S_0$-projective coordinate near $q_I$ we have $R_u=-\half A'''\,\dd x^2$ by \eqref{e:Lieproj}, and $A'''=-6f_Ih^{-4}+O(1)$. By Lemma \ref{l:Psi}(a),
+\begin{equation}\label{e:Rueta}
+\frac{R_u}{2\Psi}=\pm\frac{3f_I}{2s}\,h^{-3}\Big(1-\frac{c_0}{s}\,h+\Big(\frac{c_0^2}{s^2}-\frac{c_1}{s}\Big)h^2+O(h^3)\Big)\dd x+O(h)\,\dd x
+\end{equation}
+at $q_I^\pm$, and the coefficient of $h^{-1}$ vanishes because $c_1=c_0^2/s$.
+\end{proof}
+
+Now let $W\subset\Lambda$ be a contractible open neighbourhood of\/ $w_0$. Choose a symplectic basis $(A_i,B_i)$ of $H_1(\Sigma_{w_0}(\e),\bZ)$ represented by closed curves which avoid the zeros and poles of\/ $\vp(\e)$, and transport these curves to the surfaces $\Sigma_w(\e)$, $w\in W$, by continuity. The periods $\Pi_{A_i}=\oint_{A_i}\Psi$ and $\Pi_{B_i}=\oint_{B_i}\Psi$ are holomorphic functions on $W$, and
+\begin{equation}\label{e:Omega}
+\Omega=\sum_i\dd\Pi_{A_i}\wedge\dd\Pi_{B_i}
+\end{equation}
+is a closed holomorphic two-form on $W$.
+
+\begin{lemma}\label{l:Omega}
+Let $w\in W$.
+\begin{itemize}[leftmargin=2.4em]
+\item[(a)] For vertical vectors $V,V'\in T_w\Lambda$,
+\[
+\Omega(V,V')=\pii\sum_{I=1}^d\big(V(q_I)\,V'(r_I)-V'(q_I)\,V(r_I)\big).
+\]
+\item[(b)] For a vertical vector $V\in T_w\Lambda$ and $\xi=\xi_u(\e)$ at $w$, $u\in T_{\pr(w)}M$, we have $\Omega(V,\xi)=0$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+A vertical vector $V$ has the lift $(V_\alpha)$ with zero cochain, so by Lemma \ref{l:GM} the derivatives of the periods along $V$ and along $\xi$ are the periods of $V(\Psi)$ and of\/ $\Lie_\Xi\Psi$. By Lemma \ref{l:secondkind} these are differentials of the second kind whose only poles are at the points $q_I^\pm$, so by \eqref{e:Omega} and \eqref{e:RBR}
+\[
+\Omega(V,V')=\pii\sum_{q_I^\pm}\Res\Big(\Big(\int V(\Psi)\Big)V'(\Psi)\Big),\qquad\Omega(V,\xi)=\pii\sum_{q_I^\pm}\Res\Big(\Big(\int V(\Psi)\Big)\Lie_\Xi\Psi\Big).
+\]
+
+(a) By Lemma \ref{l:Psi}(a) and \eqref{e:resVV}, the residue at each of\/ $q_I^+$ and $q_I^-$ is
+\[
+s\big(V'(q_I)V(c_0)-V(q_I)V'(c_0)\big)=\half\big(V(q_I)\,V'(\nu_I(\e))-V'(q_I)\,V(\nu_I(\e))\big).
+\]
+Here $V(\nu_I(\e))=V(r_I)+\e^{-1}V(p_I)$, and $V(p_I)=Q_0'(q_I)\,V(q_I)/2p_I$ for a vertical vector, so the terms with $p_I$ cancel.
+
+(b) Use an $S_0$-projective coordinate near $q_I$. By \eqref{e:primitive} and \eqref{e:Rueta}, at $q_I^+$
+\[
+\Big(\int V(\Psi)\Big)\Lie_\Xi\Psi=\Big(-\half V(q_I)\,R_u(x)+\frac{3f_I}{2s}\big(V(c_0)\,h+\half V(c_1)\,h^2\big)h^{-3}\Big(1-\frac{c_0}{s}\,h\Big)+O(1)\Big)\dd x,
+\]
+where $R_u(x)=3f_Ih^{-4}+O(1)$ has no residue. The residue is therefore
+\[
+\frac{3f_I}{2s}\Big(\half V(c_1)-\frac{c_0}{s}\,V(c_0)\Big)=\frac{3f_I}{4s}\,V\Big(c_1-\frac{c_0^2}{s}\Big)=0,
+\]
+because $c_1=c_0^2/s$ identically on $\cP$ by Lemma \ref{l:Psi}(a). The residue at $q_I^-$ is the same.
+\end{proof}
+
+\subsection{Proof of Proposition \ref{p:J1}}
+Let $u$ be a holomorphic vector field near $b_0$. By Lemma \ref{l:reform} it suffices to prove \eqref{e:closed} at $w_0$. Choose $\e$, $\Lambda$, $W$ and $\Omega$ as in Section \ref{ss:Omega}. Since $z_{\delta_j}=4\pi i\,\mu_j$ and $\theta_{\delta_j}=4\pi i\,\ka_j$, and each $\gamma^0_\mu$ is a rational combination of the $\delta_j$, the submanifold $\Lambda$ is given in the coordinates of Section \ref{ss:reform} by the equations $\theta^0_\mu-\e^{-1}z^0_\mu=\text{const}$. Hence $(z_i,z^0_\mu,\theta_i)$ are coordinates on $W$, the coordinate vector fields $\del_i=\del/\del\theta_i$ are vertical and tangent to $\Lambda$, and by \eqref{e:vcoord}, \eqref{e:uH}, \eqref{e:N} and Lemma \ref{l:reform}(i) the vector field $\xi=\xi_u(\e)$ on $W$ is
+\[
+\xi=\sum_iu(z_i)\,\frac{\del}{\del z_i}+\sum_\mu u(z^0_\mu)\,\frac{\del}{\del z^0_\mu}+\sum_k\big(N_u^k+\e^{-1}u(z_k)\big)\frac{\del}{\del\theta_k}
+\]
+in these coordinates. The functions $u(z_i)$, $u(z^0_\mu)$ depend only on the point of\/ $M$, so
+\begin{equation}\label{e:xibracket}
+[\xi,\del_i]=-\sum_k\del_i(N_u^k)\,\del_k .
+\end{equation}
+By Lemmas \ref{l:fibre} and \ref{l:Omega}(a), $\Omega(\del_i,\del_j)=-J_{ij}$, a constant; and by Lemma \ref{l:Omega}(b) the functions $\Omega(\xi,\del_j)$ vanish identically on $W$. Since $\Omega$ is closed, $\Lie_\xi\Omega=\dd(\iota_\xi\Omega)$, and
+\[
+(\Lie_\xi\Omega)(\del_i,\del_j)=\del_i\big(\Omega(\xi,\del_j)\big)-\del_j\big(\Omega(\xi,\del_i)\big)-\Omega\big(\xi,[\del_i,\del_j]\big)=0 .
+\]
+On the other hand, by \eqref{e:xibracket},
+\[
+(\Lie_\xi\Omega)(\del_i,\del_j)=\xi\big(\Omega(\del_i,\del_j)\big)-\Omega\big([\xi,\del_i],\del_j\big)-\Omega\big(\del_i,[\xi,\del_j]\big)=-\sum_k\big(\del_i(N_u^k)\,J_{kj}-\del_j(N_u^k)\,J_{ki}\big).
+\]
+Comparing the two expressions gives \eqref{e:closed} on $W$, in particular at $w_0$. \qed
+\section{Symmetries and the proof of Theorem \ref{t:main}}\label{s:sym}
+
+\subsection{Naturality}
+The notions of Sections \ref{ss:lifts} and \ref{ss:proj} do not depend on the atlas: a lift of\/ $\xi\in T_tT$ is a meromorphic section over $C_t$ of the tangent bundle of\/ $\cC_T$ which projects to $\xi$, the formulas \eqref{e:Liephi} and \eqref{e:LieXiQ} hold in any relative coordinate on $\cC_T$, and they describe the Lie derivative along any extension of the lift to a vector field on $\cC_T$ which projects to a vector field on $T$. Consequently lifts and their Lie derivatives are compatible with isomorphisms of families of curves.
+
+\begin{lemma}\label{l:natural}
+Let $W,W'$ be open subsets of\/ $\cP$, let $\Phi\colon W\to W'$ be a biholomorphic map, and let $\hat\Phi\colon\cC_W\to\cC_{W'}$ be a biholomorphic map covering $\Phi$ which maps each section $P_i$ to itself. Suppose that for some $\e,\e'\in\bC^*$ and a constant $c\ne0$
+\[
+\hat\Phi_*Q_0=c\,Q_0,\qquad\hat\Phi_*Q(\e)=Q(\e'),\qquad c_j(\e')\circ\Phi=\pm c_j(\e)\ \text{ for every pole of even order.}
+\]
+Then $\Phi_*$ maps $L(\e)$ onto $L(\e')$.
+\end{lemma}
+\begin{proof}
+The map $\hat\Phi$ takes the apparent singularities of a pencil $w\in W$ to those of\/ $\Phi(w)$, since they are the poles of\/ $Q(\e)$, respectively $Q(\e')$, outside $P$. Let $\xi\in T_wW$. If\/ $\Xi$ is a lift of\/ $\xi$ then $\hat\Phi_*\Xi$ is a lift of\/ $\Phi_*\xi$, and
+\[
+\Lie_{\hat\Phi_*\Xi}Q(\e')=\hat\Phi_*\big(\Lie_\Xi Q(\e)\big),\qquad\Lie_{\hat\Phi_*\Xi}Q_0=c^{-1}\,\hat\Phi_*\big(\Lie_\Xi Q_0\big).
+\]
+If\/ $\Xi=\Xi^\xi$ is the admissible lift, then $\hat\Phi_*\Xi$ is holomorphic away from the apparent singularities of\/ $\Phi(w)$, where it has at most simple poles, it is tangent to the sections $P_i$, and $\Lie_{\hat\Phi_*\Xi}Q_0$ has poles of order at most $b_i$ at the $P_i$; by the remark following Definition \ref{d:admP} it is therefore the admissible lift of\/ $\Phi_*\xi$. Hence $\Lie_{\Xi^{\Phi_*\xi}}Q(\e')=0$ if and only if\/ $\Lie_{\Xi^\xi}Q(\e)=0$, and $(\Phi_*\xi)(c_j(\e'))=\pm\xi(c_j(\e))$. By Definition \ref{d:iso}, $\xi$ is isomonodromic for $\e$ if and only if\/ $\Phi_*\xi$ is isomonodromic for $\e'$.
+\end{proof}
+
+\subsection{The involution}
+If\/ $(Q_1,Q_2)$ is a pencil of opers over $b$ then so is $(-Q_1,Q_2)$: the projective connections $Q(\e)$ of the second pencil are the $Q(-\e)$ of the first, so (O1) holds with the same apparent singularities, (O2) is evident, and the differential \eqref{e:vth} of the second pencil is $-\vth$, so that its angles are $-\ka_j$ and (O3) holds. The conditions \eqref{e:generic} involve only the points $q_I$. We obtain an involution
+\[
+\iota_\cP\colon\cP\to\cP,\qquad(Q_1,Q_2)\mapsto(-Q_1,Q_2),
+\]
+which commutes with $\pr$ and is given in local coordinates by $(b,q_I,r_I,\ka_j)\mapsto(b,q_I,r_I,-\ka_j)$, the functions $p_I$ changing sign; in particular it is holomorphic.
+
+\begin{lemma}\label{l:iota}
+$\Thb\circ\iota_\cP=\iota\circ\Thb$, and $(\iota_\cP)_*h_u=h_u$, $(\iota_\cP)_*v_u=-v_u$ for every vector field $u$ on $M$.
+\end{lemma}
+\begin{proof}
+Since $\vth$ changes sign, \eqref{e:theta} gives $\theta_{\iota_\cP(w)}=-\theta_w$, which is the first statement. For the second we apply Lemma \ref{l:natural} to $\Phi=\iota_\cP$, with $\hat\Phi$ the identity on the curves $C_{\iota_\cP(w)}=C_w$, and $\e'=-\e$, $c=1$: indeed $Q(-\e)\circ\iota_\cP=Q(\e)$ and $c_j(-\e)\circ\iota_\cP=-c_j(\e)$. Hence $(\iota_\cP)_*$ maps $L(\e)$ to $L(-\e)$, and since $\iota_\cP$ covers the identity of\/ $M$, Theorem \ref{t:flows} gives $(\iota_\cP)_*(h_u+\e^{-1}v_u)=h_u-\e^{-1}v_u$ for all $\e\in\bC^*$.
+\end{proof}
+
+\subsection{The Euler vector field}
+\begin{lemma}\label{l:E}
+Let $E$ be the vector field \eqref{e:uH} on $\cP$, the pull-back by $\Thb$ of the Euler vector field of\/ $X$. Then $[E,h_u]=h_{[Z,u]}$ for every holomorphic vector field $u$ on an open subset of\/ $M$.
+\end{lemma}
+\begin{proof}
+Let $\hat Z$ be the vector field on $\cC$ of Corollary \ref{c:euler}(ii). It is holomorphic and lifts $Z$, and $\cC\to M$ is proper, so locally on $M$ it has a flow $\tau_s$, defined for complex $s$ near $0$, which covers the flow $m_s$ of\/ $Z$ and maps the fibre $C_b$ biholomorphically onto $C_{m_s(b)}$. Since $\hat Z$ is tangent to the sections $P_i$ and $\Lie_{\hat Z}Q_0=2Q_0$, the maps $\tau_s$ preserve the sections and
+\begin{equation}\label{e:tauQ0}
+(\tau_s)_*Q_0=e^{-2s}\,Q_0 .
+\end{equation}
+For a pencil $w=(Q_1,Q_2)$ over $b$ put
+\[
+\hat m_s(w)=\big(e^{s}(\tau_s)_*Q_1,\,(\tau_s)_*Q_2\big),
+\]
+a pair of objects on $C_{m_s(b)}$. By \eqref{e:tauQ0} the corresponding projective connections are related by
+\begin{equation}\label{e:scaling}
+Q^{\hat m_s(w)}(e^s\e)=(\tau_s)_*\,Q^w(\e)\qquad\text{for all }\e\in\bC^*,
+\end{equation}
+so $\hat m_s(w)$ satisfies (O1), with apparent singularities $\tau_s(q_I)$, and (O2). Moreover $\la$ on $\Sigma_{m_s(b)}$ is $e^s(\tau_s)_*\la$, so the differential \eqref{e:vth} of\/ $\hat m_s(w)$ is $(\tau_s)_*\vth_w$; hence the masses are multiplied by $e^s$, the angles are unchanged, and (O3) holds. The conditions \eqref{e:generic} are preserved because $\tau_s$ is an isomorphism. Thus $\hat m_s$ is a local flow on $\cP$ covering $m_s$, holomorphic by Proposition \ref{p:charts}, and
+\[
+\theta_{\hat m_s(w)}\circ(\tau_s)_*=\theta_w,\qquad c_j(e^s\e)\circ\hat m_s=c_j(\e).
+\]
+The first relation shows that the vector field generating $\hat m_s$ annihilates the functions $\theta_\gamma$ for flat sections $\gamma$ of\/ $\Gamma$; since it lifts $Z$, it is the vector field $E$ of \eqref{e:uH}.
+
+By \eqref{e:tauQ0}, \eqref{e:scaling} and the second relation, Lemma \ref{l:natural} applies to $\Phi=\hat m_s$, $\hat\Phi=\tau_s$, $\e'=e^s\e$ and $c=e^{-2s}$. Hence $(\hat m_s)_*$ maps $L(\e)$ onto $L(e^s\e)$, and by Theorem \ref{t:flows}
+\[
+(\hat m_s)_*\big(h_u+\e^{-1}v_u\big)=h_{(m_s)_*u}+e^{-s}\e^{-1}\,v_{(m_s)_*u}\qquad\text{for all }\e\in\bC^*,
+\]
+so that $(\hat m_s)_*h_u=h_{(m_s)_*u}$. Differentiating at $s=0$ gives $[E,h_u]=h_{[Z,u]}$.
+\end{proof}
+
+\subsection{Proof of Theorem \ref{t:main}}
+(i) is Corollary \ref{c:etale} together with Lemma \ref{l:iota}; that $\Thb$ commutes with the projections is clear from its definition. (ii) is Theorem \ref{t:flows}, Proposition \ref{p:inv} and Corollary \ref{c:etale}. In (iii), axiom (J1) is Proposition \ref{p:J1}, (J3) is Lemma \ref{l:E}, and (J4) is Lemma \ref{l:iota}.
+
+For the last statement, recall that $X^\#$ and $\Xb$ are the quotients of\/ $X$ by the local systems of groups $\pii\,\flat(\Gamma)\subset\pi i\,\Gamma^\vee$ of translations of the fibres, where $\flat(\gamma)=\langle\gamma,-\rangle$. Hence the natural map $X^\#\to\Xb$ is a covering map; it commutes with $\iota$, and the vector fields $v_u$, $u^H$, $E$ and the Poisson brackets on the two spaces correspond under it. Therefore the projection $Y=\cP\times_{\Xb}X^\#\to\cP$ is a covering map, $Y$ is a complex manifold, the projection $\Theta\colon Y\to X^\#$ is a local biholomorphism because $\Thb$ is, and $\iota_Y=\iota_\cP\times\iota$ is a well-defined involution of\/ $Y$ with $\Theta\circ\iota_Y=\iota\circ\Theta$. The pull-backs to $Y$ by $\Theta$ of the objects $v_u$, $u^H$, $E$ and of the bracket are the pull-backs along $Y\to\cP$ of the corresponding objects on $\cP$. The axioms (J0), (J1) and (J3) are local, and (J4) is compatible with the covering map since $\iota_Y$ covers $\iota_\cP$; so they hold for the pull-back $h_Y$ of\/ $h$, by (ii) and (iii). \qed
+
+\begin{thebibliography}{99}
+\bibitem{B} T.~Bridgeland, \emph{Joyce structures and topological strings}, book manuscript, 2026.
+\bibitem{BGeomDT} T.~Bridgeland, \emph{Geometry from Donaldson--Thomas invariants}, in: Integrability, Quantization and Geometry II, Proc. Sympos. Pure Math. 103, Amer. Math. Soc., 2021.
+\bibitem{BJQ} T.~Bridgeland, \emph{Joyce structures on spaces of quadratic differentials}, Geom. Topol., to appear, arXiv:2203.17148.
+\bibitem{BTau} T.~Bridgeland, \emph{Tau functions from Joyce structures}, SIGMA 20 (2024), 112.
+\bibitem{BTwistor} T.~Bridgeland, \emph{Joyce structures and their twistor spaces}, arXiv:2407.18229.
+\bibitem{BDM} T.~Bridgeland, F.~Del Monte, \emph{Joyce structures and poles of Painlev\'e equations}, arXiv:2505.03429.
+\bibitem{BM} T.~Bridgeland, D.~Masoero, \emph{On the monodromy of the deformed cubic oscillator}, Math. Ann. 385 (2023), 193--258.
+\bibitem{BS} T.~Bridgeland, I.~Smith, \emph{Quadratic differentials as stability conditions}, Publ. Math. Inst. Hautes \'Etudes Sci. 121 (2015), 155--278.
+\bibitem{FK} H.~M.~Farkas, I.~Kra, \emph{Riemann surfaces}, 2nd ed., Graduate Texts in Mathematics 71, Springer, 1992.
+\bibitem{Moy} T.~Moy, \emph{Joyce structures from quadratic differentials on the sphere}, arXiv:2509.05275.
+\bibitem{St} K.~Strebel, \emph{Quadratic differentials}, Ergebnisse der Mathematik 5, Springer, 1984.
+\end{thebibliography}
+
+\end{document}

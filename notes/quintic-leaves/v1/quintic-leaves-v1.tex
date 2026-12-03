@@ -1,0 +1,462 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{bm}
+\usepackage{hyperref}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\pii}{2\pi i}
+\newcommand{\tauG}{\bm{\tau}}
+\newcommand{\tauW}{\bm{\tau}'}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\Gam}{\Gamma}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Zak}{\operatorname{Zak}}
+\newtheorem{proposition}{Proposition}
+\newtheorem{observation}[proposition]{Observation}
+\newtheorem{definition}[proposition]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\title{Joyce structures for the quintic:\\ positive Lagrangians, leaves, and the Weil-regularised Zak transform}
+\author{Tom Bridgeland\\ \small (working notes, with Claude; November 2026)}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+These notes record the main ideas of a week's work on a possible Joyce structure attached to the quintic threefold. The starting point is the obstruction found earlier: a Pleba\'nski function on the fibres of the intermediate Jacobian that is cubic along the Griffiths Lagrangian cannot be lattice-periodic, because the Griffiths torus has no non-constant meromorphic functions. The way out proposed here is not to change the definition of a Joyce structure but to change the notion of a \emph{good Lagrangian}: in weight one the tangent space $T_bB$ is at once the tangent space, the Lagrangian defining the fibration to an abelian variety, and a positive subspace; in weight three these roles separate, and the Pleba\'nski function should be cubic along a \emph{positive} Lagrangian $L'$ meeting $T_bB$ in a line, not along $T_bB$ itself. The partition function side of this is a Weil-regularised Zak transform of the $F_g$, which turns out to be the ordinary formal Zak transform of a \emph{sheared} Lagrangian cone, with the heat equation in the shear as the only new structure. We describe the family of such structures (the \emph{leaves}), the twisted-cotangent-bundle picture of the fibre, and the numerical results: on a leaf, the closed form $W$ obtained from the order-$\varepsilon$ identity satisfies the first heavenly equation identically, the order-$\varepsilon^2$ fibre identity, and all depth-zero heavenly equations, with a one-parameter family of kernels. Two later sections (added 21 November) start instead from the known free energies. Section~\ref{sec:can} describes the canonical form of the regularised transform, a function of a pair $(\Omega,u)$ given by a heat operator along $u-\Omega$, with its flow equations and its behaviour at the conifold. Section~\ref{sec:conic} describes a second object, the Penrose transform of the formal $\tau$-function over the conic $-\Omega/\varepsilon+\theta+\varepsilon u$, and argues that the essential new feature of weight three is that twistor lines have a pole at $\varepsilon=\infty$ as well as at $\varepsilon=0$, Joyce structures being the limit $u\to0$, which is regular in weight one and singular here. Sections~\ref{sec:twopole} and~\ref{sec:A2} (added 22 November) make this precise in models: the compatibility equations of a structure with two poles, governed by a single function $W(z,z',\theta)$; the Ooguri--Vafa model, solved exactly; and the doubled $A_2$ structure, whose limit $z'\to0$ is compared with the Painlev\'e I Joyce structure. The comparison fails at a generic point, and the reason appears to be the behaviour at $\varepsilon=\infty$: the Painlev\'e I twistor lines have polynomial growth there only on the locus $r=0$. Section~\ref{sec:A2weil} studies the Weil-type transform itself in $A_2$, where everything converges: the equations it satisfies, the kernel of the Painlev\'e I Pleba\'nski function, a test of the leaf construction, and its behaviour under wall-crossing, which is governed by quantum dilogarithms at $b=1$ attached to the sheared lattice. We end with what is not yet determined; the last paragraphs give the status on 22 November.
+\end{abstract}
+
+\section{The setting and the obstruction}
+
+Let $X$ be the (mirror) quintic, $\Gam=H_3(X,\Z)\cong\Z^4$ with its intersection form, $V=\Hom(\Gam,\C)=H^3(X,\C)$ with the symplectic form $\omega_0$, and $\Lam=\pii\Hom(\Gam,\Z)\subset V$. The base $B$ is the cone of periods of the holomorphic three-form: $b\in B$ is a complex structure together with $\Omega\neq0$, and $z(b)=(\int_\gamma\Omega)_\gamma\in V$ immerses $B$ as a Lagrangian cone of dimension two. Its tangent space is $F^2(b)=H^{3,0}\oplus H^{2,1}$. In a symplectic frame with $A$-periods $w=z'$ and $B$-periods $z''$, $F^2$ is the graph of the period matrix $\tauG(b)=\pii\,\partial^2F_0/\partial w^2$, the Yukawa coupling is $F_{abc}=\partial_a\tauG_{bc}/\pii$, and the fibre of the structure over $b$ is $V/\Lam\cong\Hom(\Gam,\C^*)$, an algebraic torus, with coordinates $\theta=(\theta',\theta'')$ and bracket $\{f,g\}=\pii\sum_c(\partial'_cf\,\partial''_cg-\partial''_cf\,\partial'_cg)$.
+
+The difficulty, as compared with the class $S$ and local del Pezzo cases, is that $\operatorname{Im}\tauG$ is indefinite: $V/(F^2+\Lam)$ is the Griffiths intermediate Jacobian $J$, a non-algebraic complex torus. The earlier programme sought a Pleba\'nski function $W$ on $B\times V/\Lam$, cubic along $F^2$ (the notion of a good Lagrangian used in weight one), periodic under $\Lam$, with the universal conifold behaviour, satisfying the identities that make the Zak transform of $Z_{\rm top}=\exp\sum_g\varepsilon^{2g-2}F_g$ into its $\tau$-function. It produced an explicit closed form near the conifold, built from a one-variable theta function in the vanishing-cycle direction, but could not make it periodic in the remaining directions. The reason can be stated in one line: a function cubic along $F^2$ with $\Lam$-periodic coefficients has coefficients that are meromorphic functions on $J$, and by Griffiths' theorem these are constants; so $W$ would be a polynomial on $V$, which periodicity kills.
+
+\section{The Weil-regularised Zak transform}
+
+\subsection{Definition and the heat equation}
+The formal Zak transform of the partition function is, with $X\in V$ and a characteristic $(\alpha,\beta)$,
+\begin{equation}\label{eq:zak}
+\tau_0(X)=\sum_{k\in\Z^2}e^{\pii\beta\cdot k}\,Z_{\rm top}\bigl(X'+\pii(k+\alpha)\bigr)\,e^{-(k+\alpha)\cdot X''},\qquad Z_{\rm top}(z')=\exp\sum_{g\ge0}F_g(z'),
+\end{equation}
+where by homogeneity $F_g(\lambda z')=\lambda^{2-2g}F_g(z')$ the parameter $\varepsilon$ has been absorbed: the $\varepsilon$-expansion at a base point $b$ is the expansion of \eqref{eq:zak} at infinity along the twistor line $X=\theta-z(b)/\varepsilon$. At the Gaussian level \eqref{eq:zak} is the theta function with modulus $\tauG(b)$, and for the quintic it diverges. The Weil-regularised transform replaces $\tauG$ by a positive symmetric matrix $\tauW$ in the Gaussian part only, keeping the jets of the $F_g$:
+\begin{equation}\label{eq:weilzak}
+Z'[F;\tauW]=\exp\Bigl(\frac{F_0}{\varepsilon^2}-\frac{\theta'\!\cdot\!\partial F_0}{\varepsilon}+F_1\Bigr)\sum_m\varepsilon^mP_m(\mathcal D)\,\vartheta(\theta;\tauW),\qquad \mathcal D_a=\theta'_a-\pii\,\partial_{\theta''_a},
+\end{equation}
+with $P_m$ the polynomials in the jets of the $F_g$ at $b$ that appear in the ordinary expansion. The dependence on $\tauW$ is a heat flow. Put $\Delta=\tauW-\tauG(b)$ and $\ell'(b)=(w,\tauW w)$, the point of the Lagrangian $L'=\operatorname{graph}\tauW$ congruent to $z(b)$ modulo $L''=\{\xi'=0\}$; then with $X=\theta-\ell'(b)/\varepsilon$,
+\begin{equation}\label{eq:T}
+\tau:=e^{w\Delta w/4\pi i\varepsilon^2-(\Delta w)\cdot\theta'/\pii\varepsilon}\,Z'[F;\tauW]=T(X,\Delta),\qquad T(X,\Delta)=e^{\frac1{4\pi i}\Delta_{bc}\mathcal D_b\mathcal D_c}\,\tau_0(X).
+\end{equation}
+So $\tau$ depends on the ten variables $(b,\theta,L',\varepsilon)$ only through seven, $X\in V$ (quasi-periodic under $\Lam$) and $\Delta\in\Sym^2$: $\varepsilon$ is the scale along the twistor line, the base point enters only through $\tauG(b)$ in $\Delta$, and $\partial_\Delta T=\frac1{4\pi i}\mathcal D\mathcal D\,T$. In the original variables this reads
+\begin{equation}\label{eq:flat}
+\Bigl[\partial_{w_a}+\pii F_{abc}\,\partial_{\tauW_{bc}}+\varepsilon^{-1}\bigl(\partial_{\theta'_a}+\tauW_{ab}\partial_{\theta''_b}\bigr)\Bigr]\tau=0,
+\end{equation}
+which is the analogue of the old statement that $\tau_0$ is annihilated by the horizontal lifts $h(u)=u+\varepsilon^{-1}u\cdot\partial_\theta$: the fibre lift is now taken in $L'$, and $L'$ is dragged along by the Gauss map of $B$. This is the holomorphic form of background independence, and the holomorphic form of the anomaly equation: the generator of the $w$-dependence at fixed $X$ is $-\tfrac12F_{abc}\mathcal D_b\mathcal D_c$.
+
+\subsection{Sheared cones and transvections}
+Since $\mathcal D$ multiplies the $k$-th term of \eqref{eq:zak} by $X'_k=X'+\pii(k+\alpha)$,
+\[
+T(X,\Delta)=\Zak\bigl[e^{z'\Delta z'/4\pi i}Z_{\rm top}\bigr](X)=\tau_0^{\Delta}(X),
+\]
+the ordinary formal Zak transform of the partition function with prepotential $F_0+z'\Delta z'/4\pi i$ and the same $F_{g\ge1}$. That is the partition function of the \emph{sheared cone} $B_\Delta=S_\Delta(B)$, $S_\Delta(\xi',\xi'')=(\xi',\xi''+\Delta\xi')$, whose tangent space at $S_\Delta z(b)=\ell'(b)$ is $L'$ and whose Gauss map is $\tauG+\Delta$. The Weil regularisation is thus: shear the cone (not the lattice) by a constant symmetric form until its Gauss map lands in the Siegel upper half-space, then do what one always did. Equivalently it is a complexified change of $B$-cycles, $B\mapsto B+\Delta A$ with $\Delta$ complex.
+
+In the rank-one case relevant to a $(0,3)$-vector $u$, $\Delta=\hat w\hat w^{\mathsf T}/s$ with $\hat w=u''-\tauG u'$, $s=\hat w\cdot u'$, and $S_\Delta$ is the symplectic transvection along $e=u-\hat u$, $\hat u=(u',\tauG u')\in F^2$:
+\[
+S_\Delta(\xi)=\xi+\frac{\omega_0(e,\xi)}{\omega_0(e,u)}\,e,\qquad S_\Delta(\hat u)=u,\qquad S_\Delta(F^2)=L'=I^2\oplus\langle u\rangle,\quad I^2=F^2\cap u^\perp.
+\]
+Given a $(3,0)$-vector $\Omega$ and a $(0,3)$-vector $u$ with their scales, the canonical choice is the transvection along $u-\Omega$, which sends $\Omega$ to $u$; the frame's construction is this with $u$ replaced by $\ell'(b)=S_\Delta\Omega$, a vector of $L'$ that is not in general on the $(0,3)$-line one started from. Two consequences: the regularised $\tau$ is canonically a function on the space of pairs $(\Omega,u)$ with their scales, as in the original proposal, and not on its quotient by the scale of $u$; and $Z'[F;\tauW]$ as defined by a frame depends on the frame beyond the Weil-representation factors, because different frames pick different vectors of $L'$. On the real locus $u=\bar\Omega$ the canonical transvection is along $\bar\Omega-\Omega=-2i\operatorname{Im}\Omega$.
+
+\subsection{Physics}
+Restricted to the real locus, \eqref{eq:weilzak} has the kernel (the topological wave function) and the Gaussian part (governed by $\bar{\mathcal N}$) of the fivebrane theta series of Alexandrov--Persson--Pioline, though it is not the same function (see \S\ref{sec:conic}); the heat equation in $\tauW$ is the heat equation of G\"unaydin--Neitzke--Pioline and Schwarz--Tang in the K\"ahler polarisation, and $(\tauW-\tauG)^{-1}$ is the propagator of the holomorphic anomaly in that polarisation. What is new in \eqref{eq:T}--\eqref{eq:flat} is the promotion of the polarisation to independent holomorphic data and the identification of the whole family as the heat smearing of the formal twistor function $\tau_0$.
+
+\section{The fibre as a twisted cotangent bundle}
+
+Fix $b$ and a Lagrangian $L\subset V$ with $L\cap\Lam=0$. The quotient map $V/\Lam\to A_L=V/(L+\Lam)$ is a principal bundle for the vector group $L$, and since $L$ is Lagrangian, $\omega_0$ identifies $L$ with $(T_0A_L)^*$: the map is an affine bundle modelled on $T^*A_L$. Which affine bundle is the content of the realisation of $\Hom(\Gam,\C^*)$ as the moduli space of line bundles with flat connection on $A_L$: under Riemann--Hilbert, $\Hom(H_1(A),\C^*)\to\operatorname{Pic}^0(A)$ is the map forgetting the connection, with kernel $H^0(A,\Omega^1)=F^1H^1(A,\C)$, so $V/\Lam\to A_L$ is the universal vector extension $A_L^\natural\to A_L$, and as an affine bundle modelled on $T^*A_L$ its class in $H^1(A_L,\Omega^1)$ is the polarisation class: it is the twisted cotangent bundle $T^*_{[\Theta]}A_L$, the total space of the sheaf of holomorphic connections on the theta line bundle. It has no holomorphic section, and the invariant symplectic form of $(\C^*)^4$ is the canonical form of the twisted cotangent bundle, the $L$-orbits being Lagrangian. The theta quasi-periodicity of the Zak transform is that of sections of $\pi^*L_\Theta$, and $d\log\vartheta$ is a meromorphic connection on $L_\Theta$, i.e.\ a meromorphic section of $T^*_{[\Theta]}A_L$ with poles on $\Theta$.
+
+For $L=F^2$ this is the universal extension of the Griffiths torus with its indefinite polarisation class; there is no theta function. For a positive $L'$ one gets an abelian surface $A'$ and the full theory. In weight one, $T_bB$ plays three roles at once: tangent space, Lagrangian of the fibration, positive subspace. In weight three the first two are played by $F^2$ and the third can only be played by a Lagrangian not tangent to $B$. This suggests the following.
+
+\begin{definition}
+A good Lagrangian of weight three is the datum of $B$ together with a holomorphic, scale-invariant family of positive Lagrangians $L'(b)$ with $L'(b)\cap F^2(b)=I^2(b)$ one-dimensional; the Pleba\'nski function is required to be cubic along the cosets of $L'(b)$ in $V/\Lam$, i.e.\ to be a cubic polynomial on the fibres of $T^*_{[\Theta]}A'$, and the horizontal lifts of tangent vectors to $B$ are taken in $L'(b)$.
+\end{definition}
+
+\begin{observation}
+For a $\Lam$-periodic meromorphic $W$, cubicity along two different Lagrangians is impossible unless $W$ is constant. Indeed $W$ would be a polynomial of bidegree $\le(3,3)$ along the cosets of $L+L'$; in the rank-one case $L+L'=(I^2)^\perp$ is cut out by $\lambda=\omega_0(i_2,\cdot)$ and periodicity forces the coefficients to be invariant, up to lower-order shifts, under the subgroup $\omega_0(i_2,\Lam)\subset\C$, which has rank four and is dense; so the top coefficients are constant, the next affine, and $W$ is a global polynomial, hence constant. The choice of $L'$ is therefore a genuine choice, and the earlier ``no $U_0$-independent $W$'' is this statement in coordinates.
+\end{observation}
+
+\section{Leaves}
+
+\subsection{The leaf family}
+Let $N=\{\xi'=0\}$ be the Lagrangian spanned by the lattice classes dual to the $A$-periods. Lagrangians transverse to $N$ form an affine space modelled on $\Sym^2((V/N)^*)$, on which the shears $S_\Delta$ act simply transitively, and the Gauss map $b\mapsto F^2(b)$ lands in it. A \emph{leaf} is the Gauss map translated by a constant:
+\[
+L'(b)=S_\Delta\bigl(F^2(b)\bigr),\qquad \tauW(b)=\tauG(b)+\Delta,\qquad \Delta\ \text{constant}.
+\]
+It is the tangent family of the sheared cone $B_\Delta$; it drags the $(0,3)$-vector along, $u(b)=S_\Delta\Omega(b)=(w,(\tauG+\Delta)w)$; it is positive on an open set once positive at a point; for rank-one $\Delta=\hat w\hat w^{\mathsf T}/s$ it is a two-parameter family, with $I^2(b)=\{(\xi',\tauG\xi'):\hat w\cdot\xi'=0\}$; and it is invariant under the conifold monodromy, since that is a transvection along the vanishing class, which lies in $N$, and transvections along vectors of a common Lagrangian commute. It depends on the choice of $N$, a Lagrangian sublattice of $\Lam$, and is not invariant under the large-complex-structure monodromy. The leaf through the real point $b_0$ with $\Delta$ from $u=\bar\Omega(b_0)$ passes through the conjugate-Weil Lagrangian $I^2\oplus I^0=H^{2,1}\oplus H^{0,3}$ there.
+
+On a leaf the whole earlier programme goes through with $\tauG\to\tauG+\Delta$: the Zak transform is \eqref{eq:T}, the order-$\varepsilon$ identity is the old one with $\vartheta(\cdot;\tauW)$ in place of the Tate theta, and the flat lift along $B$ is \eqref{eq:flat}. The structure on the space of all $(b,L')$ is a $\Delta$-family of Joyce structures on the cones $B_\Delta$, coupled by the heat equation in $\Delta$ -- the shape of $\vartheta(z;\tau)$ on $\C^g\times\mathfrak H_g$ -- rather than a Joyce structure on a five-dimensional base.
+
+\subsection{The closed form}
+Write $\zeta'=\theta''-\tauW\theta'$ for the coordinate on $A'$, $s'=\partial_{\zeta'}\log\vartheta^\circ(\zeta';\tauW)$, $\tilde a'=\theta'-\pii s'$ (the fibre coordinate of $T^*_{[\Theta]}A'$ measured from the section $d\log\vartheta^\circ$; it is $\Lam$-periodic and linear along $L'$), and $c_2,c_3$ for the second and third cumulants of the theta distribution. The general $\Lam$-periodic solution of the order-$\varepsilon$ identity on a leaf is
+\begin{equation}\label{eq:star}
+W=\tfrac16F_{abc}\tilde a'_a\tilde a'_b\tilde a'_c+\tfrac12Q'_{bc}(\zeta')\tilde a'_b\tilde a'_c-\sum_a\bigl[u_aF_1+\tfrac12F_{abc}c_2^{bc}\bigr]\tilde a'_a-\tfrac1{12}F_{abc}c_3^{abc},
+\end{equation}
+with $Q'$ a meromorphic symmetric kernel on $A'$: a cubic function on the fibres of the twisted cotangent bundle, with constant cubic coefficient the Yukawa form. It is cubic along $L'$ by construction, and not along $F^2$.
+
+\subsection{Results}
+All numerics are at the generic point $x_0=0.1+0.06i$ of the conifold coordinate $x=1-z/z_c$, with $\Delta$ the conjugate-Weil shear of the real point of $x_0$ (eigenvalues of $\operatorname{Im}\tauW$ about $0.7$ and $4.9$), and were repeated at $x_0=0.25-0.1i$ and at the real point $x_0=0.1$. The period engine is independent of the earlier one and reproduces its calibration constants.
+
+\begin{proposition}[first heavenly equation]
+Let $u_v,u_3$ span $T_bB$ and $v'_uW=\partial'W+\tauW\partial''W$ be the fibre derivative along the lift of $u$ in $L'$. For $W$ as in \eqref{eq:star} with $Q'=a\cdot\pii F\cdot s'$, $a\in\C$,
+\[
+H=u_v(v'_{u_3}W)-u_3(v'_{u_v}W)+\{v'_{u_v}W,v'_{u_3}W\}=0
+\]
+to $10^{-13}$ at random fibre points. It fails for the lift along $F^2$ (residual $20$--$300$) and for kernels outside the line $a\cdot\pii F\cdot s'$ (a constant, $e_ve_v^{\mathsf T}$, $s's'^{\mathsf T}$, a periodic $\cos/\sin$ kernel all give residuals $0.1$--$20$).
+\end{proposition}
+
+\begin{remark}
+$H=0$ holds for \emph{every} holomorphic family $\tauW(x)$ provided the lift is taken along $\tauW(x)$: for $\lambda\tauG+\Delta$, for the fixed-$u$ family $L'(b)=(F^2\cap u^\perp)\oplus\langle u\rangle$, and for $\tauG+\Delta_0+(x-x_0)E$ with $E$ random, which is not even integrable. So the first heavenly equation is an identity of the construction, as it was in the earlier work, and carries no information about the choice of $L'$; the failure found earlier for the fixed-$u$ family was a mismatch between the cubic condition (along $L'$) and the lift (along $F^2$). What constrains $L'(b)$ is integrability -- the lift must be the tangent family of a Lagrangian cone, which the leaves are -- and the higher orders.
+\end{remark}
+
+\begin{proposition}[order $\varepsilon^2$]
+With Darboux coordinates $x(\varepsilon)=-z/\varepsilon+\theta+\varepsilon\alpha+\varepsilon^2\beta+\varepsilon^3\gamma+\cdots$, $\alpha=\{\theta,W\}$, $\beta'=-\pii\,\partial_{z''}W=-\pii g$, $\beta''=\pii\,\partial_{z'}W$, and $T_k=\frac1{\pii k}\sum_{j+l=k}l\,x'^{(j)}\!\cdot x''^{(l)}$, the Zak side $\log\tau_0(x(\varepsilon))=F_0/\varepsilon^2-z''\theta'/\pii\varepsilon+\log Z+\varepsilon\langle E_1\rangle+\varepsilon^2(\langle E_2\rangle+\tfrac12\operatorname{Var}E_1)+\cdots$ satisfies $T_1=\langle E_1\rangle$ (calibration of conventions, $g$-independent) and, for the fibre part of $T_2=L_2$,
+\[
+\partial_{\theta_i}\Phi_2=6\pi i\,\partial_{z_i}W-3\pi i\{W,W_i\},\qquad \Phi_2=\Psi_2-\pii L_2',\quad i\in\{v',3',d'',4''\},
+\]
+where $\Psi_2=\theta'\!\cdot\beta''+\tfrac12\alpha'\!\cdot\alpha''$ and $L_2'$ is $L_2$ without the $\gamma$- and $F_2$-terms. Treating the transverse jet $g=(g_d,g_4)=\partial_{z''}W$ as a pointwise unknown, these four equations in two unknowns are consistent (least-squares residual $6\cdot10^{-11}$ against $2\cdot10^4$ at $40$ digits), so the $\varepsilon^2$ fibre identity imposes nothing on $W|_B$, is blind to $a$, and determines $g$ algebraically. Both $g_d$ and $g_4$ are non-trivial functions on the fibre.
+\end{proposition}
+
+\begin{proposition}[heavenly equations off $B$ at depth zero]
+With $g$ so determined, the five remaining pairs
+\[
+E(u_a,e''_b)=\partial_{w_a}(\partial''_bW)-(u_a\!\cdot\!\partial_\theta)g_b+\{W_{u_a},\partial''_bW\},\qquad E(e''_d,e''_4)=\partial_{\theta_4}g_d-\partial_{\theta_d}g_4+\{\partial''_dW,\partial''_4W\}
+\]
+vanish to $10^{-6}$ relative at $40$ digits, the residual being finite-difference noise (it fell by $10^3$ from $25$ to $40$ digits).
+\end{proposition}
+
+So on a leaf the chain order $\varepsilon$ $\to$ first heavenly $\to$ order $\varepsilon^2$ fibre $\to$ depth-zero heavenly closes, with the positive two-variable theta and full lattice periodicity, which is where the earlier structure stopped. Nothing in it selects $\Delta$ or $a$.
+
+\section{S-duality (a remark)}
+In the resolved-conifold model the $\tau$-function and the Darboux coordinate of the $D6$ direction are the same special function with its two periods exchanged: with $\sigma(v,w,t)=(v,-t,-w)$ one has $\tau=D\circ\sigma\cdot e^{R-Q_H}$ and $B\circ\sigma=B\cdot e^{\Delta Q_F}$, the prefactors being Laurent polynomials in the twistor parameter carrying genus-zero and genus-one polylogarithms in the two dual variables. All of this follows from one potential $\Phi(v,w,t)=\int_Ce^{vs}\,ds/((e^{ws}-1)(e^{-ts}-1)s^2)$ with $\log B=\partial_v\Phi$, $\log D=\partial_w\Phi$, $\log\tau=-\partial_t\Phi$, homogeneous of degree one and manifestly $\sigma$-invariant: $S$-duality is the symmetry of this potential, in which the twistor parameter sits on the same footing as the central charges and $\log\tau$ is its Darboux partner. On the quintic $Z(D0)$ is not a free coordinate, so the analogue can only act as $g_s\to1/g_s$ at fixed modulus, on the resummed function; it is invisible order by order. A numerical test on the $D0$-direction Zak sum of the conifold model showed that the symmetry does not survive the Zak sum in any naive form, so it is a constraint on completions, not on the identities above.
+
+\section{The canonical transform}\label{sec:can}
+
+From here on $Q$ denotes the intersection form on $V$ (the form $\omega_0$ above), $\kappa=\pii$, and $\nabla_v=\partial_v+\pi i\,Q(v,x)$ is the covariant derivative on functions of $x\in V$ with the quasi-periodicity of the Zak transform, so that $[\nabla_a,\nabla_b]=-\kappa\,Q(a,b)$ and $(\exp(\nabla_v)f)(x)=e^{\pi iQ(v,x)}f(x+v)$. A point of $B$ is identified with its period vector $\Omega\in V$. A \emph{pair} is $(\Omega,u)$ with $\Omega\in B$, $u\in V$ and $q:=Q(u,\Omega)\neq0$; we write $e=u-\Omega$ and $T_e(x)=x+Q(e,x)\,e/q$ for the transvection of \S2.2, which sends $\Omega$ to $u$ and $T_bB$ to $L'=I\oplus\langle u\rangle$, $I=T_bB\cap u^\perp$. The space of pairs has dimension six; the positive Lagrangian $L'$ depends only on $b$ and the line of $u$, and the real locus is $u=\bar\Omega$.
+
+The frame dependence noted at the end of \S2.2 disappears if the shear is always taken to be $T_e$.
+
+\begin{proposition}[the canonical transform]\label{prop:can}
+Let $\Psi'_U$ be the Weil-regularised transform \eqref{eq:weilzak} computed in a polarisation $U$ from the free energies $F_g(-,U)$, with shear $T_e$. Then $\Psi'_U$ is the same element for all $U$ containing $e$, and
+\begin{equation}\label{eq:can}
+\Psi^{\rm can}(\Omega,u)=\exp\Bigl(-\frac{\nabla_e^2}{2\kappa q}\Bigr)\tau_0(\Omega),\qquad \exp(-N)\,\nabla_v\exp(N)=\nabla_{T_ev},\quad N=\frac{\nabla_e^2}{2\kappa q}.
+\end{equation}
+Equivalently, the symbol of $\Psi^{\rm can}(\Omega,u)$ in a polarisation $U$, against the theta function of $L'$, is the symbol of the free energies at the polarisation $T_e^{-1}U$: its ``free energies in the frame $U$'' are $F_g(b,T_e^{-1}U)$, and the propagator from $U$ to $T_e^{-1}U$ is the rank-one tensor $-d\otimes d/(\kappa\,Q(u,\hat u))$, $d=\hat u-\Omega$, with $\hat u$ the projection of $u$ to $T_bB$ along $U$.
+\end{proposition}
+
+Here $\tau_0$ is the formal object whose symbol in each polarisation is the genus expansion in that polarisation; the only properties used are the flow equation $(\varepsilon\partial_t+\nabla_t)\tau_0=0$ for $t\in T_bB$, homogeneity of weight $1-\chi/24$, and the transformation rule of the $F_g$ under change of polarisation (Proposition 4.4 of Bridgeland--Tulli).
+
+\begin{remark}[the transformation rule for the quintic]
+Since everything rests on that rule, it was checked against the literature at genus two. Between the large-complex-structure and conifold frames, the rule reproduces the gap (coefficient of $1/T$ equal to $7\cdot10^{-29}$), the constants $K_0=-0.0309724803796$, $K_1=0.0207882871916$ of Huang--Klemm--Quackenbush, and, through the closed form of Yamaguchi--Yau, the invariants $n^2_d=0,0,0,534750,75478987900,\dots$. Two conventions are essential: the rule holds for $F_g=(-1)^{g-1}F_g^{\rm GV}$, i.e.\ $\varepsilon^2=-\lambda^2$; and $F_1$ must be the section of weight $1-\chi/24$, $F_1=F_1^{\rm hol}+(1-\chi/24)\log X^0$, not the function usually quoted. The cocycle condition and the genus-one check are blind to the first of these. (The $F_1$ used for the numbers of \S4.3 lacked this dressing; the identities checked there are insensitive to it, the particular values of $g$ are not.)
+\end{remark}
+
+\begin{proposition}[flow equations]\label{prop:canflow}
+For a variation $(\delta\Omega,\delta u)=(t,\delta u)$ of the pair with $t\in T_bB$, put $\delta e=\delta u-t$ and $\delta q=Q(\delta u,\Omega)+Q(u,t)$. Then
+\[
+\bigl(\varepsilon\,\partial_{(t,\delta u)}+\nabla_{T_et}\bigr)\Psi^{\rm can}=-\frac{\varepsilon}{2\kappa q}\Bigl[\nabla_{\delta e}\nabla_e+\nabla_e\nabla_{\delta e}-\frac{\delta q-Q(e,\delta e)}{q}\,\nabla_e^2\Bigr]\Psi^{\rm can}.
+\]
+In particular: for $\Omega$ fixed all four directions of $u$ act non-trivially, including its scale and the shift along $I$ which leaves $L'$ fixed; if $u$ is transported with $\Omega$ ($\delta u=t$, $e$ constant) the right-hand side is $\varepsilon\,Q(u,t)\nabla_e^2\Psi^{\rm can}/2\kappa q^2$, which vanishes for $t\in I$; and $(Z_\Omega+u\!\cdot\!\partial_u+\varepsilon\partial_\varepsilon)\Psi^{\rm can}=(1-\chi/24)\Psi^{\rm can}$.
+\end{proposition}
+
+So over the space of pairs $\Psi^{\rm can}$ is a flat section of a connection whose components are of order at most two in $\nabla$, all second-order parts containing $\nabla_e$. These equations are kinematic: they hold for the transform \eqref{eq:can} of anything satisfying the flow equation, and say nothing about the quintic. The quintic enters at the conifold.
+
+\begin{proposition}[conifold]\label{prop:cancon}
+Let $\gamma$ be the vanishing class, $T=\pii\,Q(\gamma,\Omega)$ the flat coordinate with $F_2\simeq1/240T^2$, and read the free energies of $\Psi^{\rm can}$ in the conifold frame $U_c\ni\gamma$. The propagator has $\gamma\gamma$-component $\sigma\propto Q(\gamma,e)^2/Q(u,\hat u)$, and as $T\to0$
+\[
+T^2F_2^{\rm can}\ \to\ \frac1{240}-\Bigl[\frac{13}{288}\sigma-\frac{\sigma^2}{6}+\frac{5}{24}\sigma^3\Bigr].
+\]
+The gap condition holds if and only if $Q(\gamma,u)=Q(\gamma,\Omega)$. On the real locus $u=\bar\Omega$ one has $\sigma=O(|T|^2)$: the pole is the standard one, there is no $1/T$ term, and $F_2^{\rm can}-F_2^{c}$ tends to a constant.
+\end{proposition}
+
+This was verified on the quintic with a generic fixed $u$ (at $x=10^{-5}$: computed $0.00565885+0.0000944i$, predicted $0.00565890+0.0000944i$, the difference falling linearly in $x$). So the universal conifold behaviour is visible on $\Psi^{\rm can}$, and cuts out a codimension-one condition on $u$ which the real locus satisfies to the relevant order.
+
+\begin{remark}[no single $W$]
+The proposal that the Joyce structure lives on $M$ alone, with $L'$ entering only through the choice of primitive $\Theta_\infty$ on the bundle of choices of $L'$, requires one Pleba\'nski function $W$ serving all $L'$ at a point. This was tested without assuming any form for the kernel: the order-$\varepsilon$ identity for one $L'$ has solutions (least-squares residual $10^{-15}$); imposing it for all three first-order variations of $L'$ leaves residual $0.09$, and for the two variations tangent to the rank-one family $0.011$, stable under the degree of the ansatz ($n=4,5,6$) and under the correction of $F_1$. So at order $\varepsilon$ there is no $L'$-independent $W$, in agreement with the Observation of \S3.
+\end{remark}
+
+\section{Conics: twistor lines with two poles}\label{sec:conic}
+
+\subsection{The transform}
+The canonical transform uses the pair $(\Omega,u)$ only through the vector $e=u-\Omega$ and the number $q$. There is a second object attached to a pair which uses a whole curve. For $\Omega,u\in V$ consider the conic
+\begin{equation}\label{eq:conic}
+x(\varepsilon)=-\frac{\Omega}{\varepsilon}+\theta+\varepsilon\,u,\qquad v(\varepsilon)=-\frac{\Omega}{\varepsilon}+\varepsilon u,
+\end{equation}
+and for a weight $c$ define
+\begin{equation}\label{eq:P}
+P_c(\theta;\Omega,u)=\oint\frac{d\varepsilon}{\varepsilon}\,\varepsilon^{-c}\,\bigl[\exp(\nabla_{v(\varepsilon)})\,\tau_0\bigr](\theta).
+\end{equation}
+This is the Penrose transform of $\tau_0$, with its parallel transport, over the curve \eqref{eq:conic}. It involves no choice of smearing direction or of polarisation; it is symmetric between the two poles, $P_c(\theta;\Omega,u)=(-1)^cP_{-c}(\theta;u,\Omega)$ under $\varepsilon\mapsto-1/\varepsilon$; and it depends on the pair modulo $(\Omega,u)\mapsto(\lambda\Omega,u/\lambda)$ up to the factor $\lambda^{-c}$. Note that $e=v(1)$: the canonical transform smears $\tau_0$ along one point of the conic, and is \emph{not} covariant under this rescaling, whereas $P_c$ integrates over all of them.
+
+With $u$ a multiple of $\bar\Omega$ and the appropriate contour, \eqref{eq:P} is the fivebrane partition function of Alexandrov--Persson--Pioline: their twistor line is $v(t)=\tfrac{\tau_2}2(t^{-1}\Omega-t\bar\Omega)$, their kernel $H_{\rm NS5}$ is $\tau_0$, and the power of $t$ comes from $\chi/24$ and the twist by $\mathcal O(-2)$. This corrects the statement of \S2.3: the Weil-regularised transform of \S2 and the fivebrane partition function have the same kernel and the same leading Gaussian (governed by $\bar{\mathcal N}$), but are different functions, namely \eqref{eq:can} and \eqref{eq:P}.
+
+\subsection{Equations}
+
+\begin{proposition}\label{prop:Peq}
+Let $\partial^\Omega_w$, $\partial^u_w$ be the derivatives in $\Omega$ and $u$ along $w\in V$, and $q=Q(u,\Omega)$. Assuming that contour contributions vanish, for every $\tau_0$ and all $w,w_1,w_2\in V$:
+\begin{align*}
+\text{(a)}\quad&\partial^\Omega_wP_{c-1}+\partial^u_wP_{c+1}=0;\\
+\text{(b)}\quad&\bigl(\partial^\Omega_{w_1}\partial^u_{w_2}-\partial^\Omega_{w_2}\partial^u_{w_1}\bigr)P_c=0;\\
+\text{(c)}\quad&\partial^\Omega_wP_c=-\nabla_wP_{c+1}-\pi i\,Q(\Omega,w)P_{c+2}+\pi i\,Q(u,w)P_c,\\
+&\partial^u_wP_c=\nabla_wP_{c-1}+\pi i\,Q(\Omega,w)P_c-\pi i\,Q(u,w)P_{c-2};\\
+\text{(d)}\quad&(\Omega\!\cdot\!\partial_\Omega-u\!\cdot\!\partial_u)P_c=-c\,P_c,\qquad \nabla_\Omega P_{c+1}+\nabla_uP_{c-1}=(c+\pii q)P_c.
+\end{align*}
+\end{proposition}
+
+These follow from the identities $(\varepsilon\partial^\Omega_w+\varepsilon^{-1}\partial^u_w)E=0$, $\partial^\Omega_wE=-\varepsilon^{-1}(\nabla_w+\pi iQ(\Omega,w)/\varepsilon-\pi i\varepsilon Q(u,w))E$ and $\varepsilon\partial_\varepsilon E=(\nabla_\Omega/\varepsilon+\varepsilon\nabla_u-\pii q)E$ for the integrand $E=\exp(\nabla_v)$, which were verified in exact arithmetic. Equation (b) is John's ultrahyperbolic system: as a function of $(\Omega,u)$ at fixed $\theta$, $P_c$ is an X-ray transform, and the curvature of the line bundle cancels exactly against the derivative of the phase. Equations (c) are the analogue of the flow equation: they trade derivatives along the two ends of the line for covariant derivatives on the fibre, at the cost of shifting the weight. Like the equations of Proposition \ref{prop:canflow}, all of (a)--(d) are kinematic.
+
+\subsection{Relation to the other objects}
+If $\Psi_0(\Omega;\varepsilon)$ denotes the reduced formal $\tau$-function on the twistor line of the base point $\Omega$, then
+\begin{equation}\label{eq:Pred}
+P_c=e^{-\pi iq}\oint\frac{d\varepsilon}{\varepsilon}\,\varepsilon^{-c}\exp(\varepsilon\nabla_u)\,\Psi_0(\Omega;\varepsilon).
+\end{equation}
+On a small circle around $\varepsilon=0$ this is a finite sum of the formal coefficients of $\Psi_0$ and is of no use. The contour must pass through the saddle, term by term in the lattice sum, as in Alexandrov--Persson--Pioline. There the factor $\exp(\varepsilon\nabla_u)$ supplies a Gaussian in $\varepsilon$ whose mass is $u'\tauG u'-u'\!\cdot\!u''$, the denominator $\hat w\cdot u'$ of the shear $\Delta$ of \S2.2 up to sign; the Gaussian integral turns $y\tauG y$ into $y\tauW y$; and the expansion parameter is $1/Q(u,\Omega)$.
+
+Formally $P_c\propto\oint(d\varepsilon/\varepsilon)\varepsilon^{-c}\exp(\varepsilon\nabla_u)\exp(+\nabla_e^2/2\kappa q)\Psi^{\rm can}$, an integral over $\varepsilon$ but through the inverse of the heat operator. In the Weyl algebra generated by $\nabla_\Omega,\nabla_u$ the two operators have different symbols (a Gaussian density on a line; a measure on a conic), and there is no evident relation between $P_c$ and $\Psi^{\rm can}$ that does not pass through $\tau_0$. The choice between them is not cosmetic.
+
+\subsection{The behaviour at $\varepsilon=\infty$}
+This subsection is discussion; nothing in it is proved beyond what is stated as computed.
+
+In a Joyce structure the Darboux coordinates $x(\varepsilon)=-z/\varepsilon+\theta+\varepsilon\alpha+\cdots$ are the functions annihilated by $h_i+\varepsilon^{-1}v_i$. They have a simple pole at $\varepsilon=0$, whose residue is the base coordinate, and as $\varepsilon\to\infty$ they tend to functions annihilated by the horizontal fields $h_i$: coordinates on the twistor fibre $Z_\infty$, which is where $\Omega_\infty$, its primitive $\Theta_\infty$ and the $\tau$-function live. So the twistor lines of a Joyce structure have a pole at one point only, and the two special fibres play quite different roles: $Z_0=M$ is the base, $Z_\infty$ carries the $\tau$-function. The conic \eqref{eq:conic} has a second pole at $\varepsilon=\infty$, with residue $u$: multiplying by $\varepsilon$, it is a section $-\Omega+\varepsilon\theta+\varepsilon^2u$ of $\mathcal O(2)\otimes V$ with all three coefficients free, where a Joyce line has its top coefficient absent and its tail unbounded in degree. Four remarks.
+
+\emph{(1) This is the shape of the twistor lines of the real hyperk\"ahler and quaternionic-K\"ahler metrics.} The semiflat Darboux coordinates of Gaiotto--Moore--Neitzke are $\pi RZ/\zeta+i\theta+\pi R\bar Z\zeta$, and the contact twistor lines of the hypermultiplet moduli space are $\xi=\zeta+\tfrac{\tau_2}2(t^{-1}z-t\bar z)$; both are \eqref{eq:conic} on the real locus $u\propto\bar\Omega$. Joyce structures are obtained from this picture by the conformal limit, in which $R\to0$ with $\zeta/R$ fixed: the pole at $\infty$ is scaled away, i.e.\ $u\to0$. The space of triples $(\Omega,u,\theta)$, of dimension $2+2+4=8$, is the complexification of the semiflat (rigid $c$-map) space over $B$, whose real slice is $u=\bar\Omega$, $\theta\in i\,\Hom(\Gam,\R)$; its quotient by the rescaling $(\lambda\Omega,u/\lambda)$, with the weight $c$ and the level of the Heisenberg representation as discrete parameters, is where $P_c$ lives.
+
+\emph{(2) In the positive case the limit $u\to0$ loses nothing.} If $\tau_0$ is an honest entire function on $V$, as it is when $\operatorname{Im}\tauG>0$, then at $u=0$ the integrand of \eqref{eq:P} has an essential singularity at $\varepsilon=0$ and is regular at $\varepsilon=\infty$, so
+\[
+P_c(\theta;\Omega,0)=\pii\,\frac{(-\nabla_\Omega)^{-c}\tau_0(\theta)}{(-c)!}\quad(c\le0),\qquad P_c(\theta;\Omega,0)=0\quad(c>0):
+\]
+the transform returns the Taylor coefficients of $\tau_0$ at $\theta$, that is, the $\tau$-function on $Z_\infty$. The expansion at the regular end computes the function; the expansion at the pole is the asymptotic genus expansion. This is the Joyce-structure picture, and it is consistent precisely because one end of the line is regular. (This concerns flat lines and an entire $\tau_0$. For the corrected lines the limit is delicate even in weight one, and the lines of the Painlev\'e I Joyce structure are not regular at $\infty$ unless $r=0$: see \S\ref{sec:A2lim}.)
+
+\emph{(3) In weight three the limit is singular, and everything that regularises is carried by $u$.} There is no function $\tau_0$, only the formal expansion at $\varepsilon=0$, and no regular end from which to compute. The positive Lagrangian $L'=I\oplus\langle u\rangle$ exists only because $u$ lies off $T_bB$; the heat operator of \eqref{eq:can} has coefficient $1/q$; the Gaussian in $\varepsilon$ in \eqref{eq:Pred} has mass of degree two in $u$; the expansion parameter is $1/Q(u,\Omega)$. All of these degenerate as $u\to0$. So the statement ``the Zak transform of the quintic diverges'' can be read as: the family of objects over the space of conics does not extend to the locus $u=0$ where Joyce structures live. In weight one it does, because $T_bB$ is already positive, and this is why the second pole could be ignored there.
+
+\emph{(4) What a structure with two poles would have to be.} The negative results of these notes are all of one kind: an attempt to keep the one-pole structure and put the extra datum somewhere else (in the choice of good Lagrangian, \S3; in a leaf, \S4; in the primitive $\Theta_\infty$, Remark after Proposition \ref{prop:cancon}), each obstructed or left with undetermined data. With a pole at each end there is no fibre $Z_\infty$ of the old kind: the fibres at $0$ and $\infty$ are both bases, $B\ni\Omega$ and the conjugate cone $\ni u$, exchanged by $\varepsilon\mapsto-1/\varepsilon$, and the $\tau$-function cannot be a function on a twistor fibre. Its place is taken by objects on the space of lines, such as $P_c$, and the place of the flow equation by (a)--(d). The questions this raises:
+\begin{itemize}
+\item[(i)] The lines \eqref{eq:conic} are the \emph{flat} lines. What are the corrections? In the one-pole theory they are $\varepsilon\alpha+\varepsilon^2\beta+\cdots$, generated by $W$; with two poles the natural ansatz is the holomorphic form of the Gaiotto--Moore--Neitzke problem, $x(\varepsilon)=-\Omega/\varepsilon+\theta+\varepsilon u+(\text{terms bounded on }\C^*)$ with jumps across BPS rays, in which $u$ is independent of $\bar\Omega$. Is there a Pleba\'nski-type potential on the space of triples $(\Omega,u,\theta)$ governing it, reducing to $W$ as $u\to0$ where that limit exists? (The potential and its equations are in \S\ref{sec:twopole}; the limit is the subject of \S\ref{sec:A2lim}.)
+\item[(ii)] Is there a version of the genus expansion at each pole, with $P_c$ interpolating, and does the symmetry $(\Omega,u,c)\leftrightarrow(u,\Omega,-c)$ relate the topological string to its conjugate (the pairing of $\Psi_{\rm top}$ with $\bar\Psi_{\rm top}$ in the fivebrane and OSV pictures)?
+\item[(iii)] Is a weight $c$ forced? In Alexandrov--Persson--Pioline it comes from $\chi/24$ and the twist; here the homogeneity weight of $\tau_0$ is $1-\chi/24$.
+\item[(iv)] The first correction to $P_c$ beyond the Gaussian and its behaviour at the conifold on the real locus, to be compared with Proposition \ref{prop:cancon}. This needs the saddle expansion term by term and has not been done.
+\end{itemize}
+
+\section{Two-pole structures}\label{sec:twopole}
+
+\emph{Added 22 November.} This section and the next take up question (i) of \S\ref{sec:conic}: they describe a structure whose twistor lines have a pole at both ends, of which a Joyce structure should be a limit. This is a change in the definition of the structure, and so departs from the rule followed in \S\S3--4 (keep the definition, change the notion of good Lagrangian); the negative results of those sections are the reason. Nothing here is yet specific to the quintic: the models are the Ooguri--Vafa model and the $A_2$ quiver.
+
+\subsection{The space, the flows and the equations}
+Let $n$ be the rank of $\Gam$, so $\dim V=n$. Let $S$ be the space of triples $(z,z',\theta)\in V^3$, of dimension $3n$, a point being thought of as the flat line $x(\varepsilon)=-z/\varepsilon+\theta+\varepsilon z'$. (In this section $z'$ is the residue at $\varepsilon=\infty$, the vector $u$ of \S\ref{sec:conic}, and not the vector of $A$-periods.) The fibre coordinates $\theta$ are those adapted to $\varepsilon=0$. A two-pole structure is given by $2n$ commuting flows on $S$, for every $\varepsilon\in\C^*$, of the form
+\begin{equation}\label{eq:twoflows}
+H_i=\partial_{z_i}+\varepsilon^{-1}\partial_{\theta_i}+X_{W_i},\qquad H'_j=\partial_{z'_j}+\varepsilon\bigl(-\partial_{\theta_j}+X_{K_j}\bigr)+X_{W'_j},
+\end{equation}
+where $X_f$ is the Hamiltonian vector field of $f$ on the fibre. The space of leaves, of dimension $n$, is the twistor fibre over $\varepsilon$. The part of $H'_j$ of order $\varepsilon$ must be allowed to deform, because it is a translation in the coordinates adapted to $\varepsilon=\infty$ and not in $\theta$; without this the mixed conditions force the structure to be trivial.
+
+\begin{proposition}[compatibility]\label{prop:ABC}
+The flows \eqref{eq:twoflows} commute for all $\varepsilon$ if and only if, modulo functions on the base, $W'_j$ can be dropped, $W_i=\partial_{\theta_i}W$ and $K_j=\partial_{z'_j}W$ for a single function $W(z,z',\theta)$, and
+\begin{align*}
+\text{(A)}\quad&\partial_{z_i}W_{\theta_j}-\partial_{z_j}W_{\theta_i}+\{W_{\theta_i},W_{\theta_j}\}=0,\\
+\text{(B)}\quad&\partial_{z_i}\partial_{z'_j}W+\partial_{\theta_i}\partial_{\theta_j}W+\{W_{\theta_i},W_{z'_j}\}=0,\\
+\text{(C)}\quad&\partial_{\theta_j}W_{z'_i}-\partial_{\theta_i}W_{z'_j}+\{W_{z'_i},W_{z'_j}\}=0.
+\end{align*}
+\end{proposition}
+
+The reduction to a single $W$ is a hand derivation (orders $\varepsilon^{-1}$ and $\varepsilon^0$ of $[H_i,H'_j]$). That (A)--(C) are then exactly the conditions was checked symbolically for $n=2$ and a generic $W$: $[H_1,H_2]=X_{\rm(A)}$ at order $\varepsilon^0$ only, $[H_i,H'_j]=X_{{\rm(B)}_{ij}}$ at order $\varepsilon$ only, $[H'_1,H'_2]=X_{\rm(C)}$ at order $\varepsilon^2$ only. Equation (A) is the heavenly equation of a Joyce structure with $z'$ as parameters, (C) is its dual, and (B) couples them.
+
+\begin{remark}
+(a) $W=0$ is the flat structure. The linearised equations are solved by every Penrose transform $\oint d\varepsilon\,\varepsilon^{-c}f(-z/\varepsilon+\theta+\varepsilon z')$, and the linearisation of (B) is the ultrahyperbolic equation $\partial_z\partial_{z'}+\partial_\theta\partial_\theta=0$ of Proposition \ref{prop:Peq}(b).
+
+(b) A Joyce structure is \emph{not} the slice $z'=0$: if $W$ does not depend on $z'$ then (B) forces it to be quadratic in $\theta$. It can only be a limit $z'\to0$ (\S\ref{sec:A2lim}).
+
+(c) The equations of motion are symmetric under $(z,z',\varepsilon)\mapsto(\lambda z,z'/\lambda,\lambda\varepsilon)$, and in the examples under the exchange of the two poles composed with an anti-symplectic involution of $\Gam$.
+
+(d) In the examples $\Omega(\varepsilon)=\sum dx\wedge dx$ is a Laurent polynomial of degree $-2,\dots,2$ on $S$, with extreme coefficients $Q(dz,dz)$ and $Q(dz',dz')$. So every slice on which $z$ and $z'$ lie on Lagrangians carries a complex hyperk\"ahler structure. For the quintic the geometric slice is $z\in B$, $z'$ in the conjugate cone, of dimension $2+2+4=8$, and its real locus $z'\propto\bar z$ is the semiflat space of \S\ref{sec:conic}, remark (1), with corrections.
+\end{remark}
+
+\subsection{The Ooguri--Vafa model}
+Rank two, one class $\gamma$ (and $-\gamma$) with invariant $1$, $\langle\mu,\gamma\rangle=1$. The corrected lines are $x_\gamma$ uncorrected and
+\[
+x_\mu(\varepsilon)=-\frac{Z_\mu}{\varepsilon}+\theta_\mu+\varepsilon Z'_\mu+\frac1{4\pi i}\sum_\pm\pm\int_{\ell_\pm}\frac{d\varepsilon'}{\varepsilon'}\,\frac{\varepsilon'+\varepsilon}{\varepsilon'-\varepsilon}\,\log\bigl(1-e^{\pm x_\gamma(\varepsilon')}\bigr),\qquad \ell_\pm=\pm\R_+Z_\gamma,
+\]
+the Gaiotto--Moore--Neitzke form with $Z'$ independent of $\bar Z$, defined on the open set $\operatorname{Re}(Z_\gamma Z'_\gamma)<0$. All brackets vanish, so this is an exact solution of (A)--(C).
+
+\begin{itemize}
+\item \emph{Laurent property} (numerical, $25$ digits): the Fourier coefficients of $dx_\gamma\wedge dx_\mu$ in $\varepsilon$ vanish to $10^{-24}$ for $|n|\ge3$, and $c_{\mp2}=Q(dZ,dZ)$, $Q(dZ',dZ')$ to all digits.
+\item \emph{Closed form.} The corrections are those of the one-pole (Joyce) solution with $\Gamma(k)/(nZ_\gamma)^k$ replaced by $2(-Z'_\gamma/Z_\gamma)^{k/2}K_k(2n\rho)$, $\rho^2=-Z_\gamma Z'_\gamma$. The difference $\theta_\infty-\theta_0$ of the fibre coordinates adapted to the two poles is the Ooguri--Vafa $K_0$ sum, which diverges like $\log\rho$ as $\rho\to0$.
+\item \emph{$\tau$ on two slices}, from $\varepsilon\partial_\varepsilon\log\tau=\frac1{\pii}\langle x',\varepsilon\partial_\varepsilon x''\rangle$ in the frame containing $\gamma$, at $\theta_\gamma=0$. On the Joyce slice $Z'=0$ this gives $F_g=-B_{2g}/(2g(2g-2))\,T^{2-2g}$ exactly. On the conic slice
+\[
+F_2^C=\frac{R_2(\rho)}{240T^2},\qquad R_2=1-\frac{5\rho^2}{\pi^2}+O(\rho^4\log\rho),
+\]
+with $R_2=0.66$, $0.073$, $0.00078$ at $\rho=1,3,6$, so the genus expansion generated by the instanton is exponentially suppressed at large $\rho$. Near the conifold at fixed $Z'$, $F_2^C=1/240T^2-T'/12T+\cdots$ with $T'=Z'_\gamma/\pii$ (checked numerically): the $1/T$ term is $T'\partial_TF_1$, the shift $Z_\gamma\mapsto Z_\gamma-\varepsilon^2Z'_\gamma$ seen by the line. So the gap holds if and only if $Z'_\gamma=Q(\gamma,u)\to0$ with $T$; on the real locus the extra term is $\bar T/12T$, bounded.
+\end{itemize}
+Compare Proposition \ref{prop:cancon}: for $\Psi^{\rm can}$ the gap holds iff $Q(\gamma,u)=Q(\gamma,\Omega)$. The two conditions differ, and the definition of $\tau$ used here is the one-pole formula transplanted, with a polarisation ambiguity of the same form as the terms found.
+
+\section{The $A_2$ quiver and Painlev\'e I}\label{sec:A2}
+
+\subsection{The doubled $A_2$ structure}
+$\Gam=\Z\gamma_1\oplus\Z\gamma_2$, $\langle\gamma_1,\gamma_2\rangle=1$, minimal chamber with classes $\pm\gamma_1,\pm\gamma_2$ of invariant $1$; $S=\C^2\times\C^2\times\C^2$. With $s_1=1$, $s_2=-1$ and $\{j,k\}=\{1,2\}$,
+\begin{equation}\label{eq:A2}
+x_k(\varepsilon)=-\frac{Z_k}{\varepsilon}+\theta_k+\varepsilon Z'_k+\frac{s_k}{4\pi i}\sum_{\sigma=\pm}\sigma\int_{\sigma\R_+Z_j}\frac{d\varepsilon'}{\varepsilon'}\,\frac{\varepsilon'+\varepsilon}{\varepsilon'-\varepsilon}\,\log\bigl(1-e^{\sigma x_j(\varepsilon')}\bigr).
+\end{equation}
+These are coupled, unlike the Ooguri--Vafa model, and are defined for $\operatorname{Re}(Z_kZ'_k)<0$. Iteration converges to $4\cdot10^{-16}$ in ten steps at $|Z_kZ'_k|\approx1.15$. Checked on the solution:
+\begin{itemize}
+\item \emph{shape of the flows:} solving $Hx(\varepsilon)=0$ and fitting Laurent polynomials in $\varepsilon$ at $168$ points, the $\partial_{Z_k}$-flow has vertical part $\varepsilon^{-1}e_k$ plus a non-trivial $\varepsilon^0$ part, and the $\partial_{Z'_k}$-flow has vertical part $\varepsilon(-e_k+\text{deformation})$ and no $\varepsilon^0$ part ($<4\cdot10^{-12}$); all other powers $<10^{-12}$. This is \eqref{eq:twoflows} with $W'_j=0$.
+\item \emph{symmetry:} with $\sigma$ the swap $\gamma_1\leftrightarrow\gamma_2$, $x_{\sigma\gamma}(-1/\varepsilon;Z,Z',\theta)=x_\gamma(\varepsilon;\sigma Z',\sigma Z,\sigma\theta)$ to $4\cdot10^{-16}$; without $\sigma$ it fails.
+\end{itemize}
+Not done: the extraction of $W$ itself and a direct check of (A)--(C) on it; the chamber with the third class.
+
+\subsection{Weights, the moment map and $\tau$}
+On $S$, $\Omega(\varepsilon)=dx_1\wedge dx_2=\varepsilon^{-2}\Omega_0+\varepsilon^{-1}\Omega_I+\Omega_J+\varepsilon\Omega_{I'}+\varepsilon^2\Omega_0'$. The Euler field $E=Z\cdot\partial_Z-Z'\cdot\partial_{Z'}$ generates the symmetry of remark (c) above; $\Omega_k$ has weight $-k$, so for $k\ne0$ it has the canonical, lattice-invariant primitive $\Theta_k=-\frac1k\iota_E\Omega_k$, and the weight-zero form has a moment map, $\iota_E\Omega_J=d\mu$. Numerically, on the coupled solution,
+\begin{equation}\label{eq:mu}
+\mu=Q(Z',Z)+\frac1{4\pi i}\sum_{\gamma\in\{\pm\gamma_1,\pm\gamma_2\}}\int_{\ell_\gamma}\frac{d\varepsilon'}{\varepsilon'}\Bigl(\frac{Z_\gamma}{\varepsilon'}-\varepsilon'Z'_\gamma\Bigr)\log\bigl(1-e^{x_\gamma(\varepsilon')}\bigr)
+\end{equation}
+(fitted coefficient $1/4\pi i$ to eight digits; the other relative sign fails). This is the holomorphic form of the instanton-corrected contact potential of Alexandrov--Persson--Pioline; its additive constant is not seen by the test. Defining $d\log\tau=\tfrac12Q(x,dx)-\sum_{k\ne0}\varepsilon^k\Theta_k-\Theta_J$ with $\Theta_J$ an $E$-invariant primitive of $\Omega_J$, one finds
+\[
+\varepsilon\partial_\varepsilon\log\tau=\tfrac12Q(x,\varepsilon\partial_\varepsilon x)-\mu+\text{const}.
+\]
+The remaining freedom in $\Theta_J$ is the choice of polarisation on the fibres, i.e.\ the frame dependence of the $F_g$. So there is a canonical candidate for the $\tau$-function of a two-pole structure, a function on the space of lines and not on a twistor fibre, as anticipated in \S\ref{sec:conic}, remark (4). In the positive case it is $\tau_0$ along the doubled lines (a Taylor-shifted genus expansion) up to the factor from $\mu$ and the frame; it is not $\Psi^{\rm can}$.
+
+\subsection{No doubled pencil of opers}
+The obvious algebraic candidate, $y''=(\varepsilon^{-2}Q_0+\varepsilon^{-1}Q_1+Q_2+\varepsilon Q_3+\varepsilon^2Q_4)y$ with $Q_0,Q_4$ cubic and one apparent singularity for all $\varepsilon$, fails: the isomonodromic flows in the coefficients of $x$ in $Q_0$ and $Q_4$ have poles at $\varepsilon^4=-1$, where the leading term $(\varepsilon^{-2}+\varepsilon^2)x^3$ vanishes and the irregular type drops, and there the base projections of the flows become parallel. The solution of \eqref{eq:A2} has no such degeneration. Any holomorphic cubic $Q_4$ has the same problem. So the doubled structure is not a holomorphic family of ordinary differential equations; it is the complexified Hitchin system ($\zeta^{-1}\Phi+A+\zeta\Psi$), and $W$ is presumably transcendental. The algebraic nature of the Painlev\'e I Joyce structure belongs to the conformal limit (Hitchin systems to opers, Gaiotto).
+
+\subsection{The limit $Z'\to0$ and Painlev\'e I}\label{sec:A2lim}
+The conic kernel splits as $\frac1{4\pi i}\frac{\varepsilon'+\varepsilon}{\varepsilon'-\varepsilon}=\frac1{\pii}\bigl[\frac{\varepsilon}{\varepsilon'-\varepsilon}+\frac12\bigr]$, and the second part is exactly $\theta_0-\theta$, where $\theta_0$ is the constant term of $x$ at $\varepsilon=0$. In the coordinates $\theta_0$, and at $Z'=0$, \eqref{eq:A2} is therefore literally the integral equation of the Riemann--Hilbert problem of \cite{BRH} for $A_2$, with the kernel $\varepsilon/(\varepsilon'-\varepsilon)$, which still converges. Numerically, at fixed $(Z,\theta_0)$ and $Z'=\lambda Z'_0$, the doubled solution minus $\varepsilon Z'$ tends to the iterative solution of the one-pole equation, with $\sup_\varepsilon$ of the difference $0.51$, $0.196$, $0.070$ at $\lambda=1,0.1,0.01$: corrections of order $\sqrt\lambda$, from odd powers of $\rho_\gamma=\sqrt{-Z_\gamma Z'_\gamma}$. So the doubled structure is continuous but not analytic at $Z'=0$, and the doubled $W$ is not a power series in $z'$ determined order by order by a one-pole $W$. This qualifies remark (2) of \S\ref{sec:conic}, which concerned flat lines and an entire $\tau_0$: for the corrected lines the limit is delicate even in weight one.
+
+\emph{Comparison with the Painlev\'e I Joyce structure.} The first coefficient $x^{(1)}$ of the iterative solution of the one-pole equation was compared with $\{\theta,W_{\rm PI}\}$, in the conventions of the book (periods by contour integration, $(q,p,r)$ from $\theta$ by Weierstrass functions, $\theta_t=-v$, $\theta_u=-\zeta(v)-r$). The conventions are fixed by the node: for one class the integral gives $x^{(1)}_\mu\propto(\pi^2/6+\theta^2/2)/Z$, which is the residue of $W$ of the book, and near the discriminant the dominant term agrees to about $5\%$. But there is no exact match: at one generic point, over all chambers and signs, the best converged solution has $x^{(1)}=(0.0483+0.0404i,\ 0.0064-0.0741i)$ against $(0.0499+0.0293i,\ 0.0158-0.0675i)$ for $W_{\rm PI}$, stable in the cut-off to $10^{-5}$.
+
+The integral equation is a Cauchy representation: any solution with the right jumps, the right behaviour at $\varepsilon=0$ and sublinear growth at $\infty$ satisfies it, so it does not fix the behaviour at $\infty$ and can have several solutions. The iterative solution grows slowly ($x+Z/\varepsilon=0.08,0.63,1.58,3.21$ at $|\varepsilon|=10,\dots,10^4$: faster than a logarithm, far slower than a power $2/3$).
+
+\begin{remark}[growth at $\varepsilon=\infty$; T.B.]\label{rem:r0}
+The Riemann--Hilbert problem of \cite{BRH} asks for polynomial growth of $e^{x}$ at $\varepsilon=\infty$. \emph{This does not hold for the Painlev\'e I Joyce structure}: only the twistor lines through points with $r=0$ satisfy it. This agrees with the heuristic of the comparison: the potential $Q_2$ of the pencil contains a constant term proportional to $r^2$, so for $r\ne0$ and large $\varepsilon$ the equation is $y''\approx(\varepsilon^{-2}x^3+c\,r^2)y$, with WKB parameter $\varepsilon^{2/3}$ and hence growth of $x$ like $\varepsilon^{2/3}$; at $r=0$ the constant is absent. The locus $r=0$ is natural on the side of the theta potential. In the book it is the locus on which $G_\varepsilon^*f=f$ and from which the $\tau$-function is transported ($\log\tau=G_\varepsilon^*\log\hat\tau$, with $\hat\tau$ the restriction to $r=0$); and since $\theta_u=-\zeta(v)-r$, the coordinate $r$ is, up to normalisation, the fibre coordinate $\tilde a$ of the twisted cotangent bundle of \S3 measured from the section $d\log\vartheta$, so that $r=0$ is that section. (The last identification is read off from the formulas and should be checked.)
+\end{remark}
+
+So the mismatch found above, at a point with $r\ne0$, is what one should expect: there the Painlev\'e I line is not a solution of the Riemann--Hilbert problem with polynomial growth, and the iterative solution is a different solution of the same Cauchy equation. The statement that the doubled structure tends to the Painlev\'e I Joyce structure is not established, and as a statement about all lines it is presumably false. What the remark suggests instead:
+\begin{itemize}
+\item[(1)] \emph{Test on $r=0$.} Repeat the comparison at fibre points with $r=0$. There the Painlev\'e I line does have polynomial growth; does the iterative solution agree with it, and does its growth become logarithmic? If so, the one-pole integral equation and the doubled structure see the Painlev\'e I structure exactly along the section $d\log\vartheta$, and the Joyce structure off that section is reached by the flows ($G_\varepsilon$), not by the integral equation.
+\item[(2)] \emph{Direct computation of the Stokes data} of the deformed cubic oscillator \cite{BM} for $r=0$ and $r\ne0$: confirm the growth rates, and that the Stokes coordinates satisfy the Cauchy equation in both cases.
+\item[(3)] \emph{What replaces $r$ in the two-pole structure?} With $Z'\ne0$ the jumps decay exponentially at both ends and the integral equation has no freedom at $\infty$: the fibre has dimension $n$ and the behaviour at $\infty$ is governed by $Z'$. A Joyce line with $r\ne0$ has growth $\varepsilon^{2/3}$, between the bounded lines ($r=0$) and the lines with a pole ($Z'\ne0$). So the full Joyce structure may arise from the two-pole structure only through a limit in which $Z'\to0$ at a rate tied to $r$, or by transport along flows from the locus $r=0$; the $\sqrt\lambda$ corrections are a hint that the limit is of this scaled kind. This is speculation.
+\item[(4)] For weight three the remark has a suggestive reading. The lines with good behaviour at $\infty$ are those on the section defined by the theta function; for the quintic there is no theta function for $F^2$ and hence no such section, and the positive $L'$ which supplies one is built from $u=z'$.
+\end{itemize}
+
+\section{The Weil-type transform in $A_2$}\label{sec:A2weil}
+
+\emph{Added 22 November.} In $A_2$ the ordinary Zak transform converges and is the Painlev\'e I $\tau$-function, so the Weil-type transform can be studied exactly. Here $d=1$, $\tau_0(X,t)$ is \eqref{eq:zak} with the free energies $F_g(w,t)$ of the family $t=\mathrm{const}$ (book, Chapter VII), $X=(x',x'')$ are the twistor coordinates (logarithmic cluster coordinates, i.e.\ the monodromy data), and
+\[
+\tau^\Delta:=e^{\Delta\mathcal D^2/4\pi i}\,\tau_0,\qquad \mathcal D=x'-\pii\,\partial_{x''},
+\]
+which multiplies the $k$-th term of the Zak sum by $e^{\Delta(x'+\pii(k+\alpha))^2/4\pi i}$ and replaces the modulus $\tauG$ of the spectral curve by $\tauG+\Delta$ in the leading theta function. The operator acts on the monodromy data only and commutes with $t$: as a function of $t$, $\tau^\Delta$ is a Gaussian average of Painlev\'e I $\tau$-functions over the Stokes parameter $x''$. \S\S\ref{sec:A2weil}.1--2 are derivations; \S\ref{sec:A2weil}.3 and the check in \S\ref{sec:A2weil}.4 are numerical.
+
+\subsection{Equations}
+The linear equations survive in conjugated form: the heat equation $\partial_\Delta\tau^\Delta=\frac1{4\pi i}\mathcal D^2\tau^\Delta$, the quasi-periodicity under $\Lam$, homogeneity, and constancy along $h_\varepsilon(\partial_H)$. The Painlev\'e equation does not. From the book, $h_\varepsilon(\partial_t)\log\tau_0=\hat H/\varepsilon^2$ and $\varepsilon^2\ddot q=6q^2+2t$, so at fixed $X$
+\[
+\varepsilon^4D_t^4\,\tau_0\cdot\tau_0+4t\,\tau_0^2=0 .
+\]
+Writing $\nabla_1^2+\nabla_2^2=\tfrac12(\nabla_1+\nabla_2)^2+\tfrac12(\nabla_1-\nabla_2)^2$ on $\tau\otimes\tau$, and using that $\nabla_1+\nabla_2$ commutes with restriction to the diagonal, one obtains
+\begin{equation}\label{eq:dressed}
+\Bigl[\exp\Bigl(-\frac{\Delta}{8\pi i}D_{\mathcal D}^2\Bigr)\bigl(\varepsilon^4D_t^4+4t\bigr)\,\tau^\Delta\cdot\tau^\Delta\Bigr]=0,\qquad D_{\mathcal D}=\mathcal D_1-\mathcal D_2 ,
+\end{equation}
+the Hirota equation with the two factors displaced in the monodromy direction and averaged with a Gaussian of width $\Delta$: the pair of modes $(k,l)$ carries the extra weight $e^{-\pi i\Delta(k-l)^2/2}$. This is exact, since the dressing is invertible mode by mode, and the same dressing applies to any bilinear equation. It reduces to the Painlev\'e equation only for $\Delta\in\Z$, a change of frame. If the regularised $\tau$ of the quintic satisfies a non-linear equation, it should be looked for in this dressed form.
+
+\subsection{The formula for $d\log\tau$}
+On the Painlev\'e I structure, $\tau^\Delta=\tau_0\cdot R(x(\varepsilon),t)$ with $R=\tau^\Delta/\tau_0$, so
+\[
+d\log\tau^\Delta=\bigl(\Theta_\varepsilon+d\log R\bigr)-\varepsilon^{-2}\Theta_0-\varepsilon^{-1}(\Theta_I\text{-term})-\Theta_\infty
+\]
+with $\Theta_0,\Theta_I,\Theta_\infty$ unchanged: the modification is on the fibre $Z_\varepsilon$ and not at $\infty$. It cannot be moved to $\Theta_\infty$. The heat operator recentres the lattice sum: in the variables of \eqref{eq:T} the argument is $\theta-\ell'(b)/\varepsilon$, so on a twistor line of the structure (residue $z(b)$) the leading factor is $\vartheta(\theta',\theta''-\Delta w/\varepsilon;\tauG+\Delta)$, and $R$ depends on $\varepsilon$ through a theta function of $1/\varepsilon$, not as a Laurent polynomial. The function $R$ is a single-valued meromorphic function on a torus chart $(\C^*)^2$ of the cluster variety (both sums have the same quasi-periodicity), with poles on the zero divisor of $\tau_0$; it is the Gaussian average of $\tau_0$ along the $x''$-line divided by $\tau_0$, and to leading order a ratio of theta functions of the two moduli. Its behaviour under change of chart is the subject of \S\ref{sec:A2weil}.4.
+
+The formula of the old kind holds, order by order, only along lines whose residue at $\varepsilon=0$ is $S_\Delta z(b)$ (for $\Psi^{\rm can}$ the residue is $u$, since $T_e\Omega=u$), and then with both ends modified: $\Theta_\infty'=\Lambda^{\rm univ}+d(F_1+\log\vartheta(\theta;\tauW))$ and $\Theta_0'$ the potential of the sheared cone. This is the leaf construction of \S4.
+
+\subsection{The kernel of Painlev\'e I, and a test of the leaf construction}
+For a Pleba\'nski function cubic along a foliation by good Lagrangian curves with tangent $u=\partial_{z'}+\lambda\partial_{z''}$, write $W=\frac c6\theta'^3+\frac12K\theta'^2+R\theta'+S$ at fixed $\zeta=\theta''-\lambda\theta'$; in the notation of \S4.2 the kernel is $Q=K+\pii c\,s$, $s=\partial_\zeta\log\vartheta^\circ$. The $\theta'^3$ part of the heavenly equation vanishes because $u(\lambda)=\pii c$, and the $\theta'^2$ part is an equation for $K$ alone, involving only genus-zero data:
+\begin{equation}\label{eq:E2}
+u^\circ(K_\zeta)+3\lambda_2K_\zeta-c_{z''}+\pii\bigl(KK_{\zeta\zeta}-2K_\zeta^2\bigr)=0,
+\end{equation}
+with $u^\circ$ the derivative along $u$ at fixed $\zeta$ and $\lambda_2=\partial_{z''}\lambda$. It holds for $W_{\rm PI}$ to $2\cdot10^{-21}$ (after calibration of all conventions: the heavenly equation for $W_{\rm PI}$ to $5\cdot10^{-17}$).
+
+\begin{observation}[the Painlev\'e I kernel]
+$K_{\rm PI}=\sum_{i=1}^3\rho_i\,s(\zeta-\zeta_i)-\tfrac12(\rho_2+\rho_3)$, with simple poles at the three non-zero $2$-torsion points $\zeta_i$, residues $\rho_i\propto3e_i^2+4t$, $\sum\rho_i=-u(\tauG)$, and $K_{\rm PI}$ vanishes on the theta divisor ($12$ digits). So $Q_{\rm PI}=\pii c\,s+K_{\rm PI}$: in the language of \S4, Painlev\'e I has kernel parameter $a=1$ \emph{and} is periodic, the non-periodicity of $s$ being compensated by poles on the translates of the theta divisor by the other $2$-torsion points.
+\end{observation}
+
+This removes the tension between $a=0$ (periodic) and $a=1$ (regular) of \S\S4, 8 in the one example where the answer is known, and suggests the kernel to try on the quintic leaf: $\pii F\!\cdot\!s'$ plus compensating terms with poles on the $2$-torsion translates of $\Theta'$.
+
+\emph{The test.} For a sheared leaf the coefficients of \eqref{eq:E2} are those of Painlev\'e I and do not depend on $\Delta$; only the lattice type of $K$ changes. With the same pole structure on the curve of modulus $\tauG+\Delta$ (odd, regular on the theta divisor, $Q$ periodic for the original lattice), \eqref{eq:E2} has pointwise solutions (four branches; residual $10^{-15}$), but the derivative of the residues required by the equation disagrees with the derivative of the solutions along the leaf: relative mismatch $0.05$--$3$ on every branch for $\Delta=0.02+0.01i$, $0.11+0.08i$, $0.3+0.2i$, $0.5$, stable in the step, against $3\cdot10^{-8}$ at $\Delta=0$; at $\Delta=1$ one recovers Painlev\'e I in another frame. So in $A_2$ there is no leaf structure of Painlev\'e I type for the family $t=\mathrm{const}$ unless $\Delta\in\Z$, and the obstruction is at genus zero. It uses that the whole family of sheared curves is good, which in $A_2$ is the Painlev\'e time; for a single curve, as for the quintic's single cone, the test is empty, which is why the tower of \S4 found no constraint. Other pole structures are not excluded. (One base point; double precision; details in \texttt{NOTE\_A2\_leaf\_kernel.md}.)
+
+\subsection{Wall-crossing: quantum dilogarithms}
+In the one-pole theory the change of cluster chart acts on the $\tau$-function by the Rogers dilogarithm, the generating function of the cluster transformation. In the normalisation of Iwaki--Mari\~no \cite{IM} ($\nu$ the flat coordinate, $g$ the unit of the shift, $\tau(\nu,\rho)=\sum_ke^{2\pi ik\rho/g}Z(\nu+kg)$, $Y=e^{2\pi i\rho/g}$, $a=\Omega(\gamma)/\pii$) the Stokes automorphism for a class $\gamma$ is
+\begin{equation}\label{eq:IM}
+\mathfrak S\tau=e^{a\operatorname{Li}_2(Y)}\,\tau\bigl(\nu-ag\log(1-Y),\rho\bigr),\qquad
+\mathfrak SZ=\exp\bigl\{a\operatorname{Li}_2(e^{-g\partial})-ga\log(1-e^{-g\partial})\,\partial\bigr\}Z ,
+\end{equation}
+the two statements being equivalent. For Painlev\'e I the first is the chart change of the $\tau$-function of the $A_2$ Joyce structure; the second is a function of one Heisenberg operator attached to $\gamma$, and by Alexandrov--Pioline \cite{AP} it is Faddeev's quantum dilogarithm at $b=1$, for which they prove the five-term relation. So the Rogers identities on the cluster variety are the pentagon identities for $\Phi_{b=1}$ on the wave function $Z$. Two features matter here: \eqref{eq:IM} is stated for the formal $Z$ of an arbitrary Calabi--Yau threefold, compact included (conditionally on the resurgence conjectures used in \cite{IM}), with Borel singularities at the integral periods and Stokes constants the Donaldson--Thomas invariants; and it does not require the Zak sum to converge.
+
+The Weil-type transform is a metaplectic operator on the wave function, $Z^\Delta=MZ$ with $M=e^{\pi i\Delta\nu^2/g^2}$, so a wall acts on it by the conjugate $M\Phi_1(\hat x_\gamma)M^{-1}=\Phi_1(\hat x_{S_\Delta\gamma})$, the same function of the Heisenberg operator of the sheared vector.
+
+\begin{proposition}[wall-crossing of the Weil-type transform]\label{prop:wall}
+$\mathfrak S\tau^\Delta=G(\hat s,\hat D)\,\tau^\Delta$, where $G(s,D)=\exp\{a\operatorname{Li}_2(s)-a\log(1-s)\,gD\}$ is the series of \eqref{eq:IM} and
+\[
+(\hat sf)(\nu,\rho)=q^{1/2}e^{2\pi i\Delta\nu/g}\,Y\,f(\nu,\rho+g\Delta),\qquad \hat D=\partial_\nu-\frac{2\pi i\Delta}{g^2}\nu-\Delta\,\partial_\rho,\qquad q=e^{2\pi i\Delta},
+\]
+which commute. Consequently: (i) every pentagon identity holds for the conjugated operators; (ii) for classes fixed by the shear (those in $N$, the case $c=0$ of \cite{IM}) the operator commutes with $M$ and $\tau^\Delta$ transforms by the ordinary Rogers rule; (iii) for the other classes the rule is not ``prefactor times pull-back'' but a $q$-difference operator in the cluster coordinate, with $q=e^{2\pi i\Delta}$; (iv) the functions on the cluster torus act on the space of $\tau$-functions in two ways, by multiplication and by the $M$-conjugate; each family is commutative and $\hat s\,Y=q\,Y\hat s$, so together they generate a quantum torus at $q=e^{2\pi i\Delta}$ on the lattice $\Gam\oplus S_\Delta\Gam$.
+\end{proposition}
+
+Checked on a test wave function (Gaussian times polynomial, $g=1$, $\Delta=0.3+0.2i$, formal parameter $C=0.05$; script \texttt{a2\_wall\_weil.py}): the equivalence \eqref{eq:IM} to $4\cdot10^{-15}$; the $q$-difference series applied to $\tau^\Delta$, using only its values on the chart, against $M\mathfrak SZ$ to $10^{-16}$, where the wall-crossing effect is $10^{-2}$ and the naive Rogers rule applied to $\tau^\Delta$ is wrong by $10^{-2}$; and $\hat sY=qY\hat s$. This checks the dictionary, not the Stokes data of Painlev\'e I, which are taken from \cite{IM}.
+
+So $\tau^\Delta$ (and the function $R$ of \S\ref{sec:A2weil}.2) is not a function on the cluster variety, but it is a natural object for this doubled quantum torus; whether that is the symplectic double or a modular double in the sense of Fock--Goncharov has not been worked out. For the quintic this suggests characterising the regularised $\tau$ by a Riemann--Hilbert problem whose jumps are the operators $\Phi_1(\hat x_{T_e\gamma})$ in the Heisenberg representation, in place of cluster maps on a torus: the jumps make sense for the formal $Z$, the pentagon identities are those of \cite{AP}, and the Gaussian which the conjugation supplies is the positive one.
+
+\subsection{The conic transform as an operator}
+The question whether the conic transform $P_c$ of \S\ref{sec:conic} obeys the conjugated rule of Proposition \ref{prop:wall} has to be reformulated, since $P_c$ has no residual $\varepsilon$ and hence no Stokes jumps: $P_c=\mathcal P_c\tau_0$ with $\mathcal P_c=\oint\frac{d\varepsilon}{\varepsilon}\varepsilon^{-c}\exp(\nabla_{v(\varepsilon)})$ an element of the completed Weyl algebra, and a jump $\mathfrak S$ of the wave function induces $\mathcal P_c\mathfrak S\mathcal P_c^{-1}$ on its transform. This is a quantum dilogarithm of a Heisenberg operator if and only if $\mathcal P_c$ normalises the Heisenberg group, i.e.\ is metaplectic.
+
+\begin{proposition}\label{prop:laguerre}
+Let $A=\nabla_\Omega$, $B=\nabla_u$, so $[A,B]=\kappa q$, and $N=BA/\kappa q$. If $Af_0=0$ and $f_n=B^nf_0$, then for $c\ge0$
+\[
+\frac1{\pii}\,\mathcal P_cf_n=e^{-\kappa q/2}\,\frac{n!}{(n+c)!}\,L_n^{(c)}(\kappa q)\,f_{n+c},\qquad\text{in particular}\qquad P_0=\pii\,e^{-\pi iq}\,L_N(\pii q)\,\tau_0 .
+\]
+\end{proposition}
+
+(From $\exp(-A/\varepsilon+\varepsilon B)=e^{\kappa q/2}e^{-A/\varepsilon}e^{\varepsilon B}$ and $A^mB^mf_n=(\kappa q)^m\frac{(n+m)!}{n!}f_n$; checked against the contour integral to $10^{-15}$ for $c=0,2$, $n\le3$, script \texttt{conic\_operator.py}.) So $\mathcal P_c$ is a function of the number operator of the oscillator with ladder operators $\nabla_\Omega,\nabla_u$: it commutes with the one-parameter metaplectic group of the rescaling $(\Omega,u)\mapsto(\lambda\Omega,u/\lambda)$, but it is not metaplectic, because the eigenvalues $L_n(\kappa q)$ are not a geometric sequence (in the test the successive ratios run from $-0.07-4.6i$ to $1.3-1.2i$). The canonical transform is the exponential of the quadratic element $(B-A)^2$ and is metaplectic. Hence the wave function of $P_c$ does not obey a quantum-dilogarithm rule, conjugated or not; the two transforms agree in their Gaussian part only.
+
+\emph{Reading.} (i) By Propositions \ref{prop:cancon} and \ref{prop:wall}, the gap condition $Q(\gamma,u)=Q(\gamma,\Omega)$ for $\Psi^{\rm can}$ is exactly the condition $T_e\gamma=\gamma$ that the conifold class keeps the ordinary Rogers rule. (ii) In the two-pole picture the natural object is not $P_c$ along flat lines but the Penrose integral of the section $\tau_0$ along the corrected lines, with the contact coordinate absorbing the dilogarithm prefactor; this is the construction of \cite{APP,AP}, where the function on the space of lines is single-valued precisely because the wave function $Z$ transforms by the \emph{unconjugated} rule \eqref{eq:IM}. So the classical two-pole geometry and the operator jumps on $Z$ are two descriptions of one structure, and $\Psi^{\rm can}$, with its conjugated rule, is a different regularisation which is not the $\tau$-function of the two-pole structure beyond the Gaussian. (iii) Not done: the expansion of the Penrose integral along the corrected lines in the Ooguri--Vafa model (its Gaussian, its analogue of $F_2$ and its conifold behaviour), which is what would be compared with Proposition \ref{prop:cancon}.
+
+\section{What is not determined, and what would determine it}
+Three things are open. (i) The kernel parameter $a$ and the shear $\Delta$: the order-$\varepsilon^2$ identity is blind to both. (ii) The choice of $N$: the leaves depend on a Lagrangian sublattice, and are not invariant under the large-complex-structure monodromy. (iii) Regularity along $\Theta'$, which depends on $a$ through the poles of $s'$.
+
+The place where (i) becomes visible is the genus-two free energy. The scalar order-$\varepsilon^2$ identity is $\Phi_2(\theta)=\pii F_2+\tfrac32\langle z,\gamma(\theta)\rangle$ with $\gamma=x^{(3)}=\int\Gamma+c$, $\Gamma_i=-\partial_{z_i}\beta+\{\beta,W_i\}$, and $c$ a base function fixed only by the periodicity of $x^{(4)}$. On the earlier cusp structure one could extract a ``zero mode'' $[\Phi_2]_{\theta^0Y^0}=\pii F_2+\tfrac32\langle z,c\rangle$, but $c$ could not be fixed because $W$ was not periodic in the $\theta_v,\theta_3$ directions. On a positive leaf there is no Laurent expansion (every real $4$-torus meets the pullback of $\Theta'$), so there is no zero mode to take; but $W$ is periodic in all four directions, so the periodicity of $x^{(4)}$ can be imposed in all four, and this is the mechanism that fixed the base functions in the Painlev\'e I model. The computation is the jet tower: second transverse jets from the depth-one heavenly equations and the $\varepsilon^3$ identity; $\gamma$ by integrating $\Gamma$ on the fibre, with closedness as a check; $\delta=x^{(4)}$ from $\partial_\theta\delta=-\partial_z\gamma+\{\gamma,W_i\}$ and its periods, giving $c$ and hence $F_2(\Delta,a)$, to be compared with the known $F_2$ of the quintic (Huang--Klemm--Quackenbush, already matched to the conifold frame). It is heavily overdetermined, which is what one wants: if the leaf is right it will show there, and if $a$ or $\Delta$ is wrong it will also show there.
+
+\subsection*{Status, 21 November}
+The jet tower described above has been carried out on the leaf, with exact Taylor jets in place of finite differences. The transverse jet is $g_b=[\partial_{\theta''_b}\Phi_2+3\pi i\{W,\partial_{\theta''_b}W\}]/6\pi i$, and $\Phi_2$ does not depend on $g$. The order-$\varepsilon^3$ identity determines $\gamma$ pointwise, with no integration: so there is no independent base function $c$, and the genus-two free energy enters as the only free datum. The second transverse jets follow. With all of this in hand, nothing in the local identities on a leaf selects $F_2$, the kernel parameter $a$ or the characteristic; $a=0$ gives exact periodicity in $\theta'$. The expectation of the previous paragraph, that periodicity of $x^{(4)}$ would fix $F_2$, is therefore not borne out in the form stated. Sections \ref{sec:can} and \ref{sec:conic} take the other route: start from the known $F_g$ and ask what geometry the regularised transform carries.
+
+\subsection*{Status, 22 November}
+\emph{Established.} (a) The obstruction of \S1. (b) The kinematics of the Weil regularisation: heat smearing of the formal $\tau_0$, the canonical transform, its flow equations and conifold behaviour, and the frame-change rule at genus two against the literature. (c) No Pleba\'nski function serves more than one $L'$ (order $\varepsilon$, independent of any closed form). (d) On a leaf the local identities hold through order $\varepsilon^3$ to $10^{-30}$ but form a dictionary between $\{F_g\}$ and the jets of $W$, selecting nothing; this is structural (it is the converse direction of the main theorem of the book applied to the sheared cone) and the leaves should not be expected to yield constraints. (e) The compatibility equations (A)--(C) of a two-pole structure, the exact Ooguri--Vafa solution, and the shape and symmetry of the doubled $A_2$ solution with its moment map.
+
+\emph{Not established.} (f) That a Joyce structure is the limit $z'\to0$ of a two-pole structure, even for $A_2$: the limit is non-analytic, its naive form does not give $W_{\rm PI}$ at a generic point, and by Remark \ref{rem:r0} it should not; the test on $r=0$ is the next computation. (g) Which $\tau$-function: $\Psi^{\rm can}$, the conic transform $P_c$ and the function of \S\ref{sec:A2} are three different objects, with different conifold conditions for the two that have been computed ($Q(\gamma,u)=Q(\gamma,\Omega)$; $Q(\gamma,u)\to0$). In $A_2$ the $F_g$ are known, so this can be decided there: which of them reproduces the Painlev\'e I free energies, and in which polarisation. (h) The bridge between \S\S2--6 and \S\S8--9: the claim that the saddle in $\varepsilon$ turns $\tauG$ into $\tauW$, and the first correction beyond the Gaussian for $P_c$ on the real locus of the quintic, have not been computed. (i) Anything about the quintic in the two-pole setting. Both models have finitely many BPS classes. For the quintic the integral equations inherit the growth of the invariants (the divergence of the D-instanton sums in the hypermultiplet problem), and the domain $\operatorname{Re}(Z_\gamma Z'_\gamma)<0$ must hold for all active classes; the danger is that the non-algebraicity of the Griffiths torus reappears as non-convergence. A two-pole theory formal in $\varepsilon$, with $\tau$ a transform of $Z_{\rm top}$, may be the realistic first target. (j) A definition: weights, periodicity, what replaces $Z_\infty$ and $\Theta_\infty$, and the analogue of the main theorem.
+
+\emph{Order of work proposed.} The test on $r=0$ and the Stokes data (items (1), (2) of \S\ref{sec:A2lim}); extraction of $W$ for the doubled $A_2$ and (A)--(C) on it; the comparison of $\tau$-functions in $A_2$; the saddle expansion of $P_c$ for the quintic with the existing genus-two machinery; then the definition.
+
+\emph{Added later on 22 November} (\S\ref{sec:A2weil}). (k) In $A_2$ the Weil-type transform is a Gaussian average of Painlev\'e I $\tau$-functions over the Stokes parameter; it satisfies the dressed Hirota equation \eqref{eq:dressed}; on the Painlev\'e I structure it differs from $\tau_0$ by a function on $Z_\varepsilon$ which cannot be absorbed in $\Theta_\infty$. (l) The Painlev\'e I kernel has $a=1$ and is periodic, through poles at the other $2$-torsion points; with that pole structure there is no leaf structure in $A_2$ for the family $t=\mathrm{const}$ unless $\Delta\in\Z$. (m) Under wall-crossing the Weil-type transform obeys the conjugated quantum-dilogarithm rule of Proposition \ref{prop:wall}; classes in $N$ keep the Rogers rule, the others see a quantum torus at $q=e^{2\pi i\Delta}$. Next: the kernel of Painlev\'e I type on the quintic leaf; the Riemann--Hilbert problem with operator jumps for $\Psi^{\rm can}$, starting from the conifold class, which lies in $N$.
+
+\subsection*{Status, 23 November (two-pole structures; details in \texttt{NOTE\_two\_pole\_structures\_summary.md})}
+(n) \emph{Potentials.} A two-pole structure has a Pleba\'nski function $W(Z,Z',\theta)$ whose derivatives $\partial_\theta W$, $\partial_{Z'}W$ are first moments of the Darboux coordinates along their BPS rays, and the moment map is the contact potential $\mu=Q(Z',Z)+\sum Z_i\partial_{\theta_i}W$: the formulas of Alexandrov--Pioline for the one-pole case with the two-pole coordinates substituted. Closed form in the Ooguri--Vafa model, $W=\frac{2\rho}{\pi iZ_\gamma}\sum_mK_1(2m\rho)\sinh(m\theta_\gamma)/m^2$; verified numerically for the coupled doubled $A_2$ solution. This answers question (i) of \S\ref{sec:conic}. (o) \emph{Uncoupled structures} are explicit: every one-pole formula holds with $\Gamma(n)m^{-n}$ replaced by $2\rho^nK_n(2m\rho)$, $\rho^2=-Z_\gamma Z'_\gamma$. The free energies become $F_g(T)R_g(\rho)$ with $R_g=[(2g-1)S_{2g-1}+(2g-3)\rho^2S_{2g-3}]/((2g-1)!\,\zeta(2g))$. (p) \emph{Resolved conifold.} The sums over the D0 tower converge absolutely for $Z'\neq0$, with no prescription; as $Z'\to0$ they tend to the Gopakumar--Vafa free energies, and to the Fourier value of the conditionally convergent sums of Alexandrov--Pioline: the principal-value solution at vanishing D0 angle, and for real non-zero angle a periodic function which is none of the analytic solutions. (q) \emph{Both poles.} In the Ooguri--Vafa model the two-pole $\tau$-function equals the Barnes function along the conic up to a factor analytic at $\varepsilon=0$ (and another at $\varepsilon=\infty$): its genus expansion is $\sum_gF_g(Z_\gamma-\varepsilon^2Z'_\gamma)\varepsilon^{2g-2}$ at one pole and $\sum_gF_g(Z'_\gamma-Z_\gamma/\varepsilon^2)\varepsilon^{2-2g}$ at the other. This answers question (ii) of \S\ref{sec:conic} in that model. (r) The conic transform is $P_0=\pii\,e^{-\pi iq}L_N(\pii q)\tau_0$ (Proposition \ref{prop:laguerre}) and is not metaplectic. (s) \emph{Not settled:} the comparison of the doubled $A_2$ structure with Painlev\'e I on $r=0$ (the three-state iteration does not converge there; no sign of agreement), the theta-type primitive of a two-pole $\tau$, the coupled analogue of (q), and everything for the quintic. The structure is holomorphic on the open set $\operatorname{Re}(Z_\gamma Z'_\gamma)<0$, $|\operatorname{Re}\theta_\gamma|<2\rho_\gamma$, a tube in the fibre which shrinks as $Z'\to0$.
+
+(t) \emph{$A_2$ and the section $r=0$} (\texttt{NOTE\_A2\_r0\_oper.md}). The Stokes coordinates of the deformed cubic oscillator were computed directly. They are bounded as $\varepsilon\to\infty$ for $r=0$ and grow like $\varepsilon^{2/3}$ for $r\neq0$, confirming Remark \ref{rem:r0}. On $r=0$ the solution of the one-pole integral equation (Newton's method, three-state chamber) agrees with the Painlev\'e I Joyce structure: to $10^{-3}$ in $x^{(1)}$ and to $10^{-5}$--$10^{-3}$ in the full Darboux coordinates for $|\varepsilon|$ from $0.25$ to $16$. Off $r=0$ they differ, by $0.2\%,\dots,10.6\%$ in $x^{(1)}$ for $r=0.005i,\dots,0.1i$; the two Pleba\'nski functions are tangent to second order along $r=0$. So the limit $Z'\to0$ of the doubled $A_2$ structure is the solution of the Riemann--Hilbert problem with polynomial growth, which coincides with the Painlev\'e I structure exactly on the section from which the $\tau$-function is transported. This replaces item (f) and the first half of item (s).
+
+\begin{thebibliography}{9}
+\bibitem{APP} S.~Alexandrov, D.~Persson, B.~Pioline, \emph{Fivebrane instantons, topological wave functions and hypermultiplet moduli spaces}, arXiv:1010.5792.
+\bibitem{AP2} S.~Alexandrov, B.~Pioline, \emph{Heavenly metrics, BPS indices and twistors}, arXiv:2104.10540; \emph{Conformal TBA for resolved conifolds}, arXiv:2106.12006.
+\bibitem{AP} S.~Alexandrov, B.~Pioline, \emph{Theta series, wall-crossing and quantum dilogarithm identities}, arXiv:1511.02892.
+\bibitem{BRH} T.~Bridgeland, \emph{Riemann--Hilbert problems from Donaldson--Thomas theory}, arXiv:1611.03697.
+\bibitem{BM} T.~Bridgeland, D.~Masoero, \emph{On the monodromy of the deformed cubic oscillator}, arXiv:2006.10648.
+\bibitem{BT} T.~Bridgeland, I.~Tulli, \emph{Joyce structures and genus expansions}, preprint (November 2026).
+\bibitem{GMN} D.~Gaiotto, G.~Moore, A.~Neitzke, \emph{Four-dimensional wall-crossing via three-dimensional field theory}, arXiv:0807.4723.
+\bibitem{Gaiotto} D.~Gaiotto, \emph{Opers and TBA}, arXiv:1403.6137.
+\bibitem{HKQ} M.-x.~Huang, A.~Klemm, S.~Quackenbush, \emph{Topological string theory on compact Calabi--Yau: modularity and boundary conditions}, arXiv:hep-th/0612125.
+\bibitem{IM} K.~Iwaki, M.~Mari\~no, \emph{Resurgent structure of the topological string and the first Painlev\'e equation}, SIGMA 20 (2024), 028, arXiv:2307.02080.
+\bibitem{OV} H.~Ooguri, C.~Vafa, \emph{Summing up D-instantons}, arXiv:hep-th/9608079.
+\bibitem{YY} S.~Yamaguchi, S.-T.~Yau, \emph{Topological string partition functions as polynomials}, arXiv:hep-th/0406078.
+\end{thebibliography}
+
+\end{document}

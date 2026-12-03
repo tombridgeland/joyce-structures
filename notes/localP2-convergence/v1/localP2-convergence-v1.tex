@@ -1,0 +1,874 @@
+% =====================================================================================================
+%  Local P^2: existence and convergence of the transverse series.
+%  Standalone note for Chapter VIII ("Joyce structures for local del Pezzo surfaces"), Questions 3.7 and 3.8.
+%  Written 1 December 2026.  Compile:  pdflatex convergence_local_P2   (twice).
+%  Companion scripts (same folder; see Section 8 and README.md): verify_formulas.py, verify_recursion.py, check_classes.py,
+%  check_estimates.py, check_sequence.py, cone.py, posrec.py.
+% =====================================================================================================
+\documentclass[11pt]{amsart}
+\usepackage[a4paper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Local P2: existence and convergence of the transverse series},pdfsubject={Note for Chapter VIII, Questions 3.7 and 3.8; 1 December 2026}}
+
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[thm]{Remark}
+\numberwithin{equation}{section}
+
+% ---------------------------------------------------------------- notation
+\newcommand{\bC}{\mathbb C}
+\newcommand{\bZ}{\mathbb Z}
+\newcommand{\bN}{\mathbb N}
+\newcommand{\bQ}{\mathbb Q}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\bD}{\mathbb D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\De}{\Delta}
+\newcommand{\al}{\alpha}
+\newcommand{\fr}{\mathsf r}            % the fibre variable r/G of Chapter VIII
+\newcommand{\fc}{\mathsf c}            % c/G = r/G - 1/2
+\newcommand{\sw}{\mathsf w}
+\newcommand{\sss}{\mathsf s}
+\newcommand{\sZ}{\mathsf Z}
+\newcommand{\pa}{\partial}             % derivative with respect to \fr
+\newcommand{\pl}{\partial_\lambda}
+\newcommand{\tht}{\theta}              % x d/dx
+\newcommand{\nab}{\nabla}              % the operator W_w in the chart
+\newcommand{\K}{\mathsf K}             % the integration operator
+\newcommand{\ee}{\mathrm e}            % Euler's number
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dl}{\delta_\Lambda}
+\newcommand{\nrm}[2]{\lVert #1\rVert_{#2}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\half}{\tfrac12}
+\newcommand{\Rp}{R_+}
+\newcommand{\Rm}{R_-}
+\newcommand{\B}{\textup{[B]}}
+\DeclareMathOperator{\ord}{ord}
+
+\begin{document}
+
+\title[Local $\bP^2$: the transverse series]{Local $\bP^2$: existence and convergence of the transverse series}
+\date{1 December 2026}
+
+\begin{abstract}
+For local $\bP^2$ the Pleba\'nski function of the expected Joyce structure is known explicitly along the cone $B$. Off $B$ it is determined, as a formal power series $W=\sum_nt^nW^{(n)}$ in a transverse coordinate $t$, by the heavenly equation of the symplectic leaves together with a regularity condition at the punctures of the mirror curve. We prove two statements about this series. First, the recursion can be solved to all orders: $W^{(n)}=G\cdot P_n(x,\fr)$ for a unique sequence of polynomials $P_n$ satisfying two support conditions, which express regularity along the lines over the three punctures. Secondly, the series converges: locally uniformly in $\lambda$ away from the conifold points there are constants $C,M,R$ with
+\[
+\abs{P_n(x,\fr)}\le C\,M^n\,\max\big(1,\abs{\fr-\tfrac14}/R\big)^{n+2}\,\max\big(\abs x,\abs x^{-1/2}\big)^{n+1},
+\]
+so that $\sum_nt^nW^{(n)}$ converges where $\abs t\,(1+\abs\fr)\max(\abs x,\abs x^{-1/2})$ is small, and its sum solves the heavenly equation of the leaves there. This answers the first part of Question~3.7 and, away from the lines over the punctures and over the points of order two, Question~3.8 of Chapter~VIII. The proofs are elementary: an algebraic induction for the first statement, and for the second an estimate in sup norms on a disc of the fibre variable, in which the supports turn the integration of the recursion into a gain that pays for the derivatives in $x$. The proofs are written out in full; they have not yet been read by a second person. A note to the reader, after the table of contents, says where an error is most likely to hide, and why the fold which bounds the true region of convergence does not appear.
+\end{abstract}
+
+\maketitle
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+
+% =====================================================================================================
+\section*{Note to the reader: where an error is most likely to hide; the fold}\label{sec:guide}
+
+The proofs in this note have not been read by a second person. This note says where a mistake is most likely to be, what the machine checks of Section~\ref{sec:checks} cover and what they do not, and why the fold, which is known numerically to bound the region of convergence, does not appear in the theorems. The notation is that of the Introduction.
+
+\subsection*{Where an error is most likely to hide}
+
+\emph{What would be fatal, and what would not.} The estimates have a great deal of room. On the exact series Lemma~\ref{lem:jets} holds with a factor of almost $2$ to spare and Lemmas~\ref{lem:q} and~\ref{lem:brackets} with a factor of at least $200$ (Section~\ref{sec:checks}), and the constant $M$ of Theorem~\ref{thm:conv} is not claimed to be of the right size. So a slip in a numerical constant changes nothing. Three kinds of mistake would matter:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.5em]
+\item a false statement of membership in one of the classes $\cP$, $\cQ$, $\cA^{[\nu]}$; these statements are exact, and all the estimates are built on them;
+\item a constant which in truth depends on the order $n$ or on the mode $j$;
+\item a miscount of the second index of the norms $\nrm{\cdot}{\nu,k}$, which has to go up by exactly one at each order.
+\end{enumerate}
+
+\emph{What to read first.} In this order:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.5em]
+\item \emph{Lemma~\ref{lem:prod} \textup{(}products\textup{)} and Lemma~\ref{lem:xs} \textup{(}multiplication by $x^s$\textup{)}.} The norms of Definition~\ref{def:norm} divide the mode $j$ of an element by a power of $\fr$ \textup{(}for $j\le0$\textup{)} or of $\fr-\half$ \textup{(}for $j\ge1$\textup{)} before the supremum is taken. Under multiplication by $x^s$, and in the product of a mode $j_1\ge1$ with a mode $j_2\le0$, the divisors do not match. The proofs count the factors which are kept and those which are dropped, and check that the weights $\Rp^{\,d_j-1}$ absorb the dropped ones with a constant which does not depend on the modes. This is bookkeeping in several cases, and it is where an exponent is most easily wrong by one. Machine check: both lemmas hold on random elements with modes in $[-9,14]$ (Section~\ref{sec:checks}(5)); there the two sides come within a factor $0.9992$ of each other for products and $0.999998$ for $x^s$, so a wrong exponent would probably show.
+\item \emph{Proposition~\ref{prop:main}, with Lemmas~\ref{lem:jets}--\ref{lem:brackets}: the count of what each term of the recursion costs.} The first derivative of $P_i$ in $x$ has to be paid by the gain $1/d_j$ of Lemma~\ref{lem:Kest}; every other derivative of $P_i$ costs a factor of order $i$, which has to be paid by the factor $1/i$ in $P_i=\frac1i\K v_i$; and the second index of the norm has to go up by exactly one at each order. A cost which grows with $n$ and was counted as bounded would be fatal. For the terms which contain $\pl$ no numerical test is available, because for $n>8$ the exact series is known at single values of $\lambda$ only; and the inequality \eqref{eq:main} itself, with $\mathbf A>10^8$, cannot be tested in a meaningful way. To be checked by hand: the third line of Lemma~\ref{lem:jets}, the fourth inequality of Lemma~\ref{lem:q}, and the list of terms in the proof of Proposition~\ref{prop:main}.
+\item \emph{The last step of the proof of Proposition~\ref{prop:main}: the second inequality of Lemma~\ref{lem:mono}, applied to $v_n$.} The terms of the recursion are bounded in a norm of defect $9$. Their sum $v_n$ has defect $1$, by Theorem~\ref{thm:formal}, and the passage to the norm of defect $1$ costs only the fixed factor $\mu^8$. This is the one place where the cancellation between the terms is used; it is what makes the estimate close, and it may look too cheap. It rests on two things: the exact statement $v_n\in\cQ$, and the maximum principle on the disc $\bD$, whose boundary stays at distance at least $R-\frac14$ from both base points $0$ and $\half$. Machine check: Lemma~\ref{lem:mono} on random elements; $v_n\in\cQ$ exactly, for $n\le8$ with $\lambda$ an indeterminate and for $n\le40$ at $\lambda=4,5$; on the exact series the left-hand side is at most $0.5$ times the right-hand side.
+\item \emph{Lemmas~\ref{lem:stab} and~\ref{lem:zero} \textup{(}the classes are stable; the modes $0$\textup{)}.} Proofs by cases, with explicit formulas. The statements were tested exactly on $400$ random elements, with controls (Section~\ref{sec:checks}(3)), and Theorem~\ref{thm:formal} holds on the computed series. So a mistake here is more likely to be a misprint in a displayed formula than a false statement.
+\item \emph{Proposition~\ref{prop:dictionary}, Remark~\ref{rem:E} and Corollary~\ref{cor:book}\textup{(i)}: the dictionary with \B.} Arguments by hand about the behaviour of $x$, $G$, $c$, $r$ at the punctures and at the points of order two. There is no machine check, beyond the agreement of $P_n(x,\half)$ with the kernels $g_1,\dots,g_4$ of \B. An error here would leave Theorems~\ref{thm:formal} and~\ref{thm:conv} untouched, but not the statements that $\sum_nt^n\,G\cdot P_n$ is the admissible solution of \B{} and that \textup{(E1)}, \textup{(E2)} hold.
+\item \emph{Proposition~\ref{prop:chart} \textup{(}the equation in the chart\textup{)}:} the signs, and the cancellation of the term $i=0$ in the first sum of \eqref{eq:rec}. It is checked through the agreement of \eqref{eq:rec}, implemented independently, with the output of \texttt{fullhier.py} for $n\le8$ and with the kernels of Proposition~A.2 of \B. An error common to (A.3) of \B{} and to the scripts would not be seen.
+\end{enumerate}
+
+\emph{Not covered by any machine check:} Lemma~\ref{lem:dlam} and everything which involves $\pl$; Proposition~\ref{prop:main} as a whole; Lemma~\ref{lem:majorant}; Propositions~\ref{prop:dictionary} and~\ref{prop:global}; the passage from the bounds to the sum and to its equation (Corollary~\ref{cor:sum}). A test which was not made is the comparison with the closed form of the large volume limit (Section~3.5 of \B): Theorem~\ref{thm:conv} is not uniform as $\lambda\to\infty$, so the comparison is not immediate.
+
+\subsection*{Why the fold does not appear}
+
+Numerically, the sum of the series has a singularity of the type $(\delta-t)^{3/2}$, a fold, on the boundary of its region of convergence (Remark~\ref{rem:constants}). The theorems do not mention it, for the following reason. Theorem~\ref{thm:conv} is a bound for the coefficients $P_n$, and what follows from it is a \emph{lower} bound for the region of convergence, in the manner of the theorem of Cauchy and Kovalevskaya. A proof of this kind does not need to know what stops the convergence, and it does not find out.
+
+The two regions compare as follows. In the chart $(x,\fr)$ the fold is at $t\,\fr\approx\mathrm{const}(x)$; numerically, for $\lambda_0=4$ and $\abs x=1$, at $\abs t\,(2.43+5.52\,\abs\fr)\approx1$. As $t\to0$ it moves off to $\fr=\infty$. The region $\Omega$ of Corollary~\ref{cor:sum} is
+\[
+\abs t\,\max\Big(1,\frac{\abs{\fr-\frac14}}R\Big)\max\big(\abs x,\abs x^{-1/2}\big)<\frac1M ,\qquad\text{with }\ \frac1M<10^{-8}\ \text{ for $\lambda_0=4$, $R=1$:}
+\]
+it has the same form, and it lies far inside. In the linear coordinates $(\sw,\sss)$ of a leaf-fibre, where $\fr-\half=c/G$, the set $\Omega$ consists of the points at which $c$ lies in the disc of radius $R\,\abs G/(M\abs t\,\kappa)$ about $-G/4$, where $\kappa=\max(\abs x,\abs x^{-1/2})$. So it has size of order $1/\abs t$ in the direction of the fibre coordinate $\sss$; it is pinched at the three points of order two, where $G=0$; and it does not meet the neighbourhoods $M\abs t\,\kappa\ge1$ of the lines over the punctures. As far as it has been computed, the region bounded by the fold has the same description, with a larger constant. As $t\to0$ both regions exhaust the chart, that is, the complement of the pole lines $G=0$ of $W_B$ and of the lines over the punctures.
+
+Thus what is proved is that the sum is holomorphic on $\Omega$. It is not proved that there is a fold, or where it is, or that the sum can be continued across it; and nothing is proved at the points of order two, through which the fold passes in the large volume limit (Remark~3.6(b) of \B). These questions need sharp constants or another method, and they are outside this note (Remark~\ref{rem:notdone}).
+
+% =====================================================================================================
+\section{Introduction}\label{sec:intro}
+
+Throughout, \B{} denotes Chapter~VIII, \emph{Joyce structures for local del Pezzo surfaces}, of \emph{Joyce structures and topological strings}, in the draft of 18 November 2026. References to \B{} use the numbering of that draft and are always marked as such; all other references are to the present note. We use the notation of \B, recalled below. Everything is for local $\bP^2$.
+
+\subsection{The problem}\label{sec:problem}
+Let $\De:=\lambda^3-27$ and $\cM:=\{\lambda\in\bC:\De\neq0\}$. For $\lambda\in\cM$ the mirror curve $\overline C_\lambda$ is the smooth elliptic curve
+\begin{equation}\label{eq:curve}
+G^2=S(x),\qquad S(x):=(x-\lambda)^2-\frac4x ,
+\end{equation}
+with the three punctures $P_0$, where $x=0$, and $P_\pm$, where $x=\infty$ and $G/x=\pm1$. Let $(\al,\lambda,t)$ be the coordinates of Lemma~2.3(iii) of \B{} on the germ $M$ of the cone $B$, in which $B=\{t=0\}$ and $t$ is a linear function of the central charges; as in Section~3.2 and Appendix~A of \B{} we put $\al=4\pi^2$ throughout. On the slice $Y_0$, near its part $Y_B$ over $B$, we use the coordinates $(\lambda,t,\sw,\sss)$ of Section~3.2 of \B, where $(\sw,\sss)$ are the linear coordinates on the leaf-fibres defined by (2.18) of \B. The leaf-fibres over $B$ carry the leaf-periodic functions $x$, $G$ and, by (2.19) of \B,
+\[
+c=\sss-\sZ(\sw),\qquad r=c+\frac G2 .
+\]
+As in \B{} we put $\fr:=r/G$, and in addition
+\[
+\fc:=\frac cG=\fr-\frac12 .
+\]
+These are functions of $(\lambda,\sw,\sss)$, and through them every function of $(\lambda,t,x,\fr)$ becomes a function on $Y_0$. The functions $(x,\fr)$ are local coordinates on the part of a leaf-fibre on which $x\notin\{0,\infty\}$ and $G\neq0$; we refer to them as \emph{the chart}. They are invariant under the involution $\iota$, and $G$ is odd. By Theorem~2.5 of \B{} the Pleba\'nski function along $B$ is $W_B=G\cdot P_B(x,\fr)$, where
+\begin{equation}\label{eq:PB}
+P_B:=\frac1\De\Big[-\frac3{16}\,x(x-\lambda)+\frac38\Big(3x^2-4\lambda x+\frac{\lambda^2}3\Big)\fr-\frac38\Big(6x^2-10\lambda x+\frac{8\lambda^2}3\Big)\fr^2+\frac32\,S\,\fr^3\Big].
+\end{equation}
+By the shift theorem (Section~3.1 of \B) a structure of local $\bP^2$ type is the same thing as a function $W$ on $Y_0$ which is odd, leaf-periodic and homogeneous of degree $-1$, restricts to $W_B$ on $Y_B$, and satisfies the heavenly equation of the symplectic leaves. With $a:=3\lambda/\De$ and $b:=\lambda^2/\De$ this equation is (A.1) of \B:
+\begin{equation}\label{eq:A1}
+\frac{\partial}{\partial t}\Big((1+a\,t)\,W_{\sss}+b\,t\,W_{\sw}\Big)=\partial^H_\lambda\big(W_{\sw}\big)-(1+a\,t)\big(W_{\sss\sss}W_{\sw\sw}-W_{\sss\sw}^2\big).
+\end{equation}
+Here subscripts denote derivatives with respect to $\sw$ and $\sss$, the derivative with respect to $t$ is taken at fixed $(\lambda,\sw,\sss)$, and $\partial^H_\lambda$ is the operator (3.5) of \B. For a formal series $W=\sum_{n\ge0}t^nW^{(n)}$ with $W^{(0)}=W_B$, whose coefficients are functions on $Y_B$, the coefficient of $t^{n-1}$ of \eqref{eq:A1} is the equation (A.2) of \B, which expresses $W^{(n)}_{\sss}$ through $W^{(0)},\dots,W^{(n-1)}$. Thus $W^{(n)}$ is determined up to the addition of a function on the family of mirror curves. In \B{} this freedom is removed by requiring the coefficients to be \emph{admissible} (Section~3.6 of \B). It is proved there that an admissible formal solution is unique (Proposition~3.4 of \B), and that its existence at order $n$ is equivalent to two conditions \textup{(E1)}, \textup{(E2)} (Proposition~3.5 of \B); the existence was known by computer calculation for $n\le4$, and for $n\le5$ in other coordinates. Question~3.7 of \B{} asks for a proof that the recursion can be solved to all orders, and Question~3.8 of \B{} for a proof that the series converges.
+
+\subsection{The recursion in the chart}\label{sec:chartintro}
+Let $\cO:=\cO(\cM)$ be the ring of holomorphic functions on $\cM$, and
+\[
+\cA:=\cO[x,x^{-1},\fr] .
+\]
+An element $u\in\cA$ is written $u=\sum_{j\in\bZ}x^j\,u_j$ with $u_j\in\cO[\fr]$; we call $u_j$ the \emph{mode $j$} of $u$, and the set of $j$ with $u_j\ne0$ the set of modes of $u$. We write $\deg_\fr u$ for the degree of $u$ as a polynomial in $\fr$. On $\cA$ we use the derivations
+\[
+\tht:=x\,\frac{\partial}{\partial x},\qquad \pa:=\frac{\partial}{\partial\fr},\qquad \pl:=\frac{\partial}{\partial\lambda}\ \text{ at fixed }(x,\fr) ,
+\]
+which commute with each other; note that $\pa\fc=1$. Put
+\begin{equation}\label{eq:AE}
+A:=\tfrac12\,\tht S=x^2-\lambda x+\frac2x,\qquad E:=\frac1x+\fc\,A ,
+\end{equation}
+and define, for $P,f,g\in\cA$,
+\begin{equation}\label{eq:nabla}
+\nab P:=A\,P+S\,\tht P-E\,\pa P,\qquad \{f,g\}:=\pa f\cdot\tht g-\tht f\cdot\pa g .
+\end{equation}
+By Proposition~\ref{prop:chart} below, which is a restatement of Proposition~A.1 of \B, if $W=G\cdot P$ with $P$ a function of $(\lambda,t,x,\fr)$ then $W_{\sss}=\pa P$ and $W_{\sw}=\nab P$, the bracket \eqref{eq:nabla} is the Poisson bracket of the fibres, and for $W=\sum_nt^n\,G\cdot P_n$ with $P_n\in\cA$ the equations (A.2) of \B{} are, for $n\ge1$,
+\begin{equation}\label{eq:rec}
+n\,p_n=\pl q_{n-1}-n\,a\,p_{n-1}-n\,b\,q_{n-1}-\sum_{i=1}^{n-1}\{p_i,q_{n-1-i}\}-a\sum_{i=0}^{n-2}\{p_i,q_{n-2-i}\},
+\end{equation}
+where $p_i:=\pa P_i$ and $q_i:=\nab P_i$.
+This is the form of the recursion which is implemented in the script \texttt{fullhier.py} accompanying \B.
+
+\subsection{Results}\label{sec:results}
+For $P=\sum_jx^jP_j\in\cA$ consider the two conditions
+\begin{itemize}[leftmargin=4.2em]
+\item[\textup{(S$_\infty$)}] for every $j\ge0$ the mode $P_j$ is divisible by $\fc^{\,j+1}$;
+\item[\textup{(S$_0$)}] for every $j\le0$ the mode $P_j$ is divisible by $\fr^{\,1-2j}$.
+\end{itemize}
+Equivalently: in the expansion $P=\sum b_{j,i}\,x^j\fc^{\,i}$ one has $b_{j,i}=0$ unless $j\le i-1$, and in the expansion $P=\sum a_{j,m}\,x^j\fr^m$ one has $a_{j,m}=0$ unless $2j+m\ge1$. Let $\cP\subset\cA$ be the set of all $P$ satisfying both. These conditions say that $G\cdot P$ is holomorphic along the lines over $P_\pm$, respectively over $P_0$, and the functions $G\cdot P$ with $P\in\cP$ are exactly the admissible functions of \B{} (Proposition~\ref{prop:dictionary}).
+
+\begin{thm}[the formal solution]\label{thm:formal}
+There is a unique sequence $(P_n)_{n\ge0}$ in $\cP$ with $P_0=P_B$ which satisfies \eqref{eq:rec} for all $n\ge1$. Moreover, for $n\ge1$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.5em]
+\item $\deg_\fr P_n\le n+2$, and the modes of $P_n$ lie in the interval $[-\frac{n+1}2,\,n+1]$;
+\item $\De^{n+1}P_n$ has coefficients in $\bQ[\lambda]$;
+\item $P_n(x,0)\in x\,\cO[x]$ and $P_n(x,\half)\in x^{-1}\cO[x^{-1}]$.
+\end{enumerate}
+The sequence is unique already among the sequences which satisfy \textup{(S$_\infty$)} for the modes $j\ge1$ and \textup{(S$_0$)} for the modes $j\le0$.
+\end{thm}
+
+\begin{thm}[convergence]\label{thm:conv}
+Let $\lambda_0\in\cM$, and let $0<\rho\le1$ be such that the closed disc $\abs{\lambda-\lambda_0}\le\rho$ is contained in $\cM$. For every $R\ge1$ there are constants $C,M>0$ such that, for all $n\ge1$, all $\lambda$ with $\abs{\lambda-\lambda_0}\le\rho/2$, all $x\in\bC^*$ and all $\fr\in\bC$,
+\begin{equation}\label{eq:mainbound}
+\abs{P_n(\lambda;x,\fr)}\le C\,M^n\,\max\Big(1,\frac{\abs{\fr-\frac14}}R\Big)^{n+2}\,\max\big(\abs x,\abs x^{-1/2}\big)^{n+1} .
+\end{equation}
+\end{thm}
+
+\begin{cor}[the sum]\label{cor:sum}
+With the notation of Theorem~\textup{\ref{thm:conv}}, let
+\[
+\Omega:=\Big\{(\lambda,t,x,\fr)\in\bC^2\times\bC^*\times\bC:\ \abs{\lambda-\lambda_0}<\frac\rho2,\ \ M\,\abs t\,\max\Big(1,\frac{\abs{\fr-\frac14}}R\Big)\max\big(\abs x,\abs x^{-1/2}\big)<1\Big\}.
+\]
+The series $P:=\sum_{n\ge0}t^nP_n$ converges absolutely and uniformly on compact subsets of $\Omega$. Its sum is holomorphic on $\Omega$, restricts to $P_B$ at $t=0$, and satisfies there the equation
+\begin{equation}\label{eq:master}
+\frac{\partial}{\partial t}\Big((1+a\,t)\,\pa P+b\,t\,\nab P\Big)=\pl\nab P+\{\pa P_B,\nab P\}-(1+a\,t)\,\{\pa P,\nab P\} .
+\end{equation}
+Consequently, for every compact subset $K$ of $\cM\times\bC^*\times\bC$ there is $t_K>0$ such that the series converges uniformly for $(\lambda,x,\fr)\in K$ and $\abs t\le t_K$.
+\end{cor}
+
+In the terms of \B{} these results say the following.
+
+\begin{cor}\label{cor:book}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.5em]
+\item For every $n\ge1$ the conditions \textup{(E1)} and \textup{(E2)} of Proposition~3.5 of \B{} hold. The heavenly equation \eqref{eq:A1} of the leaves has a formal solution $W=\sum_nt^nW^{(n)}$ with $W^{(0)}=W_B$ and admissible coefficients; it is unique, and $W^{(n)}=G\cdot P_n(x,\fr)$. For $n\ge1$ the function $W^{(n)}$ is $G$ times a polynomial of degree at most $n+2$ in $\fr$ whose coefficients are Laurent polynomials in $x$ with exponents in $[-\frac{n+1}2,n+1]$, and $\De^{n+1}W^{(n)}$ is a polynomial in $\lambda$.
+\item In the coordinates $(\lambda,t,\sw,\sss)$ on $Y_0$ the series $\sum_nt^nW^{(n)}$ converges, absolutely and locally uniformly, on the open set of the points with $x\notin\{0,\infty\}$, $G\ne0$ and $(\lambda,t,x,\fr)\in\Omega$, for each of the sets $\Omega$ of Corollary~\textup{\ref{cor:sum}}. Its sum $W=G\cdot P$ is holomorphic there, odd and leaf-periodic, restricts to $W_B$ at $t=0$, and satisfies the heavenly equation \eqref{eq:A1} of the leaves.
+\end{enumerate}
+\end{cor}
+
+Part (i) answers the first part of Question~3.7 of \B; the statements of that question about the polar parts at the conifold points are not touched. Part (ii) answers Question~3.8 of \B{} in the chart, that is, away from the lines over the punctures and the lines $G=0$; by homogeneity in $\al$ the open set on which the sum is defined lies over a neighbourhood of $B$ in $M$. The region of convergence is not a neighbourhood of a whole leaf-fibre: at a fixed point $(x,\fr)$ of the chart the series converges for $\abs t<1/\big(M\max(1,\abs{\fr-\frac14}/R)\max(\abs x,\abs x^{-1/2})\big)$, a bound which shrinks like $1/\abs\fr$ as $\fr\to\infty$. This is the shape which was found numerically, and in the large volume limit (Section~3.5 of \B). The constant $M$ produced by the proof is far from the true rate (Remark~\ref{rem:constants}). For general $\al$ one has $W^{(n)}_\al=(4\pi^2/\al)^{2n+1}W^{(n)}$, by the homogeneity recalled in Appendix~A of \B, so the same statements hold with $t$ replaced by $(4\pi^2/\al)^2t$.
+
+\subsection{About the proofs}\label{sec:about}
+Theorem~\ref{thm:formal} is proved in Section~\ref{sec:formal} by induction on $n$. The operators $\pa$, $\nab$ and the bracket are computed mode by mode (Lemma~\ref{lem:modes}); the formulas show that the right-hand side of \eqref{eq:rec} lies in a class $\cQ$ defined by support conditions like \textup{(S$_0$)}, \textup{(S$_\infty$)} with the exponents lowered by one, and that its mode $0$ is the $\fr$-derivative of a polynomial vanishing at $\fr=0$ and at $\fr=\half$. The second fact is the form which the vanishing of the obstruction \textup{(E1)} takes in the chart; the condition \textup{(E2)} is not visible there, because the operators of the recursion preserve $\cA$ (Remark~\ref{rem:E}). Integrating the modes $j\ge1$ from $\fr=\half$ and the modes $j\le0$ from $\fr=0$ gives $P_n$.
+
+Theorem~\ref{thm:conv} is proved in Sections~\ref{sec:norms} and~\ref{sec:proofconv}. The conditions \textup{(S$_\infty$)}, \textup{(S$_0$)} say that the mode $j$ of $P_n$ is $(\fr-\beta_j)^{d_j}$ times a polynomial $\varphi_j$, where $\beta_j=\half$, $d_j=j+1$ for $j\ge1$ and $\beta_j=0$, $d_j=1-2j$ for $j\le0$. We measure $\varphi_j$ in the sup norm on a disc $\bD$ of the $\fr$-plane which contains both base points $0$ and $\half$. Since $\bD$ is convex, the integration from $\beta_j$ divides this norm by $d_j\ge\abs j$: this gain pays for one derivative in $x$, which multiplies the mode $j$ by $j$. All other derivatives which occur cost a factor of order $n$ at order $n$ (by an inequality of Bernstein type in $\fr$, by Nagumo's lemma in $\lambda$, and because the modes of $P_n$ are bounded by $n+1$), and each is paid by the factor $1/n$ in \eqref{eq:rec}. The individual terms of the recursion are less divisible than their sum; the maximum principle recovers the missing factors at a fixed cost. The outcome is that the norms $y_n$ of $n\,\pa P_n$ satisfy an inequality $y_n\le\mathbf A\,\big(y_{n-1}+y_{n-2}+\sum_{i+h=n-1}y_iy_h+\sum_{i+h=n-2}y_iy_h\big)$ with a constant $\mathbf A$, which gives geometric growth. No expansion in powers of $\fr$ is used, so the fact that the two parts of $P_n$ are integrated from different base points causes no difficulty.
+
+\subsection{Status}\label{sec:status}
+This note was written on 1 December 2026. It replaces the note \texttt{NOTE\_P2\_\allowbreak convergence\_\allowbreak proof\_4.md} of the same day, of which it is a complete and corrected version.
+
+\smallskip\noindent\emph{The proofs.} Theorems~\ref{thm:formal} and~\ref{thm:conv}, Corollaries~\ref{cor:sum} and~\ref{cor:book} and all the lemmas are proved below, in full. The proofs have not yet been read by a second person; until then the results should be quoted as an argument which is written out, not as established. The Note to the reader before this Introduction says where an error is most likely to hide.
+
+\smallskip\noindent\emph{The inputs.} From \B{} we use its Proposition~A.1 (through Proposition~\ref{prop:chart}) and the formula \eqref{eq:PB} for $W_B$; and, for Proposition~\ref{prop:dictionary}, Remark~\ref{rem:E} and Corollary~\ref{cor:book} only, the local behaviour of $x$, $G$, $c$, $r$ at the punctures and at the points of order two, and Propositions~3.4 and~3.5 of \B. Theorem~\ref{thm:formal} and Theorem~\ref{thm:conv}, as statements about the recursion \eqref{eq:rec} with $P_0=P_B$, use nothing from \B. An argument for the existence of the formal solution was given earlier in the note \texttt{NOTE\_P2\_\allowbreak obstruction\_\allowbreak vanishes.md}; it is not used here.
+
+\smallskip\noindent\emph{The machine checks} (Section~\ref{sec:checks}; none of them is part of the proofs). Exact: all identities of Section~\ref{sec:chart}, symbolically; the lemmas of Section~\ref{sec:formal} on random elements of the classes; Theorem~\ref{thm:formal} for $n\le8$ with $\lambda$ an indeterminate, including the agreement with the kernels $g_1,\dots,g_4$ of Proposition~A.2 of \B, and for $n\le40$ at $\lambda=4$ and $\lambda=5$. Numerical: the estimates of Section~\ref{sec:norms} on random elements; and those inequalities of Section~\ref{sec:proofconv} which do not involve the derivative with respect to $\lambda$, on the exact series for $n\le40$ at $\lambda=4$ and $\lambda=5$.
+
+% =====================================================================================================
+\section{The equations in the chart}\label{sec:chart}
+
+\subsection{Formulas mode by mode}
+
+\begin{lemma}\label{lem:modes}
+Let $u,v\in\cO[\fr]$ and $j,j_1,j_2\in\bZ$. Then
+\begin{align}
+\nab(x^ju)&=\begin{aligned}[t]&x^{j+2}\,(j+1-\fc\,\pa)u-\lambda\,x^{j+1}\,(2j+1-\fc\,\pa)u\\&+\lambda^2j\,x^ju-2\,x^{j-1}\,(2j-1+\fr\,\pa)u ,\end{aligned}\label{eq:nabmode}\\[4pt]
+\{x^{j_1}u,x^{j_2}v\}&=x^{j_1+j_2}\,\big(j_2\,\pa u\cdot v-j_1\,u\cdot\pa v\big) .\label{eq:brmode}
+\end{align}
+Consequently, for $P=\sum_jx^jP_j\in\cA$ the mode $j$ of $\nab P$ is
+\begin{equation}\label{eq:nabj}
+(\nab P)_j=(j-1-\fc\,\pa)P_{j-2}-\lambda\,(2j-1-\fc\,\pa)P_{j-1}+\lambda^2j\,P_j-2\,(2j+1+\fr\,\pa)P_{j+1} .
+\end{equation}
+In particular $\deg_\fr\nab P\le\deg_\fr P$ and $\deg_\fr\{f,g\}\le\deg_\fr f+\deg_\fr g-1$ for $P,f,g\in\cA$.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:AE} and \eqref{eq:curve}, $A\,x^ju=(x^{j+2}-\lambda x^{j+1}+2x^{j-1})\,u$, $S\,\tht(x^ju)=j\,(x^{j+2}-2\lambda x^{j+1}+\lambda^2x^j-4x^{j-1})\,u$ and $E\,\pa(x^ju)=x^{j-1}\pa u+\fc\,(x^{j+2}-\lambda x^{j+1}+2x^{j-1})\,\pa u$. Collecting the powers of $x$ in $\nab(x^ju)=A\,x^ju+S\,\tht(x^ju)-E\,\pa(x^ju)$ gives the coefficients $(1+j)u-\fc\,\pa u$ of $x^{j+2}$, $-\lambda\big((1+2j)u-\fc\,\pa u\big)$ of $x^{j+1}$, $\lambda^2j\,u$ of $x^j$, and $(2-4j)u-(1+2\fc)\pa u=-2\big((2j-1)u+\fr\,\pa u\big)$ of $x^{j-1}$, since $1+2\fc=2\fr$. This is \eqref{eq:nabmode}, and \eqref{eq:nabj} follows by collecting the coefficient of $x^j$. Formula \eqref{eq:brmode} is immediate from \eqref{eq:nabla}. The operators $\fc\,\pa$ and $\fr\,\pa$ do not raise the degree in $\fr$, which gives the statements about degrees.
+\end{proof}
+
+We shall use repeatedly the following consequences of the Leibniz rule: for $k\in\bC$, $m\ge0$ and $\varphi\in\cO[\fr]$,
+\begin{equation}\label{eq:euler}
+(k-\fc\,\pa)(\fc^{\,m}\varphi)=\fc^{\,m}\,(k-m-\fc\,\pa)\varphi,\qquad (k+\fr\,\pa)(\fr^m\varphi)=\fr^m\,(k+m+\fr\,\pa)\varphi .
+\end{equation}
+
+\subsection{The heavenly equation of the leaves in the chart}
+
+\begin{prop}\label{prop:chart}
+Let $F,H$ be holomorphic functions on an open subset of the space of the variables $(\lambda,t,x,\fr)$, with $\lambda\in\cM$ and $x\ne0$, regarded as functions of $(\lambda,t,\sw,\sss)$ by substituting the functions $x$ and $\fr=c/G+\half$ of $(\lambda,\sw,\sss)$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.5em]
+\item $F_{\sss}=G^{-1}\,\pa F$ and $F_{\sw}=G^{-1}\big(S\,\tht F-E\,\pa F\big)$; the derivative of $F$ with respect to $t$ at fixed $(\lambda,\sw,\sss)$ is its derivative at fixed $(\lambda,x,\fr)$.
+\item $F_{\sss}H_{\sw}-F_{\sw}H_{\sss}=\{F,H\}$.
+\item $\partial^H_\lambda F=\pl F+\{\pa P_B,F\}$.
+\item Let $W:=G\cdot P$ with $P$ a function of the same kind. Then $W_{\sss}=\pa P$ and $W_{\sw}=\nab P$, and $W$ satisfies \eqref{eq:A1} if and only if $P$ satisfies \eqref{eq:master}.
+\item A formal series $P=\sum_{n\ge0}t^nP_n$ with $P_n\in\cA$ and $P_0=P_B$ satisfies \eqref{eq:master} if and only if \eqref{eq:rec} holds for all $n\ge1$.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(i) By (A.3) of \B, $\partial_{\sss}=\partial_c$ at fixed $x$ and $G$, and $\partial_{\sw}$ maps $x\mapsto xG$, $G\mapsto x^2-\lambda x+2/x=A$, $c\mapsto-1/x$. Hence $\partial_{\sss}\fr=1/G$ and
+\[
+\partial_{\sw}\fr=\partial_{\sw}\Big(\frac cG\Big)=-\frac1{xG}-\frac{c\,A}{G^2}=-\frac1G\Big(\frac1x+\fc\,A\Big)=-\frac EG ,
+\]
+so that $F_{\sw}=xG\,\partial_xF-G^{-1}E\,\pa F=G^{-1}\big(G^2\,\tht F-E\,\pa F\big)$, and $G^2=S$. The functions $x$, $G$, $c$ do not depend on $t$, which gives the last statement.
+
+(ii) By (i), $F_{\sss}H_{\sw}-F_{\sw}H_{\sss}=G^{-2}\big[\pa F\,(S\,\tht H-E\,\pa H)-(S\,\tht F-E\,\pa F)\,\pa H\big]=G^{-2}S\,\big[\pa F\,\tht H-\tht F\,\pa H\big]$.
+
+(iv), first part. By (i) and $\partial_{\sw}G=A$: $W_{\sss}=G\cdot G^{-1}\pa P=\pa P$ and $W_{\sw}=A\,P+G\cdot G^{-1}(S\,\tht P-E\,\pa P)=\nab P$. In particular $W_{B,\sss}=\pa P_B$.
+
+(iii) By (A.3) of \B, $\partial^H_\lambda F=\pl F+W_{B,\sss\sss}F_{\sw}-W_{B,\sss\sw}F_{\sss}$, where $t$ is a parameter, and the last two terms are $(W_{B,\sss})_{\sss}F_{\sw}-(W_{B,\sss})_{\sw}F_{\sss}=\{\pa P_B,F\}$ by (ii).
+
+(iv), second part. $W_{\sss}=\pa P$ and $W_{\sw}=\nab P$ are functions of $(\lambda,t,x,\fr)$, so by (ii) $W_{\sss\sss}W_{\sw\sw}-W_{\sss\sw}^2=(W_{\sss})_{\sss}(W_{\sw})_{\sw}-(W_{\sss})_{\sw}(W_{\sw})_{\sss}=\{\pa P,\nab P\}$, and by (iii) $\partial^H_\lambda(W_{\sw})=\pl\nab P+\{\pa P_B,\nab P\}$. With (i) for the derivative in $t$, \eqref{eq:A1} becomes \eqref{eq:master}.
+
+(v) With $p_n=\pa P_n$, $q_n=\nab P_n$, the coefficient of $t^{n-1}$ of the left-hand side of \eqref{eq:master} is $n\,p_n+n\,a\,p_{n-1}+n\,b\,q_{n-1}$, and that of the right-hand side is $\pl q_{n-1}+\{p_0,q_{n-1}\}-\sum_{i+h=n-1}\{p_i,q_h\}-a\sum_{i+h=n-2}\{p_i,q_h\}$. The term $i=0$ of the first sum cancels $\{p_0,q_{n-1}\}$.
+\end{proof}
+
+\subsection{The function \texorpdfstring{$P_B$}{PB}}
+
+\begin{lemma}\label{lem:PB}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.5em]
+\item The function $P_B$ of \eqref{eq:PB} is
+\begin{equation}\label{eq:PBmodes}
+P_B=\frac1\De\Big[\frac32\,x^2\,\fc^{\,3}-\frac{3\lambda}4\,x\,\fc^{\,2}(1+4\fc)+\frac{\lambda^2}4\,\fr\,\fc\,(6\fr-1)-\frac6x\,\fr^3\Big] .
+\end{equation}
+In particular $P_B\in\cP$, $\deg_\fr P_B=3$, and the modes of $P_B$ are $-1,0,1,2$.
+\item $\deg_\fr\nab P_B\le2$; explicitly
+\[
+\nab P_B=\frac1\De\Big[-\frac{\lambda^2}2\,x^2\fc^{\,2}+\frac12\,x\,\fc\,\big((\lambda^3+27)\fc+9\big)-\frac{3\lambda}8\,(36\fr^2-16\fr+1)+\frac{2\lambda^2}x\,\fr^2\Big] .
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Substituting $\fc=\fr-\half$ and expanding, the coefficients of $x^2$, $x$, $x^0$ and $x^{-1}$ in $\De$ times \eqref{eq:PBmodes} are
+\[
+\tfrac32\fc^{\,3}=-\tfrac3{16}+\tfrac98\fr-\tfrac94\fr^2+\tfrac32\fr^3,\qquad -\tfrac{3\lambda}4\fc^{\,2}(1+4\fc)=\tfrac{3\lambda}{16}\big(1-8\fr+20\fr^2-16\fr^3\big),
+\]
+\[
+\tfrac{\lambda^2}4\fr\,\fc\,(6\fr-1)=\tfrac{\lambda^2}8\fr-\lambda^2\fr^2+\tfrac{3\lambda^2}2\fr^3,\qquad -6\fr^3,
+\]
+and these are the coefficients of the same powers of $x$ in $\De$ times \eqref{eq:PB}, because $S=x^2-2\lambda x+\lambda^2-4x^{-1}$. The modes $2$ and $1$ are divisible by $\fc^{\,3}$ and $\fc^{\,2}$, the mode $0$ by $\fr\,\fc$, and the mode $-1$ by $\fr^3$: these are the conditions \textup{(S$_\infty$)} and \textup{(S$_0$)}.
+
+(ii) By \eqref{eq:nabla} the coefficient of $\fr^m$ in $\nab(f(x)\fr^m)$ is $A\,f+S\,\tht f-m\,A\,f$, since $E=\fr A+(x^{-1}-\half A)$. The coefficient of $\fr^3$ in $P_B$ is $\frac3{2\De}S$, and $A\,S+S\,\tht S-3A\,S=S\,(\tht S-2A)=0$ by \eqref{eq:AE}. The explicit formula follows from \eqref{eq:nabj}; it is not used below.
+\end{proof}
+
+% =====================================================================================================
+\section{Supports, and the formal solution}\label{sec:formal}
+
+\subsection{The classes}
+For $j\in\bZ$ we define a base point $\beta_j$, a linear form $\ell_j$ and a \emph{depth} $d_j\ge1$ by
+\begin{equation}\label{eq:depth}
+\begin{array}{llll}
+\text{for }j\ge1:&\qquad\beta_j:=\half,&\qquad\ell_j:=\fc=\fr-\half,&\qquad d_j:=j+1;\\[3pt]
+\text{for }j\le0:&\qquad\beta_j:=0,&\qquad\ell_j:=\fr,&\qquad d_j:=1-2j.
+\end{array}
+\end{equation}
+We say that the modes $j\ge1$ are \emph{on the side of infinity} and the modes $j\le0$ \emph{on the side of zero}. Note that $d_j\ge\abs j+1$ and $d_j\le2\abs j+1$ for all $j$. For an integer $m$ put $m_+:=\max(m,0)$.
+
+\begin{defn}\label{def:classes}
+For $\nu\in\bN=\{0,1,2,\dots\}$ let
+\[
+\cA^{[\nu]}:=\big\{u\in\cA:\ \ell_j^{\,(d_j-\nu)_+}\text{ divides }u_j\text{ in }\cO[\fr]\text{ for all }j\in\bZ\big\} .
+\]
+We say that the elements of $\cA^{[\nu]}$ have \emph{defect at most $\nu$}. We put $\cQ:=\cA^{[1]}$.
+\end{defn}
+
+Thus $\cA^{[0]}\subset\cA^{[1]}\subset\cdots$, and $\cA^{[\nu]}$ is an $\cO$-submodule of $\cA$ which is stable under $\tht$ and $\pl$, since the forms $\ell_j$ do not depend on $\lambda$. Comparing with the conditions of Section~\ref{sec:results},
+\begin{equation}\label{eq:Pclass}
+\cP=\big\{P\in\cA^{[0]}:\ P_0\text{ vanishes at }\fr=\half\big\} ,
+\end{equation}
+because \textup{(S$_\infty$)} for $j\ge1$ and \textup{(S$_0$)} for $j\le0$ together are the condition $P\in\cA^{[0]}$, and \textup{(S$_\infty$)} for $j=0$ says that $\fc$ divides $P_0$. The class $\cQ$ consists of the $u\in\cA$ whose modes $j\ge1$ are divisible by $\fc^{\,j}$ and whose modes $j\le0$ are divisible by $\fr^{-2j}$; no condition is imposed on the mode $0$.
+
+\subsection{Stability}
+
+\begin{lemma}\label{lem:stab}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.5em]
+\item $\pa\,\cA^{[\nu]}\subset\cA^{[\nu+1]}$ for all $\nu$; in particular $\pa\,\cP\subset\cQ$.
+\item $\nab\,\cP\subset\cQ$.
+\item $\{\cQ,\cQ\}\subset\cQ$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) If $u_j=\ell_j^{\,m}\varphi$ with $m\ge1$ then $\pa u_j=\ell_j^{\,m-1}(m\,\varphi+\ell_j\,\pa\varphi)$, and $(d_j-\nu)_+-1\ge(d_j-\nu-1)_+$ when $(d_j-\nu)_+\ge1$.
+
+(ii) Let $P\in\cP$ and $q:=\nab P$. Write $P_j=\fc^{\,j+1}\varphi_j$ for $j\ge1$, $P_j=\fr^{1-2j}\varphi_j$ for $j\le0$, and $P_0=\fc\,\psi$, with $\varphi_j,\psi\in\cO[\fr]$; the last is possible by \eqref{eq:Pclass}. We examine the four terms of \eqref{eq:nabj}, using \eqref{eq:euler}.
+
+\emph{Let $j\ge1$}; we have to show that $\fc^{\,j}$ divides $q_j$.
+
+First term. If $j\ge3$ then $(j-1-\fc\pa)P_{j-2}=(j-1-\fc\pa)(\fc^{\,j-1}\varphi_{j-2})=-\fc^{\,j}\,\pa\varphi_{j-2}$. If $j=2$ it is $(1-\fc\pa)(\fc\,\psi)=-\fc^{\,2}\,\pa\psi$. If $j=1$ it is $-\fc\,\pa P_{-1}$.
+
+Second term. If $j\ge2$ then $(2j-1-\fc\pa)P_{j-1}=(2j-1-\fc\pa)(\fc^{\,j}\varphi_{j-1})=\fc^{\,j}(j-1-\fc\pa)\varphi_{j-1}$. If $j=1$ it is $(1-\fc\pa)(\fc\,\psi)=-\fc^{\,2}\pa\psi$.
+
+Third term. $\lambda^2j\,P_j=\lambda^2j\,\fc^{\,j+1}\varphi_j$.
+
+Fourth term. $(2j+1+\fr\pa)P_{j+1}=(2j+1+\fr\pa)(\fc^{\,j+2}\varphi_{j+1})=\fc^{\,j+1}\big[(2j+1)\fc\,\varphi_{j+1}+(j+2)\fr\,\varphi_{j+1}+\fr\,\fc\,\pa\varphi_{j+1}\big]$.
+
+\noindent In all cases the term is divisible by $\fc^{\,j}$.
+
+\emph{Let $j\le0$}; we have to show that $\fr^{-2j}$ divides $q_j$.
+
+First term. $(j-1-\fc\pa)P_{j-2}=(j-1-\fc\pa)(\fr^{5-2j}\varphi_{j-2})=\fr^{4-2j}\big[(j-1)\fr\,\varphi_{j-2}-(5-2j)\fc\,\varphi_{j-2}-\fc\,\fr\,\pa\varphi_{j-2}\big]$.
+
+Second term. $(2j-1-\fc\pa)P_{j-1}=(2j-1-\fc\pa)(\fr^{3-2j}\varphi_{j-1})=\fr^{2-2j}\big[(2j-1)\fr\,\varphi_{j-1}-(3-2j)\fc\,\varphi_{j-1}-\fc\,\fr\,\pa\varphi_{j-1}\big]$.
+
+Third term. $\lambda^2j\,P_j=\lambda^2j\,\fr^{1-2j}\varphi_j$.
+
+Fourth term. If $j\le-1$ then $(2j+1+\fr\pa)P_{j+1}=(2j+1+\fr\pa)(\fr^{-1-2j}\varphi_{j+1})=\fr^{-2j}\,\pa\varphi_{j+1}$. If $j=0$ there is nothing to show.
+
+\noindent In all cases the term is divisible by $\fr^{-2j}$.
+
+(iii) Let $f,g\in\cQ$. By \eqref{eq:brmode} the mode $j$ of $\{f,g\}$ is the sum over $j_1+j_2=j$ of $B(j_1,j_2):=j_2\,\pa f_{j_1}\cdot g_{j_2}-j_1\,f_{j_1}\cdot\pa g_{j_2}$. We show that each $B(j_1,j_2)$ is divisible by $\fc^{\,j}$ if $j\ge1$ and by $\fr^{-2j}$ if $j\le0$.
+
+If $j_1,j_2\ge1$, write $f_{j_1}=\fc^{\,j_1}\varphi$, $g_{j_2}=\fc^{\,j_2}\psi$. The terms $j_1j_2\,\fc^{\,j_1+j_2-1}\varphi\psi$ of the two products cancel, and
+\[
+B(j_1,j_2)=\fc^{\,j_1+j_2}\,\big(j_2\,\pa\varphi\cdot\psi-j_1\,\varphi\cdot\pa\psi\big) .
+\]
+If $j_1,j_2\le0$, write $f_{j_1}=\fr^{-2j_1}\varphi$, $g_{j_2}=\fr^{-2j_2}\psi$. In the same way the terms $-2j_1j_2\,\fr^{-2j_1-2j_2-1}\varphi\psi$ cancel, and
+\[
+B(j_1,j_2)=\fr^{-2(j_1+j_2)}\,\big(j_2\,\pa\varphi\cdot\psi-j_1\,\varphi\cdot\pa\psi\big) .
+\]
+If $j_1\ge1$ and $j_2=-k\le0$, write $f_{j_1}=\fc^{\,j_1}\varphi$, $g_{j_2}=\fr^{2k}\psi$. For $k=0$ we get $B(j_1,0)=-j_1\,\fc^{\,j_1}\varphi\,\pa\psi$, which is divisible by $\fc^{\,j}=\fc^{\,j_1}$. For $k\ge1$,
+\[
+B(j_1,-k)=-\fc^{\,j_1-1}\,\fr^{2k-1}\,\big[k\,j_1\,\fr\,\varphi\psi+k\,\fc\,\fr\,\pa\varphi\cdot\psi+2k\,j_1\,\fc\,\varphi\psi+j_1\,\fc\,\fr\,\varphi\cdot\pa\psi\big] ,
+\]
+which is divisible by $\fc^{\,j_1-1}$, hence by $\fc^{\,j_1-k}$ if $j=j_1-k\ge1$, and by $\fr^{2k-1}$, hence by $\fr^{2(k-j_1)}$ if $j=j_1-k\le0$. The case $j_1\le0$, $j_2\ge1$ follows from this one, since $\{f,g\}=-\{g,f\}$.
+\end{proof}
+
+\subsection{The modes of degree zero}
+The following lemma is the vanishing of the obstruction. For $u\in\cO[\fr]$ put $\int_0^{1/2}u:=\int_0^{1/2}u(\fr)\,\dd\fr\in\cO$.
+
+\begin{lemma}\label{lem:zero}
+Let $P\in\cP$ and $f,g\in\cQ$. Then
+\begin{align*}
+(\pa P)_0&=\pa\,P_0,\\
+(\nab P)_0&=\pa\big(-\fc\,P_{-2}+\lambda\,\fc\,P_{-1}-2\,\fr\,P_1\big),\\
+\{f,g\}_0&=\pa\,\sum_{k\ge1}k\,\big(f_{-k}\,g_k-f_k\,g_{-k}\big),
+\end{align*}
+and the three polynomials to which $\pa$ is applied vanish at $\fr=0$ and at $\fr=\half$. Consequently
+\[
+\int_0^{1/2}(\pa P)_0=\int_0^{1/2}(\nab P)_0=\int_0^{1/2}(\pl\nab P)_0=\int_0^{1/2}\{f,g\}_0=0 .
+\]
+\end{lemma}
+\begin{proof}
+The first identity is clear, and $P_0$ is divisible by $\fr\,\fc$. For the second, \eqref{eq:nabj} with $j=0$ gives $(\nab P)_0=-(1+\fc\pa)P_{-2}+\lambda\,(1+\fc\pa)P_{-1}-2\,(1+\fr\pa)P_1$, and $(1+\fc\pa)u=\pa(\fc\,u)$, $(1+\fr\pa)u=\pa(\fr\,u)$. At $\fr=0$ the polynomials $P_{-2}$, $P_{-1}$ and $\fr P_1$ vanish, because $P_{-2}$ and $P_{-1}$ are divisible by $\fr^5$ and $\fr^3$; at $\fr=\half$ the polynomials $\fc\,P_{-2}$, $\fc\,P_{-1}$ and $P_1$ vanish, because $P_1$ is divisible by $\fc^{\,2}$. For the third, by \eqref{eq:brmode} with $j_1=k$, $j_2=-k$,
+\[
+\{f,g\}_0=\sum_{k\in\bZ}\big(-k\,\pa f_k\cdot g_{-k}-k\,f_k\cdot\pa g_{-k}\big)=-\sum_{k\in\bZ}k\,\pa\big(f_k\,g_{-k}\big)=\pa\sum_{k\ge1}k\,\big(f_{-k}\,g_k-f_k\,g_{-k}\big) .
+\]
+For $k\ge1$ the modes $f_k$, $g_k$ are divisible by $\fc^{\,k}$ and vanish at $\fr=\half$, and $f_{-k}$, $g_{-k}$ are divisible by $\fr^{2k}$ and vanish at $\fr=0$; so every product $f_{-k}g_k$, $f_kg_{-k}$ vanishes at both points. The integrals vanish by the fundamental theorem of calculus; for the third, $(\pl\nab P)_0=\pl\big((\nab P)_0\big)$ and $\int_0^{1/2}$ commutes with $\pl$ on $\cO[\fr]$.
+\end{proof}
+
+\subsection{Integration}
+
+\begin{defn}\label{def:K}
+For $v\in\cA$ let $\K v\in\cA$ be the element with the modes
+\[
+(\K v)_j(\fr):=\int_{\beta_j}^{\fr}v_j(s)\,\dd s ,
+\]
+that is, the modes $j\ge1$ are integrated from $\half$ and the modes $j\le0$ from $0$.
+\end{defn}
+
+\begin{lemma}\label{lem:K}
+Let $v\in\cQ$, and write $v_j=\ell_j^{\,d_j-1}\varphi_j$ with $\varphi_j\in\cO[\fr]$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.5em]
+\item $\pa\,\K v=v$, and
+\begin{equation}\label{eq:Kquot}
+(\K v)_j=\ell_j^{\,d_j}\cdot\int_0^1\sigma^{d_j-1}\,\varphi_j\big(\beta_j+\sigma\,(\fr-\beta_j)\big)\,\dd\sigma .
+\end{equation}
+In particular $\K v\in\cA^{[0]}$.
+\item $\K v\in\cP$ if and only if $\int_0^{1/2}v_0=0$.
+\item If $P\in\cA^{[0]}$ and $\pa P=v$, then $P=\K v$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) The first statement is clear. The substitution $s=\beta_j+\sigma(\fr-\beta_j)$ gives $\int_{\beta_j}^{\fr}(s-\beta_j)^{d_j-1}\varphi_j(s)\,\dd s=(\fr-\beta_j)^{d_j}\int_0^1\sigma^{d_j-1}\varphi_j(\beta_j+\sigma(\fr-\beta_j))\,\dd\sigma$, and the last integral is a polynomial in $\fr$ with coefficients in $\cO$. (ii) By \eqref{eq:Pclass} and (i), $\K v\in\cP$ if and only if $(\K v)_0=\int_0^{\fr}v_0$ vanishes at $\fr=\half$. (iii) Every mode $P_j$ is divisible by $\ell_j^{\,d_j}$ with $d_j\ge1$, so it vanishes at $\beta_j$, and therefore $P_j=\int_{\beta_j}^{\fr}\pa P_j=(\K v)_j$.
+\end{proof}
+
+\subsection{Proof of Theorem \ref{thm:formal}}\label{sec:proofformal}
+\emph{Existence and uniqueness.} By Lemma~\ref{lem:PB}, $P_0=P_B$ lies in $\cP$. Let $n\ge1$ and suppose that $P_0,\dots,P_{n-1}\in\cP$ have been constructed and satisfy \eqref{eq:rec} up to order $n-1$. Let $v_n\in\cA$ be the right-hand side of \eqref{eq:rec}. By Lemma~\ref{lem:stab}, $p_i=\pa P_i$ and $q_i=\nab P_i$ belong to $\cQ$ for $i<n$, hence so do $\pl q_{n-1}$, $a\,p_{n-1}$, $b\,q_{n-1}$ and all the brackets $\{p_i,q_h\}$; thus $v_n\in\cQ$. By Lemma~\ref{lem:zero}, applied to each term, $\int_0^{1/2}(v_n)_0=0$. By Lemma~\ref{lem:K}, $P_n:=\frac1n\,\K v_n$ belongs to $\cP$ and satisfies $n\,\pa P_n=v_n$, which is \eqref{eq:rec}; and it is the only element of $\cA^{[0]}$ with this property. This proves the first statement of the theorem and the last one, since by \eqref{eq:Pclass} the sequences described there are those with $P_n\in\cA^{[0]}$. We record that
+\begin{equation}\label{eq:vn}
+v_n:=n\,\pa P_n\in\cQ,\qquad P_n=\frac1n\,\K v_n\qquad(n\ge1).
+\end{equation}
+
+(i) By Lemma~\ref{lem:modes}, $\nab$ and $\pl$ do not raise the degree in $\fr$, the bracket of two elements has degree at most the sum of their degrees minus one, and $\K$ raises the degree by one. We have $\deg_\fr p_0=2$ and $\deg_\fr q_0\le2$ by Lemma~\ref{lem:PB}. We show by induction that $\deg_\fr v_n\le n+1$, hence $\deg_\fr P_n\le n+2$, for $n\ge1$. For $n=1$, $v_1=\pl q_0-a\,p_0-b\,q_0$ has degree at most $2$. Let $n\ge2$, and assume $\deg_\fr P_i\le i+2$ for $1\le i<n$. Then $\pl q_{n-1}$ and $q_{n-1}$ have degree at most $n+1$ and $p_{n-1}$ has degree at most $n$. For a bracket $\{p_i,q_h\}$ with $i,h\ge1$ the degree is at most $(i+1)+(h+2)-1=i+h+2$; for $\{p_i,q_0\}$ with $i\ge1$ it is at most $(i+1)+2-1=i+2$; for $\{p_0,q_h\}$ with $h\ge1$ it is at most $2+(h+2)-1=h+3$; and for $\{p_0,q_0\}$ it is at most $3$. In \eqref{eq:rec} the brackets have $i\ge1$, $i+h=n-1$, or $i+h=n-2$; in every case the bound is at most $n+1$.
+
+Now let $j$ be a mode of $P_n$. Since $P_n\in\cA^{[0]}$, the non-zero polynomial $(P_n)_j$ is divisible by $\ell_j^{\,d_j}$, so $d_j\le\deg_\fr P_n\le n+2$: for $j\ge1$ this is $j\le n+1$, and for $j\le0$ it is $-2j\le n+1$. In the same way, since $v_n\in\cQ$, a mode $j$ of $v_n$ satisfies $d_j-1\le\deg_\fr v_n$. Thus, for $n\ge1$,
+\begin{equation}\label{eq:vdeg}
+\deg_\fr v_n\le n+1,\qquad\text{and}\quad d_j\le n+2,\quad \abs j\le n+1\quad\text{for every mode $j$ of $v_n$ or of $P_n$.}
+\end{equation}
+
+(ii) Let $\cA_\bQ:=\bQ[\lambda][x,x^{-1},\fr]$. We show by induction that $\De^{n+1}P_n\in\cA_\bQ$ for $n\ge0$; for $n=0$ this is \eqref{eq:PB}. The operators $\pa$, $\tht$, $\nab$ and the bracket preserve $\cA_\bQ$, and $\K$ does also. If $\De^{i+1}P_i\in\cA_\bQ$ for $i<n$, then $\De^{i+1}p_i$ and $\De^{i+1}q_i$ are in $\cA_\bQ$; since $\pl(\De^{-n}N)=\De^{-n-1}(\De\,\pl N-3n\lambda^2N)$, $a=3\lambda/\De$ and $b=\lambda^2/\De$, each term of \eqref{eq:rec} is $\De^{-n-1}$ times an element of $\cA_\bQ$, the brackets with $i+h=n-1$ because $(i+1)+(h+1)=n+1$ and those with $i+h=n-2$ because of the factor $a$. Hence $\De^{n+1}v_n\in\cA_\bQ$ and $\De^{n+1}P_n\in\cA_\bQ$.
+
+(iii) By \textup{(S$_0$)} the modes $j\le0$ of $P_n$ vanish at $\fr=0$, so $P_n(x,0)\in x\,\cO[x]$; by \textup{(S$_\infty$)} the modes $j\ge0$ vanish at $\fr=\half$, so $P_n(x,\half)\in x^{-1}\cO[x^{-1}]$. \qed
+
+\begin{remark}[the kernel rule]\label{rem:kernel}
+Statement (iii) is the rule by which the series is computed in the script \texttt{fullhier.py} accompanying \B: one puts $P_n=J+C(x)$, where $J$ is the antiderivative of $v_n/n$ which vanishes at $\fr=0$ and $C$ is minus the part of positive degree in $x$ of $I(x):=J(x,\half)$, and one checks that the coefficient of $x^0$ in $I$ vanishes. Indeed this $P_n$ is the unique solution of $n\,\pa P_n=v_n$ with $P_n(x,0)\in x\,\cO[x]$ and $P_n(x,\half)\in x^{-1}\cO[x^{-1}]$, two solutions differing by an element of $x\,\cO[x]\cap x^{-1}\cO[x^{-1}]=0$. The coefficient of $x^0$ in $I$ is $\frac1n\int_0^{1/2}(v_n)_0$; its vanishing is Lemma~\ref{lem:zero}.
+\end{remark}
+
+\subsection{The meaning of the classes}
+The following proposition relates $\cP$ to Section~3.6 of \B. It is not used in the proofs of Theorems~\ref{thm:formal} and~\ref{thm:conv}. We use the following facts from Section~2.3 of \B{} (see the proof of Theorem~2.5(i) there) and from Section~3.6 of \B: near the lines $L_0$ over $P_0$ the functions $(\sw,r)$ are coordinates on the leaf-fibre, $x$ has a double zero and $G$ a simple pole at $P_0$; near the lines over $P_\pm$ the functions $(\sw,c)$ are coordinates, $x$ has a simple pole and $G/x$ is holomorphic with the value $\pm1$ at $P_\pm$; and near a point of order two $G$ is a local coordinate on the curve.
+
+\begin{prop}\label{prop:dictionary}
+Let $P\in\cA$ and $F:=G\cdot P(x,\fr)$, a function on the leaf-fibres over $B$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.5em]
+\item $F$ is holomorphic along the lines over $P_+$ and $P_-$, for all $\lambda\in\cM$, if and only if $P$ satisfies \textup{(S$_\infty$)}.
+\item $F$ is holomorphic along the lines over $P_0$, for all $\lambda\in\cM$, if and only if $P$ satisfies \textup{(S$_0$)}.
+\item A function on the leaf-fibres over $B$ is admissible in the sense of Section~3.6 of \B{} if and only if it is of the form $G\cdot P(x,\fr)$ with $P\in\cP$.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(i) Write $P=\sum_i\pi_i(x)\,\fc^{\,i}$ with $\pi_i\in\cO[x,x^{-1}]$. Since $\fc=c/G$, we have $F=\sum_iG^{1-i}\pi_i(x)\,c^i$, a polynomial in the fibre coordinate $c$. It is holomorphic near the lines over $P_\pm$ if and only if each coefficient $G^{1-i}\pi_i=(G/x)^{1-i}\cdot x^{1-i}\pi_i(x)$ is holomorphic at $P_\pm$. As $G/x$ is a unit there and $x^{-1}$ is a local coordinate, this holds if and only if $x^{1-i}\pi_i(x)$ has no positive powers of $x$, that is, if and only if the coefficient $b_{j,i}$ of $x^j\fc^{\,i}$ in $P$ vanishes for $j>i-1$. This is \textup{(S$_\infty$)}.
+
+(ii) Write $P=\sum_m\sigma_m(x)\,\fr^m$. Since $\fr=r/G$, $F=\sum_mG^{1-m}\sigma_m(x)\,r^m$, a polynomial in the fibre coordinate $r$, and it is holomorphic near $L_0$ if and only if each $G^{1-m}\sigma_m$ is holomorphic at $P_0$. In terms of the coordinate $\sw$ at $P_0$, $x=\sw^2\cdot(\text{unit})$ and $G=\sw^{-1}\cdot(\text{unit})$, so $G^{1-m}x^j$ has order $m-1+2j$ at $P_0$. For fixed $m$ these orders are distinct for distinct $j$, so $G^{1-m}\sigma_m$ is holomorphic at $P_0$ if and only if $2j+m-1\ge0$ for every $j$ such that the coefficient $a_{j,m}$ of $x^j\fr^m$ in $P$ is not zero at the given $\lambda$. Since the $a_{j,m}$ are holomorphic in $\lambda$, this holds for all $\lambda$ if and only if \textup{(S$_0$)} holds.
+
+(iii) Let $P\in\cP$. Then $F=G\cdot P$ is odd and leaf-periodic, because $x$ and $\fr$ are leaf-periodic and even and $G$ is leaf-periodic and odd; it is a polynomial in $c$ whose coefficients are rational functions on the curve, holomorphic in $\lambda\in\cM$. It is holomorphic away from the lines over $P_0$, $P_\pm$ and the lines $G=0$, since $x^{\pm1}$, $G^{\pm1}$ and $c$ are; it is holomorphic along the lines over the punctures by (i) and (ii); and near a line $G=0$ it is a holomorphic function of $(G,\fr)$, since $x$ is a holomorphic function of $G$ there. So $F$ is admissible.
+
+Conversely let $F=\sum_ka_k\,c^k$ be admissible, with $a_k$ meromorphic on $\overline C_\lambda$. Since $F$ is odd and $\iota$ maps $c$ to $-c$, we have $a_k\circ\iota=(-1)^{k+1}a_k$, so that $\pi_k:=a_kG^{k-1}$ is invariant under $\iota$, hence a rational function of $x$. By condition (b) of Section~3.6 of \B, $a_k$ is holomorphic on $\overline C_\lambda$ away from $P_0$ and the points of order two: at all these points $c$ is a fibre coordinate. By condition (c), $a_k$ has a pole of order at most $k$ at a point of order two, so $\pi_k$ has at most a simple pole there in the coordinate $G$; being an even function of $G$, it is holomorphic. Thus $\pi_k$ is a rational function of $x$ with poles only at $x=0$ and $x=\infty$, that is, a Laurent polynomial, with coefficients holomorphic in $\lambda$ by (a). So $F=G\cdot\sum_k\pi_k(x)\,\fc^{\,k}=G\cdot P$ with $P\in\cA$, and $P\in\cP$ by (i), (ii) and condition (b).
+\end{proof}
+
+\begin{proof}[Proof of Corollary \ref{cor:book}\textup{(i)}]
+By Theorem~\ref{thm:formal} and Proposition~\ref{prop:chart}, $W=\sum_nt^n\,G\cdot P_n$ is a formal solution of \eqref{eq:A1} with $W^{(0)}=W_B$, and its coefficients are admissible by Proposition~\ref{prop:dictionary}. It is the unique such solution by Proposition~3.4 of \B, and since an admissible coefficient exists at every order, the conditions \textup{(E1)}, \textup{(E2)} hold by Proposition~3.5(iii) of \B. The remaining statements are Theorem~\ref{thm:formal}(i), (ii).
+\end{proof}
+
+\begin{remark}[the conditions \textup{(E1)} and \textup{(E2)}]\label{rem:E}
+Question~3.7 of \B{} asks for a formulation of condition (c) of Section~3.6 of \B{} which makes the existence of the coefficients evident. In the chart the situation is as follows.
+
+(a) By the proof of Proposition~\ref{prop:dictionary}(iii), a function $F$ on the leaf-fibres satisfies (a), (c) and is holomorphic over the affine curve away from $G=0$ if and only if $F=G\cdot P$ with $P\in\cA$. By Proposition~\ref{prop:chart} the operations of the recursion act on such functions through $\pa$, $\nab$, $\pl$ and the bracket, which preserve $\cA$, and the integration with respect to $\sss$ is the integration with respect to $\fr$ multiplied by $G$. So the form $G\cdot P$ with $P\in\cA$ is preserved by the recursion, whatever the choice of the function left free at each order within this form, and \textup{(E2)} is automatic. That the operators $\partial_{\sss}$, $\partial_{\sw}$ are singular along $G=0$ in the coordinates $(G,\fr)$ does no harm: on functions of the form $G\cdot P$ they are $\pa$ and $\nab$.
+
+(b) The condition \textup{(E1)} is the condition $\int_0^{1/2}(v_n)_0=0$ of Lemma~\ref{lem:zero}. Indeed, in the notation of Proposition~3.5 of \B, $J_n=G\cdot Q$ with $Q:=\frac1n\int_{1/2}^{\fr}v_n$, and $h_n=G\cdot k$ where $k$ is a Laurent series in $x$, because $h_n$ is odd. Since $I_n=G\cdot(Q+k)$ is holomorphic along the lines over $P_0$, the argument of Proposition~\ref{prop:dictionary}(ii) shows that $Q(x,0)+k(x)$ has no terms of degree $\le0$ in $x$; hence the coefficient of $x^0$ in $k$ is $\frac1n\int_0^{1/2}(v_n)_0$. As $\dd\sw=\dd x/xG$ and $x$ has a double zero at $P_0$, the residue of $G\,x^j\,\dd\sw=x^{j-1}\dd x$ at $P_0$ is $2\delta_{j,0}$, so that
+\[
+\operatorname*{Res}_{\sw=0}\,h_n\,\dd\sw=\frac2n\int_0^{1/2}(v_n)_0\,\dd\fr .
+\]
+By Lemma~\ref{lem:zero} this number is an integral of an exact form with vanishing boundary terms: the mode $0$ of each term of the recursion is the $\fr$-derivative of a polynomial which vanishes at $\fr=0$, because of the supports on the side of zero, and at $\fr=\half$, because of the supports on the side of infinity.
+\end{remark}
+
+% =====================================================================================================
+\section{Some classical inequalities}\label{sec:classical}
+
+We collect the facts of function theory which are used. They are standard; we include the short proofs to fix the constants. Here $\ee=2.718\ldots$\,.
+
+\begin{lemma}[polynomials on a disc]\label{lem:poly}
+Let $\varphi\in\bC[z]$ have degree at most $N$, let $\bD$ be the closed disc with centre $z_0$ and radius $R>0$, and $m:=\max_\bD\abs\varphi$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.5em]
+\item $\abs{\varphi(z)}\le m\,\big(\abs{z-z_0}/R\big)^N$ for $\abs{z-z_0}\ge R$.
+\item $\max_\bD\abs{\varphi'}\le\ee\,N\,m/R$.
+\item If $\varphi=(z-\beta)^k\psi$ with $\psi\in\bC[z]$, $k\ge0$ and $\abs{\beta-z_0}<R$, then $\max_\bD\abs\psi\le m\,\big(R-\abs{\beta-z_0}\big)^{-k}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) The function $\varphi(z)/(z-z_0)^N$ is holomorphic for $\abs{z-z_0}\ge R$, including the point at infinity, and is bounded by $m/R^N$ on the circle; apply the maximum principle. (ii) We may assume $N\ge1$. Let $z\in\bD$ and $\varepsilon:=R/N$. By Cauchy's inequality and (i), $\abs{\varphi'(z)}\le\varepsilon^{-1}\max_{\abs{\zeta-z}=\varepsilon}\abs{\varphi(\zeta)}\le\varepsilon^{-1}m\,(1+\varepsilon/R)^N=(N/R)\,(1+1/N)^N\,m$. (iii) By the maximum principle $\max_\bD\abs\psi$ is attained on the boundary, where $\abs{z-\beta}\ge R-\abs{\beta-z_0}$.
+\end{proof}
+
+Bernstein's inequality gives (ii) with the constant $N/R$ in place of $\ee N/R$; we do not need it.
+
+\begin{lemma}[Laurent polynomials]\label{lem:laurent}
+Let $g=\sum_{j=-l}^{u}g_jx^j$ with $l,u\ge0$ and $g_j\in\bC$, and let $m:=\max_{\abs x=1}\abs g$. Then $\abs{g(x)}\le m\,\max\big(\abs x^u,\abs x^{-l}\big)$ for all $x\in\bC^*$.
+\end{lemma}
+\begin{proof}
+The function $x^{-u}g$ is holomorphic for $\abs x\ge1$, including infinity, and $x^lg$ is holomorphic for $\abs x\le1$; apply the maximum principle to each.
+\end{proof}
+
+\begin{lemma}[Nagumo \cite{Nagumo}]\label{lem:nagumo}
+Let $g$ be holomorphic on the disc $\Lambda=\{\abs{\lambda-\lambda_0}<\rho\}$, let $\dl(\lambda):=\rho-\abs{\lambda-\lambda_0}$, and let $k\ge0$ be an integer. If $\abs{g}\le m\,\dl^{-k}$ on $\Lambda$, then $\abs{g'}\le\ee\,(k+1)\,m\,\dl^{-k-1}$ on $\Lambda$.
+\end{lemma}
+\begin{proof}
+Let $\lambda\in\Lambda$ and $0<\varepsilon<\dl(\lambda)$. On the circle $\abs{\zeta-\lambda}=\varepsilon$ we have $\dl(\zeta)\ge\dl(\lambda)-\varepsilon$, so Cauchy's inequality gives $\abs{g'(\lambda)}\le\varepsilon^{-1}m\,(\dl(\lambda)-\varepsilon)^{-k}$. For $k\ge1$ take $\varepsilon=\dl(\lambda)/(k+1)$: the bound is $(k+1)(1+1/k)^k\,m\,\dl(\lambda)^{-k-1}$. For $k=0$ let $\varepsilon\to\dl(\lambda)$.
+\end{proof}
+
+The next proposition reduces Theorem~\ref{thm:conv} to an estimate on one compact set.
+
+\begin{prop}[local implies global]\label{prop:global}
+Let $n\ge1$, $\lambda\in\cM$, $R>0$, let $\bD$ be the closed disc $\abs{\fr-\frac14}\le R$, and let $m_n$ be the maximum of $\abs{P_n(\lambda;x,\fr)}$ for $\abs x=1$, $\fr\in\bD$. Then for all $x\in\bC^*$ and $\fr\in\bC$
+\[
+\abs{P_n(\lambda;x,\fr)}\le m_n\,\max\Big(1,\frac{\abs{\fr-\frac14}}R\Big)^{n+2}\,\max\big(\abs x,\abs x^{-1/2}\big)^{n+1} .
+\]
+\end{prop}
+\begin{proof}
+For fixed $x$ with $\abs x=1$, $P_n$ is a polynomial in $\fr$ of degree at most $n+2$ (Theorem~\ref{thm:formal}(i)), so $\abs{P_n(x,\fr)}\le m_n\max(1,\abs{\fr-\frac14}/R)^{n+2}$ for all $\fr\in\bC$, by Lemma~\ref{lem:poly}(i). For fixed $\fr$, $P_n$ is a Laurent polynomial in $x$ with exponents between $-\frac{n+1}2$ and $n+1$, and Lemma~\ref{lem:laurent} gives the factor $\max(\abs x^{n+1},\abs x^{-(n+1)/2})$.
+\end{proof}
+
+% =====================================================================================================
+\section{The norms}\label{sec:norms}
+
+\subsection{Definition}
+We fix the following data for the rest of the note: a point $\lambda_0\in\cM$; a radius $0<\rho\le1$ such that the closed disc $\abs{\lambda-\lambda_0}\le\rho$ lies in $\cM$; and a radius $R\ge1$. We put
+\begin{gather*}
+\Lambda:=\{\lambda:\abs{\lambda-\lambda_0}<\rho\},\qquad \dl(\lambda):=\rho-\abs{\lambda-\lambda_0}\in(0,1],\qquad L:=\abs{\lambda_0}+\rho,\\
+\bD:=\{\fr\in\bC:\abs{\fr-\tfrac14}\le R\},\qquad \Rp:=R+\tfrac14,\qquad \Rm:=R-\tfrac14,\qquad \mu:=\max(1,\Rm^{-1}) .
+\end{gather*}
+The disc $\bD$ is convex and contains the base points $0$ and $\half$, both at distance $\frac14$ from its centre. Hence
+\begin{equation}\label{eq:ellbounds}
+\abs{\fr}\le\Rp\ \text{ and }\ \abs{\fc}\le\Rp\quad\text{on }\bD;\qquad \abs{\fr}\ge\Rm\ \text{ and }\ \abs{\fc}\ge\Rm\quad\text{on }\partial\bD ,
+\end{equation}
+and $\Rp\ge\frac54$, $\Rp/R\le\frac54$, $\Rm\ge\frac34$.
+
+\begin{defn}\label{def:norm}
+Let $\nu,k\in\bN$ and $u\in\cA^{[\nu]}$. For each $j$ let $\varphi_j:=u_j/\ell_j^{\,(d_j-\nu)_+}\in\cO[\fr]$, the \emph{quotient of $u_j$ for the defect $\nu$}. We put
+\[
+\nrm u{\nu,k}:=\sum_{j\in\bZ}\Rp^{\,d_j-1}\ \sup_{\lambda\in\Lambda,\ \fr\in\bD}\ \dl(\lambda)^k\,\abs{\varphi_j(\lambda;\fr)} .
+\]
+\end{defn}
+
+The sum is finite and each term is finite, because $\varphi_j$ is continuous on the compact set $\overline\Lambda\times\bD$. The index $\nu$ records how much divisibility is used, the index $k$ is the index of a Nagumo norm in $\lambda$, and the weights $\Rp^{\,d_j-1}$, that is $\Rp^{\,j}$ for $j\ge1$ and $\Rp^{-2j}$ for $j\le0$, make the norms submultiplicative (Lemma~\ref{lem:prod}). Clearly $\nrm{\cdot}{\nu,k}$ is a norm on $\cA^{[\nu]}$, and $\nrm{g\,u}{\nu,k}\le\sup_\Lambda\abs g\cdot\nrm u{\nu,k}$ for $g\in\cO$.
+
+\subsection{The estimates}
+
+\begin{lemma}[monotonicity and conversion]\label{lem:mono}
+Let $\nu\le\nu'$ and $k\le k'$, and $u\in\cA^{[\nu]}$. Then
+\[
+\nrm u{\nu',k'}\le\Rp^{\,\nu'-\nu}\,\nrm u{\nu,k}\qquad\text{and}\qquad \nrm u{\nu,k}\le\mu^{\,\nu'-\nu}\,\nrm u{\nu',k} .
+\]
+\end{lemma}
+\begin{proof}
+Let $m:=(d_j-\nu)_+$ and $m':=(d_j-\nu')_+$, so that $0\le m-m'\le\nu'-\nu$, and let $\varphi_j$, $\varphi_j'$ be the quotients of $u_j$ for the defects $\nu$, $\nu'$. Then $\varphi_j'=\ell_j^{\,m-m'}\varphi_j$. The first inequality follows from \eqref{eq:ellbounds}, $\Rp\ge1$ and $\dl\le1$. For the second, fix $\lambda$ and apply Lemma~\ref{lem:poly}(iii) to the polynomial $\varphi_j'=(\fr-\beta_j)^{m-m'}\varphi_j$ on $\bD$: $\max_\bD\abs{\varphi_j}\le\Rm^{-(m-m')}\max_\bD\abs{\varphi_j'}\le\mu^{\,\nu'-\nu}\max_\bD\abs{\varphi'_j}$.
+\end{proof}
+
+The second inequality is the point at which cancellation enters the proof of Theorem~\ref{thm:conv}: it will be applied to a sum which is known to have defect $1$ and whose terms are only known to have defect $9$.
+
+\begin{lemma}[$\tht$]\label{lem:theta}
+For $u\in\cA^{[\nu]}$: $\ \tht u\in\cA^{[\nu]}$ and $\nrm{\tht u}{\nu,k}\le\max\{\abs j:u_j\ne0\}\cdot\nrm u{\nu,k}$.
+\end{lemma}
+\begin{proof}
+$(\tht u)_j=j\,u_j$.
+\end{proof}
+
+\begin{lemma}[$\pa$]\label{lem:dr}
+Let $u\in\cA^{[\nu]}$ with $\deg_\fr u\le N$. Then $\pa u\in\cA^{[\nu+1]}$ and
+\[
+\nrm{\pa u}{\nu+1,k}\le\max\big\{d_j+\tfrac54\,\ee\,N:\ u_j\ne0\big\}\cdot\nrm u{\nu,k} .
+\]
+\end{lemma}
+\begin{proof}
+Let $m:=(d_j-\nu)_+$ and $u_j=\ell_j^{\,m}\varphi$. If $m\ge1$ then $(d_j-\nu-1)_+=m-1$ and $\pa u_j=\ell_j^{\,m-1}(m\,\varphi+\ell_j\,\pa\varphi)$, so the quotient of $\pa u_j$ for the defect $\nu+1$ is $m\,\varphi+\ell_j\,\pa\varphi$. If $m=0$ it is $\pa\varphi$. For fixed $\lambda$, $\varphi$ is a polynomial of degree at most $N$ in $\fr$, so $\max_\bD\abs{\pa\varphi}\le(\ee N/R)\max_\bD\abs\varphi$ by Lemma~\ref{lem:poly}(ii). With \eqref{eq:ellbounds}, $\Rp/R\le\frac54$ and $m\le d_j$, the quotient is bounded on $\bD$ by $(d_j+\frac54\ee N)\max_\bD\abs\varphi$.
+\end{proof}
+
+\begin{lemma}[$\pl$]\label{lem:dlam}
+For $u\in\cA^{[\nu]}$: $\ \pl u\in\cA^{[\nu]}$ and $\nrm{\pl u}{\nu,k+1}\le\ee\,(k+1)\,\nrm u{\nu,k}$.
+\end{lemma}
+\begin{proof}
+The quotient of $(\pl u)_j$ is $\pl\varphi_j$, where $\varphi_j$ is the quotient of $u_j$. For each $\fr\in\bD$ apply Lemma~\ref{lem:nagumo} to $g=\varphi_j(\,\cdot\,;\fr)$ with $m=\sup_{\Lambda\times\bD}\dl^k\abs{\varphi_j}$.
+\end{proof}
+
+\begin{lemma}[integration]\label{lem:Kest}
+Let $v\in\cQ=\cA^{[1]}$ and let $\chi\colon\bZ\to\bC$ be a function. Then $\sum_j\chi(j)\,x^j(\K v)_j\in\cA^{[0]}$ and
+\[
+\Big\lVert\sum_j\chi(j)\,x^j\,(\K v)_j\Big\rVert_{0,k}\le\max\Big\{\frac{\abs{\chi(j)}}{d_j}:\ v_j\ne0\Big\}\cdot\nrm v{1,k} .
+\]
+In particular $\nrm{\K v}{0,k}\le\nrm v{1,k}$, $\ \nrm{\tht\K v}{0,k}\le\nrm v{1,k}$ and $\nrm{\tht^2\K v}{0,k}\le\max\{\abs j:v_j\ne0\}\cdot\nrm v{1,k}$.
+\end{lemma}
+\begin{proof}
+Let $\varphi_j$ be the quotient of $v_j$ for the defect $1$. By \eqref{eq:Kquot} the quotient of $(\K v)_j$ for the defect $0$ is $\int_0^1\sigma^{d_j-1}\varphi_j(\beta_j+\sigma(\fr-\beta_j))\,\dd\sigma$. For $\fr\in\bD$ and $0\le\sigma\le1$ the point $\beta_j+\sigma(\fr-\beta_j)$ lies in $\bD$, because $\bD$ is convex and contains $\beta_j$. Hence the quotient is bounded on $\bD$ by $\max_\bD\abs{\varphi_j}\cdot\int_0^1\sigma^{d_j-1}\dd\sigma=\max_\bD\abs{\varphi_j}/d_j$. The particular cases are $\chi(j)=1,j,j^2$, with $\abs j\le d_j$.
+\end{proof}
+
+\begin{lemma}[multiplication by $x^s$]\label{lem:xs}
+Let $s\in\bZ$ and $u\in\cA^{[\nu]}$. Then $x^su\in\cA^{[\nu']}$ with $\nu':=\nu+2\abs s+1$, and
+\[
+\nrm{x^su}{\nu',k}\le\Rp^{\,6\abs s+1}\,\nrm u{\nu,k} .
+\]
+\end{lemma}
+\begin{proof}
+Let $j$ be a mode of $u$, $j':=j+s$, $m:=(d_j-\nu)_+$, $m':=(d_{j'}-\nu')_+$, and $u_j=\ell_j^{\,m}\varphi$. The mode $j'$ of $x^su$ is $u_j$. We show that it is divisible by $\ell_{j'}^{\,m'}$ and compare the two contributions to the norms.
+
+\emph{Case 1: $j$ and $j'$ are on the same side.} Then $\ell_{j'}=\ell_j$ and, by \eqref{eq:depth}, $\abs{d_{j'}-d_j}\le2\abs s$. Hence $d_{j'}-\nu'\le d_j-\nu-1$, so $m'\le m$, and the quotient of the mode $j'$ is $\ell_j^{\,m-m'}\varphi$. We claim $m-m'\le4\abs s+1$. If $m'>0$ then $m>0$ and $m-m'=(\nu'-\nu)+(d_j-d_{j'})\le4\abs s+1$. If $m'=0<m$ then $d_{j'}\le\nu'$ and $m=d_j-\nu\le d_{j'}+2\abs s-\nu\le4\abs s+1$. So the quotient is bounded on $\bD$ by $\Rp^{\,4\abs s+1}\max_\bD\abs\varphi$, and the weights satisfy $\Rp^{\,d_{j'}-1}\le\Rp^{\,2\abs s}\,\Rp^{\,d_j-1}$.
+
+\emph{Case 2: $j$ and $j'$ are on different sides.} Then $\abs j\le\abs s$ and $\abs{j'}\le\abs s$; more precisely, either $1\le j'\le s$ and $-s<j\le0$, or $1\le j\le\abs s$ and $-\abs s<j'\le0$. In both cases $d_{j'}\le2\abs s+1\le\nu'$, so $m'=0$ and nothing has to be divisible; and $m\le d_j\le2\abs s+1$, so the quotient $u_j=\ell_j^{\,m}\varphi$ is bounded by $\Rp^{\,2\abs s+1}\max_\bD\abs\varphi$. The weights satisfy $\Rp^{\,d_{j'}-1}\le\Rp^{\,2\abs s}\le\Rp^{\,2\abs s}\,\Rp^{\,d_j-1}$.
+
+In both cases the contribution of the mode $j'$ to $\nrm{x^su}{\nu',k}$ is at most $\Rp^{\,6\abs s+1}$ times that of the mode $j$ to $\nrm u{\nu,k}$.
+\end{proof}
+
+We shall use Lemma~\ref{lem:xs} in the following form. Call a \emph{coefficient} an element of $\cA$ of the form
+\begin{equation}\label{eq:coef}
+C=\sum_{\abs s\le2}\ \sum_{l=0}^{1}g_{s,l}(\lambda)\,x^s\,\fc^{\,l},\qquad g_{s,l}\in\cO,\qquad\text{and put}\qquad \abs C:=\sum_{s,l}\sup_\Lambda\abs{g_{s,l}}\cdot\Rp^{\,l} .
+\end{equation}
+
+\begin{cor}\label{cor:coef}
+Let $C$ be a coefficient and $u\in\cA^{[\nu]}$. Then $C\,u\in\cA^{[\nu+5]}$ and $\nrm{C\,u}{\nu+5,k}\le\Rp^{\,13}\,\abs C\,\nrm u{\nu,k}$.
+\end{cor}
+\begin{proof}
+Multiplication by $\fc^{\,l}$ multiplies every quotient by $\fc^{\,l}$, so it preserves $\cA^{[\nu]}$ and multiplies the norm by at most $\Rp^{\,l}$. For $\abs s\le2$, Lemmas~\ref{lem:xs} and~\ref{lem:mono} give $x^su\in\cA^{[\nu+2\abs s+1]}\subset\cA^{[\nu+5]}$ and $\nrm{x^su}{\nu+5,k}\le\Rp^{\,4-2\abs s}\,\Rp^{\,6\abs s+1}\nrm u{\nu,k}\le\Rp^{\,13}\nrm u{\nu,k}$.
+\end{proof}
+
+\begin{lemma}[products]\label{lem:prod}
+Let $u\in\cA^{[\nu_1]}$ and $v\in\cA^{[\nu_2]}$. Then $u\,v\in\cA^{[\nu_1+\nu_2]}$ and
+\[
+\nrm{u\,v}{\nu_1+\nu_2,\,k_1+k_2}\le\Rp^{\,1+\nu_1+\nu_2}\,\nrm u{\nu_1,k_1}\,\nrm v{\nu_2,k_2} .
+\]
+\end{lemma}
+\begin{proof}
+Let $\nu:=\nu_1+\nu_2$. The mode $j$ of $uv$ is the sum of the products $u_{j_1}v_{j_2}$ over $j_1+j_2=j$. Fix $j_1,j_2$, let $m_i:=(d_{j_i}-\nu_i)_+$, $m:=(d_j-\nu)_+$, and write $u_{j_1}=\ell_{j_1}^{\,m_1}\varphi$, $v_{j_2}=\ell_{j_2}^{\,m_2}\psi$. We show that $u_{j_1}v_{j_2}$ is divisible by $\ell_j^{\,m}$ and that, for every $\lambda$,
+\begin{equation}\label{eq:prodclaim}
+\Rp^{\,d_j-1}\,\max_\bD\Big\lvert\frac{u_{j_1}v_{j_2}}{\ell_j^{\,m}}\Big\rvert\le\Rp^{\,1+\nu}\cdot\Rp^{\,d_{j_1}-1}\max_\bD\abs\varphi\cdot\Rp^{\,d_{j_2}-1}\max_\bD\abs\psi .
+\end{equation}
+Summing \eqref{eq:prodclaim} over $j_1,j_2$, after multiplying by $\dl^{k_1+k_2}$ and taking the supremum over $\lambda$, gives the lemma. Note that $m_i\le d_{j_i}$ and $m\ge d_j-\nu$.
+
+\emph{Case 1: $j_1,j_2\ge1$, or $j_1,j_2\le0$.} Then $\ell_{j_1}=\ell_{j_2}=\ell_j$ and, by \eqref{eq:depth}, $d_j=d_{j_1}+d_{j_2}-1$. The product is $\ell_j^{\,m_1+m_2}\varphi\psi$. We have $d_j-\nu=(d_{j_1}-\nu_1)+(d_{j_2}-\nu_2)-1\le m_1+m_2-1$, so $m\le m_1+m_2$; and $m_1+m_2-m\le d_{j_1}+d_{j_2}-(d_j-\nu)=1+\nu$. So the quotient $\ell_j^{\,m_1+m_2-m}\varphi\psi$ is bounded by $\Rp^{\,1+\nu}\max\abs\varphi\max\abs\psi$, and $\Rp^{\,d_j-1}\le\Rp^{\,d_{j_1}-1}\Rp^{\,d_{j_2}-1}$.
+
+\emph{Case 2: $j_1\ge1$ and $j_2=-h\le0$} (the case $j_1\le0$, $j_2\ge1$ is symmetric). The product is $\fc^{\,m_1}\fr^{m_2}\varphi\psi$, with $m_1\le d_{j_1}=j_1+1$ and $m_2\le d_{j_2}=1+2h$.
+
+If $j=j_1-h\ge1$, then $\ell_j=\fc$ and $d_j=d_{j_1}-h$, so $m=(d_{j_1}-h-\nu)_+\le(d_{j_1}-\nu_1)_+=m_1$ and $m_1-m\le d_{j_1}-(d_j-\nu)=h+\nu$. The quotient $\fc^{\,m_1-m}\fr^{m_2}\varphi\psi$ is bounded by $\Rp^{\,(h+\nu)+(1+2h)}\max\abs\varphi\max\abs\psi$, and $\Rp^{\,d_j-1}\cdot\Rp^{\,3h}=\Rp^{\,j_1+2h}=\Rp^{\,d_{j_1}-1}\Rp^{\,d_{j_2}-1}$.
+
+If $j=j_1-h\le0$, then $\ell_j=\fr$ and $d_j=1-2j=d_{j_2}-2j_1$, so $m=(d_{j_2}-2j_1-\nu)_+\le m_2$ and $m_2-m\le d_{j_2}-(d_j-\nu)=2j_1+\nu$. The quotient $\fc^{\,m_1}\fr^{m_2-m}\varphi\psi$ is bounded by $\Rp^{\,(j_1+1)+(2j_1+\nu)}\max\abs\varphi\max\abs\psi$, and $\Rp^{\,d_j-1}\cdot\Rp^{\,3j_1}=\Rp^{\,2h+j_1}=\Rp^{\,d_{j_1}-1}\Rp^{\,d_{j_2}-1}$.
+
+\noindent In all cases \eqref{eq:prodclaim} holds.
+\end{proof}
+
+\begin{remark}\label{rem:weights}
+The weights $\Rp^{\,j}$ on the side of infinity and $\Rp^{-2j}$ on the side of zero are chosen so that in Case~2 the factors of $\fc$ and $\fr$ which become superfluous when a mode on one side is multiplied by a mode on the other side are absorbed by the weights. This is the only place where the two sides interact, and it involves no expansion of a power of $\fr$ in powers of $\fc$ or conversely.
+\end{remark}
+
+% =====================================================================================================
+\section{Proof of Theorem \ref{thm:conv} and of Corollary \ref{cor:sum}}\label{sec:proofconv}
+
+We keep the data $\lambda_0,\rho,R$ and the notation of Section~\ref{sec:norms}, and the sequence $(P_n)$ of Theorem~\ref{thm:formal} with $p_n=\pa P_n$, $q_n=\nab P_n$ and $v_n=n\,p_n$. By \eqref{eq:vn}, $v_n\in\cA^{[1]}$ for $n\ge1$, and we put
+\[
+y_n:=\nrm{v_n}{1,n}\qquad(n\ge1).
+\]
+We also put $a_*:=\sup_\Lambda\abs a$ and $b_*:=\sup_\Lambda\abs b$, which are finite because $\De\ne0$ on $\overline\Lambda$, and
+\begin{equation}\label{eq:consts}
+\Gamma:=3+\tfrac52\,\ee<10,\qquad H:=(1+\Rp)\,(L+3)^2,\qquad M_1:=\Rp^{\,15}\,H .
+\end{equation}
+
+\subsection{The derivatives of \texorpdfstring{$P_i$}{Pi}}
+
+\begin{lemma}\label{lem:jets}
+Let $i\ge1$. Then
+\begin{align*}
+&\nrm{P_i}{0,i}\le\frac{y_i}i,\qquad \nrm{\tht P_i}{0,i}\le\frac{y_i}i,\qquad \nrm{\tht^2P_i}{0,i}\le2\,y_i,\\
+&\nrm{\pa P_i}{1,i}=\frac{y_i}i,\qquad \nrm{\tht\pa P_i}{1,i}\le2\,y_i,\qquad \nrm{\pa^2P_i}{2,i}\le\Gamma\,y_i,\\
+&\nrm{\pl P_i}{0,i+1}\le2\ee\,y_i,\qquad \nrm{\pl\tht P_i}{0,i+1}\le2\ee\,y_i,\qquad \nrm{\pl\pa P_i}{1,i+1}\le2\ee\,y_i .
+\end{align*}
+In particular each of these nine elements $u$ belongs to $\cA^{[2]}$ and satisfies $\nrm u{2,i+1}\le\Rp^{\,2}\,\Gamma\,y_i$; for the six elements of the first two lines $\nrm u{2,i}\le\Rp^{\,2}\,\Gamma\,y_i$; and for $u\in\{P_i,\tht P_i,\pa P_i\}$, $\nrm u{2,i}\le\Rp^{\,2}\,y_i/i$.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:vn}, $P_i=\frac1i\K v_i$ and $\pa P_i=\frac1iv_i$, and by \eqref{eq:vdeg} every mode $j$ of $v_i$ satisfies $\abs j\le i+1\le2i$ and $d_j\le i+2\le3i$, and $\deg_\fr v_i\le i+1\le2i$. The three bounds of the first line are Lemma~\ref{lem:Kest}, and the first two of the second line are the definition of $y_i$ and Lemma~\ref{lem:theta}. By Lemma~\ref{lem:dr} with $N=2i$,
+\[
+\nrm{\pa^2P_i}{2,i}=\frac1i\,\nrm{\pa v_i}{2,i}\le\frac1i\,\big(3i+\tfrac54\,\ee\cdot2i\big)\,y_i=\Gamma\,y_i .
+\]
+The third line follows from the bounds for $P_i$, $\tht P_i$, $\pa P_i$ by Lemma~\ref{lem:dlam}, with $\ee\,(i+1)/i\le2\ee$; note that $\pl$ commutes with $\tht$ and $\pa$. The last statements follow from Lemma~\ref{lem:mono}, since $2\le\Gamma$ and $2\ee\le\Gamma$.
+\end{proof}
+
+This lemma contains the whole mechanism. A derivative $\tht$ applied to $P_i$ costs nothing, because of the gain of the integration; a second $\tht$, or a derivative $\pa$ or $\pl$, costs a factor of order $i$, which is paid by the factor $1/i$ in $P_i=\frac1i\K v_i$; and the derivative $\pa P_i$ is $v_i/i$ itself. No derivative of order three occurs in the recursion.
+
+\subsection{The functions \texorpdfstring{$q_i$}{qi}}
+By \eqref{eq:nabla} and since $\pa E=A$ by \eqref{eq:AE},
+\begin{equation}\label{eq:qders}
+\begin{aligned}
+q_i&=A\,P_i+S\,\tht P_i-E\,\pa P_i,\\
+\tht q_i&=(\tht A)\,P_i+A\,\tht P_i+(\tht S)\,\tht P_i+S\,\tht^2P_i-(\tht E)\,\pa P_i-E\,\tht\pa P_i,\\
+\pa q_i&=S\,\tht\pa P_i-E\,\pa^2P_i,\\
+\pl q_i&=(\pl A)\,P_i+A\,\pl P_i+(\pl S)\,\tht P_i+S\,\pl\tht P_i-(\pl E)\,\pa P_i-E\,\pl\pa P_i .
+\end{aligned}
+\end{equation}
+Here $A$, $S$, $E$, $\tht A=2x^2-\lambda x-2x^{-1}$, $\tht S=2A$, $\tht E=-x^{-1}+\fc\,\tht A$, $\pl A=-x$, $\pl S=-2x+2\lambda$ and $\pl E=-x\,\fc$ are coefficients in the sense of \eqref{eq:coef}, and for each of them $\abs C\le H$: indeed, bounding $\sup_\Lambda\abs\lambda$ by $L$, we have $\abs A\le L+3$, $\abs S\le L^2+2L+5$, $\abs E\le1+\Rp(L+3)$, $\abs{\tht A}\le L+4$, $\abs{\tht S}\le2L+6$, $\abs{\tht E}\le1+\Rp(L+4)$, $\abs{\pl A}=1$, $\abs{\pl S}\le2L+2$ and $\abs{\pl E}=\Rp$, and each of these numbers is at most $(1+\Rp)(L+3)^2$.
+
+\begin{lemma}\label{lem:q}
+For $i\ge1$ the elements $q_i$, $\tht q_i$, $\pa q_i$, $\pl q_i$ belong to $\cA^{[7]}$, and
+\begin{gather*}
+\nrm{q_i}{7,i}\le3\,M_1\,\frac{y_i}i,\qquad \nrm{\tht q_i}{7,i}\le6\,M_1\,\Gamma\,y_i,\\
+\nrm{\pa q_i}{7,i}\le2\,M_1\,\Gamma\,y_i,\qquad \nrm{\pl q_i}{7,i+1}\le6\,M_1\,\Gamma\,y_i .
+\end{gather*}
+\end{lemma}
+\begin{proof}
+Each term on the right of \eqref{eq:qders} is a coefficient $C$ with $\abs C\le H$ times one of the nine elements $u$ of Lemma~\ref{lem:jets}. By Corollary~\ref{cor:coef} it lies in $\cA^{[7]}$ and has norm at most $\Rp^{\,13}H\,\nrm u{2,\cdot}\,$, with index $i$, or $i+1$ in the last line. By Lemma~\ref{lem:jets} this is at most $M_1\,y_i/i$ for the three terms of $q_i$, and at most $M_1\,\Gamma\,y_i$ for the other terms.
+\end{proof}
+
+The function $P_0=P_B$ is not covered by these lemmas. Since $P_B\in\cP$, the elements $\pa^2P_0$ and $\tht\pa P_0$ lie in $\cA^{[2]}$ and $\tht q_0$, $\pa q_0$ lie in $\cA^{[2]}\subset\cA^{[7]}$, by Lemma~\ref{lem:stab}. We put
+\begin{equation}\label{eq:B0}
+B_0:=\max\big(\nrm{\pa^2P_0}{2,0},\ \nrm{\tht\pa P_0}{2,0},\ \nrm{\tht q_0}{7,0},\ \nrm{\pa q_0}{7,0}\big) ,
+\end{equation}
+a number depending only on $(\lambda_0,\rho,R)$.
+
+\subsection{The brackets}
+
+\begin{lemma}\label{lem:brackets}
+For $i,h\ge0$ the bracket $\{p_i,q_h\}$ belongs to $\cA^{[9]}$, and
+\[
+\nrm{\{p_i,q_h\}}{9,i+h}\le\Rp^{\,11}\cdot
+\begin{cases}
+10\,M_1\,\Gamma^2\,y_i\,y_h&\text{if }i,h\ge1,\\
+3\,\Gamma\,B_0\,y_i&\text{if }i\ge1,\ h=0,\\
+8\,M_1\,\Gamma\,B_0\,y_h&\text{if }i=0,\ h\ge1 .
+\end{cases}
+\]
+\end{lemma}
+\begin{proof}
+By \eqref{eq:nabla}, $\{p_i,q_h\}=\pa^2P_i\cdot\tht q_h-\tht\pa P_i\cdot\pa q_h$. The first factors lie in $\cA^{[2]}$ and the second in $\cA^{[7]}$, so by Lemma~\ref{lem:prod} both products lie in $\cA^{[9]}$ and
+\[
+\nrm{\{p_i,q_h\}}{9,i+h}\le\Rp^{\,10}\big(\nrm{\pa^2P_i}{2,i}\,\nrm{\tht q_h}{7,h}+\nrm{\tht\pa P_i}{2,i}\,\nrm{\pa q_h}{7,h}\big) .
+\]
+For $i\ge1$ we have $\nrm{\pa^2P_i}{2,i}\le\Gamma y_i$ and $\nrm{\tht\pa P_i}{2,i}\le\Rp\nrm{\tht\pa P_i}{1,i}\le2\Rp\,y_i$ by Lemmas~\ref{lem:jets} and~\ref{lem:mono}; for $i=0$ both are at most $B_0$. For $h\ge1$ we use Lemma~\ref{lem:q}; for $h=0$ both norms of $q_0$ are at most $B_0$. This gives the bounds $\Rp^{\,10}(6M_1\Gamma^2+4\Rp M_1\Gamma)\,y_iy_h$, $\ \Rp^{\,10}(\Gamma+2\Rp)B_0\,y_i$ and $\Rp^{\,10}\cdot8M_1\Gamma B_0\,y_h$, and $\Gamma\ge2$, $\Rp\ge1$.
+\end{proof}
+
+\subsection{The main inequality}
+
+\begin{prop}\label{prop:main}
+There is a constant $\mathbf A$, depending only on $(\lambda_0,\rho,R)$, such that for all $n\ge3$
+\begin{equation}\label{eq:main}
+y_n\le\mathbf A\,\Big(y_{n-1}+y_{n-2}+\sum_{\substack{i+h=n-1\\ i,h\ge1}}y_i\,y_h+\sum_{\substack{i+h=n-2\\ i,h\ge1}}y_i\,y_h\Big) .
+\end{equation}
+One can take $\mathbf A=\mu^8\,\Rp^{\,11}\max(\mathbf A_1,\mathbf A_2,\mathbf A_3)$ with
+\[
+\mathbf A_1=6M_1\Gamma+2a_*+6b_*M_1+3\Gamma B_0,\qquad \mathbf A_2=a_*\,(8M_1+3)\,\Gamma B_0,\qquad \mathbf A_3=10\,(1+a_*)\,M_1\Gamma^2 .
+\]
+\end{prop}
+\begin{proof}
+Let $n\ge3$. By \eqref{eq:rec},
+\[
+v_n=\pl q_{n-1}-\frac n{n-1}\,a\,v_{n-1}-n\,b\,q_{n-1}-\sum_{i=1}^{n-1}\{p_i,q_{n-1-i}\}-a\sum_{i=0}^{n-2}\{p_i,q_{n-2-i}\} .
+\]
+We bound each term in the norm $\nrm{\cdot}{9,n}$, using Lemma~\ref{lem:mono} to raise the indices: this costs a factor $\Rp^{\,2}$ for elements of $\cA^{[7]}$, $\Rp^{\,8}$ for elements of $\cA^{[1]}$, and nothing for the second index.
+
+By Lemma~\ref{lem:q}, $\nrm{\pl q_{n-1}}{9,n}\le6\Rp^{\,2}M_1\Gamma\,y_{n-1}$ and $\nrm{n\,b\,q_{n-1}}{9,n}\le n\,b_*\,\Rp^{\,2}\cdot3M_1\,y_{n-1}/(n-1)\le6\,b_*\Rp^{\,2}M_1\,y_{n-1}$. Also $\nrm{\frac n{n-1}a\,v_{n-1}}{9,n}\le2\,a_*\Rp^{\,8}\,y_{n-1}$.
+
+In the first sum the term $i=n-1$ is $\{p_{n-1},q_0\}$, and the terms with $1\le i\le n-2$ have $h=n-1-i\ge1$. By Lemma~\ref{lem:brackets} the sum has norm at most $\Rp^{\,11}\big(3\Gamma B_0\,y_{n-1}+10M_1\Gamma^2\sum_{i+h=n-1,\ i,h\ge1}y_iy_h\big)$.
+
+In the second sum the terms $i=0$ and $i=n-2$ are $\{p_0,q_{n-2}\}$ and $\{p_{n-2},q_0\}$, where $n-2\ge1$, and the others have $i,h\ge1$. By Lemma~\ref{lem:brackets} the sum, multiplied by $a$, has norm at most $a_*\Rp^{\,11}\big((8M_1+3)\Gamma B_0\,y_{n-2}+10M_1\Gamma^2\sum_{i+h=n-2,\ i,h\ge1}y_iy_h\big)$.
+
+Adding up, $\nrm{v_n}{9,n}$ is at most $\Rp^{\,11}\max(\mathbf A_1,\mathbf A_2,\mathbf A_3)$ times the bracket in \eqref{eq:main}. Finally $v_n\in\cA^{[1]}$ by \eqref{eq:vn}, so the second inequality of Lemma~\ref{lem:mono} gives $y_n=\nrm{v_n}{1,n}\le\mu^8\nrm{v_n}{9,n}$.
+\end{proof}
+
+\subsection{Geometric growth}
+
+\begin{lemma}\label{lem:majorant}
+Let $y_1,y_2\ge0$ and $\mathbf A>0$, and let $(y_n)_{n\ge1}$ be a sequence of non-negative numbers satisfying \eqref{eq:main} for all $n\ge3$. Then there are constants $C_0,M_0>0$, depending only on $y_1,y_2,\mathbf A$, such that $y_n\le C_0\,M_0^n$ for all $n\ge1$.
+\end{lemma}
+\begin{proof}
+Define $\eta_1:=y_1$, $\eta_2:=y_2$ and, for $n\ge3$, $\eta_n:=\mathbf A\big(\eta_{n-1}+\eta_{n-2}+\sum_{i+h=n-1}\eta_i\eta_h+\sum_{i+h=n-2}\eta_i\eta_h\big)$, the sums being over $i,h\ge1$. By induction $y_n\le\eta_n$. Consider the polynomial
+\[
+\Phi(t,Y):=Y-\eta_1t-\eta_2t^2-\mathbf A\,\big(t\,(Y-\eta_1t)+t^2\,Y+t\,Y^2+t^2\,Y^2\big) .
+\]
+Since $\Phi(0,0)=0$ and $\partial_Y\Phi(0,0)=1$, the implicit function theorem gives a function $Y(t)=\sum_{n\ge1}c_nt^n$, holomorphic near $t=0$, with $\Phi(t,Y(t))=0$. Comparing the coefficients of $t^n$ gives $c_1=\eta_1$, $c_2=\eta_2$, and for $n\ge3$ the recursion which defines $\eta_n$: the coefficient of $t^n$ in $t\,(Y-\eta_1t)$ is $c_{n-1}$ for $n\ge3$ and zero for $n\le2$, in $t^2Y$ it is $c_{n-2}$, in $t\,Y^2$ it is $\sum_{i+h=n-1}c_ic_h$ and in $t^2Y^2$ it is $\sum_{i+h=n-2}c_ic_h$. Hence $c_n=\eta_n$ for all $n$, and $\eta_n\le C_0M_0^n$ by Cauchy's inequalities.
+\end{proof}
+
+\subsection{Proof of Theorem \ref{thm:conv}}
+The numbers $y_1$, $y_2$ are finite, and by Proposition~\ref{prop:main} and Lemma~\ref{lem:majorant} there are constants $C_0,M_0$, depending only on $(\lambda_0,\rho,R)$, with $y_n\le C_0M_0^n$ for all $n\ge1$. Let $n\ge1$, and let $\varphi_j$ be the quotient of the mode $j$ of $P_n$ for the defect $0$, so that $(P_n)_j=\ell_j^{\,d_j}\varphi_j$ and $\nrm{P_n}{0,n}\le y_n/n$ by Lemma~\ref{lem:jets}. For $\abs{\lambda-\lambda_0}\le\rho/2$ we have $\dl(\lambda)\ge\rho/2$, and for $\fr\in\bD$ and $\abs x=1$, by \eqref{eq:ellbounds},
+\begin{align*}
+\abs{P_n(\lambda;x,\fr)}&\le\sum_j\abs{\ell_j(\fr)}^{d_j}\,\abs{\varphi_j(\lambda;\fr)}\le\Rp\,\Big(\frac2\rho\Big)^n\sum_j\Rp^{\,d_j-1}\sup_{\Lambda\times\bD}\dl^n\abs{\varphi_j}\\
+&=\Rp\,\Big(\frac2\rho\Big)^n\nrm{P_n}{0,n}\le\Rp\,C_0\,\Big(\frac{2M_0}\rho\Big)^n .
+\end{align*}
+By Proposition~\ref{prop:global} this gives \eqref{eq:mainbound} with $C:=\Rp\,C_0$ and $M:=2M_0/\rho$. \qed
+
+\subsection{Proof of Corollary \ref{cor:sum}}
+Let $\kappa(x,\fr):=\max(1,\abs{\fr-\frac14}/R)\max(\abs x,\abs x^{-1/2})$, a continuous function on $\bC^*\times\bC$. By \eqref{eq:mainbound}, for $n\ge1$ and $(\lambda,t,x,\fr)\in\Omega$,
+\[
+\abs{t^nP_n(\lambda;x,\fr)}\le C\,\kappa(x,\fr)^2\,\big(M\,\abs t\,\kappa(x,\fr)\big)^n ,
+\]
+where we used $\max(1,\abs{\fr-\frac14}/R)^2\max(\abs x,\abs x^{-1/2})\le\kappa^2$, which holds because both factors of $\kappa$ are at least $1$. On a compact subset of $\Omega$ the continuous function $M\abs t\kappa$ is bounded by a constant less than $1$ and $\kappa$ is bounded, so the series converges absolutely and uniformly there. Its sum $P$ is holomorphic on $\Omega$, and by Weierstrass' theorem all derivatives of $P$ are the sums of the series of the derivatives, uniformly on compact subsets. It equals $P_B$ at $t=0$.
+
+Fix $(\lambda,x,\fr)$ with $\abs{\lambda-\lambda_0}<\rho/2$ and $x\ne0$. Both sides of \eqref{eq:master} are then holomorphic functions of $t$ on the disc $M\abs t\,\kappa(x,\fr)<1$. The functions $\pa P$, $\nab P$, $\pl\nab P$, $\tht\nab P$, $\pa\nab P$, $\tht\pa P$, $\pa^2P$ are given there by the power series in $t$ with the coefficients $p_n$, $q_n$, $\pl q_n$, $\tht q_n$, $\pa q_n$, $\tht p_n$, $\pa p_n$, and products of convergent power series are given by the Cauchy product. Hence the Taylor coefficient of $t^{n-1}$ of the difference of the two sides of \eqref{eq:master} is $n\,p_n+n\,a\,p_{n-1}+n\,b\,q_{n-1}-\pl q_{n-1}-\{p_0,q_{n-1}\}+\sum_{i+h=n-1}\{p_i,q_h\}+a\sum_{i+h=n-2}\{p_i,q_h\}$, which vanishes by \eqref{eq:rec}, as in the proof of Proposition~\ref{prop:chart}(v). So \eqref{eq:master} holds on $\Omega$.
+
+For the last statement, let $K\subset\cM\times\bC^*\times\bC$ be compact. Its projection to $\cM$ is covered by finitely many discs $\abs{\lambda-\lambda_0}<\rho/2$ as in Theorem~\ref{thm:conv}, for which we take $R=1$, also in the definition of $\kappa$, and constants $M=M(\lambda_0)$; let $M_K$ be the largest of these constants and $\kappa_K:=\max_K\kappa$. Then the series converges uniformly on $K\times\{\abs t\le t_K\}$ for $t_K:=1/(2M_K\kappa_K)$. \qed
+
+\begin{proof}[Proof of Corollary \ref{cor:book}\textup{(ii)}]
+By Corollary~\ref{cor:sum} and Proposition~\ref{prop:chart}(iv), $W=G\cdot P(\lambda,t;x,\fr)$ is defined and holomorphic on the set described and satisfies \eqref{eq:A1} there. It is odd and leaf-periodic because $x$ and $\fr$ are even and leaf-periodic and $G$ is odd and leaf-periodic.
+\end{proof}
+
+% =====================================================================================================
+\section{Remarks}\label{sec:remarks}
+
+\begin{remark}[the constants]\label{rem:constants}
+The constants of the proof are far from sharp, because of the factors $\Rp^{\,13}$, $\Rp^{\,11}$ and $\mu^8$ which come from the bookkeeping of defects; no attempt was made to improve them. For example, for $\lambda_0=4$ and $R=1$ the constant $\mathbf A$ of Proposition~\ref{prop:main} is larger than $10^8$, and so is the constant $M$ which the proof produces, whereas on the exact series the ratios $y_n/y_{n-1}$ of the norms of Section~\ref{sec:proofconv}, computed at the single value $\lambda=4$, increase slowly to about $6.5$ for $n\le40$ (Section~\ref{sec:checks}). The following was found numerically in an earlier note (\texttt{NOTE\_P2\_\allowbreak convergence.md}, $n\le40$): at $\lambda_0=4$ the norms $\sum\abs{a_{j,m}}R^m$ of the coefficients of $P_n$ grow like $\delta^{-n}n^{-5/2}$ with $1/\delta\approx2.43+5.52\,R$ for $\frac12\le R\le16$; thus at $\abs x=1$ the series converges for $\abs t\,(2.43+5.52\,\abs\fr)<1$, approximately, and the exponent $\frac52$ is that of a singularity of the type $(\delta-t)^{3/2}$, a fold. Theorem~\ref{thm:conv} gives the shape of the region, including the factor $\max(\abs x,\abs x^{-1/2})$, but not these numbers, and it says nothing about the nature of the singularity or about the continuation of the sum beyond it. The dependence on $x$ is of the right form, and not only an upper bound: at $n=40$ the ratio of successive norms $\sum\abs{a_{j,m}}\rho^jR^m$, divided by $\max(\rho,\rho^{-1/2})$, stays between $1.05$ and $7.5$ for $10^{-3}\le\rho\le10^3$ ($\lambda=4$, $R=1$; it varies by a factor of about $7$ also in the other two cases of Section~\ref{sec:checks}(6)).
+\end{remark}
+
+\begin{remark}[the punctures and the lines $G=0$]\label{rem:punctures}
+The region $\Omega$ contains no point over $x=0$ or $x=\infty$. The exponents in $\max(\abs x,\abs x^{-1/2})$ are those of the natural variables at the punctures: by \textup{(S$_\infty$)} the part of $P_n$ of positive degree in $x$ is a polynomial in $x\,\fc$ and $\fc$, and by \textup{(S$_0$)} the part of non-positive degree is a polynomial in $\fr^2/x$ and $\fr$. A statement of convergence in coordinates which are regular along the lines over the punctures would have to be formulated in these variables; it is not attempted here. Near a line $G=0$ the fibre coordinate $\fr=c/G+\half$ tends to infinity at fixed $c\ne0$, so the region of convergence does not contain a neighbourhood of such a line in a leaf-fibre for $t\ne0$; only the points with $c=O(G)$ are covered. The coefficient $W^{(n)}$ has a pole of order at most $n+1$ along $G=0$, of order exactly $n+1$ in the computed cases, and nothing is proved here about what these poles sum to; compare Remark~3.6(b) of \B, according to which in the large volume limit they sum to a branch locus.
+\end{remark}
+
+\begin{remark}[why sup norms]\label{rem:majorants}
+By \eqref{eq:vn} the part of $P_n$ on the side of infinity is integrated from $\fr=\half$ and the part on the side of zero from $\fr=0$. A majorant method which expands in powers of $\fr$ and replaces coefficients by their absolute values does not seem to be usable: the integration from $\half$ is then dominated by the integration from $0$ plus the value at $\half$, which destroys the gain of the integration, and in a numerical experiment (script \texttt{posrec.py}, $n\le23$) the corresponding positive recursion grows factorially. Expanding each part about its own base point does not seem to help either: the brackets mix the two parts, and a re-expansion at the other base point costs a factor which is geometric in the degree, at every order. The norms of Definition~\ref{def:norm} avoid the problem: they are sup norms on a disc containing both base points, and the only information about the base points which they use is the divisibility of the modes.
+\end{remark}
+
+\begin{remark}[what was used]\label{rem:used}
+About $W_B$ the proofs use only that $P_B\in\cP$ and that $\deg_\fr\nab P_B<\deg_\fr P_B$ (the latter only for the sharp degree bound). About the equation they use the formulas of Lemma~\ref{lem:modes}: the operator $\nab$ shifts the modes by $-1,0,1,2$, the shifts towards infinity involve $\fr$ only through the Euler operator $\fc\,\pa$ at the base point of the side of infinity, the shift towards zero involves the Euler operator $\fr\,\pa$ at the base point of the side of zero, with the constants in \eqref{eq:nabmode} which make the boundary terms cancel, and the bracket is $\pa f\,\tht g-\tht f\,\pa g$. The same argument should apply to another leaf whenever a chart with these properties is available; this has not been examined.
+\end{remark}
+
+\begin{remark}[not done, and caveats]\label{rem:notdone}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.5em]
+\item The proofs have not been read by a second person (Section~\ref{sec:status} and the Note to the reader).
+\item The equation in the chart is taken from Proposition~A.1 of \B; if the operators (A.3) of \B{} had to be corrected, Proposition~\ref{prop:chart} and Corollary~\ref{cor:book} would change with them, while Theorems~\ref{thm:formal} and~\ref{thm:conv} are statements about the recursion \eqref{eq:rec}.
+\item Convergence is proved only in the chart: nothing is proved along the lines over the punctures $P_0$, $P_\pm$ or along the lines $G=0$ (Remark~\ref{rem:punctures}).
+\item The constants are not sharp, and the true region of convergence is not determined (Remark~\ref{rem:constants}). Nothing is proved about the boundary of the region of convergence, about the nature of the singularity there, or about the continuation of the sum beyond it.
+\item The constants $C$, $M$ depend on $\lambda_0$ through $\rho$, $L$, $a_*$, $b_*$ and $B_0$; their behaviour as $\lambda_0$ tends to a conifold point or to infinity is not examined. The conifold polar parts of the $P_n$ (second part of Question~3.7 of \B) are not addressed.
+\item Whether the sum defines a Joyce structure in a weakened sense (Question~3.9 of \B) is not addressed.
+\item Other leaves, and other del Pezzo surfaces, are not examined (Remark~\ref{rem:used}).
+\end{enumerate}
+\end{remark}
+
+% =====================================================================================================
+\section{Machine checks}\label{sec:checks}
+
+The following checks were made on 1 December 2026. The scripts and their outputs are in the folder of this note. None of them is part of the proofs. The exact series used in (2), (4), (6) and (7) is the output of the script \texttt{fullhier.py} accompanying \B, which computes the $P_n$ for $n\le40$ at a fixed rational value of $\lambda$, with jets in $\lambda$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.5em]
+\item \texttt{verify\_formulas.py} (sympy): the identity $\tht S=2A$; the agreement of the operator $\nab$ of \eqref{eq:nabla} with the operator used in \texttt{fullhier.py}; formulas \eqref{eq:nabmode} and \eqref{eq:brmode} for symbolic $j$; the equality of \eqref{eq:PB} and \eqref{eq:PBmodes}; and the formula for $\nab P_B$ in Lemma~\ref{lem:PB}.
+\item \texttt{verify\_recursion.py} (sympy, $\lambda$ an indeterminate): an independent implementation of the recursion exactly as it is stated here, namely \eqref{eq:rec} with \eqref{eq:nabj}, \eqref{eq:brmode} and the operator $\K$. For $1\le n\le8$: $v_n\in\cQ$; $\int_0^{1/2}(v_n)_0=0$ identically in $\lambda$; $P_n\in\cP$; $\deg_\fr P_n=n+2$; the smallest and the largest mode of $P_n$ are $-\lfloor\frac{n+1}2\rfloor$ and $n+1$; $\De^{n+1}P_n$ is a polynomial in $\lambda$, and $n+1$ is the smallest such exponent; for $n\le4$ the Laurent polynomials $P_n(x,\half)$ are the kernels $g_n/G$ of Proposition~A.2(i) of \B; and the $P_n$ agree with the output of \texttt{fullhier.py} at $\lambda=4$ for $n\le8$ and at $\lambda=5$ for $n\le6$.
+\item \texttt{check\_classes.py} (exact rational arithmetic, random $\lambda$): on $400$ random elements of the classes, Lemma~\ref{lem:modes}, the three inclusions of Lemma~\ref{lem:stab}, the formulas and the vanishing of the integrals in Lemma~\ref{lem:zero}, and Lemma~\ref{lem:K}. As a control, the inclusion $\nab u\in\cQ$ fails for most random $u\in\cA^{[0]}$ whose mode $0$ does not vanish at $\fr=\half$, and the inclusion $\{f,g\}\in\cQ$ fails for random $f,g\in\cA^{[2]}$.
+\item \texttt{cone.py} (exact): the conditions \textup{(S$_0$)}, \textup{(S$_\infty$)}, in their monomial form, for $n\le40$ at $\lambda=4$, $5$ and $0$.
+\item \texttt{check\_estimates.py}: Lemmas~\ref{lem:mono}, \ref{lem:dr}, \ref{lem:Kest}, \ref{lem:xs} and~\ref{lem:prod}, at fixed $\lambda$, on $300$ random elements of the classes $\cA^{[\nu]}$ with modes in $[-4,5]$ for each of $R=1,\frac98,\frac32,2,4$, and on $100$ random elements with modes in $[-9,14]$ for each of $R=1,2,4$. In every case the ratio of the two sides is at most $1$. For $R=4$ it reaches $0.9992$ in Lemma~\ref{lem:prod} and $0.999998$ in Lemma~\ref{lem:xs}, so these two tests are sensitive to the exponents.
+\item \texttt{check\_sequence.py}: the norms of Definition~\ref{def:norm}, with $\Lambda$ a point, on the exact series for $n\le40$, at $\lambda=4$ with $R=1$ and $R=2$ and at $\lambda=5$ with $R=\frac32$. Exactly: $P_n\in\cP$, $v_n\in\cQ$, $\deg_\fr P_n=n+2$, the extreme modes of $P_n$ are $-\lfloor\frac{n+1}2\rfloor$ and $n+1$, and \eqref{eq:nabj} agrees with \eqref{eq:nabla}. Numerically, with the sup norms evaluated on $256$ points of $\partial\bD$: the five inequalities of the first two lines of Lemma~\ref{lem:jets}; the three inequalities of Lemma~\ref{lem:q} which do not involve $\pl$; both inequalities of Lemma~\ref{lem:mono} for $v_n$ with the defects $1$ and $9$; and Lemma~\ref{lem:brackets} for $66$ pairs $(i,h)$. All hold. The left-hand sides are at most $0.51$ times the right-hand sides in Lemma~\ref{lem:jets}, at most $5\cdot10^{-3}$ times in Lemmas~\ref{lem:q} and~\ref{lem:brackets}; in particular $n\,\nrm{P_n}{0,n}/y_n$ decreases from $0.34$ at $n=1$ to $0.023$ at $n=40$, in accordance with the gain $1/d_j$ of Lemma~\ref{lem:Kest}. The ratios $y_n/y_{n-1}$ increase slowly, to $6.48$, $11.93$ and $7.65$ at $n=40$ in the three cases. The script also prints the ratios of successive norms $\sum\abs{a_{j,m}}\rho^jR^m$ at $n=40$ for $10^{-3}\le\rho\le10^3$ (Remark~\ref{rem:constants}).
+\item \texttt{posrec.py}: the positive recursion mentioned in Remark~\ref{rem:majorants}, at $\lambda=4$ for $n\le23$; the ratios of successive norms grow linearly in $n$.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem[B]{B} T.~Bridgeland, \emph{Joyce structures and topological strings}, Chapter~VIII: \emph{Joyce structures for local del Pezzo surfaces}. Draft of 18 November 2026.
+\bibitem[N]{Nagumo} M.~Nagumo, \emph{\"Uber das Anfangswertproblem partieller Differentialgleichungen}, Japan. J. Math. \textbf{18} (1941/42), 41--47.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,405 @@
+%% ============================================================================================
+%% Section 10 for the notes
+%%   "Cech representatives for H^1(J,L) on the Griffiths Jacobian of the mirror quintic"
+%% Written 27 Nov 2026.  Body only: paste it, or \input it, after Section 9 of the source.
+%%
+%% What it assumes of the preamble:
+%%   * amsart (or amsmath + amssymb), for \boxed, \xrightarrow, \operatorname, \mathbb, proof;
+%%   * theorem-like environments  lemma, proposition, remark  which share the one counter used
+%%     for "Remark 1, Definition 2, Remark 3, Remark 4" in the notes.  If lemma or proposition
+%%     is not defined, add e.g.  \newtheorem{lemma}[<that counter>]{Lemma}.
+%% References to the existing notes ((1), (4), (5), (9), (10), Remark 4, \S 2.2, \S 3, \S 5,
+%% \S 6.3, \S 7, \S 8, \S 9.x, Summary (iii)) are typed by hand, because I did not have the
+%% labels of the source.  All labels defined here begin with "ten:".
+%% With the counters of the notes this section produces: equations (11)-(17), Remark 5,
+%% Lemma 6, Proposition 7, Remark 8.
+%%
+%% Numerical check of the formulas: scripts/cech_section10_check.py (mpmath, about a minute).
+%% Proved in the text: Lemma 6, Proposition 7.  Heuristic, as in \S 3.3: the asymptotic
+%% constants at the end of 10.2.  Not checked: that the harmonic form of 10.6 (case nu = xi)
+%% is the one meant in \S 6.3, and the comparison with Zwegers' normalisation in Remark 8.
+%%
+%% Notation introduced here (chosen to avoid clashes with the notes; in particular the period
+%% vector is called \xi because X is the cover V/Z^2 in Section 2):
+%%   \mathcal H      entire functions on W satisfying (9)
+%%   v_\eta          the element -(\tau\eta).a + \eta.b of F
+%%   \varphi         coefficient function in the expansion (ten:expansion)
+%%   \chi            potential of a closed 1-form
+%%   m, \tau_m, \chi_m, \Theta_{\tau_m}, h_m, \omega_m, s_m     the error-function profile
+%%   \xi, u, \eta_u  Omega = v_\xi;  u = v_{\eta_u} spans H^{2,1}
+%%   \nu, m_\nu      negative vector and its profile (harmonic representatives)
+%%
+%% Suggested extra item for the Summary on page 1:
+%%   (viii) Taking the invariant functions on $W$ first and the cohomology along $F$ second, a
+%%          class in $H^1$ is a single function satisfying (9), not flat along $F$, defined up
+%%          to $D_\Omega$ of such functions.  The generator is the theta function of a
+%%          \emph{positive definite} period matrix $\tau+i\,mm^t$.  It is related to the
+%%          cocycle of (v) by a half theta series with an error-function profile, and no
+%%          choice of $\gamma$ is needed to say what the class is.
+%% ============================================================================================
+
+\section{The other order: invariant functions and the cohomology of $F$}
+\label{ten:sec}
+
+On $\mathcal O(W)$ there are two commuting structures: the lattice $\Lambda$ acts by the operators
+$T_\lambda$, and the Lagrangian $F$ acts by the operators $D_v$. Section~9 imposes the equations
+along $F$ first (the module $M$) and then takes the cohomology of $\Lambda$. This section takes the
+invariant functions first and then the cohomology of $F$. The outcome is as follows.
+\begin{itemize}
+\item A class in $H^1(J,L)$ is represented by a single entire function on $W$ which satisfies (9)
+  for the whole lattice, but is \emph{not flat} along $F$.
+\item The generator is represented by the ordinary theta function of a \emph{positive definite}
+  period matrix $\tau+i\,mm^t$.
+\item Two such functions represent the same class exactly when they differ by $D_\Omega f$, where
+  $\Omega\in F$ is the holomorphic three-form and $f$ satisfies (9). No choice of $\Lambda_0$, $p$
+  or $\gamma$ is needed to say what the class is; a choice is needed only to write a
+  representative down.
+\end{itemize}
+Lemma~\ref{ten:lemma} and Proposition~\ref{ten:prop} are proved below. The formulas
+\eqref{ten:expansion}, \eqref{ten:Dv}, \eqref{ten:h} and the identities of
+\S\S\ref{ten:omega}--\ref{ten:elliptic} have been checked numerically, with the conventions of \S9, in
+an example with one modulus (script \texttt{cech\_section10\_check.py}). The last paragraph of
+\S\ref{ten:coefficients} is heuristic in the same way as \S3.3.
+
+\subsection{The complex}\label{ten:complexsec}
+Put
+\[
+  \mathcal H=\{\,f\in\mathcal O(W)\ :\ T_\lambda f=f\ \text{ for all }\lambda\in\Lambda\,\},
+\]
+the entire functions on $W$ which satisfy (9). By \S9.2 the operators $D_v$ preserve $\mathcal H$.
+Say that $f$ is \emph{flat along $v$} if $D_vf=0$. So $M$ is the space of functions which are flat
+along $F$, and $M\cap\mathcal H=H^0(J,L)$. Write the elements of $F=\{x+\tau y=0\}$ as
+\[
+  v_\eta=-(\tau\eta)\cdot a+\eta\cdot b ,\qquad \eta\in\mathbb C^2 .
+\]
+Since the $D_v$ commute along $F$ there is a complex
+\begin{equation}\label{ten:complex}
+  \mathcal H\ \xrightarrow{\ D\ }\ \mathcal H\otimes F^*\ \xrightarrow{\ D\ }\ \mathcal H\otimes\Lambda^2F^* ,
+\end{equation}
+with $(Df)(v)=D_vf$ and $(D\omega)(v,v')=D_v\,\omega(v')-D_{v'}\,\omega(v)$. Its cohomology is
+$H^q(J,L)$.
+
+The reason is the double complex of $\Lambda$-cochains with values in
+$\mathcal O(W)\otimes\Lambda^\bullet F^*$. \emph{Along $F$}: since $D_v(G\psi)=G\,\partial_v\psi$,
+with $G$ as in \S9.4, the complex
+$\mathcal O(W)\to\mathcal O(W)\otimes F^*\to\mathcal O(W)\otimes\Lambda^2F^*$ is the de Rham complex
+along the fibres of $W\to V$. By the Poincar\'e lemma its only cohomology is $M$, in degree zero. So
+the double complex computes $H^q(\Lambda,M)=H^q(J,L)$. \emph{Along $\Lambda$}:
+$H^q(\Lambda,\mathcal O(W))=0$ for $q>0$, because $W/\Lambda\cong(\mathbb C^*)^4$ is Stein (the
+argument of \S9.7), and the invariants are $\mathcal H$. So the double complex also computes the
+cohomology of \eqref{ten:complex}.
+
+In a basis $e_1,e_2$ of $F$, a $1$-cocycle of \eqref{ten:complex} is a pair $s_1,s_2\in\mathcal H$
+with $D_{e_1}s_2=D_{e_2}s_1$. It is a coboundary if $s_i=D_{e_i}f$ for a single $f\in\mathcal H$.
+
+\begin{remark}[Dolbeault]\label{ten:dolbeault}
+The real subspace $W_{\mathbb R}=\Lambda\otimes\mathbb R$ maps isomorphically onto $V=W/F$, so
+$W_{\mathbb R}/\Lambda=J$. If $f\in\mathcal H$ then $(f/G)|_{W_{\mathbb R}}$ is a smooth function on
+$V$ which satisfies~(1), that is, a smooth section of $L$. For $v\in F$ the operator $D_v$ becomes
+the $\bar\partial$-operator of $L$ in the direction of $v$: flat along $v$ means holomorphic in
+that direction. So \eqref{ten:complex} is the Dolbeault complex of $L$, restricted to the smooth
+sections which extend to entire functions on $W$, and a cocycle is a $\bar\partial$-closed
+$(0,1)$-form with values in $L$.
+\end{remark}
+
+\subsection{Theta-coefficients which depend on $y$}\label{ten:coefficients}
+Every $f\in\mathcal H$ has a unique expansion
+\begin{equation}\label{ten:expansion}
+  f(w)=\sum_{k\in\mathbb Z^2}G_k(w)\,\varphi(y+k),\qquad \varphi\in\mathcal O(\mathbb C^2),
+\end{equation}
+and for $v_\eta\in F$
+\begin{equation}\label{ten:Dv}
+  D_{v_\eta}f=\sum_{k\in\mathbb Z^2}G_k(w)\,(\partial_\eta\varphi)(y+k).
+\end{equation}
+(Expand $e^{-\pi i\,x^ty}f$, which is periodic in $x$, in a Fourier series in $x$; the
+quasi-periodicity in $y$ says that the $k$-th coefficient is the $0$-th one translated by $k$.
+For \eqref{ten:Dv} use $D_vG_k=0$.)
+
+So $f$ is flat along $v_\eta$ exactly when $\varphi$ is constant in the direction $\eta$. Compare
+\S2.2: an element of $M$ has constant coefficients $c_k$ and need not be invariant; an element of
+$\mathcal H$ is invariant, and its coefficients are the values $\varphi(y+k)$ of one function. An
+element of both has $\varphi$ constant, so it is a multiple of the theta series $\Theta=\sum_kG_k$
+of \S9.5.
+
+Since $|G_k(w)|=C(w)\exp(-\pi\,k^tYk-2\pi\,k^t\operatorname{Im}z)$, the series
+\eqref{ten:expansion} converges on all of $W$ exactly when
+\begin{equation}\label{ten:growth}
+  |\varphi(y)|\ \le\ C\,\exp\bigl(\pi\,r^tYr-R\,|r|\bigr),\qquad r=\operatorname{Re}y,
+  \qquad\text{for every } R>0,
+\end{equation}
+uniformly for $\operatorname{Im}y$ in compact sets. This is (4) with the lattice point $k$ replaced
+by $r$: the function $\varphi$ may \emph{grow} like a Gaussian in $\pm C_+$ and must \emph{decay}
+like a Gaussian in $N_\pm$.
+
+So $\mathcal H$ is the space of entire functions on $\mathbb C^2$ with the growth condition
+\eqref{ten:growth}, the operators $D_{v_\eta}$ are the derivatives $\partial_\eta$, and
+\eqref{ten:complex} is the holomorphic de Rham complex of $\mathbb C^2$ with coefficients satisfying
+\eqref{ten:growth}. This is the complex (5), with $\mathbb Z^2$ replaced by $\mathbb C^2$ and
+differences replaced by derivatives. As in \S3.1, $H^0=0$ because the constants violate
+\eqref{ten:growth} in $N_\pm$. As in \S3.2, a closed $1$-form is $d\chi$ for an entire function
+$\chi$, unique up to a constant, so
+\begin{equation}\label{ten:chi}
+  H^1(J,L)\ \cong\ \frac{\{\,\chi\in\mathcal O(\mathbb C^2)\ :\ \partial\chi/\partial y_0,\
+  \partial\chi/\partial y_1\ \text{satisfy \eqref{ten:growth}}\,\}}
+  {\{\,\chi\ \text{satisfying \eqref{ten:growth}}\,\}+\mathbb C}\,.
+\end{equation}
+As in \S3.3, such a $\chi$ tends to a constant $\chi_+$ far out in $N_+$ and to a constant $\chi_-$
+far out in $N_-$ (for $\operatorname{Im}y$ bounded), and the class is measured by $\chi_+-\chi_-$.
+This is (iii) of the Summary with $c_k$ replaced by $\chi(y+k)$.
+
+\subsection{The error-function profile}\label{ten:profile}
+For $m\in\mathbb C^2$ put
+\[
+  \tau_m=\tau+i\,mm^t,\qquad
+  \chi_m(y)=\tfrac12\operatorname{erfc}\bigl(\sqrt\pi\;m\cdot y\bigr),\qquad
+  \Theta_{\tau_m}=\sum_{k\in\mathbb Z^2}G_k\,e^{-\pi\,(m\cdot(y+k))^2}.
+\]
+Call $m$ \emph{admissible} if $\operatorname{Im}\tau_m=Y+\operatorname{Re}(mm^t)$ is positive
+definite. Then $\Theta_{\tau_m}$ converges. It is the function $\Theta$ of \S9.5 for the period
+matrix $\tau_m$: it lies in $\mathcal H$, and it is flat along the Lagrangian $\{x+\tau_my=0\}$,
+which is not $F$. Moreover $\operatorname{Re}\,(m\cdot r)^2>0$ for real $r\neq0$ with
+$r^tYr\le0$. So, after changing the sign of $m$ if necessary, $\chi_m\to0$ far out in $N_+$ and
+$\chi_m\to1$ far out in $N_-$: the function $\chi_m$ is a smooth version of the step $\mathbf 1_P$.
+The basic example is
+\[
+  m=\sqrt\beta\,q,\qquad \beta>\delta:=\frac{|\det Y|}{p^tYp}\,,
+\]
+with $p$, $q$ as in \S9.8. Here $\chi_m$ is the step $\mathbf 1_P=\mathbf 1_{\{q\cdot k<0\}}$
+smoothed over a width $\beta^{-1/2}$, and $\beta>\delta$ is the condition for admissibility. This
+$\delta$ is the constant of \S5: the largest term of the $j$-th row has size $e^{\pi\delta j^2}$.
+
+Now compare two divergent series. The half orbit sum $\Theta_P=\sum_k\mathbf 1_P(k)\,G_k$ of \S9.6
+is flat along $F$ and not invariant. The series
+$\widetilde\Theta_m=\sum_k\chi_m(y+k)\,G_k$ is invariant and not flat along $F$. Both diverge, in the
+same way, in $N_-$. Their difference
+\[
+  h_m=\Theta_P-\widetilde\Theta_m=\sum_{k\in\mathbb Z^2}\bigl[\mathbf 1_P(k)-\chi_m(y+k)\bigr]\,G_k
+\]
+converges to an entire function on $W$, and
+\begin{equation}\label{ten:h}
+  \boxed{\rule[-1.6ex]{0pt}{4.4ex}\quad (T_\lambda-1)\,h_m=g_\lambda ,\qquad\qquad
+  D_{v_\eta}h_m=(m\cdot\eta)\,\Theta_{\tau_m}\quad}
+\end{equation}
+where $g_\lambda$ is the cocycle (10). (The operator $T_\lambda$ translates the index $k$ and does
+not see the coefficients $\chi_m(y+k)$. The operator $D_v$ kills $G_k$ and $\mathbf 1_P(k)$ and
+differentiates $\chi_m$.)
+\begin{center}
+\begin{tabular}{llll}
+series & invariant & flat along $F$ & convergence\\ \hline
+\rule{0pt}{2.6ex}$\Theta=\sum_kG_k$ & yes & yes & diverges; would-be section\\
+$\Theta_P=\sum_k\mathbf 1_P(k)\,G_k$ & no & yes & diverges; $(T_\lambda-1)\Theta_P$ converges\\
+$\widetilde\Theta_m=\sum_k\chi_m(y+k)\,G_k$ & yes & no & diverges; $D_v\widetilde\Theta_m$ converges\\
+$h_m=\Theta_P-\widetilde\Theta_m$ & no & no & converges
+\end{tabular}
+\end{center}
+So the \v{C}ech cocycle (10) and the closed form
+\[
+  \omega_m:=D\,\widetilde\Theta_m,\qquad \omega_m(v_\eta)=-(m\cdot\eta)\,\Theta_{\tau_m},
+\]
+are the two boundaries of the one function $h_m$: $g_\lambda=(T_\lambda-1)h_m$ and
+$\omega_m=-Dh_m$. Hence they define the same class in the double complex of
+\S\ref{ten:complexsec}, and $\omega_m$ represents, in the complex \eqref{ten:complex}, the generator
+of $H^1(J,L)$ given by (10). In the language of \S\ref{ten:coefficients}, $\omega_m=d\chi_m$, and
+$\chi_m$ has the same asymptotic constants $(\chi_+,\chi_-)=(0,1)$ as $\mathbf 1_P$.
+
+In terms of \S6.3: restricted to $W_{\mathbb R}$, where $y=Y^{-1}\operatorname{Im}z$, and divided by
+$G$, the function $h_m$ becomes
+\[
+  F=\sum_{k\in\mathbb Z^2}\Bigl[\mathbf 1_P(k)-\tfrac12\operatorname{erfc}\bigl(\sqrt\pi\;
+  m\cdot(Y^{-1}\operatorname{Im}z+k)\bigr)\Bigr]\,\theta_k(z).
+\]
+It satisfies $T_nF-F=g_n$, so it is a smooth global section of the torsor $A$: the half theta series
+$\theta_P$ with the sharp step replaced by an error-function profile. By
+Remark~\ref{ten:dolbeault}, $\bar\partial F$ is the form $-\omega_m$, whose coefficient is the theta
+function $\Theta_{\tau_m}$. For which $m$ it is harmonic is the subject of \S\ref{ten:harmonic}.
+
+\subsection{The direction of $\Omega$}\label{ten:omega}
+Let $\Omega\in F$ be the class of the holomorphic three-form, and write $\Omega=v_\xi$. So
+$\xi=(\xi_0,\xi_1)\in\mathbb C^2$ is the vector of periods usually written $(X^0,X^1)$, and
+$\tau\xi=(F_0,F_1)$. For $v_\eta\in F$
+\[
+  i\,Q(v_\eta,\overline{v_\eta})=2\,\bar\eta^{\,t}Y\eta .
+\]
+(Up to a positive factor this is the Hermitian form $H$ of $L$ on the image of $\overline{v_\eta}$
+in $V$.) By the Hodge--Riemann relations this form has opposite signs on $F^3H^3=\mathbb C\,\Omega$
+and on its orthogonal complement in $F=F^2H^3$, which is $H^{2,1}$. With the signs of Remark~4 one
+has $\bar\xi^{\,t}Y\xi<0$: near the large complex structure point
+$\bar\xi^{\,t}Y\xi\approx-\tfrac{10}{3}(\operatorname{Im}t)^3$ for $\xi=(1,t)$. So $\Omega$ spans
+the \emph{negative} direction of $F$. Fix $u=v_{\eta_u}\in F$ with $\bar\xi^{\,t}Y\eta_u=0$; it
+spans the positive direction $H^{2,1}$.
+
+\begin{lemma}\label{ten:lemma}
+If $f\in\mathcal H$ and $D_\Omega f=0$ then $f=0$.
+\end{lemma}
+\begin{proof}
+Write $w=a+ib$ with $a,b\in W_{\mathbb R}$. By (9) the function $e^{\pi Q(a,b)}\,|f(a+ib)|$ is
+$\Lambda$-periodic in $a$, hence bounded for fixed $b$. Write $\Omega=\Omega'+i\,\Omega''$ with
+$\Omega',\Omega''\in W_{\mathbb R}$, fix $a_0$ and $b$, and restrict $f$ to the real plane
+$a=a_0+\operatorname{Re}(\bar\sigma\,\Omega)$, $\sigma\in\mathbb C$. Since $f$ is holomorphic,
+$\partial_\Omega f=2\,\partial f/\partial\bar\sigma$ on this plane, and
+$Q(\Omega,w)=c_0-i\kappa\,\sigma$ with $c_0$ constant and
+$\kappa=Q(\Omega',\Omega'')=\bar\xi^{\,t}Y\xi$.
+So $D_\Omega f=0$ reads $2\,\partial f/\partial\bar\sigma=-\pi(\kappa\,\sigma+ic_0)f$, and therefore
+$f=\psi(\sigma)\exp\bigl(-\tfrac{\pi\kappa}2|\sigma|^2-\tfrac{\pi ic_0}2\bar\sigma\bigr)$ with
+$\psi$ entire. The bound gives $|\psi(\sigma)|\le C\exp\bigl(\tfrac{\pi\kappa}2|\sigma|^2+A|\sigma|\bigr)$.
+Since $\kappa<0$, $\psi$ is an entire function which tends to zero at infinity, so $\psi=0$. As
+$a_0$ and $b$ are arbitrary, $f=0$.
+\end{proof}
+
+The same computation in a direction $v_\eta$ on which the form is positive gives no restriction.
+The functions in $\mathcal H$ which are flat along such a direction form an infinite-dimensional
+space: it contains $\Theta_{\tau_m}$ for every admissible $m$ with $m\cdot\eta=0$. This is the
+analogue of the many sections on the cylinder in \S5.
+
+In terms of \S\ref{ten:coefficients}, the lemma says that no non-zero $\varphi$ satisfying
+\eqref{ten:growth} is constant in the direction $\xi$. If $\xi$ is not a multiple of a real vector,
+such a $\varphi$ is an entire function of the single variable $\varrho=\xi_0y_1-\xi_1y_0$, and for
+real $y$ one has $y^tYy=\kappa'\,|\varrho|^2+\operatorname{Re}(\rho\,\varrho^2)$ with
+$\kappa'=2\,\bar\xi^{\,t}Y\xi/|\xi_0\bar\xi_1-\xi_1\bar\xi_0|^2<0$ and a constant $\rho$. So
+\eqref{ten:growth} bounds $\varphi(\varrho)\,e^{-\pi\rho\varrho^2}$ by a \emph{decaying} Gaussian on
+the whole $\varrho$-plane. For a positive direction in place of $\xi$ the Gaussian \emph{grows}, and
+the functions form a space of Fock type.
+
+\subsection{One function instead of a cocycle}\label{ten:onefunction}
+\begin{proposition}\label{ten:prop}
+The map $\omega\mapsto\omega(\Omega)$ induces an isomorphism
+\begin{equation}\label{ten:H1}
+  \boxed{\rule[-2.6ex]{0pt}{6.2ex}\quad H^1(J,L)\ \cong\
+  \frac{\{\,s\in\mathcal H\ :\ D_us\in D_\Omega\mathcal H\,\}}{D_\Omega\mathcal H}\quad}
+\end{equation}
+Equivalently: $D_u$ acts on $\mathcal H/D_\Omega\mathcal H$, it is surjective there, and its kernel
+is $H^1(J,L)$.
+\end{proposition}
+\begin{proof}
+In the basis $\Omega,u$ of $F$ a cocycle of \eqref{ten:complex} is a pair $(s_\Omega,s_u)$ with
+$D_\Omega s_u=D_us_\Omega$. So $D_us_\Omega\in D_\Omega\mathcal H$, and a coboundary has
+$s_\Omega=D_\Omega f$: the map is well defined. It is surjective: if $D_us=D_\Omega s'$ then
+$(s,s')$ is a cocycle. It is injective: if $s_\Omega=D_\Omega f$ then $(0,\,s_u-D_uf)$ is a cocycle,
+so $D_\Omega(s_u-D_uf)=0$, and $s_u=D_uf$ by Lemma~\ref{ten:lemma}. Finally $D_u$ commutes with
+$D_\Omega$, so it acts on the quotient. Its kernel there is the right-hand side of \eqref{ten:H1},
+and its cokernel is $\mathcal H/(D_\Omega\mathcal H+D_u\mathcal H)=H^2(J,L)=0$.
+\end{proof}
+
+In words. A class in $H^1(J,L)$ is represented by a function $s$ on $W$ which is entire and
+satisfies (9) for the whole lattice. It is not a holomorphic section of $L$, because it is not flat
+along $F$: by Remark~\ref{ten:dolbeault} it is the $\Omega$-component of a $(0,1)$-form. Two such functions give
+the same class when they differ by $D_\Omega f$ with $f\in\mathcal H$. The condition on $s$ is that
+$D_us$ is again of this form, and the other component of the cocycle is then determined by $s$. The
+right-hand side of \eqref{ten:H1} does not depend on the choice of $u$, and it involves no choice of
+$\Lambda_0$, $p$ or $\gamma$. Also, the space $\mathcal H$ with the operators $D_v$, $v\in W$, does
+not depend on the modulus (\S9.1); only the line $\mathbb C\,\Omega$ and the plane $F$ move. So the
+lines $H^1(J,L)$, for all values of the modulus, are subquotients of the one space $\mathcal H$.
+
+\smallskip
+\noindent\emph{Representatives.} By \S\ref{ten:profile}, for every admissible $m$ the generator is
+represented by
+\[
+  s_m:=\omega_m(\Omega)=-(m\cdot\xi)\,\Theta_{\tau_m}.
+\]
+Here $m\cdot\xi\neq0$, because the form is positive on the kernel of $m$. So the generator of
+$H^1(J,L)$ is the theta function of the positive definite period matrix $\tau+i\,mm^t$, read modulo
+$D_\Omega\mathcal H$. One has $D_us_m=(m\cdot\eta_u/m\cdot\xi)\,D_\Omega s_m$, in accordance with
+\eqref{ten:H1}. If $m'$ is also admissible, with the same convention for its sign, then
+\[
+  s_m-s_{m'}=D_\Omega f_{mm'},\qquad
+  f_{mm'}=\sum_{k\in\mathbb Z^2}\bigl[\chi_m-\chi_{m'}\bigr](y+k)\;G_k\ \in\ \mathcal H ,
+\]
+a convergent series. So the class of $s_m$ does not depend on $m$, in particular not on $q$, that
+is, not on $\gamma$. For $m=\sqrt\beta\,q$ with $\beta$ fixed, $s_m$ is holomorphic in the modulus,
+like (10).
+
+Term by term, $s_m$ integrates along the lines $w+r\,\Omega$ to the theta series: for each $k$
+\[
+  \int e^{\pi i\,r\,Q(\Omega,w)}\,\bigl(\text{$k$-th term of }s_m\bigr)(w+r\,\Omega)\;dr=-\,G_k(w),
+\]
+the integral being over the line in the complex $r$-plane on which $r\,(m\cdot\xi)$ is real. So
+integrating $s_m$ along $\Omega$ would give the full theta series, which does not exist; and in the
+example $s_m$ itself grows along this line, so the integral of the sum does not converge. What
+survives is the class of $s_m$ modulo $D_\Omega\mathcal H$. This is the counterpart of averaging
+$\vartheta_p$ over the deck group at the end of \S5.
+
+\begin{remark}\label{ten:zwegers}
+The function $f_{mm'}$ is the analogue in $\mathcal H$ of the indefinite theta series $\Theta_{12}$
+of \S7, which lies in $M$: if $h_m$ and $h_{m'}$ are formed with the half-planes $P_1$ and $P_2$,
+then $h_m-h_{m'}=\Theta_{12}-f_{mm'}$. It is entire on $W$, but on $W_{\mathbb R}$, where
+$y=Y^{-1}\operatorname{Im}z$, it is not holomorphic in $z$. For $m=\sqrt{2\delta}\,q$ its error
+functions appear to be those of Zwegers' completed indefinite theta functions (not checked against
+his normalisation), and $Df_{mm'}=\omega_m-\omega_{m'}$ then says that $\bar\partial$ of the
+completion is a difference of two theta functions of positive definite matrices.
+\end{remark}
+
+\subsection{The harmonic representatives}\label{ten:harmonic}
+Let $\nu\in\mathbb C^2$ be a vector with $\bar\nu^{\,t}Y\nu<0$, and put
+\[
+  m_\nu=\Bigl(\frac{-2}{\,\overline{\nu^tY\nu}\,}\Bigr)^{1/2}\,Y\bar\nu ,
+  \qquad\text{so that}\qquad
+  \tau_{m_\nu}=\tau-\frac{2i\,(Y\bar\nu)(Y\bar\nu)^t}{\overline{\nu^tY\nu}}\,.
+\]
+Then $\tau_{m_\nu}$ is the period matrix of the Lagrangian
+\[
+  \{\,v_\eta\ :\ \bar\nu^{\,t}Y\eta=0\,\}\ \oplus\ \mathbb C\,\overline{v_\nu}\ \subset\ W,
+\]
+and $i\,Q(v,\bar v)$ is positive on it. So $m_\nu$ is admissible, and $\Theta_{\tau_{m_\nu}}$ is
+flat along a positive line of $F$ and along the complex conjugate of the negative vector $v_\nu$: on
+$J$ it is holomorphic in one direction and antiholomorphic in the other. Since $m_\nu\cdot\eta$ is a
+multiple of $\bar\nu^{\,t}Y\eta$, the form $\omega_{m_\nu}$ vanishes on that positive line. It
+follows that $\omega_{m_\nu}$ is $\bar\partial^*$-closed, hence harmonic, for every
+translation-invariant metric on $J$ in which $v_\nu$ is orthogonal to that line. Two cases:
+\begin{itemize}
+\item $\nu=\xi$. The Lagrangian is $H^{2,1}\oplus H^{0,3}$, the metric is the Hodge metric, and
+  $\tau_{m_\xi}=\overline{\mathcal N}$, where
+  $\mathcal N=\bar\tau+2i\,(Y\xi)(Y\xi)^t/(\xi^tY\xi)$ is the period matrix of
+  $H^{3,0}\oplus H^{1,2}$. So
+  $\Theta_{\overline{\mathcal N}}=e^{\pi i\,y^t(x+\overline{\mathcal N}y)}\,
+  \vartheta(x+\overline{\mathcal N}y;\overline{\mathcal N})$ is the theta function of the Weil
+  Jacobian, written on $W$. It satisfies $D_u\Theta_{\overline{\mathcal N}}=0$ and
+  $D_{\bar\Omega}\Theta_{\overline{\mathcal N}}=0$. The form $\omega_{m_\xi}$ vanishes on $u$, and
+  $s_{m_\xi}$ is a constant multiple of $\Theta_{\overline{\mathcal N}}$. This is presumably the
+  harmonic form of \S6.3. If so, the expectation stated there holds, the profile being
+  $\chi_{m_\xi}$: an error function of the \emph{complex} linear form $m_\xi\cdot y$. This
+  representative is not holomorphic in the modulus, but by \S\ref{ten:onefunction} it differs from the
+  holomorphic one $s_{\sqrt\beta\,q}$ by an element of $D_\Omega\mathcal H$.
+\item $\nu=Y^{-1}q$, a real vector. Then $m_\nu=\sqrt{2\delta}\,q$, the real profile of
+  \S\ref{ten:profile} with $\beta=2\delta$, and the image of $\overline{v_\nu}$ in $V$ is a multiple
+  of $\gamma$. So the real profile of width $(2\delta)^{-1/2}$ also gives a harmonic form, for the
+  metrics in which the negative line $\mathbb C\,\gamma\subset V$ is orthogonal to its $H$-orthogonal
+  complement.
+\end{itemize}
+
+The first case gives a direct proof that the class is not zero. For $f,g\in\mathcal H$ put
+$\langle f,g\rangle=\int_{W_{\mathbb R}/\Lambda}f\,\bar g$; the integrand is periodic. Integration by
+parts gives $\langle D_vf,g\rangle=-\langle f,D_{\bar v}\,g\rangle$. Since
+$D_{\bar\Omega}\Theta_{\overline{\mathcal N}}=0$, the function $\Theta_{\overline{\mathcal N}}$ is
+orthogonal to $D_\Omega\mathcal H$, and it is not orthogonal to itself. So
+$\Theta_{\overline{\mathcal N}}\notin D_\Omega\mathcal H$. By \eqref{ten:h} it follows that the cocycle
+(10) is not a coboundary, without the heuristics of \S3.
+
+\subsection{Comparison with an elliptic curve}\label{ten:elliptic}
+For an elliptic curve (\S9.5), $F$ is spanned by $v=\tau a-b$ and \eqref{ten:complex} is the single
+operator $D_v\colon\mathcal H\to\mathcal H$. By \S\ref{ten:coefficients}, $\mathcal H$ is the space of
+entire functions $\varphi$ of one variable with
+$|\varphi(y)|\le C\exp(\pi\,Yr^2-R\,|r|)$, and $D_v=-d/dy$.
+\begin{itemize}
+\item If $Y>0$ (degree $+1$), $\varphi$ may grow like a Gaussian. Then $d/dy$ is onto and its kernel
+  is the constants: $H^0=\mathbb C\,\Theta$ and $H^1=0$.
+\item If $Y<0$ (degree $-1$), $\varphi$ must decay like a Gaussian. Then $d/dy$ is injective and its
+  cokernel is one-dimensional, detected by $\int_{\mathbb R}\varphi(r)\,dr$: $H^0=0$ and
+  $H^1=\mathbb C$. This is the pattern at the end of \S5, with the sum over the orbit replaced by an
+  integral.
+\end{itemize}
+For the mirror quintic $F$ has one direction of each kind. The operator $D_\Omega$ behaves as in
+degree $-1$: it is injective (Lemma~\ref{ten:lemma}), with a large cokernel
+$\mathcal H/D_\Omega\mathcal H$. On this cokernel $D_u$ behaves as $D_v$ does in degree $+1$: it is
+onto, and its kernel is one-dimensional (Proposition~\ref{ten:prop}). That kernel is $H^1(J,L)$, and
+its generator, the class of $\Theta_{\tau_m}$, plays the role of the theta function. In the toy model
+of \S8 this is the K\"unneth formula, the negative direction being that of $E_2$ and the positive one
+that of $E_1$.
+
+For the mirror quintic there is no second curve, but the same linear algebra is present. The
+operators $D_w$ with $Q(w,\Omega)=0$ commute with $D_\Omega$, so they act on
+$\mathcal H/D_\Omega\mathcal H$, and $D_\Omega$ acts there by zero. So the quotient is a
+representation of the Heisenberg algebra of the two-dimensional symplectic space
+$\Omega^\perp/\mathbb C\,\Omega\cong H^{2,1}\oplus H^{1,2}$, in which $D_u$, for $u\in H^{2,1}$, is
+onto with a one-dimensional kernel, like an annihilation operator. This is the structure which a
+positive line bundle on an elliptic curve gives, with one difference: $\Lambda$ does not induce a
+lattice in $\Omega^\perp/\mathbb C\,\Omega$, so there is no curve behind it.

@@ -1,0 +1,459 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{numres}[theorem]{Numerical result}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{heur}[theorem]{Heuristic remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cXs}{\mathcal{X}^{\#}}
+\newcommand{\Xcl}{\mathbb{X}}
+\newcommand{\Lcl}{\mathbb{L}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Pf}{\textsf{[P]}}
+\newcommand{\Nm}{\textsf{[N]}}
+\newcommand{\Hr}{\textsf{[H]}}
+\newcommand{\Om}{\Omega}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Bl}{Bl}
+
+\title[The twistor fibre at $\epsilon=\infty$ for Painlev\'e I]{The twistor fibre at $\epsilon=\infty$\\ of the Painlev\'e~I Joyce structure}
+\author{}  % author data as in leaf_notes.tex
+\date{3 December 2026. Computations of 23 November -- 3 December 2026.}
+
+\emergencystretch=3em
+\makeatletter\g@addto@macro\UrlBreaks{\do\_}\makeatother
+\begin{document}
+
+\begin{abstract}
+For the Joyce structure of type $A_2$ constructed by Bridgeland and Masoero from the deformed cubic oscillator, we compute the isomonodromic flows in closed form. For every $\nu=\epsilon^{-1}\in\C$, including $\nu=0$, the twistor fibre $Z_\epsilon$ is the space of solutions of $\ddot q=2\nu^2(3q^2+t)$, and the twistor line of a point is affine-linear in $\nu$ when written in initial data. At $\epsilon=\infty$ the fibre is the space of straight lines in the $(t,q)$-plane, together with a line of non-separated points that come from the poles. Its maximal Hausdorff quotient is the affine cubic surface $\kappa w=m^2(m+1)$, which has an $A_1$ singularity at the image of the zero section and carries the holomorphic symplectic form $\tfrac12\,\dd s\wedge\dd\kappa$. Adding the polar divisor $p=0$ of the Joyce structure turns it into the $(2,5)$-weighted blow-up of the dual projective plane at one point, minus an orbifold point. We describe how $Z_1$, the Painlev\'e~I monodromy cubic, degenerates to $Z_\infty$. We also show, numerically and with a deformation argument, that for $\epsilon\neq0,\infty$ the leaf spaces of the foliation on $T_M$ and on its quotient $T_M^\#$ by the lattice coincide, while at $\epsilon=\infty$ they differ only in non-separated points. We draw the consequences for the log cluster space of Bridgeland and Ruddat.
+\end{abstract}
+
+\maketitle
+
+\section*{Summary}
+
+Labels: \Pf\ proved by an exact computation (computer algebra where indicated), \Nm\ numerical, \Hr\ heuristic. Notation: $\cX=T_M$, $\cXs=\cX/2\pi i\Gamma$ (as in Bridgeland's papers), $\Xcl$ the $A_2$ cluster variety (the Painlev\'e~I monodromy surface), $\nu=1/\eps$.
+
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \Pf\ \emph{Flows.} In the Bridgeland--Masoero coordinates $(t,u,q,p,r)$ the $\eps$-flows are
+$U_\nu=\partial_u+(-\nu+\tfrac{r}{2p^2})\partial_r$ and $T_\nu=\partial_t-(2p\nu+\tfrac rp)\partial_q+(-q\nu+\tfrac{pqr-(3q^2+t)r^2}{2p^3})\partial_r$. The oper depends only on $(t,q,\pi)$ with $\pi=r/p+2\nu p$, so $U_\nu$ is a pure gauge direction (Lemma~\ref{lem:oper}, Proposition~\ref{prop:flows}).
+\item \Pf\ \emph{All fibres at once.} For every $\nu\in\C$ the leaves are the graphs of solutions of $\ddot q=2\nu^2(3q^2+t)$ with $\dot q=-\pi$. The twistor form is the Poincar\'e--Cartan form $\tfrac12(\dd q\wedge\dd\pi+\dd t\wedge\dd E)$. The twistor line of $(t,u,q,p,r)$ is $\nu\mapsto$ the solution with $q(t)=q$, $\dot q(t)=-r/p-2p\nu$ (Theorem~\ref{thm:fibres}).
+\item \Pf\ \emph{Poles.} A leaf meets the locus $v=0$ (that is, $q=\infty$) exactly at the poles of its solution. There the oper is the cubic oscillator $\nu^2(x^3+tx+H_*)$ with $H_*=u-\eps\theta_u$, and the log cluster space is $\Lcl=\{v=0\}/U_\nu$ (Proposition~\ref{prop:poles}, Corollary~\ref{cor:L}).
+\item \Pf\ \emph{The fibre at $\eps=\infty$.} $Z_\infty$ is the union of the lines $q=s-\kappa t$ (with $\kappa=r/p$, $s=q+tr/p$) and a line $E_\infty$ of non-separated pairs. Its Hausdorff quotient is $Y=\{\kappa w=m^2(m+1)\}$, with an $A_1$ point at the zero section and $\Om_\infty=\tfrac12\dd s\wedge\dd\kappa$ holomorphic symplectic (Theorem~\ref{thm:Zinf}).
+\item \Pf\ \emph{Adding $p=0$} adds the vertical lines: $Z_\infty^+\cong\Bl^{(2,5)}_{\ell_\infty}\PP^{2*}\setminus\{\Z/5\text{ point}\}$, and $\Om_\infty$ has a pole of order $3$ along the new curve (Proposition~\ref{prop:p0}).
+\item \Pf/\Hr\ \emph{Degeneration $Z_1\rightsquigarrow Z_\infty$.} In initial data at a fixed time the family is a product $\C^2\times\C_\nu$ carrying the constant form $\tfrac12\dd q_0\wedge\dd\pi_0$. Everything happens on one boundary line: Okamoto's line of solutions with a pole at $t_0$ degenerates to $E_\infty$, with rescaled coordinate $b=-\nu H_*$. $Z_\infty$ sees $\Xcl$ only near its two $\Z/5$-fixed points and near one end (\S\ref{sec:degen}).
+\item \Nm+\Pf\ \emph{$\cX$ versus $\cXs$.} For $\eps\neq0,\infty$ the preimage in $\cX$ of every leaf of $\cXs$ is connected, also after pulling back to the universal cover of $M$. So all these leaf spaces equal $\Xcl$, and the leaf space of $\cX$ is \emph{not} $\Lcl$. At $\eps=\infty$ they differ only over $E_\infty$, where each leaf of $\cXs$ lifts to countably many non-separated leaves (\S\ref{sec:lattice}).
+\end{enumerate}
+
+\section{Set-up and conventions}\label{sec:setup}
+
+\subsection{Base and fibres}
+Let $M=\{(t,u)\in\C^2:\Delta(t,u)\neq0\}$, $\Delta=4t^3+27u^2$, and $E_{t,u}=\{y^2=x^3+tx+u\}$. For $\gamma\in H_1(E_{t,u},\Z)$ put
+\[
+z_\gamma=\oint_\gamma y\,\dd x,\qquad \omega_\gamma=\oint_\gamma\frac{\dd x}{2y}=\frac{\partial z_\gamma}{\partial u},\qquad \xi_\gamma=\oint_\gamma\frac{x\,\dd x}{2y}=\frac{\partial z_\gamma}{\partial t},
+\]
+so that $\xi_{\gamma_1}\omega_{\gamma_2}-\xi_{\gamma_2}\omega_{\gamma_1}=\pm2\pi i$ (Legendre). In the repository conventions (\nolinkurl{pi_point.py}) $\eta_\gamma=-\xi_\gamma$ is the quasi-period of $\zeta$ and $\eta_1\omega_2-\eta_2\omega_1=2\pi i$.
+
+On $\cX=T_M$ we use the fibre coordinates $\theta_\gamma$ (linear in $\gamma$; lattice $2\pi i\Z^2$) and $(\theta_t,\theta_u)$ with $\theta_\gamma=\xi_\gamma\theta_t+\omega_\gamma\theta_u$. The Bridgeland--Masoero coordinates on $\cXs=\cX/2\pi i\Gamma$ are
+\[
+\theta_t=-v,\qquad (q,p)=\big(\wp(v),\tfrac12\wp'(v)\big),\qquad \theta_u=-\zeta(v)-r,
+\]
+with Weierstrass functions for $g_2=-4t$, $g_3=-4u$, so that $p^2=q^3+tq+u$. A lattice translation $v\mapsto v+\omega_\gamma$ at fixed $r$ changes $\theta$ by $2\pi i$ times a lattice vector (Legendre). Thus the fibre of $\cXs$ over $(t,u)$ is the universal vector extension $E^\natural$ of $E_{t,u}$; $(q,p,r)$ are coordinates away from the fibre $\{v=0\}$ over the origin, on which $\theta_u$ is a coordinate. The zero section is $\{\theta=0\}=\{v=0,\ \theta_u=0\}$.
+
+\subsection{The Joyce structure}
+The Plebański function is
+\[
+W=-\frac{2tp^2+3p(3u-2tq)r+(6tq^2-9uq+4t^2)r^2-2tpr^3}{4\Delta\,p}.
+\]
+In coordinates $(t,u,q,r)$, with $p=p(t,u,q)$, the vertical fields are $V_t=\partial_{\theta_t}=-2p\,\partial_q-q\,\partial_r$ and $V_u=\partial_{\theta_u}=-\partial_r$. The horizontal fields $h_t,h_u$ satisfy $h_a\theta_\gamma=-(\omega_\gamma V_aV_tW-\xi_\gamma V_aV_uW)$; this normalisation is confirmed independently by the integrality in \S\ref{sec:lattice}. For $\eps\in\C^*$ the twistor distribution \cite{B} is spanned by $h_a+\eps^{-1}V_a$, and $Z_\eps$ denotes its leaf space, on $\cXs$ unless stated otherwise. We write $\nu=\eps^{-1}$; the fibre at $\eps=\infty$ is the case $\nu=0$.
+
+\subsection{The oper}
+Bridgeland and Masoero \cite{BM} attach to $(t,u,q,p,r)$ and $\eps$ the Schr\"odinger operator $y''=Q\,y$ with
+\[
+Q=\eps^{-2}(x^3+tx+u)+\eps^{-1}\Big(\frac{p}{x-q}+r\Big)+\frac{3}{4(x-q)^2}+\frac{r}{2p(x-q)}+\frac{r^2}{4p^2},
+\]
+whose Stokes data (Fock--Goncharov coordinates) are the Darboux coordinates of the twistor fibre.
+
+\subsection{Scaling}
+The $\C^*$-action $(t,u,q,p,r,\eps,x)\mapsto(\lambda^4t,\lambda^6u,\lambda^2q,\lambda^3p,\lambda r,\lambda^5\eps,\lambda^2x)$ sends $Q$ to $\lambda^{-4}Q$. It fixes the $\theta_\gamma$ (weights $v\colon-1$, $\theta_u\colon1$, $\omega\colon-1$, $\xi\colon1$, $z\colon5$). The element $\lambda=-1$ acts as $(\theta,\eps)\mapsto(-\theta,-\eps)$.
+
+\section{The flows, and the fibres for all \texorpdfstring{$\nu$}{nu}}\label{sec:flows}
+
+\begin{lemma}[reduced form of the oper]\label{lem:oper}\Pf\
+Put $\pi=r/p+2\nu p$ and $E=\tfrac12\pi^2-2\nu^2(q^3+tq)$. Then $E=\tfrac12(r/p)^2+2\nu r+2\nu^2u$ and
+\[
+Q=\nu^2(x-q)(x^2+qx+q^2+t)+\frac{\pi}{2(x-q)}+\frac{3}{4(x-q)^2}+\frac{\pi^2}{4}
+=\nu^2(x^3+tx)+\tfrac12E+\frac{\pi}{2(x-q)}+\frac{3}{4(x-q)^2}.
+\]
+In particular $Q$ depends on $(u,p,r)$ only through $\pi$.
+\end{lemma}
+
+\begin{proof}
+Substitute $r=p(\pi-2\nu p)$ and $u=p^2-q^3-tq$.
+\end{proof}
+
+This is the standard isomonodromic Schr\"odinger form of Painlev\'e~I, with $q$ the apparent singularity, $-\pi$ its velocity and $\tfrac12E$ the Hamiltonian.
+
+\begin{proposition}[the flows]\label{prop:flows}\Pf\
+A deformation $\partial y=Ay'-\tfrac12A'y$ preserves $y''=Qy$ if and only if $\partial Q=-\tfrac12A'''+2QA'+Q'A$. With the ansatz $A=\alpha/(x-q)$ the solutions form a two-dimensional space, spanned by
+\begin{align*}
+U_\nu&=\partial_u+\Big(-\nu+\frac{r}{2p^2}\Big)\partial_r &&(A=0),\\
+T_\nu&=\partial_t-\Big(2p\nu+\frac rp\Big)\partial_q+\Big(-q\nu+\frac{pqr-(3q^2+t)r^2}{2p^3}\Big)\partial_r &&\Big(A=\frac{1}{x-q}\Big),
+\end{align*}
+in the coordinates $(t,u,q,r)$. They commute, and $U_\nu=h_u+\nu V_u$, $T_\nu=h_t+\nu V_t$ with
+\[
+h_u=\partial_u+\frac{r}{2p^2}\partial_r,\qquad h_t=\partial_t-\frac rp\partial_q+\frac{pqr-(3q^2+t)r^2}{2p^3}\partial_r .
+\]
+Moreover $U_\nu t=U_\nu q=U_\nu\pi=0$ (so $U_\nu Q=0$), and
+\[
+T_\nu t=1,\qquad T_\nu q=-\pi,\qquad T_\nu\pi=-2\nu^2(3q^2+t),\qquad T_\nu E=-2\nu^2q.
+\]
+\end{proposition}
+
+\begin{proof}
+Clear denominators in $\partial Q-(-\tfrac12A'''+2QA'+Q'A)$, impose $p^2=q^3+tq+u$, and solve the coefficients of the powers of $x$ for $(a_u,a_q,\alpha)$ in terms of $(a_t,a_r)$ (\nolinkurl{verify_algebra.py}~(a)--(c)).
+\end{proof}
+
+Since the Stokes data are two functions on the four-dimensional space $\cXs$, these two fields span the whole isomonodromic distribution where the Stokes map is a submersion. They are therefore the $\eps$-flows of the Bridgeland--Masoero Joyce structure. \Nm\ As a check, finite flows along $T$, $U$ and $T+U$ change all five cross-ratios of subdominant solutions by at most $3\cdot10^{-7}$ at $\eps=1.5e^{0.87i}$ and $6e^{0.87i}$. A displacement transverse to the flows ($r\mapsto r+0.05$) changes them by $0.13$--$0.22$ (\nolinkurl{flow_check.py}).
+
+\begin{theorem}[the twistor fibres]\label{thm:fibres}\Pf\
+Let $\nu\in\C$ be arbitrary, possibly $0$.
+\begin{enumerate}[label=(\roman*)]
+\item The map $(t,u,q,p,r)\mapsto(t,q,\pi)$ on $\cXs\setminus(\{v=0\}\cup\{p=0\})$ is a submersion. Its fibres are the $U_\nu$-orbits $\{p\in\C^*:\Delta\neq0\}$ with $u=p^2-q^3-tq$ and $r=p(\pi-2\nu p)$; these are connected.
+\item $T_\nu$ descends to $\partial_t-\pi\partial_q-2\nu^2(3q^2+t)\partial_\pi$. Hence the leaves of $\langle T_\nu,U_\nu\rangle$ are the graphs of solutions of
+\begin{equation}\label{eq:star}
+\ddot q=2\nu^2(3q^2+t),\qquad \pi=-\dot q. \tag{$\star_\nu$}
+\end{equation}
+Points with $v=0$ lie on the leaves of solutions with a pole there (Proposition~\ref{prop:poles}).
+\item The $2$-form $\Om_\nu=\tfrac12(\dd q\wedge\dd\pi+\dd t\wedge\dd E)$ is closed with kernel $\langle T_\nu,U_\nu\rangle$, and in the coordinates $(t,u,q,r)$
+\[
+\Om_\nu=\nu^2\,\dd t\wedge\dd u+\nu\Big(\dd t\wedge\dd r-\frac{(q\,\dd t+\dd u)\wedge\dd q}{2p}\Big)+\tfrac12\,\dd s\wedge\dd\kappa,\qquad \kappa=\frac rp,\ \ s=q+t\frac rp .
+\]
+\item The twistor line of $x=(t,u,q,p,r)$ is $\nu\mapsto$ the solution of \eqref{eq:star} with $q(t)=q$, $\dot q(t)=-r/p-2p\nu$. In initial data at time $t(x)$ it is affine-linear in $\nu$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) and (ii) follow from Proposition~\ref{prop:flows}. Fibres are connected because a punctured plane is. For (iii), $\iota_{T_\nu}\Om_\nu=\iota_{U_\nu}\Om_\nu=0$, and the coordinate expression is checked in \nolinkurl{verify_algebra.py}~(d).
+\end{proof}
+
+\begin{remark}[normalisation]
+With $\lambda:=\xi_{\gamma_1}\omega_{\gamma_2}-\xi_{\gamma_2}\omega_{\gamma_1}=\pm2\pi i$ one has $\dd z_{\gamma_1}\wedge\dd z_{\gamma_2}=\lambda\,\dd t\wedge\dd u$, and on the fibres $\dd\theta_{\gamma_1}\wedge\dd\theta_{\gamma_2}=\lambda\,\dd\theta_t\wedge\dd\theta_u=\lambda\,\dd q\wedge\dd r/2p$. So $\Om_\nu=\lambda^{-1}\big(\eps^{-2}\dd z_1\wedge\dd z_2+\cdots+\dd\theta_1\wedge\dd\theta_2+\cdots\big)$ is the usual twistor form of a Joyce structure.
+\end{remark}
+
+\begin{corollary}[$\eps\neq0,\infty$]\label{cor:PI}\Pf\
+For $\nu\neq0$ put $t=aT$, $q=bY$ with $a^5=1/(2\nu^4)$ and $b=2\nu^2a^3$, that is $a=(\eps^4/2)^{1/5}$ and $b=(4\eps^2)^{1/5}$. Then \eqref{eq:star} becomes $Y''=6Y^2+T$, so $Z_\eps$ is the space of solutions of Painlev\'e~I. This is Okamoto's space of initial conditions \cite{Ok}, and the Stokes data identify it with the monodromy surface $\Xcl$ \cite{Ka,vdPS}. Changing the fifth root ($\nu\mapsto e^{2\pi i}\nu$) acts by $Y(T)\mapsto\omega^2Y(\omega T)$ with $\omega=e^{2\pi i/5}$, which is the $\Z/5$ symmetry of Painlev\'e~I (the cyclic relabelling of Stokes sectors).
+
+In the initial data $(y_0,y_0')=(Y(T_0),Y'(T_0))$ one has
+\[
+(y_0,y_0')=\big(q_0/b,\,-(a/b)\pi_0\big)\quad\text{and}\quad b^2/a=2,\qquad\text{hence}\qquad \Om_\nu=\tfrac12\dd q_0\wedge\dd\pi_0=-\dd y_0\wedge\dd y_0'
+\]
+for every $\nu$. The identification $Z_\eps\cong\Xcl$ is symplectic up to sign, uniformly in $\nu$.
+\end{corollary}
+
+\section{Poles, the locus \texorpdfstring{$v=0$}{v=0} and the log cluster space}\label{sec:poles}
+
+\begin{lemma}\label{lem:v0}\Pf\
+$W$ is holomorphic across $\{v=0\}$, with $W=-\theta_u(2t\theta_u^2+9u)/(4\Delta)+O(v)$. In the coordinates $(t,u,v,\theta_u)$ near $v=0$,
+\[
+U_\nu v=O(v^7),\qquad U_\nu\theta_u=\nu+O(v^3),\qquad T_\nu v=-\nu+O(v^3),\qquad T_\nu\theta_u=O(v^2).
+\]
+\end{lemma}
+
+\begin{proof}
+Laurent expansions of $\wp,\zeta$ in $v$ (\nolinkurl{verify_series.py}). For instance $U_\nu v=-\partial_u\wp/\wp'$ and $U_\nu\theta_u=\wp\,U_\nu v-\partial_u\zeta-U_\nu r$.
+\end{proof}
+
+\begin{proposition}[poles]\label{prop:poles}\Pf\
+\begin{enumerate}[label=(\roman*)]
+\item For $\nu\neq0$, $T_\nu$ is transverse to $\{v=0\}$. A leaf meets $\{v=0\}$ exactly at the poles $t_*$ of its solution, along the $U_\nu$-orbits $\{v=0,\ t=t_*,\ \theta_u-\nu u=-\nu H_*\}$.
+\item On $\{v=0\}$ the oper is the cubic oscillator $Q=\nu^2(x^3+tx+H_*)$ with $H_*=u-\theta_u/\nu=u-\eps\theta_u$.
+\item If $q=\nu^{-2}\tau^{-2}-\tfrac15\nu^2t_*\tau^2-\tfrac13\nu^2\tau^3+H\tau^4+O(\tau^5)$ with $\tau=t-t_*$ (here $H$ is the free coefficient), then $E=2/\tau-14H/\nu^2+O(\tau^2)$ and $H_*=-7H/\nu^4$.
+\item For $\nu=0$, $\{v=0\}$ is a union of leaves $\{v=0,\ \theta_u=b\}$, $b\in\C$, each a section of $\cXs\to M$. The zero section is the leaf $b=0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) and (iv) follow from Lemma~\ref{lem:v0}: on $v=0$ we have $U_\nu=\partial_u+\nu\partial_{\theta_u}$ and $T_\nu v=-\nu$, and $q=\wp(v)\to\infty$ exactly as $v\to0$ in $\C/\Lambda$. (ii) is a series expansion of Lemma~\ref{lem:oper} in $v$. (iii) is a Laurent expansion; the constant term of $Q$ tends to $\lim(\tfrac12E-\pi/2q)=-7H/\nu^2$ (\nolinkurl{verify_laurent.py}).
+\end{proof}
+
+Part (ii) is Masoero's observation \cite{Ma1,Ma2} that at a pole of Painlev\'e~I the isomonodromic oper becomes a pure cubic oscillator.
+
+\begin{corollary}[the log cluster space]\label{cor:L}\Pf\
+For $\nu\neq0$ the quotient $\Lcl_\nu:=\{v=0\}/U_\nu\cong\C^2_{(t_*,H_*)}$ is the space of cubic oscillators $x^3+t_*x+H_*$, i.e.\ the log cluster space of \cite{BR} in type $A_2$. The map $\exp_{\Lcl}\colon\Lcl_\nu\to Z_\eps$, sending $(t_*,H_*)$ to the solution with a pole at $t_*$ and parameter $H_*$, is a local biholomorphism; its fibre over a solution is the set of its poles. The zero section maps isomorphically onto $M\subset\Lcl_\nu$, by $(t,u)\mapsto(t_*,H_*)=(t,u)$. So the twistor line of a point of the zero section is the family of pure cubic oscillators $\nu^2(x^3+tx+u)$.
+
+The function $b_\nu:=\theta_u-\nu u$ on $\{v=0\}$ is $U_\nu$-invariant for every $\nu$, and $b_\nu=-\nu H_*$ for $\nu\neq0$. At $\nu=0$ the map $\Lcl_0=\{v=0\}/U_0\cong\C^2_{(t,b)}\to Z_\infty$ forgets $t$.
+\end{corollary}
+
+\section{The fibre at \texorpdfstring{$\eps=\infty$}{eps=infinity}}\label{sec:Zinf}
+
+At $\nu=0$ the equation \eqref{eq:star} is $\ddot q=0$ and $\pi=\kappa$.
+
+\begin{proposition}[lines]\label{prop:lines}\Pf\
+$\kappa=r/p$ and $s=q+t\kappa$ are first integrals of $T_0,U_0$. The leaf with values $(\kappa,s)$ is
+\[
+L_{\kappa,s}=\{q=s-\kappa t,\ r=\kappa p,\ u=p^2-q^3-tq\}\cong\{(t,p)\in\C\times\C^*:\Delta(t,u)\neq0\},
+\]
+which is connected. $\Om_0=\tfrac12\dd s\wedge\dd\kappa$. So the leaves off $\{v=0\}$ are the non-vertical lines $q=s-\kappa t$ in the $(t,q)$-plane.
+\end{proposition}
+
+\begin{proposition}[near $v=0$]\label{prop:ab}\Pf\
+Near $v=0$, with $m:=\kappa s-1$,
+\begin{align*}
+\kappa&=v^2+\theta_uv^3-\tfrac{2t}{15}v^6+O(v^7), & s&=v^{-2}+\tfrac{4t}{5}v^2+t\theta_uv^3+O(v^4), & m&=\theta_uv+\tfrac{2t}{3}v^4+O(v^5),
+\end{align*}
+and $a:=\sqrt\kappa=v+\tfrac12\theta_uv^2+O(v^3)$, $b:=m/a=\theta_u-\tfrac12\theta_u^2v+O(v^2)$ are holomorphic first integrals with $\dd a\wedge\dd b\neq0$ along $v=0$. The local leaf space is $\C^2_{(a,b)}$, and the leaves in $\{v=0\}$ are $\{a=0,\ b=\theta_u\}$.
+\end{proposition}
+
+\begin{theorem}[structure of $Z_\infty$]\label{thm:Zinf}\Pf\
+Let $Z_\infty$ be the leaf space of $\langle T_0,U_0\rangle$ on $\cXs\setminus\{p=0\}$.
+\begin{enumerate}[label=(\roman*)]
+\item As a set, $Z_\infty=\C^2_{(\kappa,s)}\sqcup E_\infty$ with $E_\infty=\{\{v=0,\theta_u=b\}:b\in\C\}\cong\C_b$.
+\item The complex structure comes from the chart $(\kappa,s)$ and the local charts $(a,b)$ near $E_\infty$. They are glued by $(a,b)\mapsto(\kappa,s)=(a^2,(1+ab)/a^2)$ for $a\neq0$, which is $2{:}1$ and identifies $(a,b)$ with $(-a,-b)$.
+\item For $b_0\neq0$ the points $b_0,-b_0\in E_\infty$ are distinct but not separated; all other pairs are separated. The maximal Hausdorff quotient is the affine cubic surface
+\[
+Y=\{\kappa w=m^2(m+1)\}\subset\C^3,\qquad (\kappa,s)\mapsto(\kappa,\ \kappa s-1,\ s(\kappa s-1)^2),\qquad b\mapsto(0,0,b^2).
+\]
+\item $Y$ has a unique singular point, the origin, of type $A_1$; it is the image of the zero section. Near it $Y\cong\C^2_{(a,b)}/\pm1$ via $(\kappa,m,w)=(a^2,ab,b^2(1+ab))$.
+\item $\Om_0$ descends to the holomorphic symplectic form $\tfrac12\dd s\wedge\dd\kappa=\tfrac12\dd m\wedge\dd\kappa/\kappa=\dd b\wedge\dd a$ on $Y$ (in the orbifold sense at the $A_1$ point). It is $-\tfrac12$ times the residue form $\Res_Y(\dd\kappa\wedge\dd m\wedge\dd w/F)$, $F=\kappa w-m^2(m+1)$.
+\item The scaling acts on $(\kappa,m,w)$ with weights $(-2,0,2)$. Its fixed points are $(0,-1,0)$, which is the line $q=0$, and the $A_1$ point. The element $-1\in\C^*$, i.e.\ $(\theta,\eps)\mapsto(-\theta,-\eps)$, fixes $\nu=0$; it acts trivially on $Y$ and by $(a,b)\mapsto(-a,-b)$ on the local chart.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Every leaf through a point with $v\neq0$ is some $L_{\kappa,s}$, and $\{v=0\}$ is a union of leaves (Proposition~\ref{prop:poles}(iv)). (ii) The plaques $(a,b)$ and $(-a,-b)$ with $a\neq0$ have the same $(\kappa,s)$, hence lie on the connected leaf $L_{\kappa,s}$. (iii) Any neighbourhoods of $(0,b_0)$ and $(0,-b_0)$ contain $(a,b)$ and $(-a,-b)$ respectively, i.e.\ the same line. Away from these pairs the charts separate points. (iv)--(vi) are direct computations (\nolinkurl{verify_surface.py}). The Hessian of $F$ at $0$ has rank $3$, and $\tfrac12\dd s\wedge\dd\kappa=-\dd a\wedge\dd b$.
+\end{proof}
+
+\subsection{The dual plane}
+Lines $\alpha t+\beta q=\gamma$ form $\PP^{2*}$, with $(\kappa,s)=(\alpha/\beta,\gamma/\beta)$ and $m+1=\alpha\gamma/\beta^2$. The level sets of $m$ are the conics of the pencil spanned by the dual parabola $\alpha\gamma=\beta^2$ and the double line $\beta^2=0$:
+\begin{itemize}[leftmargin=2em]
+\item $m=c-1$ with $c\neq0,1$: the tangent lines to the parabola $q^2+4ct=0$ (since a line $q=s-\kappa t$ is tangent to it if and only if $\kappa s=c$). Each such level set is a single $\C^*$-orbit.
+\item $m=0$: the tangents to $q^2+4t=0$ (one orbit, flowing to the $A_1$ point as $\kappa\to0$), together with $E_\infty$.
+\item $m=-1$: the horizontal lines ($\kappa=0$; one orbit plus the fixed point $q=0$) together with the lines through the origin ($s=0$).
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0,every node/.style={font=\small}]
+\draw[->,gray] (-3.6,0) -- (2.7,0) node[right,black] {$t$};
+\draw[->,gray] (0,-2.5) -- (0,2.6) node[above,black] {$q$};
+\draw[thick,domain=-2.3:2.3,smooth,variable=\y] plot ({-\y*\y/4},{\y});
+\node[anchor=east] at (-1.4,-2.35) {$q^2+4t=0$};
+\draw[blue!70!black,thick] (-0.95,2.4) -- (1.0,-1.5);
+\fill[blue!70!black] (-0.25,1) circle (1.6pt);
+\node[blue!70!black,anchor=south east] at (-0.95,2.4) {$m=0$ (tangent)};
+\draw[red!70!black,thick] (-3.4,-1.5) -- (2.5,-1.5);
+\node[red!70!black,anchor=south west] at (-3.4,-1.5) {$m=-1$};
+\draw[red!70!black,thick,dashed] (-1.8,-0.9) -- (2.5,1.25);
+\node[red!70!black,anchor=west] at (2.5,1.25) {$m=-1$ (through $0$)};
+\draw[green!60!black,very thick] (1.9,-2.4) -- (1.9,2.4);
+\node[green!60!black,anchor=south] at (1.9,2.4) {$p=0$ ($\kappa=\infty$)};
+\draw[orange!85!black,thick] (-3.4,2.42) -- (2.5,0.65);
+\node[orange!85!black,anchor=west] at (2.5,0.65) {generic};
+\end{tikzpicture}
+\caption{Points of $Z_\infty$ as lines $q=s-\kappa t$, with $m=\kappa s-1$. Tangents to the parabola $q^2+4t=0$ have $m=0$; horizontal lines and lines through the origin have $m=-1$; vertical lines are the leaves inside $p=0$ (Proposition~\ref{prop:p0}).}
+\end{figure}
+
+\subsection{The weighted blow-up}
+At $\ell_\infty=[0:0:1]$ take the affine coordinates $(\alpha,\beta)$ ($\gamma=1$) and $A=\alpha-\beta^2$. In the orbifold chart $\beta=\lambda^2$, $A=\lambda^5\tilde A$ of the weighted blow-up with weights $(2,5)$, on which $\Z/2$ acts by $(\lambda,\tilde A)\mapsto(-\lambda,-\tilde A)$, one finds
+\[
+\kappa=\lambda^2(1+\lambda\tilde A),\qquad m=\lambda\tilde A,\qquad\text{so}\qquad (a,b)=\big(\lambda(1+\lambda\tilde A)^{1/2},\ \tilde A(1+\lambda\tilde A)^{-1/2}\big).
+\]
+So the chart $(a,b)$ is the $\Z/2$-orbifold chart, and $E_\infty$ is the exceptional curve $\PP(2,5)$ minus its $\Z/5$ point. Consequently
+\[
+Y\cong\Bl^{(2,5)}_{\ell_\infty}\PP^{2*}\setminus\widetilde{\{\beta=0\}},
+\]
+where $\{\beta=0\}$ consists of the vertical lines together with $\ell_\infty$; its strict transform passes through the $\Z/5$ point.
+
+\begin{proposition}[adding $p=0$]\label{prop:p0}\Pf\
+Near $\{p=0,\ r\neq0\}$ the functions $\kappa'=p/r=1/\kappa$ and $s'=t+qp/r=s/\kappa$ are holomorphic first integrals. Hence the $\nu=0$ foliation extends across $p=0$, even though $T_0,U_0$ have poles there, and $\{p=0,r\neq0\}$ is a union of leaves $\{p=0,\ t=s'\}$: the vertical lines. With them,
+\[
+Z_\infty^+\cong\Bl^{(2,5)}_{\ell_\infty}\PP^{2*}\setminus\{\Z/5\text{ point}\},
+\]
+with a third $\C^*$-fixed point, the line $t=0$; every orbit with $m\neq0,-1$ flows to it as $\kappa\to\infty$. The form becomes $\Om_0=-\dd s'\wedge\dd\kappa'/(2\kappa'^3)$, with a pole of order $3$ along the added curve. The points $p=r=0$ are the three non-zero $2$-torsion points of $E^\natural$, i.e.\ the fixed points of $\theta\mapsto-\theta$ other than the zero section. They are singular points of the foliation: the closures of all lines through $(t,q)$ pass through them.
+\end{proposition}
+
+\begin{remark}[$p=0$ for $\nu\neq0$]\label{rem:p0nu}
+\Pf\ In the coordinates $(t,q,\rho)$, $\rho=1/\pi=p/(r+2\nu p^2)$, the field $\rho T_\nu$ descends to $\rho\partial_t-\partial_q+2\nu^2(3q^2+t)\rho^3\partial_\rho$. This is regular and nonvanishing on $\{\rho=0\}$ and tangent to it. So for \emph{every} $\nu$ the foliation extends across $\{p=0,r\neq0\}$, with the same leaves $\{p=0,\ t=t_0\}$.
+\Hr\ For $\nu\neq0$ these are limits of solutions whose energy $E$ tends to infinity. Such solutions are close to Weierstrass functions whose periods tend to $0$, so they pass near every $(t_0,q_0)$ with large velocity. The added leaves are therefore pairwise non-separated points at infinity of $\Xcl$: adding $p=0$ is natural only at $\nu=0$. (This corrects the remark in \nolinkurl{NOTE_A2_Z_infinity.md}, \S8, that $p=0$ adds nothing for $\nu\neq0$.)
+\end{remark}
+
+\section{From \texorpdfstring{$Z_1$}{Z1} to \texorpdfstring{$Z_\infty$}{Zinfinity}}\label{sec:degen}
+
+Let $\mathcal Z$ be the leaf space of the foliation $\langle T_\nu,U_\nu\rangle$ on $(\cXs\setminus\{p=0\})\times\C_\nu$, so that $\mathcal Z\to\C_\nu$ has fibres $Z_\eps$. Fix $t_0\in\C$.
+
+\begin{proposition}[the open part is a product]\label{prop:product}\Pf\
+Let $Z^\circ_\eps\subset Z_\eps$ be the set of leaves that meet $\{t=t_0\}$ at a point with $v\neq0$, i.e.\ solutions that are regular at $t_0$. Then $(q_0,\pi_0)=(q,\pi)|_{t=t_0}$ is a biholomorphism $Z_\eps^\circ\cong\C^2$ for every $\nu$, and the union $\mathcal Z^\circ\cong\C^2\times\C_\nu$ is open in $\mathcal Z$ with $\Om_\nu=\tfrac12\dd q_0\wedge\dd\pi_0$. At $\nu=0$, $(q_0,\pi_0)=(s-\kappa t_0,\kappa)$.
+\end{proposition}
+
+\begin{proposition}[the boundary line]\label{prop:boundary}\Pf\
+\begin{enumerate}[label=(\roman*)]
+\item For $\nu\neq0$, $Z_\eps\setminus Z_\eps^\circ$ is Okamoto's line $E_\nu(t_0)\cong\C_{H_*}$ of solutions with a pole at $t_0$ \cite{Ok}. Along a sequence converging to it, $(q_0,\pi_0)\to\infty$ with $\pi_0^2/(4\nu^2q_0^3)\to1$.
+\item For $\nu=0$ it is $E_\infty\cong\C_b$ (with $\pm b$ non-separated). A sequence of lines converges to $b$, and then also to $-b$, if and only if $\kappa\to0$ and $(\kappa s-1)/\sqrt\kappa\to b$ for one choice of the square root. Then $(q_0,\pi_0)\to\infty$ with $q_0\pi_0\to1$.
+\item The point $(t_0,u,v=0,\theta_u)$ of $\cXs$ lies on the point $H_*=u-\theta_u/\nu$ of $E_\nu(t_0)$ for $\nu\neq0$, and on the point $b=\theta_u$ of $E_\infty$ for $\nu=0$. Hence, in $\mathcal Z$, $E_\nu(t_0)\to E_\infty$ with the rescaled coordinate $b=\lim(-\nu H_*)$ (Corollary~\ref{cor:L}).
+\end{enumerate}
+\end{proposition}
+
+So both $Z_1$ and $Z_\infty$ are $\C^2\sqcup\C$ as sets, and the degeneration changes only how the boundary line is attached. For $\nu\neq0$ it is attached along the cuspidal direction $\pi_0^2\approx4\nu^2q_0^3$; at $\nu=0$ it is attached, folded by $b\mapsto b^2$ in the Hausdorff quotient, along the hyperbolic direction $q_0\pi_0\approx1$.
+
+\begin{heur}[the matching scale]\label{heur:scale}\Hr\
+The two attaching directions cross where $q_0^5\approx1/(4\nu^2)$, i.e.\ at $|q_0|\asymp|\nu|^{-2/5}$ and $|\pi_0|\asymp|\nu|^{2/5}$. This is exactly where the Painlev\'e-normalised data $(y_0,y_0')$ of Corollary~\ref{cor:PI} are of order one. So as $\nu\to0$ the bulk of $\Xcl$ is squeezed into the corner of $\C^2_{(q_0,\pi_0)}$ where $E_\infty$ is attached.
+\end{heur}
+
+\subsection{What \texorpdfstring{$Z_\infty$}{Z-infinity} sees of \texorpdfstring{$\Xcl$}{X}}
+Take $t_0=0$, a point fixed by $\Z/5$. By Corollary~\ref{cor:PI},
+\[
+y_0=2^{-2/5}\nu^{2/5}q_0,\qquad y_0'=-2^{-3/5}\nu^{-2/5}\pi_0,\qquad -2y_0y_0'=q_0\pi_0,
+\]
+a hyperbolic rescaling that preserves the product. At $\nu=0$ and $t_0=0$, $q_0\pi_0=\kappa s=m+1$. So the $\C^*$-invariant function $m$ on $Z_\infty$ is the limit of $-1-2y(0)y'(0)$ on $\Xcl$. \Hr\ Reading the limits through this rescaling:
+\begin{itemize}[leftmargin=2em]
+\item points with $\kappa\neq0$ come from the end of $\Xcl$ where $y(0)\to0$, $y'(0)\to\infty$ along $y(0)y'(0)=-(m+1)/2$;
+\item the line $\kappa=0,\ m=-1$ (the leaves with $r=0$) comes from $y(0)=y'(0)=0$, the $\Z/5$-invariant solution whose oper is $x^3+\tfrac{3}{4x^2}$, i.e.\ $Q$ at $(t,q,\pi)=(0,0,0)$ by Lemma~\ref{lem:oper}: the \emph{pentagram} point $e^x=-\varphi^{\pm1}$;
+\item $E_\infty$ and the $A_1$ point come from the solutions with a pole at $t_*$ and $H_*=u-b/\nu$. Writing $x=\nu^{-2/5}X$ these are the oscillators $X^3+t_*\nu^{4/5}X+(u\nu^{6/5}-b\nu^{1/5})$, which tend to the pure cubic $X^3$: the \emph{pentagon} point $e^x=\varphi^{\pm1}$. Here $b\approx-\nu^{-1/5}\times$(rescaled $H_*$).
+\end{itemize}
+The weights match. $\Z/5$ acts on the tangent spaces of $\Xcl$ with weights $\pm2$ at the pentagram ($Y(0)\mapsto\omega^2Y(0)$, $Y'(0)\mapsto\omega^3Y'(0)$) and $\pm1$ at the pentagon ($t_*$ and $H_*$ have scaling weights $4$ and $6$). These agree mod $5$ with the $\C^*$-weights $(-2,2)$ of $(\kappa,s)$ and $(-1,1)$ of $(a,b)$. The $A_1$ point is the shadow of $-1\in\C^*$, i.e.\ of $(\theta,\eps)\mapsto(-\theta,-\eps)$, which fixes $\nu=0$ but no other $\nu$; at the pentagon of $\Xcl$ itself there is no singularity.
+
+\subsection{The two cubic surfaces}
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lll@{}}
+\toprule
+& $Z_1\cong\Xcl$ & $Z_\infty^{\mathrm{sep}}\cong Y$ \\
+\midrule
+equation & $x_1x_2x_3+(\deg\le2)=0$ \cite{CMR,vdPS} & $\kappa w=m^2(m+1)$, of type $xy=f(z)$\\
+singularities & none & one $A_1$ (the zero section)\\
+symmetry & $\Z/5$ & $\C^*$, weights $(-2,0,2)$\\
+at infinity in $\PP^3$ & triangle of lines & one line, with multiplicity $3$\\
+the form $\Om$ & simple poles along the triangle & pole of order $3$ along the line\\
+as a set & $\C^2_{(y_0,y_0')}\sqcup E(0)$ & $\C^2_{(\kappa,s)}\sqcup E_\infty$\\
+Euler characteristic & $2$ & $2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The two are not members of one evident family of cubic surfaces; $\Om$ on $Y$ is not logarithmic at infinity. They sit on opposite sides of the (transcendental) Riemann--Hilbert map: $\Xcl$ in Stokes data, $Y$ in initial data. They are related by the rescaling limit just described.
+
+\section{\texorpdfstring{$\cX$}{X} versus \texorpdfstring{$\cXs$}{X\#}}\label{sec:lattice}
+
+The covering $\cX\to\cXs$ has fibre $\Gamma\cong\Z^2$, a local system with $SL_2(\Z)$ monodromy. Along a loop in a leaf of $\cXs$ we integrate $\dd\theta_\gamma$, using $h_a\theta_\gamma$ from \S\ref{sec:setup}, $U_\nu\theta_\gamma=h_u\theta_\gamma+\nu\omega_\gamma$, and Gauss--Manin for $(\omega_\gamma,\xi_\gamma)$. Suppose the loop has period monodromy $M$ (with $\gamma(1)=M\gamma(0)$) and $n_{\mathrm{raw}}=\Delta\theta/2\pi i$. Then the lifts $\theta^0+2\pi i\mu$, $\mu\in\Z^2$, of the base point are permuted by
+\[
+g(\mu)=M^{-1}(\mu+n),\qquad n=n_{\mathrm{raw}}-(M-1)\theta^0/2\pi i\in\Z^2 .
+\]
+Here $\theta^0$ denotes the coordinates of the base point. Only its class mod $2\pi i\Z^2$ matters; it can be recovered by requiring all $n$ to be integral, and differences of offsets of loops with equal $M$ do not depend on it.
+
+\begin{numres}\label{num:holonomy}\Nm\
+\emph{U-orbits.} For $(t_0,q_0,\pi_0)$ fixed, the $U_\nu$-orbit is the $p$-plane minus $\{0,\pm p_1,\pm p_2\}$, where $p_k^2=q_0^3+t_0q_0+u_k$ and $u_{1,2}$ are the zeros of $\Delta(t_0,\cdot)$. Loops around these five punctures give:
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+& \multicolumn{2}{c}{orbit A, $\nu=0$ and $\nu=0.4+0.3i$} & \multicolumn{2}{c}{orbit B, $\nu=0.7-0.2i$}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+loop & $M$ & $n$ & $M$ & $n$\\
+\midrule
+$+p_1$ & $\begin{pmatrix}1&0\\-1&1\end{pmatrix}$ & $(0,0)$ & $\begin{pmatrix}1&0\\-1&1\end{pmatrix}$ & $(0,0)$\\
+$-p_1$ & $\begin{pmatrix}0&1\\-1&2\end{pmatrix}$ & $(0,0)$ & $\begin{pmatrix}2&1\\-1&0\end{pmatrix}$ & $(0,0)$\\
+$+p_2$ & $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ & $(1,0)$ & $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ & $(0,0)$\\
+$-p_2$ & $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ & $(0,0)$ & $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ & $(-1,0)$\\
+$p=0$ & $1$ & $(0,0)$ & $1$ & $(0,0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Orbit A has $(t_0,q_0,\pi_0)=(0.7+0.4i,\,0.3-0.5i,\,0.8+0.3i)$ and orbit B has $(-0.5+1.1i,\,0.9+0.2i,\,-0.4+0.7i)$. $M$ is integral to $2\cdot10^{-11}$. After fitting the two components of $\theta^0$, all ten offsets of each run are integral to $3\cdot10^{-11}$. The integers for orbit A are the same at $\nu=0$ and $\nu=0.4+0.3i$.
+
+\emph{A line leaf at $\nu=0$.} Take $(\kappa,s)=(0.6+0.3i,\,0.4-0.7i)$ and the curve $p=(0.5+0.2i)+(0.35-0.25i)t$ in it, with punctures at the six zeros of $\Delta(t,u(t))$ and at $p=0$. The loops are again integral to $2\cdot10^{-11}$. Two pairs of loops have equal $M$ and offsets differing by $(1,1)$ and by $(0,1)$ after applying $M^{-1}$.
+
+In all three cases the affine group generated is transitive on a box $|\mu|\le4$ (\nolinkurl{holonomy_lattice.py}).
+
+\emph{The translation is invisible in $M$.} For orbits A and B the image of the loop $\mathrm{lasso}(-p_2)\cdot\mathrm{lasso}(+p_2)^{-1}$ in the slice $\{t=t_0\}\cap M=\C_u\setminus\{u_1,u_2\}$ is the trivial word in its free fundamental group, so the loop is contractible in $M$ (\nolinkurl{loop_word.py}).
+\end{numres}
+
+The mechanism is visible in the table. The loops around $+p_2$ and $-p_2$ have the same $M$, but in both orbits $n(+p_2)-n(-p_2)=(1,0)$, so $g_{-p_2}\circ g_{+p_2}^{-1}$ is translation by a primitive vector. The linear parts include $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ and $\begin{pmatrix}1&0\\-1&1\end{pmatrix}$, which generate $SL_2(\Z)$. Conjugating the translation gives all primitive vectors, hence all of $\Z^2$.
+
+\begin{heur}[why a translation appears]\Hr\
+At $\nu=0$ the involution $p\mapsto-p$ of a $U_0$-orbit is the restriction of $\theta\mapsto-\theta$. It fixes the point $p=r=0$ of the orbit, a $2$-torsion point $\theta_0\in\pi i\Gamma\setminus2\pi i\Gamma$. In $\cX$ it lifts to the reflection $\mu\mapsto c-\mu$ with $c=\theta_0/\pi i\in\Z^2$ not divisible by $2$. Conjugating $\mu\mapsto M^{-1}(\mu+n)$ by it gives $\mu\mapsto M^{-1}(\mu+(M-1)c-n)$. By Picard--Lefschetz, $(M-1)c=\langle c,\gamma\rangle\gamma$ for the vanishing cycle $\gamma$, and $\langle c,\gamma\rangle$ is odd for at least one of two independent vanishing cycles. So the offsets of a lasso and of its mirror image differ by an odd multiple of $\gamma$.
+\end{heur}
+
+\begin{proposition}\label{prop:connected}\Pf\ given Numerical result~\ref{num:holonomy}.
+For every $\nu\in\C$, every leaf of $\cXs\setminus\{p=0\}$ not contained in $\{v=0\}$ has connected preimage in $\cX$, and also in the pull-back $T_{\tilde M}$ of $\cX$ to the universal cover $\tilde M$ of $M$ (for instance to the stability space). In particular, for $\eps\neq0,\infty$ the leaf spaces of $\cX$, of $T_{\tilde M}$ and of $\cXs$ coincide, and all are $\Xcl$.
+\end{proposition}
+
+\begin{proof}
+A $U_\nu$-orbit is admissible if $t_0\neq0$ and $q_0^3+t_0q_0+u_k\neq0$, so that its five punctures are distinct. Admissible parameters $(t_0,q_0,\pi_0,\nu)$ form the complement of a hypersurface in $\C^4$, which is connected. Over it the orbits form a locally trivial family, so the number of components of the preimage of an orbit is locally constant, hence constant; by Numerical result~\ref{num:holonomy} it is $1$. Every leaf not contained in $\{v=0\}$ contains an admissible orbit. Indeed, the inadmissible set is $\{t=0\}$ together with the curves $q=c\sqrt{-t/3}$, $c\in\{\pm1,\pm2\}$ (the double and simple roots of $x^3+tx+u$ on $\Delta=0$). None of these is (part of) the graph of a solution of \eqref{eq:star}: along them $\ddot q\propto t^{-3/2}$ while $2\nu^2(3q^2+t)=2\nu^2(1-c^2)t$.
+
+For $T_{\tilde M}$: the lassos around $\pm p_1,\pm p_2$ map onto generators of $\pi_1$ of the slice, so $\pi_1(L)\to\pi_1(M)$ is onto for a leaf $L$, and the components of the preimage of $L$ correspond to the orbits on $\Z^2$ of the kernel $K$. By the last part of Numerical result~\ref{num:holonomy}, $K$ contains a translation by a primitive vector; its conjugates by $\pi_1(L)$, whose linear parts exhaust $SL_2(\Z)$, give all primitive vectors.
+\end{proof}
+
+\begin{proposition}\label{prop:disconnected}\Pf\
+At $\nu=0$, the preimage in $\cX$ of a leaf $\{v=0,\theta_u=b\}$ has one component for each $SL_2(\Z)$-orbit on $\Z^2$, namely $\{0\}$ and, for each $d\geq1$, the vectors of content $d$. In particular, the zero section of $\cX$ is a single leaf, and its lattice translates form countably many other leaves.
+\end{proposition}
+
+\begin{proof}
+$(\theta_t,\theta_u)=(0,b)$ is a global lift over $M$, so the holonomy is linear, $n\mapsto M^{-\mathsf T}n$, with no translation part. The Picard--Lefschetz matrices generate $SL_2(\Z)$. (Over $\tilde M$ every lift is its own component.)
+\end{proof}
+
+\begin{corollary}\label{cor:XvsXs}
+For $\eps\neq0,\infty$, $Z_\eps(\cX)=Z_\eps(T_{\tilde M})=Z_\eps(\cXs)=\Xcl$. At $\eps=\infty$ they agree off $E_\infty$. Over each point $\pm b\in E_\infty$ (including $b=0$) the leaf space of $\cX$ has a countable set, indexed by $\Z_{\ge0}$, of mutually non-separated points instead of one; that of $T_{\tilde M}$ has one for each $\lambda\in\Z^2$. All these lifts are non-separated because the preimage of a nearby line is a single leaf passing near every one of them. The Hausdorff quotients agree and equal $Y$.
+\end{corollary}
+
+\begin{remark}[the log cluster space]
+The criterion of the handover, that the two pictures ($\Xcl$ versus $\Lcl$) agree if and only if each leaf of $\cX$ meets the zero section once, fails: a leaf of $\cX$ contains $x+\lambda$ for every $\lambda\in\Gamma$. In the present picture $\Lcl$ is the global cross-section $\{v=0\}/U_\nu$ of Corollary~\ref{cor:L}. $\exp_{\Lcl}$ is the map to the leaf space, with fibres the pole sets. If $\Lcl$ is to be the general fibre of a twistor space of the Joyce structure on $\cX$, as intended in \cite{BR}, that space cannot be the leaf space of the foliation on all of $\cX$, nor on its pull-back to the stability space. It must be built from leaves restricted to a neighbourhood of the zero section, i.e.\ from local leaf spaces glued along $\{v=0\}$.
+\end{remark}
+
+\section{Relation to the earlier numerics}\label{sec:earlier}
+
+The following were found earlier (files \nolinkurl{NOTE_A2_r0_oper.md}, \nolinkurl{NOTE_A2_behaviour_at_infinity.md}, \nolinkurl{NOTE_A2_LR_calibration.md}) and are explained by the structure above. The dictionary with the Painlev\'e~I conventions of \cite{LR} is the one of Corollary~\ref{cor:PI}.
+\begin{enumerate}[leftmargin=2em]
+\item \emph{WKB growth of order $2/3$.} As $\nu\to0$ at a fixed point, $\tfrac12E\to\kappa^2/4$, so by Lemma~\ref{lem:oper} $Q\approx\nu^2x^3+\kappa^2/4$ for large $x$. The measured growth was $x_\gamma\approx\eps^{2/3}c^{5/6}\Pi_\gamma$, with $\Pi_\gamma$ the periods of $\sqrt{y^3+1}\,\dd y$ and agreement to 1--2\% for $|\eps|=64$--$256$. Its constant $c=r^2/4p^2=\kappa^2/4$ is thus the first coordinate of the end point in $Z_\infty$.
+\item \emph{Lines with $r=0$} have $\kappa=0$, so they end on the line $\{\kappa=0,m=-1\}$, a single $\C^*$-orbit together with its fixed point. Their Stokes data were measured to tend to the pentagram $e^x=-\varphi$ on all six rays, with cutoffs $e^6$ to $e^{21}$. This agrees with \S\ref{sec:degen}.
+\item \emph{Lines through the zero section} end at the $A_1$ point. They are pure cubic oscillators (Corollary~\ref{cor:L}), whose Stokes data tend to the pentagon.
+\item \Hr\ \emph{Bounded lines.} By item~1 the Stokes data grow like $|\eps|^{2/3}$ unless $\kappa=0$, i.e.\ unless $r=0$ or $v=0$ (a hypersurface). This is consistent with the earlier evidence that the Riemann--Hilbert problem with polynomial growth has solutions only on $r=0$ (in the chart $v\neq0$); the integral-equation solution off $r=0$ is a different object.
+\end{enumerate}
+
+\section{Open questions}\label{sec:open}
+\begin{enumerate}[leftmargin=2em]
+\item Does the property that $\mathcal Z$ extends over $\nu=0$ as the family \eqref{eq:star}, with twistor lines affine in $\nu$ in initial data, characterise the Painlev\'e~I structure among Joyce structures with the $A_2$ BPS data? This is question~(i) of the handover.
+\item What is the local structure of the total space $\mathcal Z$ near $E_\infty$ and near the $A_1$ point? Since $(\theta,\eps)\mapsto(-\theta,-\eps)$ fixes $\nu=0$, a smoothing of $A_1$ base-changed by $\nu\mapsto\nu^2$ (a threefold node) is a natural guess.
+\item Describe $\mathcal Z$ near $\nu=0$ globally as a modification of $(\Xcl\times\C_w)/(\Z/5)$, $w^5=\nu$, along $w=0$. The rescaling of Corollary~\ref{cor:PI} gives it on the chart $\C^2_{(y_0,y_0')}$.
+\item Give a proof of Numerical result~\ref{num:holonomy}, e.g.\ by making the involution argument precise.
+\item Compare with the construction in \cite{BR}, i.e.\ identify the local leaf spaces that produce $\Lcl$ as a fibre.
+\end{enumerate}
+
+\appendix
+\section{Scripts}\label{app:scripts}
+
+On the linked computer, in \nolinkurl{scripts/z_inf/}: \texttt{flows.py} (derivation of the flows), \texttt{zinf1.py} (first integrals and the $2$-form), \texttt{zinf2.py} (expansions at $v=0$), \nolinkurl{flow_check.py} (Stokes data preserved by finite flows; run from \nolinkurl{scripts/pi_compare}), \texttt{holonomy.py} and \nolinkurl{holonomy_U.py} (first versions of the lattice holonomy). The first run of \texttt{holonomy.py} counted orbits without the $\theta^0$ correction, so its orbit count was not meaningful; it is superseded by \nolinkurl{holonomy_lattice.py}.
+
+Delivered with this note: \nolinkurl{verify_algebra.py} (Lemma~\ref{lem:oper}, Proposition~\ref{prop:flows}, Theorem~\ref{thm:fibres}, the Painlev\'e~I rescaling), \nolinkurl{verify_series.py} (Lemma~\ref{lem:v0}, Propositions~\ref{prop:poles}(ii) and \ref{prop:ab}), \nolinkurl{verify_laurent.py} (Proposition~\ref{prop:poles}(iii)), \nolinkurl{verify_surface.py} (Theorem~\ref{thm:Zinf}, the dual plane, the weighted blow-up, Proposition~\ref{prop:p0}), \nolinkurl{holonomy_lattice.py} with its output and \nolinkurl{loop_word.py} (Numerical result~\ref{num:holonomy}). They use \texttt{sympy} and \texttt{numpy} only.
+
+\begin{thebibliography}{99}
+\bibitem{BM} T.~Bridgeland and D.~Masoero, \emph{On the monodromy of the deformed cubic oscillator}, Math.\ Ann.\ (2023), arXiv:2006.10648.
+\bibitem{B} T.~Bridgeland, \emph{Geometry from Donaldson--Thomas invariants}, arXiv:1912.06504.
+\bibitem{BR} T.~Bridgeland and H.~Ruddat, \emph{Clusters, twistors and stability conditions I}, arXiv:2505.03433.
+\bibitem{CMR} L.~Chekhov, M.~Mazzocco and V.~Rubtsov, \emph{Painlev\'e monodromy manifolds, decorated character varieties and cluster algebras}, arXiv:1511.03851.
+\bibitem{Ka} A.~A.~Kapaev, \emph{Quasi-linear Stokes phenomenon for the Painlev\'e first equation}, J.\ Phys.\ A 37 (2004).
+\bibitem{LR} O.~Lisovyy and J.~Roussillon, \emph{On the connection problem for Painlev\'e~I}, J.\ Phys.\ A 50 (2017), arXiv:1612.08382.
+\bibitem{Ma1} D.~Masoero, \emph{Poles of int\'egrale tritronqu\'ee and anharmonic oscillators. A WKB approach}, J.\ Phys.\ A 43 (2010).
+\bibitem{Ma2} D.~Masoero, \emph{The direct monodromy problem of Painlev\'e-I}, arXiv:1007.1554.
+\bibitem{Ok} K.~Okamoto, \emph{Sur les feuilletages associ\'es aux \'equations du second ordre \`a points critiques fixes de P.~Painlev\'e}, Japan.\ J.\ Math.\ 5 (1979).
+\bibitem{vdPS} M.~van der Put and M.-H.~Saito, \emph{Moduli spaces for linear differential equations and the Painlev\'e equations}, Ann.\ Inst.\ Fourier 59 (2009), arXiv:0902.1702.
+\end{thebibliography}
+
+\end{document}

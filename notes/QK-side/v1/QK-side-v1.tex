@@ -1,0 +1,1109 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+
+\newcommand{\bC}{\mathbb{C}}
+\newcommand{\bZ}{\mathbb{Z}}
+\newcommand{\bP}{\mathbb{P}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\e}{\epsilon}
+\newcommand{\De}{\Delta}
+\newcommand{\vth}{\vartheta}
+\newcommand{\pii}{2\pi i}
+\newcommand{\half}{\tfrac12}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\st}[1]{{\color{blue!60!black}\small\textsf{[#1]}}}
+
+\theoremstyle{plain}
+\newtheorem{prop}{Proposition}[section]
+\newtheorem{thm}[prop]{Theorem}
+\newtheorem{lemma}[prop]{Lemma}
+\theoremstyle{definition}
+\newtheorem{defn}[prop]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[prop]{Remark}
+
+\title[Joyce structures: the line bundle, $\tau$, and the space $Q$]{Joyce structures on the twistor side:\\ the line bundle $L$, the $\tau$-function, the space $Q$,\\ and what survives for the quintic}
+\author{Working notes, 13--14 November 2026}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent These notes consolidate the discussion of 13 November. Each section states the general picture and then gives
+the formulae for the Painlev\'e I structure. Notation is that of the article draft (\texttt{notes/article}); in
+particular $J$ is the Joyce function and $F_g$ are free energies.
+
+\medskip\noindent\textbf{Status labels.}
+\st{known}: in the article or the papers it cites.
+\st{exact}: checked by exact symbolic computation for Painlev\'e I.
+\st{num}: checked for Painlev\'e I by floating-point Taylor series at two base points, residuals $\le10^{-11}$.
+\st{hand}: derived by hand, not machine-checked.
+\st{open}: not established.
+Scripts are in \texttt{engines/p8}; file names are given where a check was made.
+
+\tableofcontents
+
+%=====================================================================================================
+\section{Joyce structures and their twistor spaces}\label{sec:joyce}
+
+\subsection{General} \st{known}
+A Joyce structure on $M$ gives, on $X=T_M$ with coordinates $(z_i,\theta_i)$ ($z_i$ integral linear, $\theta_i$ the dual
+fibre coordinates), the vector fields
+\[
+v_i=\partial_{\theta_i},\qquad h_i=\partial_{z_i}+\sum_{p,q}\eta^{pq}\,W_{ip}\,\partial_{\theta_q},\qquad
+h_\e(\partial_{z_i})=h_i+\e^{-1}v_i ,
+\]
+with $\eta=\omega^{-1}$, $W_{ip}=\partial_{\theta_i}\partial_{\theta_p}W$, and $W$ the Pleba\'nski function: odd in $\theta$,
+of weight $-1$ in $z$, with lattice-periodic Hessian, satisfying the heavenly equation $[h_i,h_j]=0$. The Euler field is
+$E=\sum z_i\partial_{z_i}$.
+
+\emph{Forms.} There are closed 2-forms $\Omega_0,\Omega_I,\Omega_\infty$ on $X$ (written $\Omega_+,\Omega_I,\Omega_-$ in
+\cite{tau}) such that
+\begin{equation}\label{eq:Omegaeps}
+\Omega_\e:=\e^{-2}\Omega_0+\e^{-1}\,2i\Omega_I+\Omega_\infty
+\end{equation}
+has kernel the distribution $H(\e)=\operatorname{im}(h_\e)$. Here $\Omega_0=\half\sum\omega_{pq}\dd z_p\wedge\dd z_q$ is pulled back
+from $M$, $2i\Omega_I=-\sum\omega_{pq}\dd z_p\wedge\dd\theta_q$, and $\Omega_\infty$ has kernel $\operatorname{im}(h)$. Weights:
+$L_E\Omega_0=2\Omega_0$, $L_E\Omega_I=\Omega_I$, $L_E\Omega_\infty=0$. Put
+$\alpha_0=i_E\Omega_0$, $\alpha_I=i_E\Omega_I$, $\alpha_\infty=i_E\Omega_\infty$; then $\dd\alpha_0=2\Omega_0$,
+$\dd\alpha_I=\Omega_I$, and $\alpha_\infty=-\dd J$ with the Joyce function $J=\sum_iz_i\,\partial_{\theta_i}W$, which is constant
+along $h$.
+
+\emph{Twistor space.} $\cZ\to\bP^1$ is the space of leaves of the foliation of $X\times\bP^1$ by the $H(\e)$; the fibre
+$\cZ_\e$ is the leaf space of $H(\e)$ and carries the symplectic form induced by $\Omega_\e$. Special fibres: $\cZ_0=M$
+(form $\Omega_0$) and $\cZ_\infty$ (leaf space of $h$, form $\Omega_\infty$). The group $\bC^*$ acts on $X$ by the flow of $E$ (rescaling the $z_i$, fixing the $\theta_i$), and diagonally on
+$X\times\bP^1$ by $t\cdot(x,\e)=(t\cdot x,t\e)$. We write
+\[
+Y:=E+\e\,\frac{\partial}{\partial\e}
+\]
+for the vector field on $X\times\bP^1$ generating this diagonal action. It preserves the foliation, so it descends to $\cZ$
+and generates a $\bC^*$-action there covering the standard one on $\bP^1$; it identifies $\cZ_\e\cong\cZ_1$ for $\e\in\bC^*$ and
+acts on $\cZ_0$, $\cZ_\infty$. On $\cZ_\infty$ the action is Hamiltonian with Hamiltonian $J$; on $\cZ_0$ it rescales
+$\Omega_0$. A point $x\in X$ gives the twistor line $\{x\}\times\bP^1\to\cZ$.
+
+\emph{Global 2-form} \cite[Lemma 1.1]{BT}. On $X\times\bP^1$,
+\begin{equation}\label{eq:Omega}
+\Omega=\frac{\Omega_0}{\e^2}+\frac{2i\Omega_I}{\e}+\Omega_\infty+\Big(\frac{\alpha_0}{\e^2}+\frac{2i\alpha_I}{\e}+\alpha_\infty\Big)\wedge\frac{\dd\e}\e
+\end{equation}
+is closed, its kernel is spanned by the leaves and $Y$, and it restricts to $\Omega_\e$ on each fibre. So $\Omega$ descends to
+$\cZ$, and further to a symplectic form on the quotient $\cZ/\bC^*$, whose open part is $\cZ_1$. Its polar divisor is
+$2\cZ_0+\cZ_\infty$, with a logarithmic pole along $\cZ_\infty$ of residue $-\dd J$.
+
+\emph{Darboux coordinates.} Preferred coordinates $x_i$ on $\cZ_1$, pulled back to $X\times\bC^*$ by the action, satisfy
+$h_\e x_i=0$, $Yx_i=0$, $\Omega_\e=\half\sum\omega_{ij}\dd x_i\wedge\dd x_j$, and
+\begin{equation}\label{eq:xexp}
+x_i=-\frac{z_i}\e+\theta_i+\e\,x_i^{(1)}+\e^2x_i^{(2)}+\dots,\qquad x^{(1)}_i=\sum_j\eta^{ij}\partial_{\theta_j}W,\quad
+x^{(2)}_i=-\sum_j\eta^{ij}\partial_{z_j}W .
+\end{equation}
+The formal series is unique if the $x^{(k)}$ are required to be lattice-periodic and homogeneous (weight $-k$).
+
+\subsection{Painlev\'e I} \st{known, exact}
+Base $M=\{(t,u):\De\ne0\}$, $\De=4t^3+27u^2$; curve $p^2=q^3+tq+u$; fibre coordinates $(q,p,r)$; weights
+$\wt(t,u;q,p,r)=\frac15(4,6;2,3,1)$; $E=\frac15(4t\partial_t+6u\partial_u+2q\partial_q+r\partial_r)$. With
+$(q,p)=(\wp(v),\half\wp'(v))$: $\theta_t=-v$, $\theta_u=-\zeta(v)-r$. Lattice: $\langle\gamma_1,\gamma_2\rangle=1$,
+$\eta^{12}=\pii$, $\omega_{12}=-1/\pii$; periods $\omega_i=\partial_uz_i$, $\eta_i=-\partial_tz_i$,
+$\eta_1\omega_2-\eta_2\omega_1=\pii$; $\theta_i=-\eta_i\theta_t+\omega_i\theta_u$. In the chart $(t,u,q,r)$:
+\begin{align*}
+V_t&=-2p\,\partial_q-q\,\partial_r, & V_u&=-\partial_r,\\
+h_t&=\partial_t-\frac rp\,\partial_q-\frac{r(3q^2r+tr-pq)}{2p^3}\,\partial_r, & h_u&=\partial_u+\frac r{2p^2}\,\partial_r,
+\end{align*}
+\[
+W=-\frac{2tp^2+3p(3u-2tq)\,r+(6tq^2-9uq+4t^2)\,r^2-2tp\,r^3}{4\De\,p},
+\]
+\[
+\Omega_0=\dd t\wedge\dd u,\qquad 2i\Omega_I=\dd q\wedge\dd p+\dd t\wedge\dd r,\qquad
+\Omega_\infty=\dd\varphi_1\wedge\dd\varphi_2,\quad \varphi_1=q+\frac{tr}p,\ \ \varphi_2=\frac r{2p},
+\]
+\[
+\alpha_0=\tfrac{4t}5\dd u-\tfrac{6u}5\dd t,\qquad 2i\alpha_I=\tfrac{2q}5\dd p-\tfrac{3p}5\dd q+\tfrac{4t}5\dd r-\tfrac r5\dd t,\qquad
+J=\tfrac1{10}-\tfrac25\varphi_1\varphi_2 .
+\]
+The $\bC^*$-action on $\cZ_\infty\cong\bC^2_{\varphi}$ has weights $(\frac25,-\frac25)$.
+The metric with $g(V_a,h_b)=\omega_{ab}$, $\omega_{tu}=1$ (a constant multiple of that of \cite{tau}) is, in the coordinates
+$(t,q,p,r)$ with $Q_0'=3q^2+t$,
+\begin{equation}\label{eq:g}
+g=2\,\dd t\,\dd r-2\,\dd q\,\dd p+\frac{Q_0'}p\,\dd q^2+\frac{2rQ_0'}{p^2}\,\dd t\,\dd q-\frac{4r}p\,\dd t\,\dd p+\frac{r^2Q_0'}{p^3}\,\dd t^2,\qquad\det g=1 .
+\end{equation}
+It is Ricci-flat with anti-self-dual Weyl tensor and $L_Eg=g$. Its algebra of homotheties is exactly $\langle E\rangle$: there
+are no Killing vectors and no proper conformal Killing vectors (\texttt{chk1.py}, \texttt{chk1b.py}). The formal coordinates
+are $x_i=-\eta_i\,y_t+\omega_i\,y_u$ with
+\[
+y_t=\theta_t-\frac{4t}{5\e}+\e\,\xi^{(1)}_t+\dots,\qquad y_u=\theta_u-\frac{6u}{5\e}+\e\,\xi^{(1)}_u+\dots,\qquad
+\xi^{(1)}_t=-V_uW,\ \ \xi^{(1)}_u=V_tW ,
+\]
+The $\xi^{(k)}_a$ are rational functions of the algebraic coordinates $(t,u,q,p,r)$, and polynomial in $r$. Precisely,
+for $1\le k\le15$ (the range computed; \texttt{data/p6/xi\_PI\_series\_exact.txt})
+\[
+\xi^{(k)}_a=\frac{N^{(k)}_a}{\De^{k}\,p^{\,2\lceil k/2\rceil}},\qquad
+N^{(k)}_a=\sum_{i=0}^{k+1}\big(n_{a,i}^{(k)}(t,u,q)\,p^{\,\epsilon_{i,k}}\big)\,r^i,\qquad \epsilon_{i,k}=\begin{cases}1&i+k\text{ even}\\0&i+k\text{ odd,}\end{cases}
+\]
+with $n^{(k)}_{a,i}$ polynomials: the degree in $r$ is exactly $k+1$, the poles are on $\De=0$ (order $k$) and at the branch
+points $p=0$, and the pattern of $p$ is the parity $\xi^{(k)}(q,-p,-r)=(-1)^{k+1}\xi^{(k)}(q,p,r)$. For comparison, $W$ has denominator $\De\,p$ and degree $3$ in $r$.
+
+%=====================================================================================================
+\section{The hyperholomorphic line bundle}\label{sec:L}
+
+\subsection{The bundle and its connection}
+Let $D=2\cZ_0+\cZ_\infty$ be the polar divisor of $\Omega$, and put
+\begin{equation}\label{eq:R}
+\mathcal R=\frac{\alpha_0}{2\e^2}+\frac{2i\alpha_I}\e-J\,\frac{\dd\e}\e+\dd\Big(\frac K\e\Big),\qquad
+K=\half\sum_{p,q}\omega_{pq}\,z_p\,\theta_q .
+\end{equation}
+
+\begin{thm}[{\cite[Thm.\ 1.3]{BT}}]\label{thm:L}\st{known}
+Assume that $\frac1{\pii}[\Omega]\in H^2(\cZ\setminus D,\bZ)$. Then there is a holomorphic line bundle $L$ on $\cZ$ with a
+meromorphic connection $\nabla$, holomorphic on $\cZ\setminus D$, whose curvature is $\Omega$ and whose polar part along $D$
+is $\mathcal R$: in a local holomorphic frame of $L$ near a point of $D$ the connection form is $\mathcal R$ plus a holomorphic
+1-form. The pair $(L,\nabla)$ is unique up to tensoring with a flat meromorphic line bundle.
+\end{thm}
+\begin{proof}[Sketch]
+\emph{The polar part.} By Lemma~\ref{lem:R} below, $\mathcal R$ is a meromorphic 1-form on $X\times\bP^1$ whose restriction to
+the leaves is regular along $\e=0$ and $\e=\infty$, and $\Omega-\dd\mathcal R=\Omega_\infty$ is regular near $\e=0$; near
+$\e=\infty$ the only singular term of $\Omega$ is $-\dd J\wedge\dd\e/\e=\dd(-J\,\dd\e/\e)$. So locally on $\cZ$ near $D$ there
+are meromorphic primitives of $\Omega$ of the form $\mathcal R+{}$holomorphic.
+\emph{Gluing.} Cover $\cZ$ by open sets $U_i$ with contractible intersections and choose primitives $\Theta_i$ of
+$\Omega|_{U_i}$, holomorphic away from $D$ and with polar part $\mathcal R$ along $D$. On $U_i\cap U_j$ the difference
+$\Theta_i-\Theta_j$ is a closed holomorphic 1-form, so $\Theta_i-\Theta_j=\dd\log\phi_{ij}$ with $\phi_{ij}$ holomorphic and
+nowhere zero, determined up to a constant. The constants can be chosen so that $\phi_{ij}\phi_{jk}\phi_{ki}=1$ exactly when the
+class of $\Omega/\pii$ is integral. Glue the trivial bundles with connections $\dd+\Theta_i$ by the $\phi_{ij}$. Two solutions
+differ by a line bundle with a flat connection.
+\end{proof}
+
+\begin{lemma}[what $K$ is for; {\cite[Lemma 1.2]{BT}}]\label{lem:R}\st{known; num for Painlev\'e I, \texttt{tw9.py}}
+Near $\e=0$ the leaves of the foliation of $X\times\bP^1$ are spanned by the regular vector fields $\e h_j+v_j$, and
+\[
+\mathcal R(\e h_j+v_j)=\frac1\e\Big[\half\alpha_0(h_j)+(2i\alpha_I+\dd K)(v_j)\Big]+(2i\alpha_I+\dd K)(h_j).
+\]
+The bracket vanishes: $\half\alpha_0(h_j)=\half\sum_p\omega_{pj}z_p$, $2i\alpha_I(v_j)=-\sum_p\omega_{pj}z_p$, and
+$\dd K(v_j)=\partial_{\theta_j}K=\half\sum_p\omega_{pj}z_p$. Without the term $\dd(K/\e)$ it would not.
+\end{lemma}
+
+\noindent So the role of $K$ is this. A connection form of a bundle on $\cZ$, pulled back to $X\times\bP^1$, must be regular on
+the leaf directions wherever the frame is regular. The obvious primitive $\frac{\alpha_0}{2\e^2}+\frac{2i\alpha_I}\e$ of the polar
+part of $\Omega$ fails this at order $\e^{-1}$, and adding the exact form $\dd(K/\e)$, with $K$ linear in $\theta$, is the unique way
+to repair it (up to functions on the base). Three further remarks.
+\begin{itemize}[leftmargin=2em]
+\item $K=\half\langle\alpha_0,\theta\rangle$ is half the 1-form $i_E\Omega_0$ on $M$ regarded as a fibrewise linear function on $X=T_M$.
+\item $\Omega_I$ has two natural primitives on $X$: the $E$-equivariant one $2i\alpha_I=-\sum\omega_{pq}z_p\dd\theta_q$, and the
+Liouville form $\lambda=\sum\omega_{pq}\theta_q\dd z_p$, which vanishes on vertical vectors. They differ by $2\,\dd K$, and
+$2i\alpha_I+\dd K=\half(2i\alpha_I+\lambda)$ is their average.
+\item $K$ is not invariant under the lattice: $\theta\mapsto\theta+\pii n$ changes it by $\pi i\sum\omega_{pq}z_pn_q$, a function
+of weight one on the base, so the frame changes by $\exp(\pi i\,\omega(z,n)/\e)$, which is singular at $\e=0$.
+\end{itemize}
+The following makes Theorem~\ref{thm:L} explicit on $X\times\bC^*$.
+
+\begin{prop}\label{prop:sym}
+Let $c_k$ be the coefficient of $\e^k$ in the pull-back to $X$ of the symmetric Darboux primitive
+$\half\sum\omega_{ij}x_i\,\dd x_j$. Then
+\begin{equation}\label{eq:ck}
+c_{-2}=\half\alpha_0,\qquad c_{-1}=2i\alpha_I+\dd K,\qquad
+c_0=\half\sum\omega_{ij}\big(\theta_i\dd\theta_j-z_i\,\dd x^{(1)}_j-x^{(1)}_i\dd z_j\big)=:\Theta_\infty^{\rm sym},
+\end{equation}
+and $\Theta_\infty^{\rm sym}$ is an $E$-invariant primitive of $\Omega_\infty$ with $\Theta_\infty^{\rm sym}(E)=J$.
+\end{prop}
+\noindent\st{$c_{-2},c_{-1}$: known (ZP Lemma 3.4); all: num, \texttt{tw8.py}, \texttt{tw9.py}} \
+In the Painlev\'e I chart $K=\frac15(2t\,\theta_u-3u\,\theta_t)$.
+
+\begin{remark}[the other coefficients, and descent of $c_0$]\label{rem:ck}
+(a) \emph{There are further terms.} The pull-back of $\half\sum\omega_{ij}x_i\dd x_j$ is a full series $\sum_{k\ge-2}\e^kc_k$.
+Its exterior derivative is $\Omega_\e$, which has only the orders $\e^{-2},\e^{-1},\e^0$, so $c_k$ is closed for $k\ge1$. In
+fact $\sum_{k\ge1}\e^kc_k=-\dd\log\tau$ for the $\tau$-function of Proposition~\ref{prop:tau1}; in particular
+$c_1=-\dd\tau_1$ with $\tau_1=\half(3W-\theta\cdot\partial_\theta W)$. The three coefficients in \eqref{eq:ck} are the part that
+is not exact, and they are what enters the connection form \eqref{eq:Thetasigma}.
+
+(b) \emph{$c_0=\Theta^{\rm sym}_\infty$ does not descend to $\cZ_\infty$.} Since $\dd c_0=\Omega_\infty$ has kernel
+$\operatorname{im}(h)$, descent is equivalent to $c_0(h_j)=0$. But
+\[
+c_0(h_j)=\frac{\partial\tau_1}{\partial\theta_j},\qquad c_0(v_j)=-(2i\alpha_I+\dd K)(h_j),
+\]
+\st{num, \texttt{tw9.py}} and the first is not zero. A primitive that does descend is $c_0-\dd f$ with
+$h_jf=\partial_{\theta_j}\tau_1$; such $f$ exists locally (the right side satisfies $h_i\partial_{\theta_j}\tau_1=h_j\partial_{\theta_i}\tau_1$
+because $F_A$ vanishes on the leaves of $h$) and is unique up to functions on $\cZ_\infty$. For Painlev\'e I the article's
+$\Lambda-\dd J$ is of this kind. In terms of Proposition~\ref{prop:A} below:
+\emph{$\Theta_\infty$ descends to $\cZ_\infty$ if and only if the hyperholomorphic connection satisfies $A(h_j)=0$}, whereas
+in the symmetric gauge $A(v_j)=0$. The two gauges differ by $\dd f$, and the corresponding $\tau$-functions by the factor $e^{-f}$.
+\end{remark}
+
+\begin{defn}\label{def:frame}
+Fix an $E$-invariant primitive $\Theta_\infty$ of $\Omega_\infty$ on $X$, and write $\Theta_\infty(E)=J+c$ ($c$ is a constant).
+On $X\times\bC^*$ let
+\begin{equation}\label{eq:Thetasigma}
+\Theta^\sigma=\frac{\alpha_0}{2\e^2}+\frac{2i\alpha_I+\dd K}\e+\Theta_\infty-\Big(J+c+\frac K\e\Big)\frac{\dd\e}\e .
+\end{equation}
+\end{defn}
+
+\begin{lemma}\st{hand}
+$\dd\Theta^\sigma=\Omega$ and $i_Y\Theta^\sigma=0$. So $\dd+\Theta^\sigma$ is a connection on the trivial bundle over
+$X\times\bC^*$ with curvature \eqref{eq:Omega}; its polar part is \eqref{eq:R} with $J$ replaced by $J+c$.
+\end{lemma}
+\begin{proof}
+The $X$-components of $\dd\Theta^\sigma$ are $\Omega_0/\e^2+2i\Omega_I/\e+\Omega_\infty$. The $\dd\e$-components are
+$(\e^{-3}\alpha_0+\e^{-2}(2i\alpha_I+\dd K)-\e^{-1}\dd J-\e^{-2}\dd K)\wedge\dd\e$, which is the last term of \eqref{eq:Omega}
+since $\alpha_\infty=-\dd J$. Finally $i_Y\Theta^\sigma=\e^{-1}E(K)+\Theta_\infty(E)-(J+c)-\e^{-1}K=0$, because $\alpha_0,\alpha_I$
+vanish on $E$ and $K$ has weight $1$.
+\end{proof}
+
+\emph{Interpretation.} \st{hand} This is $(L,\nabla)$ in the frame $\sigma$ that is regular and nowhere zero along each
+twistor line. Indeed along $\{x\}\times\bP^1$ the connection is meromorphic with a double pole at $0$ and a simple pole at
+$\infty$, so it is determined by its polar parts; the residues at $0$ and $\infty$ must cancel, which forces the coefficient
+$-(J+c)$ of $\dd\e/\e$ (and not $-\half J$: this is the point of ZP Remark 3.5). Hence $L$ is trivial on twistor lines,
+$\sigma$ is unique up to a factor $g(x)$, and such a factor changes $\Theta_\infty$ by $\dd\log g$. The constant $c$ is the
+flat ambiguity of \cite[Thm.\ 1.3]{BT} in the $\e$-direction; equivalently the normalisation of the moment map $J+c$ of the
+$\bC^*$-action on $\cZ_\infty$.
+
+\subsection{Descent} \st{hand}
+The curvature $\Omega$ vanishes on the leaves, so $(L,\nabla)$ is flat along them and descends, with its connection, to
+the leaf space $\cZ$. The frame $\sigma$ does \emph{not} descend: $\Theta^\sigma$ restricted to a leaf is not zero. What
+descends from $\sigma$ is a connection on $X$:
+
+\begin{prop}\label{prop:A}
+There is a unique 1-form $A$ on $X$, independent of $\e$, which agrees with $\Theta^\sigma$ on the leaves of $H(\e)$ for
+every $\e$. It is given by
+\begin{equation}\label{eq:A}
+A(h_j)=\Theta_\infty(h_j),\qquad A(v_j)=\Theta_\infty(v_j)+(2i\alpha_I+\dd K)(h_j),
+\end{equation}
+and the consistency condition is $\half\alpha_0(h_j)+(2i\alpha_I+\dd K)(v_j)=0$ (this is what $K$ is for). Its curvature
+$F_A=\dd A$ is anti-self-dual, i.e.\ of type $(1,1)$ in every complex structure: $A$ is a hyperholomorphic connection.
+For $\Theta_\infty=\Theta_\infty^{\rm sym}$,
+\begin{equation}\label{eq:Atau1}
+A=\sum_k\frac{\partial\tau_1}{\partial\theta_k}\,\dd z_k,\qquad \tau_1:=\half\Big(3W-\sum_p\theta_p\,\partial_{\theta_p}W\Big),
+\qquad A(E)=\big(1-\half\,\theta\!\cdot\!\partial_\theta\big)J .
+\end{equation}
+\end{prop}
+\noindent\st{\eqref{eq:A}: hand; the leaf identities, anti-self-duality and \eqref{eq:Atau1}: num, \texttt{tw7.py}, \texttt{tw9.py}}
+
+\begin{remark}\label{rem:A}
+(a) $2\tau_1$ is the generator of the scaling symmetry $\theta\mapsto\kappa\theta$, $W\mapsto\kappa^3W$ of the heavenly equation,
+so $\tau_1$ solves the linearised equation. It is not lattice-periodic, and neither is $F_A$: a shift
+$\theta\mapsto\theta+\pii n$ changes $F_A$ by a closed anti-self-dual form. This is the non-invariance of $K$ noted after
+\cite[Thm.\ 1.3]{BT}.
+
+(b) For Painlev\'e I, in the coframe $(\sigma^t,\sigma^u,\dd t,\dd u)$ dual to $(V_t,V_u,h_t,h_u)$,
+$F_A=\Omega_\infty-\half\,\dd(\theta_t\,\sigma^u-\theta_u\,\sigma^t)$, and $A=V_t(\tau_1)\,\dd t+V_u(\tau_1)\,\dd u$ with
+$\tau_1=\half(3W-\theta_tV_tW-\theta_uV_uW)$.
+
+(c) There is a second canonical anti-self-dual form, of weight one: with $E^\flat=g(E,\cdot)$ one has
+$\dd E^\flat=F^{(1)}+2i\Omega_I$ in the normalisation \eqref{eq:g}, $F^{(1)}=\dd A^{(1)}$,
+$A^{(1)}=-2\sum_k\partial_{\theta_k}J\,\dd z_k$, $A^{(1)}(E)=g(E,E)$. On a leaf of $H(\e)$ it equals $-2\e\,\dd J$, so the
+bundle it defines is trivial on every twistor fibre: it is not $L$. For Painlev\'e I \st{exact, \texttt{chk12.py}, \texttt{chk3.py}}
+\begin{gather*}
+A^{(1)}=-2\big(V_tJ\,\dd t+V_uJ\,\dd u\big),\qquad V_uJ=\frac{pq+2tr}{5p^2},\\
+V_tJ=\frac{2p^3r+p^2q^2-3pq^3r+pqrt-6q^2r^2t-2r^2t^2}{5p^3}.
+\end{gather*}
+\end{remark}
+
+%=====================================================================================================
+\section{The $\tau$-function}\label{sec:tau}
+
+\subsection{Definition and meaning}
+\begin{defn}[{\cite[Def.\ 6.1]{tau}}] \st{known}
+Given primitives $\Theta_0$ of $\Omega_0$ ($L_E\Theta_0=2\Theta_0$), $\Theta_I$ of $\Omega_I$ ($L_E\Theta_I=\Theta_I$),
+$\Theta_\infty$ of $\Omega_\infty$ ($L_E\Theta_\infty=0$) on $X$ and $\Theta_1$ of $\Omega_1$ on $\cZ_1$,
+\begin{equation}\label{eq:dlogtau}
+\dd\log\tau=\e^{-2}\Theta_0+\e^{-1}\,2i\Theta_I+\Theta_\infty-q_\e^*\Theta_\e
+\end{equation}
+on $X$, where $\tau$ is first defined at $\e=1$ and then pulled back by the action: $\tau(x,\e)=\tau(\e^{-1}\!\cdot x)$.
+\end{defn}
+
+\emph{As a section of $L$.} \st{hand} Let $\cZ^\circ\subset\cZ$ be the part over $\e\in\bC^*$. The action gives a projection
+$\pi\colon\cZ^\circ\to\cZ_1$ (a point over $\e$ is moved to $\e=1$), and since $i_Y\Omega=0$ and $L_Y\Omega=0$ we have
+$\Omega|_{\cZ^\circ}=\pi^*\Omega_1$. Let $(L_1,\nabla_1)$ be a prequantum line bundle of $(\cZ_1,\Omega_1)$, i.e.\ a line bundle with
+connection of curvature $\Omega_1$. Then $\pi^*(L_1,\nabla_1)$ has curvature $\Omega$ on $\cZ^\circ$, so it is $(L,\nabla)|_{\cZ^\circ}$
+up to a flat bundle; we use it to fix the flat ambiguity of Theorem~\ref{thm:L} in the $\e$-direction.
+
+\begin{defn}\label{def:eD}
+A primitive $\Theta_1$ of $\Omega_1$ on an open set of $\cZ_1$ is the connection form of a frame $e_1$ of $L_1$ there
+($\nabla_1e_1=\Theta_1\otimes e_1$). The \emph{Darboux frame} of $L$ over the corresponding open set of $\cZ^\circ$ is
+\[
+e_D:=\pi^*e_1,\qquad\text{with connection form }\pi^*\Theta_1 .
+\]
+It is $Y$-invariant and its connection form has no $\dd\e$-component. Pulled back to $X\times\bC^*$, the connection form is the
+$q_\e^*\Theta_\e$ of \eqref{eq:dlogtau}. (The name refers to the usual choices $\Theta_1=-\frac1{\pii}x_1\dd x_2$ or
+$\half\sum\omega_{ij}x_i\dd x_j$ in Darboux coordinates.)
+\end{defn}
+
+\noindent Two frames $e,e'=fe$ of a line bundle have connection forms related by $\Theta'=\Theta+\dd\log f$. With
+$\Theta_0=\half\alpha_0$ and $2i\Theta_I=2i\alpha_I+\dd K$, the right side of \eqref{eq:dlogtau} is the restriction to $X$ of
+$\Theta^\sigma-\pi^*\Theta_1$, where $\Theta^\sigma$ is the connection form \eqref{eq:Thetasigma} of the frame $\sigma$ of
+Definition~\ref{def:frame}. Hence
+\[
+\sigma=\tau\cdot e_D :
+\]
+\emph{$\tau$ is the coordinate, in the Darboux frame, of the frame of $L$ that is regular along twistor lines.} Since both
+frames are $Y$-invariant, so is $\tau$. Other equivariant choices of $\Theta_0,\Theta_I$ multiply $\tau$ by
+$\exp(f_0/\e^2+f_1/\e)$ with $f_k$ of weight $2-k$; the only genuine freedom is $\Theta_\infty$ (i.e.\ the frame $\sigma$,
+including the constant $c$) and $\Theta_1$ (the frame $e_D$).
+
+\begin{prop}\label{prop:tau1}\st{num, \texttt{tw8.py}}
+With $\Theta_0=\half\alpha_0$, $2i\Theta_I=2i\alpha_I+\dd K$, $\Theta_\infty=\Theta^{\rm sym}_\infty$ and
+$\Theta_\e=\half\sum\omega_{ij}x_i\dd x_j$,
+\[
+\log\tau=\e\,\tau_1+O(\e^2),\qquad \tau_1=\half\big(3W-\theta\!\cdot\!\partial_\theta W\big).
+\]
+\end{prop}
+\noindent So the Pleba\'nski function is the order-$\e$ coefficient of the $x_i$ by \eqref{eq:xexp}, and (up to the Euler
+operator) the order-$\e$ coefficient of $\log\tau$.
+
+\subsection{Painlev\'e I} \st{known}
+The article uses $B=\{t=\text{const}\}$ and
+\begin{gather*}
+\Theta_0=\alpha_0+u\,\dd t=\tfrac{4t}5\dd u-\tfrac u5\dd t,\qquad 2i\Theta_I=2i\alpha_I,\qquad \Theta_\e=-\tfrac1{\pii}x_1\dd x_2,\\
+\Theta_\infty=\Lambda-\dd J,\qquad \Lambda=-\varphi_2\,\dd\varphi_1+\dd(t\varphi_2^2)=-\frac{r\,\dd q}{2p}-\frac{r^2}{4p^2}\,\dd t .
+\end{gather*}
+Then $\Theta_\infty(E)=\Lambda(E)=J-\frac1{10}$, so $c=-\frac1{10}$ in this gauge \st{num, \texttt{tw9.py}}. It differs from the
+symmetric gauge by
+$\log\tau^{\rm art}-\log\tau^{\rm sym}=\frac{2tu}{5\e^2}-\frac K\e+f_\infty+\frac{x_1x_2}{4\pi i}$, with
+$\dd f_\infty=\Lambda-\dd J-\Theta^{\rm sym}_\infty$. Leaf flatness:
+\begin{equation}\label{eq:leaf}
+\partial_u\big|_x\log\tau=0,\qquad \e^2\,\partial_t\big|_x\log\tau=u+\e\,r+\e^2\,\frac{r^2}{4p^2},
+\end{equation}
+so $\tau$ is the Painlev\'e I $\tau$-function in $t$, with the $x_i$ as constants of motion.
+
+%=====================================================================================================
+\section{The space $Q$}\label{sec:Q}
+
+\subsection{Overview}
+In the hyperk\"ahler/quaternionic-K\"ahler correspondence the two sides are two quotients of one space, the total space of the
+hyperholomorphic line bundle, by two different $\bC^*$-actions; and their twistor spaces are related in the same way. This
+section carries that out for a Joyce structure. All spaces are complex manifolds; $\dim M=2d$, and for Painlev\'e I $d=1$.
+\[
+\begin{array}{ccccc}
+ & & P=L_X^\times & & \\[2pt]
+ & \swarrow\ \scriptstyle{/\lambda\partial_\lambda} & & \scriptstyle{/E}\ \searrow & \\[2pt]
+X & & & & Q
+\end{array}
+\qquad\qquad
+\begin{array}{ccccc}
+ & & L^\times & & \\[2pt]
+ & \swarrow\ \scriptstyle{/\text{fibre}} & & \scriptstyle{/Y}\ \searrow & \\[2pt]
+\cZ & & & & \cZ_Q
+\end{array}
+\]
+\begin{center}
+{\small\begin{tabular}{@{}lp{0.52\textwidth}cl@{}}
+\toprule
+space & what it is & dim (PI) & points\\
+\midrule
+$X=T_M$ & the complex hyperk\"ahler manifold & $4d$ (4) & $(z,\theta)$\\
+$P$ & total space of the hyperholomorphic bundle on $X$, minus the zero section & $4d+1$ (5) & $(x,\lambda)$\\
+$Q=P/\bC^*_E$ & the analogue of the quaternionic-K\"ahler manifold & $4d$ (4) & $([x],\lambda)$\\
+$\cZ$ & twistor space of $X$ & $2d+1$ (3) & leaf of $H(\e)$\\
+$L^\times$ & total space of $L\to\cZ$, minus the zero section & $2d+2$ (4) & (leaf, value)\\
+$\cZ_Q=L^\times/\bC^*_Y$ & twistor space of $Q$; a contact manifold & $2d+1$ (3) & \\
+\bottomrule
+\end{tabular}}
+\end{center}
+The left triangle is the differential-geometric (``twist'') description, the right one the twistor description; they are
+related by pulling everything back to $\cP=L^\times|_{X\times\bP^1}\cong P\times\bP^1$, of dimension $4d+2$.
+
+\subsection{Step 1: the bundle $P$ over $X$ and its horizontal distribution} \st{hand}
+Let $P=X\times\bC^*_\lambda$, with the 1-form
+\[
+\Theta_P=\frac{\dd\lambda}\lambda+A ,
+\]
+$A$ the hyperholomorphic connection of Proposition~\ref{prop:A} (in the frame $\sigma$ the bundle is trivial, and $\lambda$ is
+the coordinate in that frame). Geometrically $\Theta_P$ is a connection on the principal $\bC^*$-bundle $P\to X$, with
+curvature $F_A$. It defines the \emph{horizontal distribution}
+\[
+\mathcal H=\ker\Theta_P\subset T_P,\qquad \text{rank }4d,
+\]
+and each tangent vector $w$ of $X$ has a horizontal lift $\hat w=w-A(w)\,\lambda\partial_\lambda$. Everything on $Q$ will be
+obtained by transporting objects from $X$ along $\mathcal H$.
+
+The one property of $A$ that is used is that $F_A$ is anti-self-dual, i.e.\ vanishes on every $\alpha$-plane (the planes
+$H(\e)_x$, $\e\in\bP^1$). Consequently \emph{the horizontal lift of an $\alpha$-surface of $X$ (a leaf of some $H(\e)$) is
+again a surface}: the lifted distribution is integrable because its curvature obstruction is $F_A$ restricted to the leaf.
+
+\emph{Painlev\'e I.} $A=A_t\,\dd t+A_u\,\dd u$ with $A_a=V_a\tau_1$, that is
+\[
+A_a=V_aW-\half\big(\theta_t\,V_tV_aW+\theta_u\,V_uV_aW\big),\qquad \theta_t=-v,\quad\theta_u=-\zeta(v)-r ,
+\]
+where in terms of the coefficients $w_i$ of \eqref{eq:w}
+\begin{gather*}
+V_uW=-(w_1+2w_2r+3w_3r^2),\qquad V_uV_uW=2w_2+6w_3r,\\
+V_tV_uW=\frac{p\,(9q^2u+2qt^2+6tu)-r\,(9q^3u+9qtu-4t^3-18u^2)}{2\De\,p^2},
+\end{gather*}
+and $V_tW$, $V_tV_tW$ are similar rational functions (\texttt{engines/p8/vvw.py}). The $A_a$ are rational in $(t,u,q,p,r)$
+and linear in the two transcendental functions $\theta_t,\theta_u$ of the fibre point; this linear dependence is the
+non-periodicity of Remark~\ref{rem:A}(a).
+
+\subsection{Step 2: two $\bC^*$-actions on $P$, and the definition of $Q$} \st{hand}
+$P$ carries two commuting $\bC^*$-actions:
+\begin{itemize}[leftmargin=2em]
+\item the fibre scaling, generated by $\lambda\partial_\lambda$; the quotient is $X$;
+\item the lift of the Euler action, $t\cdot(x,\lambda)=(t\cdot x,\lambda)$, generated by $E$. This preserves $\Theta_P$ because
+$L_EA=0$ (it is the lift determined by $i_Y\Theta^\sigma=0$ in \S\ref{sec:L}).
+\end{itemize}
+\begin{defn}
+$Q:=P/\bC^*_E=(X/\bC^*)\times\bC^*_\lambda$.
+\end{defn}
+\noindent The fibre scaling descends to a $\bC^*$-action on $Q$ with generator $\xi=\lambda\partial_\lambda$. The function
+\[
+a:=\Theta_P(E)=A(E)
+\]
+on $P$ (pulled back from $X$) is the \emph{twist function}. It measures the failure of $E$ to be horizontal. Where $a\neq0$,
+$\mathcal H$ is transverse to the orbits of $E$ as well as to those of $\lambda\partial_\lambda$, so the two projections give
+isomorphisms
+\begin{equation}\label{eq:Hiso}
+T_xX\ \xleftarrow{\ \sim\ }\ \mathcal H_p\ \xrightarrow{\ \sim\ }\ T_yQ\qquad(p\in P\text{ over }x\in X\text{ and }y\in Q).
+\end{equation}
+So $X$ and $Q$ are the quotients of the same $(4d+1)$-dimensional $P$ by two different $\bC^*$-actions, and their tangent spaces
+are identified through the common horizontal distribution. The picture is symmetric: $P\to X$ is a principal bundle with
+connection $\Theta_P$ (value $1$ on $\lambda\partial_\lambda$), and $P\to Q$ is a principal bundle with connection $\Theta_P/a$
+(value $1$ on $E$); both connections have kernel $\mathcal H$.
+
+By Proposition~\ref{prop:A} and Definition~\ref{def:frame},
+$a=(1-\half\theta\cdot\partial_\theta)J+c$ in the symmetric gauge shifted by the constant $c$; $c$ is the one free parameter of the
+construction.
+
+\emph{Painlev\'e I.} The Euler action is $(t,u,q,p,r)\mapsto(\kappa^4t,\kappa^6u,\kappa^2q,\kappa^3p,\kappa r)$, so
+$S=\{r=1\}\subset X$ is a slice (where $r\ne0$), with coordinates $(t,q,p)$ and $u=p^2-q^3-tq$; equivalently
+$(t/r^4,\,q/r^2,\,p/r^3)$ are coordinates on $X/\bC^*$. Thus
+\[
+Q\cong S\times\bC^*_\lambda,\qquad\text{coordinates }(t,q,p,\sigma),\quad\sigma=\log\lambda,\qquad \xi=\partial_\sigma .
+\]
+The twist function is $a=J-\half(\theta_tV_tJ+\theta_uV_uJ)+c$, with $J$, $V_tJ$, $V_uJ$ as in \S\ref{sec:joyce} and Remark~\ref{rem:A}(c).
+
+\subsection{Step 3: transport of the geometry from $X$ to $Q$} \st{hand}
+\emph{Rule.} A tensor on $X$ which is invariant under $E$ defines a tensor on $Q$: pull it back to $P$, restrict it to
+$\mathcal H$, and push it forward by \eqref{eq:Hiso}. A tensor of non-zero weight defines a tensor on $Q$ up to scale only.
+In the slice, \eqref{eq:Hiso} sends a tangent vector $(w,\mu\,\partial_\sigma)$ of $Q$, $w\in T_xS$, to
+\begin{equation}\label{eq:iso}
+w-\frac{\mu+A(w)}a\,E\ \in T_xX .
+\end{equation}
+\begin{itemize}[leftmargin=2em]
+\item \emph{$\alpha$-planes.} The planes $H(\e)_x\subset T_xX$ go to planes in $T_yQ$. By Step 1 each of them is tangent to a
+surface in $Q$, the image of a horizontal lift of a leaf. A family of planes of this kind, all integrable, is a (torsion-free)
+quaternionic structure; for $d=1$ it is an anti-self-dual conformal structure.
+\item \emph{The metric.} $g$ has weight $1$, so only its conformal class is transported. By \eqref{eq:iso} a representative is
+\begin{equation}\label{eq:gQ}
+g_Q=g|_S-\frac2a\,(\dd\sigma+A)\cdot E^\flat|_S+\frac{g(E,E)}{a^2}\,(\dd\sigma+A)^2 ,
+\end{equation}
+where $E^\flat=g(E,\cdot)$, the dot is the symmetric product, and $|_S$ means restriction to the slice. Its coefficients do not
+depend on $\sigma$: $\xi=\partial_\sigma$ is a Killing vector of $g_Q$. Another slice gives a conformally related metric.
+\item \emph{The quaternions.} The algebra spanned by $I,J,K$ is transported. The Euler flow acts on
+$T_X=\pi^*T_M\otimes\bC^2$ by $\operatorname{diag}(1,t^{-1})$ on the second factor, so $I$ itself is invariant and gives a
+global $I_Q$, while $J\pm iK$ have weight $\pm1$ and are defined on $Q$ only up to scale (as sections twisted by the line
+bundle associated with $P\to Q$).
+\item \emph{What is not transported: closedness.} If $\beta$ is an invariant form on $X$ and $\beta_Q$ its transport, then
+$\dd\beta_Q$ is the transport of $\dd\beta-\frac1aF_A\wedge i_E\beta$, not of $\dd\beta$. So the transports of the K\"ahler forms
+are not closed, and $Q$ is not hyperk\"ahler.
+\end{itemize}
+
+\emph{Painlev\'e I.} All ingredients of \eqref{eq:gQ} are explicit. On $S$ (set $r=1$, $\dd r=0$ in \eqref{eq:g}),
+\begin{align*}
+g|_S&=-2\,\dd q\,\dd p+\frac{Q_0'}p\,\dd q^2+\frac{2Q_0'}{p^2}\,\dd t\,\dd q-\frac4p\,\dd t\,\dd p+\frac{Q_0'}{p^3}\,\dd t^2,\\
+E^\flat|_S&=\frac{-5p^3+n}{5p^3}\,\dd t+\frac{-3p^3+n}{5p^2}\,\dd q-\frac{2pq+8t}{5p}\,\dd p,\qquad n:=6pq^3+2pqt+12q^2t+4t^2,\\
+g(E,E)|_S&=-\frac{4\,(3p^4q+10p^3t-3p^2q^4-p^2q^2t-12pq^3t-4pqt^2-12q^2t^2-4t^3)}{25\,p^3},
+\end{align*}
+and $A$, $a$ are as in Steps 1 and 2 (with $r=1$, and $\dd u=2p\,\dd p-Q_0'\dd q-q\,\dd t$). \st{exact}
+The metric \eqref{eq:gQ} is anti-self-dual, and it is not conformal to an Einstein metric: the compatibility
+$C_{bcd}=K^aW_{abcd}$ between its Cotton and Weyl tensors has no solution $K$. \st{num, \texttt{tw10.py}; also \texttt{tw2.py},
+\texttt{tw6.py} on another slice, $240$ choices of $c$ and of the origin of $\theta$}
+
+\subsection{The two foliations of $Q$} \st{hand}
+The eigen-distributions of $I_Q$ are the transports of the vertical distribution $\operatorname{im}(v)$ and of the horizontal one
+$\operatorname{im}(h)$ (the $\alpha$-planes for $\e=0$ and $\e=\infty$). Both are integrable, so $Q$ carries two transverse
+foliations by $\alpha$-surfaces, with leaf spaces of dimension $2d$:
+\[
+Q\to D_0=\big(M\times\bC^*\big)/\bC^*,\qquad Q\to D_\infty=\big(\cZ_\infty\times\bC^*\big)/\bC^* .
+\]
+The leaves of the first are the images of the horizontal lifts of the fibres of $X\to M$; in the symmetric gauge $A$ vanishes
+on vertical vectors, so $\lambda$ is constant on them. The leaves of the second are the images of the horizontal lifts of the
+leaves of $h$; in a gauge in which $\Theta_\infty$ descends to $\cZ_\infty$ (Remark~\ref{rem:ck}(b)), $\lambda$ is constant on those.
+
+\emph{Painlev\'e I.} $M/\bC^*$ is one-dimensional with coordinate $j=t^3/u^2$, and $\cZ_\infty/\bC^*$ is one-dimensional with
+coordinate $J$ (equivalently $\varphi_1\varphi_2$). So, in the symmetric gauge,
+\[
+Q\to D_0,\quad y\mapsto\big(j,\ \lambda\big),\qquad\qquad Q\to D_\infty,\quad y\mapsto\big(J,\ \lambda\,e^{f}\big),
+\]
+with $f$ the function of Remark~\ref{rem:ck}(b). The fibres of these two maps are the two families of $\alpha$-surfaces.
+
+\subsection{The twistor space $\cZ_Q$ and the twistor lines} \st{hand}
+$\bC^*$ acts on $L^\times$ by the lift of $Y$ that preserves the connection form $\vth$ of $L^\times\to\cZ$
+($\vth=\dd\lambda/\lambda+\Theta^\sigma$ on $\cP$). Set
+\[
+\cZ_Q:=L^\times/\bC^* .
+\]
+\begin{itemize}[leftmargin=2em]
+\item \emph{It is a contact manifold (away from two divisors).} $\vth$ is invariant and vanishes on the generator of the action,
+so it descends to a 1-form on $\cZ_Q$; since $\dd\vth=\Omega$ has kernel exactly that generator, $\vth\wedge(\dd\vth)^d\ne0$.
+Over $\e\ne0,\infty$, the projection $\pi$ of \S\ref{sec:tau} identifies $\cZ_Q$ with the prequantum bundle $L_1^\times$ of
+$(\cZ_1,\Omega_1)$ and $\vth$ with $\dd w/w+\Theta_1$ in the frame $e_1$ ($w$ the fibre coordinate): the contactisation of the
+symplectic manifold $\cZ_1$.
+\item \emph{Points of $\cZ_Q$ are $\alpha$-surfaces of $Q$.} A point of $L^\times$ is a leaf $\ell$ of some $H(\e)$ together with a
+flat section of $L$ along it; in $P$ this is a horizontal lift $\hat\ell$ of $\ell$. Its image in $Q$ is one of the surfaces of
+Step 3, and it depends only on the $\bC^*$-orbit.
+\item \emph{Points of $Q$ are curves in $\cZ_Q$.} For $y=([x],\lambda)$, the curve is
+$\e\mapsto[\lambda\,\sigma_x(\e)]$, the image of the section $\lambda\sigma$ of $L$ over the twistor line of $x$. In the Darboux
+description
+\begin{equation}\label{eq:line}
+\e\longmapsto\big(x_i(x,\e),\ w=\lambda\,\tau(x,\e)\big).
+\end{equation}
+Changing $x$ within its orbit only reparametrises $\e$. Thus \emph{the $x_i(\e)$ and $\tau(\e)$ together are the twistor lines of
+$Q$}, and $Q$ is the set of pairs (orbit of $x$, constant multiple of $\tau$ along it).
+\item \emph{The two divisors.} $D_0$ and $D_\infty$ of the previous subsection are the images of $L^\times|_{\cZ_0}$ and
+$L^\times|_{\cZ_\infty}$ in $\cZ_Q$; every line meets each of them once, at $\e=0$ and $\e=\infty$.
+\item \emph{The contact form on a line.} Along \eqref{eq:line}, $\vth(\e\partial_\e)=-(J+c)-K/\e$, with $K$ as in \eqref{eq:R}.
+So $\vth$ has a double pole on $D_0$ and a simple pole on $D_\infty$: it takes values in a line bundle of degree $3$ on the lines,
+and its restriction to a line vanishes at one point, $\e=-K/(J+c)$, where the line is tangent to the contact distribution.
+A quaternionic-K\"ahler (Einstein) structure would require degree $2$ and no zero.
+\end{itemize}
+\emph{Painlev\'e I.} $\cZ_1$ has the coordinates $(x_1,x_2)$ (logarithms of the Fock--Goncharov coordinates of the deformed
+cubic oscillator), $\cZ_Q^\circ\cong\cZ_1\times\bC^*_w$ with contact form $\dd w/w-\frac1{\pii}x_1\dd x_2$ in the polarised frame,
+and the line of $y=([x],\lambda)$ is \eqref{eq:line} with $\tau$ the Painlev\'e I $\tau$-function of \S\ref{sec:tau}. Here
+$K=\frac15(2t\theta_u-3u\theta_t)$, and with the article's $\Theta_\infty=\Lambda-\dd J$ one has $J+c=J-\frac1{10}=-\frac25\varphi_1\varphi_2$.
+
+\subsection{Reconstruction of $X$ from $Q$} \st{hand}
+Since the picture of Step 2 is symmetric, $X$ is recovered from $Q$ by the same procedure with the roles exchanged. The data
+on $Q$ are:
+\begin{enumerate}[leftmargin=2em,label=(\roman*)]
+\item the quaternionic (for $d=1$: anti-self-dual conformal) structure;
+\item the vector field $\xi$, preserving it;
+\item the principal $\bC^*$-bundle $P\to Q$ with connection $\Theta_Q=\Theta_P/a$, whose curvature
+$F_Q=\dd\Theta_Q=\frac1aF_A-\frac1{a^2}\dd a\wedge\Theta_P$ is a closed 2-form on $Q$, anti-self-dual because on $\mathcal H$ it
+is the transport of $F_A/a$;
+\item the function $1/a=\Theta_Q(\lambda\partial_\lambda)$, the twist function of the lift of $\xi$; it satisfies
+$\dd(1/a)=-i_\xi F_Q$.
+\end{enumerate}
+Then $X=P/\bC^*_{\lambda\partial_\lambda}$, and the transport along $\ker\Theta_Q=\mathcal H$ returns the $\alpha$-planes and the
+conformal class of $g$. In the slice coordinates, $\Theta_Q=(\dd\sigma+A)/a$. In twistor terms: $X$ is the set of pairs
+(twistor line of $Q$, point on it other than $\e=0,\infty$) modulo $\xi$, and $x_i$, $\lambda\tau$ are the pull-backs of the
+coordinates of $\cZ_Q$.
+
+Hence $Q$ with (i)--(iv) is equivalent to $X$ with its Euler field. In particular any structure on $Q$ that is invariant under
+$\xi$ corresponds to a structure on $X$, and conversely.
+
+\subsection{Comparison with the standard correspondence}
+\begin{center}
+{\small\begin{tabular}{@{}p{0.27\textwidth}p{0.32\textwidth}p{0.36\textwidth}@{}}
+\toprule
+ & hyperk\"ahler, rotating Killing field $V$ & Joyce structure, Euler field $E$\\
+\midrule
+action on $g$ & isometry & homothety, $L_Eg=g$\\
+weights of the three 2-forms & $(1,0,-1)$ & $(2,1,0)$\\
+invariant 2-form; moment map & $\omega_3$; $\mu$ & $\Omega_\infty$; $J$\\
+polar divisor of the 2-form on $\cZ$ & $\cZ_0+\cZ_\infty$ & $2\cZ_0+\cZ_\infty$\\
+contact form along a twistor line & $-(\mu+c)$ & $-(J+c)-K/\e$\\
+degree of the contact bundle on lines & $2$ & $3$\\
+output & quaternionic-K\"ahler metric with a Killing field & anti-self-dual conformal structure with $\xi$; not Einstein (Painlev\'e I)\\
+free parameter & the constant in $\mu$ & $c$\\
+\bottomrule
+\end{tabular}}
+\end{center}
+The entries of the first column are quoted from memory of Haydys and Hitchin and were not re-derived here.
+For comparison, the twist of the Painlev\'e I metric by the weight-one form of Remark~\ref{rem:A}(c) (lift $E+\sigma\partial_\sigma$) gives
+the class of $g^*=(1+g(E,E))\,T^*g$, $T=\mathrm{id}-E\otimes A^{(1)}/(1+g(E,E))$, which is Ricci-flat and has no homotheties: a
+second complex hyperk\"ahler metric, unidentified. \st{num, \texttt{tw3.py}, \texttt{tw5.py}}
+
+%=====================================================================================================
+\section{The Zak transform of $\tau$}\label{sec:zak}
+
+\subsection{Statement} \st{known}
+Let $B\subset M$ be Lagrangian with coordinate $z_1$, $\partial_{z_1}F_0=z_2/\pii$, $\partial^2_{z_1}F_0=\tau_{\rm ell}/\pii$.
+Write $\phi_i=x_i+z_i/\e$. The claim is
+\begin{equation}\label{eq:zak}
+\tau=\sum_{k\in\bZ}e^{-kx_2}\,Z\big(-\e(x_1+\pii k);\e\big),\qquad Z=\exp\sum_{g\ge0}\e^{2g-2}F_g ,
+\end{equation}
+up to the characteristic factor $e^{-x_2/2}$. Formally \cite[Lemma 2.1]{BT}
+\begin{equation}\label{eq:zak2}
+\tau=\exp\Big(\frac{F_0}{\e^2}-\frac{z_2\phi_1}{\pii\,\e}+F_1+\frac{\tau_{\rm ell}\phi_1^2}{4\pi i}\Big)\sum_{m\ge0}\e^m\,\Theta_m,\qquad
+\Theta_0=\vth\Big(\frac{\tau_{\rm ell}\phi_1-\phi_2}{\pii}\Big),\quad \Theta_m=P_m(\cD)\,\Theta_0,
+\end{equation}
+with $\cD=\phi_1-\pii\,\partial_{\phi_2}$ and $\sum_mP_m\e^m=\exp\sum_{2g-2+n>0}\frac{F_g^{(n)}}{n!}(-\phi_1)^n\e^{2g-2+n}$;
+in particular
+\begin{equation}\label{eq:P1}
+P_1(\cD)=-F_1'\,\cD-\tfrac16F_0'''\,\cD^3,\qquad{}'=\partial_{z_1}.
+\end{equation}
+
+\subsection{What is needed}
+\begin{enumerate}[leftmargin=2em,label=(Z\arabic*)]
+\item \emph{Periodic coordinates.} The $x_i$ are logarithms of functions on $\cZ_1$ (a torus chart), and
+$\Theta_\e=-\frac1{\pii}x_1\dd x_2$. Then $\tau(x_1+\pii,x_2)=e^{-x_2}\tau$, $\tau(x_1,x_2+\pii)=\tau$ up to constants, and
+\emph{any} such function is the Zak transform of its zero Fourier mode in $x_2$. \st{known}
+\item \emph{Leaf flatness along $B$.} $\partial_b|_x\log\tau=0$. This uses that $B$ is a good Lagrangian and the choice
+$\Theta_\infty=\Lambda-\dd J$, with $\Lambda$ vanishing on the image $D_B$ of the vertical lift of $T_B$ and on a
+$\bC^*$-invariant Lagrangian of $\cZ_\infty$. \st{known in the examples}
+\item \emph{Jet property.} The zero mode depends on the base only through $z_1-\e\phi_1=-\e x_1$, with a double pole at $\e=0$
+and the degree bound $\deg_{\phi_1}[\e^k]\le k+2$. Given (Z2) the dependence follows; the degree bound is stated in the article
+with the proof still to be written. \st{open in general}
+\end{enumerate}
+In the coordinates $(b,\phi)$, (Z2) reads order by order \st{hand}
+\[
+\e^{-1}:\ D_Bg_0=\frac{\tau_{\rm ell}\phi_1}{\pii},\qquad
+\e^{0}:\ \omega_1D_B\Big(\frac{\Theta_1}{\Theta_0}\Big)=-\partial_bF_1-\partial_b\big|_\phi g_0,\qquad\dots
+\]
+with $D_B=\partial_{\phi_1}+\tau_{\rm ell}\partial_{\phi_2}$ and $g_0=\frac{\tau_{\rm ell}\phi_1^2}{4\pi i}+\log\Theta_0$: only the
+$F_g$ and $\vth$ occur. Under a change of coordinates $x\mapsto x+g(x)$ on $\cZ_1$ the form \eqref{eq:zak} is lost; this is
+the sense in which the Zak form singles out the periodic coordinates.
+
+\subsection{Painlev\'e I} \st{known}
+With the potentials of \S\ref{sec:tau} and \eqref{eq:leaf}, $\tau$ has the form \eqref{eq:zak} with characteristic
+$\vth_{11}$, and with $\chi=-\eta_1/\omega_1$:
+\begin{gather*}
+F_0=\frac{z_1z_2}{4\pi i}+\frac{2tu}5,\qquad F_1=-\frac1{12}\log\big(\omega_1^6\De\big),\\
+F_2=\frac{-300\,t^2\chi^3+2970\,tu\,\chi^2+(840\,t^3-4455\,u^2)\chi-1794\,t^2u}{160\,\De^2},\\
+F_0'''=-\frac{3t}{\De\,\omega_1^3},\qquad \omega_1F_1'=\partial_uF_1=\frac{3(2t\chi-3u)}{4\De}.
+\end{gather*}
+On a fibre over $B$: $\frac{\tau_{\rm ell}\theta_1-\theta_2}{\pii}=\frac v{\omega_1}$ and
+$\cD\vth/\vth=\rho:=-\omega_1r$, i.e.\ \emph{$r$ is, up to the factor $-\omega_1$, the logarithmic covariant derivative of the theta
+section}; it is the affine coordinate on the fibres of $E^\natural\to E$.
+
+%=====================================================================================================
+\section{The cubic structure of $W$ on a good Lagrangian}\label{sec:cubic}
+
+\subsection{The statement for Painlev\'e I}
+$B=\{t=\text{const}\}$ is good: along the directions $V_B=\langle V_u\rangle=\langle\partial_r\rangle$, $W$ is cubic,
+\begin{equation}\label{eq:w}
+\begin{gathered}W=w_0+w_1r+w_2r^2+w_3r^3,\\
+w_0=-\frac{tp}{2\De},\quad w_1=\frac{6tq-9u}{4\De},\quad w_2=-\frac{6tq^2-9uq+4t^2}{4\De\,p},\quad w_3=\frac t{2\De}.\end{gathered}
+\end{equation}
+
+\begin{prop}\label{prop:ratio}\st{hand; exact check of both sides}
+On each fibre over $B$, with $\Theta_m$ as in \eqref{eq:zak2},
+\begin{equation}\label{eq:ratio}
+\frac{\Theta_1}{\Theta_0}=(2-r\partial_r)\,W=2w_0+w_1r-w_3r^3=-\frac{2t\,r^3+4t\,p-6tq\,r+9u\,r}{4\De}.
+\end{equation}
+\end{prop}
+\begin{proof}[Derivation]
+(a) The order-$\e$ coefficient of $\dd\log\tau$ at fixed $\theta$ is
+$R_1=\dd\big[(1-z_1\partial_{z_1}-\theta_1\partial_{\theta_1})W\big]$, from \eqref{eq:xexp}.
+(b) Re-expanding \eqref{eq:zak2} at fixed $\theta$: $[\log\tau]_{\e^1}=\Theta_1/\Theta_0+x^{(1)}(g_0)-z_2x^{(2)}_1/\pii$, and on a
+fibre $\dd g_0=\Lambda+\theta_1\dd\theta_2/\pii=r\,\dd\theta_t+\theta_1\dd\theta_2/\pii$, so
+$x^{(1)}(g_0)=r\partial_rW-\theta_1\partial_{\theta_1}W$. (c) $-z_2x_1^{(2)}/\pii=z_2\partial_{z_2}W$ and $z\cdot\partial_zW=-W$.
+The $\theta_1$-terms cancel. For the check, the right side of \eqref{eq:ratio} is computed from $W$, and the left side from
+\eqref{eq:P1} with $\cD\vth/\vth=\rho$, $\cD^2\vth/\vth=\rho^2+f'$, $\cD^3\vth/\vth=\rho^3+3\rho f'+f''$,
+$f'=-\omega_1^2(q-\chi)$, $f''=-2\omega_1^3p$; the $\chi$-terms cancel and the two agree identically.
+\end{proof}
+
+\subsection{The components} \st{exact for Painlev\'e I; expected in general}
+Writing $W=W_0+W_1+W_2+W_3$ by degree in the affine coordinate $\rho$ along $V_B$, with $C=F_0'''$ the Yukawa coupling:
+\begin{equation}\label{eq:dict}
+\begin{gathered}W_3=\tfrac16\,C\rho^3,\qquad W_1=-\half\,C\rho\,\partial^2\!\log\vth-F_1'\,\rho,\qquad W_0=-\tfrac1{12}\,C\,\partial^3\!\log\vth,\\
+W_2\ \text{not determined by }\Theta_1 .\end{gathered}
+\end{equation}
+\begin{itemize}[leftmargin=2em]
+\item The cubic, linear and constant parts are forced by $F_0$, $F_1$ and the theta function. Their poles (on the theta
+divisor, here the zero section) come only from dividing by $\vth$: the numerator
+$\Theta_1=\vth\cdot(2W_0+W_1-W_3)=P_1(\cD)\vth$ is a holomorphic section, cubic along the affine fibres.
+\item The operator $2-\rho\partial_\rho$ kills exactly the quadratic part. In Painlev\'e I, $w_2$ is the only component with
+poles at the $2$-torsion points $p=0$, and it is the Hamiltonian of the connection ``$q$ fixed'' on the family of curves
+($h_u(q)=0$).
+\item $W$ on a fibre is the Hamiltonian of the first-order term of the symplectic map from the fibre torus (coordinates $\theta$)
+to the twistor fibre (coordinates $x$), by \eqref{eq:xexp}. The quadratic part is the piece of it that $\tau$ does not see at
+order $\e$; it does not occur in the equations of \S\ref{sec:zak} written in the coordinates $(b,\phi)$.
+\item This is the structure of the formula ($\star$) of \texttt{NOTE\_periodicity\_obstruction.md} for the quintic in the
+conifold chart ($\Theta\leftrightarrow\rho$, $\kappa_n\leftrightarrow\partial^n\log S_0$), where the obstruction to periodicity
+was found in the quadratic coefficient.
+\end{itemize}
+
+%=====================================================================================================
+\section{The good Lagrangian condition on $X$, on the twistor space, and on $Q$}\label{sec:good}
+
+\subsection{On $X$} \st{hand; Painlev\'e I: exact and num, \texttt{tw11.py}}
+Let $B\subset M$ be Lagrangian, $X_B=\pi^{-1}(B)$ (dimension $3d$), $V_B=v(T_B)$. For $w\in T_B$,
+$h_\e(w)=h(w)+\e^{-1}v(w)$ with $v(w)\in V_B$, so the distribution
+\[
+\mathfrak D:=V_B\oplus h(T_B)\subset T_{X_B},\qquad\operatorname{rank}2d,
+\]
+is the same for all $\e$: it is spanned by $V_B$ and $h_\e(T_B)$ for any $\e$.
+\begin{prop}\label{prop:good}
+\begin{enumerate}[leftmargin=2em,label=(\roman*)]
+\item $B$ is good if and only if $\mathfrak D$ is integrable. (Goodness says that the flow of $h(T_B)$ preserves the
+$V_B$-leaves, i.e.\ $[h(T_B),V_B]\subset V_B$; the remaining bracket $[h(T_B),h(T_B)]$ vanishes.)
+\item $\Omega_0,\Omega_I,\Omega_\infty$ all vanish on $\mathfrak D$, because $B$ is Lagrangian. So when $B$ is good, $X_B$ is
+foliated by $2d$-dimensional submanifolds $\mathfrak L$ which are Lagrangian for every $\Omega_\e$ simultaneously.
+\item For $d=1$ the leaves $\mathfrak L$ are $\beta$-surfaces: totally null surfaces whose tangent planes $T_B\otimes\bC^2$ are of
+the opposite kind to the twistor leaves. Then $\partial^4W/\partial\theta_B^4=0$ along $X_B$, i.e.\ $T_B$ is a principal direction
+of the Weyl curvature. This is the invariant content of ``$W$ is cubic along $V_B$''.
+\end{enumerate}
+\end{prop}
+\emph{Painlev\'e I, $B=\{t=t_0\}$.} $\mathfrak D=\langle V_u,h_u\rangle=\langle\partial_r,\partial_u\rangle$ in the chart $(t,u,q,r)$,
+with $[V_u,h_u]=\frac1{2p^2}V_u$. The leaves are
+\[
+\mathfrak L_{t_0,q_0}=\{t=t_0,\ q=q_0\},
+\]
+the surfaces on which the position $q$ of the apparent singularity is fixed. They are totally null for \eqref{eq:g} (there are no
+$\dd p^2$, $\dd p\,\dd r$, $\dd r^2$ terms), and $\operatorname{Weyl}(V_u,h_u,V_u,h_u)=0$ while
+$\operatorname{Weyl}(V_t,h_t,V_t,h_t)\ne0$.
+
+\subsection{On the twistor space} \st{hand}
+Each leaf $\mathfrak L$ is a union of leaves of $h_\e|_B$, for every $\e$. Its image $\mathfrak L_\e=q_\e(\mathfrak L)\subset\cZ_\e$ has
+dimension $d$ and is Lagrangian. So a good Lagrangian $B$ gives, in every twistor fibre, a family of Lagrangian submanifolds
+(a Lagrangian foliation of $q_\e(X_B)$). At $\e=\infty$ these are the leaves of the distribution $D_B=(q_\infty)_*V_B$ of the
+article, which is the form in which goodness is used there.
+
+\emph{Painlev\'e I.} The function $q$ on $X_B$ satisfies $h_\e(\partial_u)q=0$ for every $\e$, so it descends to a function on
+$\cZ_\e$, and the Lagrangians are its level curves. For $\e\in\bC^*$ this function, expressed in the coordinates $x_i$, is the
+Painlev\'e transcendent $q(t_0;x_1,x_2;\e)$: the Lagrangian foliation of $\cZ_1$ attached to $B_{t_0}$ is by the level curves of
+the solution of Painlev\'e I at time $t_0$, as a function of the monodromy data. At $\e=\infty$, $q=\varphi_1-2t\varphi_2$, so
+the Lagrangians are the lines $\varphi_1-2t_0\varphi_2=q_0$ in $\cZ_\infty\cong\bC^2$, and
+\[
+\Lambda=-\varphi_2\,\dd\varphi_1+\dd(t\varphi_2^2)=-\varphi_2\,\dd(\varphi_1-2t\varphi_2)+\varphi_2^2\,\dd t
+\]
+vanishes on them.
+
+\subsection{On the twistor space of $Q$} \st{hand}
+The curvature of $L$ restricted to a Lagrangian $\mathfrak L_\e$ is zero, so $L$ is flat along it and $\mathfrak L_\e$ has a
+one-parameter family of flat lifts to $L^\times$, hence to $\cZ_Q$; these are Legendrian submanifolds of the contact manifold
+$\cZ_Q$. This is the role of $B$ in the $\tau$-function: the theta section $\vth_{B}$ is the section of $L_\infty$ which is flat
+along $D_B$, and $\Lambda$ is its connection form.
+
+In the language of geometric quantisation a good Lagrangian is a \emph{polarisation} of the prequantum data, and a section of $L$
+which is flat along its leaves is a \emph{polarised section}. Precisely:
+\begin{itemize}[leftmargin=2em]
+\item For any Lagrangian $B$ and any $b\in B$, the map $q_\e$ restricted to the fibre $\mathbb T_b$ is a local isomorphism onto
+$\cZ_\e$ carrying $\omega^{\rm fib}$ to $\Omega_\e$, so the $V_B$-leaves in $\mathbb T_b$ map to a Lagrangian foliation of $\cZ_\e$.
+\emph{$B$ is good if and only if this foliation does not depend on the point $b\in B$.} This is a statement about $\cZ_\e$ and the
+maps $\mathbb T_b\to\cZ_\e$ only.
+\item \emph{Which bundle, over which space.} There are three versions, and they should be kept apart.
+(a) \emph{Over a fibre torus, at $\e=\infty$} (exact): the bundle is $q_\infty^*L_\infty$ over $\mathbb T_b$, $b\in B$, with curvature
+$\omega^{\rm fib}$; the foliation is by $V_B$-leaves (linear in $\theta$); the polarised section is the theta section $\vth_{B,b}$, the
+pull-back of the theta function of $P_{B,b}=\mathbb T_b/V_B$, with connection form $\Lambda|_{\mathbb T_b}$.
+(b) \emph{Over $q_\infty(X_B)\subset\cZ_\infty$} (exact): the bundle is $L_\infty$, the foliation is $D_B$, and a polarised section is a
+single section $\vth_L$ restricting to $\vth_{B,b}$ on every $\mathbb T_b$. It exists because $B$ is good and the pair $(B,L)$ is
+Zak-good; this is where independence of $b$ is used.
+(c) \emph{Over a fibre torus, at finite $\e$} (formal): identify $\mathbb T_b$ with $\cZ_\e$ by $\theta\mapsto x=\phi-z(b)/\e$. The bundle
+is the pull-back of $L_1$, with connection $\dd-\frac1{\pii}\phi_1\dd\phi_2$ and quasi-periodic sections; the foliation is by the
+lines of direction $D_b=\partial_{\phi_1}+\tau_{\rm ell}(b)\,\partial_{\phi_2}$, linear in $\phi$. The functions $\widetilde\Theta_m$ of
+\eqref{eq:zak2} are sections of this bundle, $\widetilde\Theta_0$ is the one flat along $D_b$, and $\widetilde\Theta_m=P_m(\cD)\widetilde\Theta_0$
+is polynomial along $D_b$ in the affine coordinate $\rho=\cD\vth/\vth$ ($P_m$ has degree $\le3m$; the coefficient of $\e^m$ in
+$\log\sum_mP_m\e^m$ has degree $\le m+2$). ``$W$ is cubic along $V_B$'' corresponds to ``$\Theta_1$ is cubic along $D_b$'', by
+Proposition~\ref{prop:ratio}; it is the case $m=1$ of the degree bound (Z3).
+\item \emph{A caution.} The linear foliation $D_b$ of $\cZ_\e$ in (c) depends on $b$, and it is not the $b$-independent foliation
+$\mathfrak L_\e$ of the previous subsection (for Painlev\'e I, the level curves of $q$), which is not linear in the $x_i$. The two agree
+to leading order in $\e$, since $\phi=\theta+O(\e)$. How the Zak form is expressed with respect to $\mathfrak L_\e$ itself has
+not been worked out. \st{open}
+\item The frame $e_D$ for $\Theta_\e=-\frac1{\pii}x_1\dd x_2$ is itself polarised, for the coordinate polarisation $\{x_2=\text{const}\}$
+of $\cZ_1$. So $\tau=\sigma/e_D$ compares two polarisations: the one defined by $B$, through $\Theta_\infty=\Lambda-\dd J$, and the
+coordinate one.
+\end{itemize}
+When the polarisation defined by $B$ is positive the polarised sections are theta functions; when it has index one (the Griffiths
+case) they are replaced by classes in $H^1$, which is \S\ref{sec:H1}.
+
+\subsection{On $Q$ itself: the foliation does not survive} \st{hand; Painlev\'e I: num and exact}
+The transport of $\mathfrak D$ to $Q$ (\S\ref{sec:Q}, Step 3) is again a field of totally null $2d$-planes. It is integrable only if
+the horizontal lifts of the leaves $\mathfrak L$ are integrable, i.e.\ only if $F_A$ vanishes on $\mathfrak D$. But
+$F_A$ is anti-self-dual, and an anti-self-dual form need not vanish on $\beta$-planes. Since $A$ vanishes on $V_B$ in the symmetric
+gauge and $[V_B,h(T_B)]\subset V_B$,
+\begin{equation}\label{eq:obstr}
+F_A\big(v(w),h(w')\big)=v(w)\,v(w')\,\tau_1,\qquad w,w'\in T_B ,
+\end{equation}
+the second derivative of $\tau_1$ along $V_B$. For Painlev\'e I, with $\theta_t=-v$, $\theta_u+r=-\zeta(v)$ and $w_2$ as in \eqref{eq:w},
+\begin{align*}
+F_A(V_u,h_u)=V_u^2\tau_1&=\half V_u^2W-\half\theta_t\,V_tV_u^2W-\half\theta_u\,V_u^3W\\
+&=w_2-\frac{3t}{2\De}\,\zeta(v)+v\,\frac{9q^3u+9qtu-4t^3-18u^2}{4\De\,p^2},
+\end{align*}
+using $V_u^3W=-3t/\De$ and $V_tV_u^2W=(9q^3u+9qtu-4t^3-18u^2)/(2\De p^2)$. This is not zero (also at $t=0$). The other components
+behave as they must: $F_A(V_t,V_u)=F_A(h_t,h_u)=0$.
+
+\subsection{Conclusion}
+The good Lagrangian condition is not a property of the space of points, on either side. It is a statement about Lagrangian
+submanifolds of the twistor fibres, and it is the same statement for $X$ and for $Q$, because the two share the fibre $\cZ_1$
+with its line bundle. Passing to $Q$ changes only the language: Lagrangians become Legendrians, and ``$W$ is cubic'' becomes
+``the order-$\e$ term of $\tau$ is cubic along the polarisation''. The part of the structure which matters for the genus expansion lives on $\cZ_1$ and
+its prequantum bundle, where the distinction between the hyperk\"ahler and the quaternionic side has not yet been made.
+
+%=====================================================================================================
+\section{$H^1(J,L)$ in place of $H^0$}\label{sec:H1}
+
+\subsection{The two cases} \st{known}
+Fix $b\in B$. Four objects are involved.
+\begin{itemize}[leftmargin=2em]
+\item \emph{The fibre torus.} $\mathbb T_b=T_bM/\pii\,\Gamma_b$, where $\Gamma_b\subset T_bM$ is the lattice; it is
+$(\bC^*)^{2d}$ with coordinates $e^{\theta_i}$, and carries the translation-invariant symplectic form $\omega^{\rm fib}$.
+\item \emph{The Lagrangian directions.} $V_B\subset T_{\mathbb T_b}$ is the constant distribution of the vertical lift of
+$T_bB\subset T_bM$: a $d$-dimensional subspace, Lagrangian for $\omega^{\rm fib}$ because $B$ is Lagrangian. Its leaves are the
+translates of $T_bB$. We assume $B$ non-degenerate, $T_bB\cap(\Gamma_b\otimes\mathbb R)=0$; then the leaves are copies of
+$\bC^d$ (not wrapped), and the image of $\Gamma_b$ in $N_{B,b}=T_bM/T_bB$ is a lattice of full rank $2d$.
+\item \emph{The compact torus.} $P_{B,b}:=\mathbb T_b/V_B=N_{B,b}/\pii\,\Gamma_b=T_bM/(T_bB+\pii\,\Gamma_b)$, a compact complex
+torus of dimension $d$. The projection $\mathbb T_b\to P_{B,b}$ is an affine bundle whose fibres are the $V_B$-leaves; this is the
+bundle written $J^\natural\to J$ for the quintic and $E^\natural\to E$ for Painlev\'e I.
+\item \emph{The line bundle.} Pull $L_\infty$ back along $q_\infty\colon\mathbb T_b\to\cZ_\infty$ (a local isomorphism); the result
+is a line bundle on $\mathbb T_b$ with a holomorphic connection of curvature $\omega^{\rm fib}$. Since $V_B$ is Lagrangian the
+connection is flat along the $V_B$-leaves, and since the leaves are simply connected, parallel transport along them is
+unambiguous. Hence there is a line bundle $\mathcal L$ on $P_{B,b}$ whose local sections are the local sections of
+$q_\infty^*L_\infty$ which are flat along $V_B$: this is what ``$L_\infty$ descends'' means. Sections of $\mathcal L$ are the
+polarised sections of \S\ref{sec:good}, version~(a).
+\end{itemize}
+The first Chern class of $\mathcal L$ is the alternating form induced by $\omega/\pii$, i.e.\ by the intersection form, on the
+lattice $\Gamma_b\subset N_{B,b}$, and it is of type $(1,1)$ for the complex structure of $N_{B,b}$ because $T_bB$ is Lagrangian.
+The associated Hermitian form on $N_{B,b}$ need not be positive, and its signature is what distinguishes the two cases below.
+
+\emph{Painlev\'e I.} $V_B=\langle V_u\rangle=\langle\partial_r\rangle$, in flat coordinates the direction $(\omega_1,\omega_2)$. The
+function $\frac{\tau_{\rm ell}\theta_1-\theta_2}{\pii}=\frac v{\omega_1}$ is constant on the leaves and identifies
+$P_{B,b}=\bC/(\bZ+\tau_{\rm ell}\bZ)$ with the curve $E_b\colon p^2=q^3+tq+u$, the point being $(q,p)=(\wp(v),\half\wp'(v))$; the
+affine coordinate on the leaves is $r$. With $\Theta_\infty=\Lambda-\dd J$ the connection form on the fibre is
+$\Lambda|_{\mathbb T_b}=r\,\dd\theta_t$, which has no $\dd r$-component, so the corresponding frame is flat along $V_B$. Near $v=0$ this form is $\dd v/v$ plus regular
+terms (residue $1$), so the frame vanishes simply there and nowhere else: it is the theta section. Thus
+$\mathcal L=\cO_{E_b}(0)$, of degree one, with section $\vth_{11}(v/\omega_1,\tau_{\rm ell})$.
+
+\smallskip\noindent The two cases:
+\begin{itemize}[leftmargin=2em]
+\item Painlev\'e, local $\bP^2$: $P_B$ is an elliptic curve, $\mathcal L$ is positive, $H^0(P_B,\mathcal L)=\bC\,\vth$.
+\item Compact Calabi--Yau, $B$ the cone over the period map: $T_B=F^2$, $P_B=J$ is the Griffiths intermediate Jacobian, and
+the Hermitian form of the intersection form has index $h^{3,0}=1$. By the index theorem $H^i(J,\mathcal L)=0$ for $i\ne1$
+and $H^1(J,\mathcal L)$ is one-dimensional. There is no theta function, and (generic mirror quintic) no non-constant
+meromorphic function on $J$, hence no function on $J^\natural$ polynomial along the fibres of $J^\natural\to J$.
+\end{itemize}
+
+\subsection{What needs a section and what does not}
+\begin{enumerate}[leftmargin=2em,label=(\alph*)]
+\item \emph{$\tau$ is linear in the theta function.} By \eqref{eq:zak2}, on a fibre over $B$
+\[
+\tau=\exp\Big(\frac{F_0}{\e^2}-\frac{z_2\phi_1}{\pii\,\e}+F_1+\frac{\tau_{\rm ell}\phi_1^2}{4\pi i}\Big)\Big(\sum_m\e^mP_m(\cD)\Big)\vth,
+\]
+and the operators $P_m(\cD)$ are built from the $F_g$ alone. \st{known}
+\item \emph{$W$ is not.} The components \eqref{eq:dict} involve $\partial^2\log\vth$, $\partial^3\log\vth$: cumulants, which
+appear on taking $\log\tau$ and re-expanding at fixed $\theta$. Proposition \ref{prop:ratio} says that the non-quadratic part
+of $W$ is a ratio of two objects linear in $\vth$. \st{exact for Painlev\'e I}
+\item \emph{Proposal.} \st{open} In the Griffiths case replace $\vth$ by the generator of $H^1(J,\mathcal L)$, and read
+$\Theta_m=P_m(\cD)\vth$ and $\tau$ as elements of the module described in \S\ref{sec:fock}. The components $W_0,W_1$ of $W$ have no
+meaning there; the quadratic part would have to be the Hamiltonian of a holomorphic connection on the family of $J$'s, and
+holomorphic vertical vector fields on a torus are constant.
+\item \emph{What this does not give.} On $B$, the class $\tau$ contains exactly the $F_g$ and nothing else, so it cannot by
+itself constrain them. Any constraint has to come from the directions normal to $B$ (for Painlev\'e I, the second equation of
+\eqref{eq:leaf}), or from a condition on the coordinates $x_i$. A bilinear relation for $\tau$ is not obviously meaningful for
+classes in $H^1$. \st{open}
+\end{enumerate}
+
+\subsection{The proposal in detail: the module generated by the theta class}\label{sec:fock}
+Write $\mathbb T=\mathbb T_b$, $P=P_{B,b}$, $p\colon\mathbb T\to P$, $F=T_bB$ (so $F=F^2$ for the quintic), $V=T_bM$, $N=V/F$, and
+$\omega$ for the form $\omega^{\rm fib}$ on $V$. Recall that $p^*\mathcal L$ has a holomorphic connection $\nabla$ on $\mathbb T$ with curvature
+$\omega$, flat along the fibres of $p$.
+
+\emph{1. The fibres of $p$ are spaces of connections.} $F$ is Lagrangian, so $\omega$ identifies $F\cong N^*=T^*P$: the affine
+bundle $\mathbb T\to P$ is modelled on the cotangent bundle of $P$. It is the bundle $\operatorname{Conn}(\mathcal L)$ of holomorphic
+connections on $\mathcal L$ (a point of $\mathbb T$ over $j\in P$ is a connection on $\mathcal L$ at $j$), and $\nabla$ is the
+tautological connection on $p^*\mathcal L$. For Painlev\'e I this is the statement that $r$ is, up to $-\omega_1$, the value
+$\cD\vth/\vth$ of a connection form. \st{known; see \texttt{NOTE\_periodicity\_obstruction.md} \S2}
+
+\emph{2. The Weyl algebra acts.} Each $\hat w\in V$ is a translation-invariant vector field on $\mathbb T$, and the operators
+$\nabla_{\hat w}$ on sections of $p^*\mathcal L$ satisfy
+\[
+[\nabla_{\hat w},\nabla_{\hat w'}]=\omega(\hat w,\hat w') .
+\]
+So the Weyl algebra $\mathcal W$ of $(V,\omega)$ acts. The operators $\nabla_f$, $f\in F$, differentiate along the fibres of $p$.
+Fix a Lagrangian complement $A\subset V$ of $F$ (in the examples, the span of half of an integral symplectic basis: the
+``Lagrangian splitting of the lattice'' needed for the Zak transform); then $A\cong N$, and the operators $\cD_w=\nabla_{\hat w}$,
+$\hat w\in A$, commute with each other. For Painlev\'e I, $\cD=\phi_1-\pii\,\partial_{\phi_2}=-\pii\,\nabla_{\partial_{\phi_2}}$.
+
+\emph{3. Sections polynomial along the fibres.} For $k\ge0$ let $\mathcal F_k$ be the sheaf on $P$ whose sections over $U$ are the
+sections $s$ of $p^*\mathcal L$ over $p^{-1}(U)$ with $\nabla_{f_1}\cdots\nabla_{f_{k+1}}s=0$ for all $f_i\in F$: sections which are
+polynomial of degree $\le k$ along the fibres. Then $\mathcal F_0=\mathcal L$, $\mathcal F_k/\mathcal F_{k-1}\cong\mathcal L\otimes\operatorname{Sym}^kF^*$,
+so $\mathcal F_k$ is a vector bundle of rank $\binom{k+d}d$ (the $\mathcal L\otimes\cA_{\le k}$ above), and
+$\nabla_{\hat w}\mathcal F_k\subset\mathcal F_{k+1}$ because $[\nabla_f,\nabla_{\hat w}]$ is a constant.
+
+\begin{prop}\label{prop:fock}\st{hand}
+For every $i$ and $k$, the map $(Q,c)\mapsto Q(\cD)\,c$ is an isomorphism
+\[
+\operatorname{Sym}^{\le k}(N)\otimes H^i(P,\mathcal L)\ \xrightarrow{\ \sim\ }\ H^i(P,\mathcal F_k).
+\]
+Hence $H^i(P,\mathcal F_\bullet)=\varinjlim_kH^i(P,\mathcal F_k)\cong\operatorname{Sym}(N)\otimes H^i(P,\mathcal L)$ is the module over
+$\mathcal W$ induced from $H^i(P,\mathcal L)$, on which $F$ acts by zero.
+\end{prop}
+\begin{proof}[Sketch]
+The operators $\cD_w$ are $\bC$-linear maps of sheaves $\mathcal F_k\to\mathcal F_{k+1}$ (first-order differential operators), so
+they act on cohomology. The map of sheaves of $\bC$-vector spaces $\operatorname{Sym}^{\le k}(N)\otimes_\bC\mathcal L\to\mathcal F_k$,
+$(Q,s)\mapsto Q(\cD)s$, respects the filtrations, and on the graded pieces it is the map
+$\operatorname{Sym}^kN\otimes\mathcal L\to\mathcal L\otimes\operatorname{Sym}^kF^*$ induced by $\omega\colon N\cong F^*$ (because
+$\nabla_f\cD_ws=\omega(f,\hat w)s$ for $s$ in $\mathcal L$), an isomorphism. So it is an isomorphism of sheaves, and induces
+isomorphisms on cohomology.
+\end{proof}
+
+\emph{4. The two cases are the same module.} If $\mathcal L$ is non-degenerate of index $i_0$, then $H^i(P,\mathcal L)=0$ for
+$i\ne i_0$ and $H^{i_0}(P,\mathcal L)$ is one-dimensional (for a principal polarisation), spanned by $\vth$. So
+\[
+H^{i_0}(P,\mathcal F_\bullet)=\operatorname{Sym}(N)\cdot\vth
+\]
+is, in both cases, the same abstract object: the module over the Weyl algebra generated by one vector $\vth$ killed by $F$. For
+Painlev\'e I ($i_0=0$, $d=1$) $H^0(E,\mathcal F_k)$ has the basis $\vth,\cD\vth,\dots,\cD^k\vth$, i.e.\
+$\vth\cdot\{1,\ \rho,\ \rho^2+f',\ \rho^3+3\rho f'+f'',\dots\}$ in the notation of Proposition~\ref{prop:ratio}. For the mirror quintic
+($i_0=1$, $d=2$) $H^1(J,\mathcal F_k)$ has the basis $\cD_1^a\cD_2^b\vth$, $a+b\le k$, and all other cohomology of $\mathcal F_k$
+vanishes.
+
+\emph{5. What makes sense for classes.} Everything that is linear algebra in this module:
+\begin{itemize}[leftmargin=2em]
+\item $\Theta_m=P_m(\cD)\vth$ and the formal series $\sum_m\e^m\Theta_m$, for polynomials $P_m$ on $N^*$ built from the $F_g$ as in
+\eqref{eq:zak2}, with $\cD^3$, $\cD$ replaced by $\sum C_{ijk}\cD_i\cD_j\cD_k$, $\sum\partial_iF_1\cD_i$, etc.;
+\item the inverse operation: by Proposition~\ref{prop:fock} an element of $H^{i_0}(P,\mathcal F_\bullet)[[\e]]$ has unique coefficients
+$P_m$, so the $F_g$ can be read off from the class of $\tau$ as they are from the function $\tau$ by the inverse Zak transform;
+\item the numerator of Proposition~\ref{prop:ratio}: $\Theta_1=P_1(\cD)\vth\in H^{i_0}(P,\mathcal F_3)$.
+\end{itemize}
+
+\emph{6. What does not.} A class in $H^1$ cannot be evaluated at a point of $\mathbb T$, multiplied by another class, divided, or
+have its logarithm taken. So the following have no meaning in the Griffiths case: $\tau$ as a function of $\theta$; $\log\tau$ and
+its expansion at fixed $\theta$; the ratio $\Theta_1/\Theta_0$, hence $W_0$ and $W_1$; the zeros of $\vth$, hence the poles of $W$.
+
+\emph{7. Not done.} \st{open} (i) The dependence on $b$: as $b$ moves in $B$ the torus $\mathbb T$ is fixed and the subspace $F$
+moves, and the equations of \S\ref{sec:zak} in the coordinates $(b,\phi)$ involve the derivative of $\vth$ in $b$. For theta
+functions this is the heat equation; for the classes it should be the corresponding projectively flat connection on the line
+bundle $b\mapsto H^1(J_b,\mathcal L_b)$, which has not been written down here. (ii) The dependence of the description on the
+complement $A$. (iii) Whether the prefactor $\exp(\frac{\tau_{\rm ell}\phi_1^2}{4\pi i}-\frac{z_2\phi_1}{\pii\e})$ of \eqref{eq:zak2},
+which is a change of frame of $p^*\mathcal L$, is compatible with the identifications used above in the indefinite case.
+
+\subsection{Plebanski functions on patches: two different objects}\label{sec:glue}
+Two different things can be meant by ``$W$ on patches of $P$ with gluing'', and they must be kept apart.
+\begin{itemize}[leftmargin=2em]
+\item[(A)] A single function $W$ on $\mathbb T$, of degree $\le3$ along the fibres of $p$, written in local affine fibre
+coordinates. Its coefficients glue by a cocycle, but $W$ and its flows are globally defined. This is what a Joyce structure
+with good Lagrangian $B$ requires. It exists (meromorphically) for Painlev\'e I and not for the mirror quintic (paragraph 0).
+\item[(B)] The family of local functions $w[s]=P_1(\cD)s/s$, one for each local frame $s$ of $\mathcal L$. These are
+\emph{different} functions on overlaps. They exist in both cases (paragraphs 1--4), but they are not charts of one Joyce
+structure (paragraph 5).
+\end{itemize}
+Formulae are written for $d=1$, with $\delta=-\pii\,\partial_{\phi_2}$, $C=F_0'''$ and $P_1$ as in \eqref{eq:P1}.
+
+\emph{0. A single-valued $W$ in local coordinates.} \st{hand; the non-existence statement is \S1 of
+\texttt{NOTE\_periodicity\_obstruction.md}} On an affine bundle the degree of a function along the fibres and its leading
+symbol are defined; the lower coefficients are not. Let $\rho_\alpha$ be affine fibre coordinates over $U_\alpha\subset P$, with
+$\rho_\alpha=\rho_\beta+a_{\alpha\beta}$; the cocycle $a_{\alpha\beta}$ is holomorphic and represents the class
+$c_1(\mathcal L)\in H^1(P,\Omega^1_P)$ of $\mathbb T=\operatorname{Conn}(\mathcal L)$. A function $W$ on $\mathbb T$ of degree
+$\le3$ is $W=\sum_kc^\alpha_k\rho_\alpha^k$ with
+\begin{equation}\label{eq:coeffglue}
+c_3^\beta=c_3^\alpha,\qquad c_2^\beta-c_2^\alpha=3c_3\,a_{\alpha\beta},\qquad c_1^\beta-c_1^\alpha=2c_2^\alpha a_{\alpha\beta}+3c_3a_{\alpha\beta}^2,
+\qquad\dots
+\end{equation}
+These relations are not a twist that can be imposed freely: they are an equation for the $c_k^\alpha$, and the first of them
+says that $c_2^\alpha/3c_3$ trivialises the cocycle.
+\begin{enumerate}[leftmargin=2em,label=(\roman*)]
+\item If $W$ is meromorphic on $\mathbb T$ and polynomial on the fibres, its polar set is a union of fibres (on a fibre not
+contained in the polar set $W$ is a polynomial, hence holomorphic). So the $c_k^\alpha$ are meromorphic on $U_\alpha$, and by
+\eqref{eq:coeffglue} their polar sets agree on overlaps: they form a divisor on $P$.
+\item If the $c_2^\alpha$ are holomorphic, \eqref{eq:coeffglue} says $c_3\cup c_1(\mathcal L)=0$ in
+$H^1(P,\operatorname{Sym}^2F^*\otimes\cO)$. For the vector bundle $T^*P$ in place of $\mathbb T$ there is no condition
+($c_3\rho^3$ is a global function); for $\mathbb T$ the class is non-zero when $c_3\ne0$. The same happens in degree one:
+there is no holomorphic function on $\mathbb T$ which is affine-linear on the fibres with non-zero slope, since it would give a
+holomorphic section of $\mathbb T\to P$.
+\item Painlev\'e I: the equation is solved with poles. The coordinate $r$ is a meromorphic affine coordinate
+($\theta_u=-\zeta(v)-r$, so its origin is the section $-\zeta(v)$, with a pole at $v=0$), and the coefficients $w_k$ of
+\eqref{eq:w} have their poles at $v=0$ and at the three points $p=0$.
+\item Mirror quintic: the generic $J$ contains no divisors, so by (i) the coefficients are holomorphic and by (ii) $W$ does
+not exist. This is the statement that the only meromorphic functions on $J^\natural$ polynomial along the fibres of
+$J^\natural\to J$ are constants. The first coefficient which cannot be found is the quadratic one.
+\end{enumerate}
+So ``no meromorphic trivialisation of the cocycle'' and ``no single-valued meromorphic $W$, cubic along the fibres'' are the
+same statement. For a single-valued $W$ on the quintic's $\mathbb T$ one of three things must be given up: polynomiality along
+$F^2$ (the good Lagrangian condition), periodicity under the full lattice, or $W$ being a function at all, as in (B).
+
+\emph{1. $W$ as a function of a frame.} Let $s$ be a nowhere-vanishing section of $\mathcal L$ over $U\subset P$. Put
+\begin{equation}\label{eq:ws}
+w[s]=\frac{P_1(\cD)s}{s}=-F_1'\,\rho_s-\frac C6\big(\rho_s^3+3\rho_s\,\ell_2+\ell_3\big),\qquad
+\rho_s=\frac{\cD s}s,\quad \ell_2=\delta^2\log s,\quad\ell_3=\delta^3\log s .
+\end{equation}
+This is a holomorphic function on $p^{-1}(U)\subset\mathbb T$, cubic along the fibres of $p$: $\rho_s$ is the affine coordinate on
+the fibres of $\mathbb T=\operatorname{Conn}(\mathcal L)$ whose origin is the connection for which $s$ is flat at the given point,
+and $\ell_2,\ell_3$ are functions on $U$. It has no term in $\rho_s^2$. For Painlev\'e I and $s=\vth$ (on the complement of
+the theta divisor) $\rho_\vth=-\omega_1r$, $\ell_2=f'$, $\ell_3=f''$ and $w[\vth]=(2-r\partial_r)W$ is Proposition~\ref{prop:ratio}.
+
+\emph{2. Change of frame.} \st{exact, generic functions: \texttt{engines/p8/glue1.py}} If $g$ is a nowhere-vanishing function on
+$U$ and $a=\delta\log g$, then $\rho_{gs}=\rho_s+a$ and
+\begin{equation}\label{eq:glue}
+w[gs]-w[s]=-F_1'a-\frac C6\Big(3a\,\rho_s^2+3(a^2+\delta a)\,\rho_s+a^3+3a\,\ell_2+3a\,\delta a+\delta^2a\Big).
+\end{equation}
+So for a cover $\{U_\alpha\}$ of $P$ with frames $s_\alpha=g_{\alpha\beta}s_\beta$, the functions $W^\alpha=w[s_\alpha]$ on
+$p^{-1}(U_\alpha)$ differ on overlaps by polynomials of degree $\le2$ along the fibres, with leading term
+$-\half C\,a_{\alpha\beta}\,\rho^2$, $a_{\alpha\beta}=\delta\log g_{\alpha\beta}$. This is the same cocycle as in \eqref{eq:coeffglue}, but here it relates different functions: $W^\alpha\ne W^\beta$ on
+$p^{-1}(U_\alpha\cap U_\beta)$. \st{hand}
+
+\emph{3. Relation to $W$ for Painlev\'e I.} \st{hand} On a patch write $\vth=f_\alpha s_\alpha$. Then
+$(2-r\partial_r)W=w[\vth]=W^\alpha+c[f_\alpha]$, where $c[f_\alpha]$ is the right side of \eqref{eq:glue} with $g=f_\alpha$; its poles
+come from the zero of $f_\alpha$ at $v=0$. So the $W^\alpha$ are holomorphic, and the poles of $w_0,w_1$ come from using $\vth$
+as the frame. But the $W^\alpha$ are not themselves Plebanski functions: a Plebanski function can change only by a quadratic
+form constant along the fibre torus plus affine terms (\S7 of \texttt{NOTE\_periodicity\_obstruction.md}), so $w[g\vth]$ is again
+a solution only if $\delta\log g$ is constant. The solution frame is unique up to translation. Moreover the object (B) concerns
+$2W_0+W_1-W_3$ only: the quadratic part $w_2r^2$ has simple poles at the points $p=0$, where $r$ is regular, and a change of
+holomorphic frame shifts the quadratic coefficient by a holomorphic function, so these poles are present in every frame.
+
+\emph{4. The second and higher jets exist.} \st{hand} The law \eqref{eq:glue} involves $\ell_2$, the $2$-jet of the frame. This can
+be removed. Choose a hermitian metric on $\mathcal L$ with translation-invariant curvature and write
+$\log g_{\alpha\beta}=h_\alpha-h_\beta$ with $h_\alpha$ smooth on $U_\alpha$ and $\bar\partial h_\alpha=\eta$ a global $(0,1)$-form.
+Then $\bar\partial(\delta h_\alpha)=i_\delta\partial\eta$ is a constant $(0,1)$-form (non-zero: it represents $i_\delta c_1(\mathcal L)$
+in $H^1(P,\cO)$), and so $\bar\partial(\delta^2h_\alpha)=0$. Hence there are holomorphic functions
+\[
+m_\alpha=\delta^2h_\alpha\ \text{on }U_\alpha,\qquad m_\alpha-m_\beta=\delta^2\log g_{\alpha\beta},
+\]
+unique up to adding one constant (for each $b$). In other words a translation-invariant vector field acts by zero on
+$H^1(P,\cO)$. Put
+\begin{equation}\label{eq:Walpha}
+W^\alpha=-F_1'\,\rho_\alpha-\frac C6\big(\rho_\alpha^3+3\rho_\alpha\,m_\alpha+\delta m_\alpha\big),\qquad\rho_\alpha=\rho_{s_\alpha}.
+\end{equation}
+Then $W^\alpha-W^\beta$ is given by \eqref{eq:glue} with $\ell_2$ replaced by $m_\beta$ \st{exact}: it depends only on the cocycle
+$a_{\alpha\beta}$ and on the $m$'s, not on the frames. For
+Painlev\'e I, $m=f'+\text{const}=-\omega_1^2(q-\chi)+\text{const}$ in the frame $\vth$: the Weierstrass function exists whether or
+not $\vth$ does. So in the Griffiths case the analogues of $\partial^2\log\vth$, $\partial^3\log\vth$ in \eqref{eq:dict} exist, as
+local holomorphic functions with the affine gluing above; only the first jet, the section of $\mathbb T\to P$, does not.
+
+\emph{5. What (B) is not, and what is open.} (i) \st{hand} The differences $W^\alpha-W^\beta$ contain
+$-\half C\,a_{\alpha\beta}\rho^2$ with $a_{\alpha\beta}$ depending on the point of $P$. This is the shear of \S\S6--7 of
+\texttt{NOTE\_periodicity\_obstruction.md} (with local theta functions $t_\alpha$ as frames, $a_{\alpha\beta}=\delta\log(t_\alpha/t_\beta)$):
+it does not preserve the Plebanski form and is not a transition function of a twistor space analytic at $\e=0$. So the $W^\alpha$
+do not glue to one Joyce structure or one twistor space; the Hessian of ``$W$'', hence the flows and the metric, is not
+globally defined. What is added here to that discussion: the gluing datum is canonical (it is $c_1(\mathcal L)$ and the
+$m_\alpha$, with no choice of local thetas or chambers), it is the same for Painlev\'e I, and the linear data of
+\S\ref{sec:fock} do not see it. (ii) \st{open} Which parts of the Painlev\'e I Joyce structure are invariant under
+$\rho\mapsto\rho+a$, $m\mapsto m+\delta a$, i.e.\ could survive in a structure where the Hessian of $W$ is defined only modulo
+shears; no equations in the base directions are known for such a structure. (iii) \st{open} The quadratic part: \eqref{eq:ws} has no
+$\rho^2$ term, so $W_2$ is not captured. (iv) \st{open} The case $d=2$: $m_\alpha$ takes values in $\operatorname{Sym}^2N^*$, and the
+formulae have not been written out.
+
+\begin{remark}[local $\bP^2$ is already non-periodic in one direction]\st{known}
+For local $\bP^2$ the structure is not periodic in the Casimir direction $\theta_3$ (it acts on the fibre by a translation
+which is not a lattice vector), and the genus expansion was nevertheless obtained, with periodicity imposed in the leaf
+directions and the fourth direction treated through the symplectic extension and $\tau$. The quintic's structure in the
+conifold chart has the same form. By \texttt{NOTE\_periodicity\_obstruction.md} what distinguishes the quintic is that the
+pole data of the quadratic coefficient are not determined, and that the rank-three lattice is not monodromy-invariant.
+\end{remark}
+
+%=====================================================================================================
+\section{Further results of the session, and what is open}\label{sec:other}
+
+\begin{enumerate}[leftmargin=2em,label=(\arabic*)]
+\item \emph{No quaternionic-K\"ahler metric.} Three statements: the Painlev\'e I metric has no Killing vectors \st{exact};
+a quotient of a complexified Swann bundle at a non-null level always produces a rotating isometry, and at a null level the
+moment map is not submersive \st{hand}; the conformal class on $Q$ contains no Einstein metric \st{num}. What $Q$ carries
+instead is described in \S\ref{sec:Q}.
+\item \emph{Freedom in the $x_i$ without periodicity.} By homogeneity the freedom at all orders is one $\e$-independent change of
+Darboux coordinates on $\cZ_1$, $x\mapsto x+g(x)$ with $g\sim\sum_kf_k(-x)$ decaying at infinity; for Darboux coordinates
+$\delta x^{(k)}=\eta\,\dd S_k$ with $S_k$ of weight $1-k$, $k$ odd. On the zero section this is the holomorphic ambiguity of the
+Nekrasov--Shatashvili free energies, $F_n^{\rm NS}\mapsto F_n^{\rm NS}+S_{2n-1}$. \st{hand; shift: exact}
+\item \emph{Periodicity and the conifold gap agree for Painlev\'e I.} For the periodic solution, at the conifold
+$u=2$, $t=-3$, in the flat coordinate $z$ of the vanishing cycle, $F_2^{\rm NS}=A_2z^{-2}+\text{regular}$ and
+$F_3^{\rm NS}=A_3z^{-4}+\text{regular}$ with $\nu^2F_2^{\rm NS}\to-\frac7{5760}$, $\nu^4F_3^{\rm NS}\to\frac{31}{161280}$; and the
+absence of subleading poles fixes $S_3\in\langle t^2u\rangle/\De^2$ and $S_5\in\langle t^7,t^4u^2,tu^4\rangle/\De^4$ completely.
+\st{exact, \texttt{gap1.py}, \texttt{gap2.py}} This is not proposed as a method for the quintic: there, boundary conditions leave
+the usual holomorphic ambiguity.
+\item \emph{Lattice conditions are not boundary conditions.} If the $x_i$ are periodic under a sublattice of corank one, then
+$\operatorname{Hess}(S_k)$ annihilates it and $S_k=c_k\,\ell^{\,1-k}$ for one linear coordinate $\ell$: one constant per
+order, $F_g\mapsto F_g+c\,\ell^{\,2-2g}$. \st{hand}
+\end{enumerate}
+
+\noindent\textbf{Open.}
+(i) The meaning of the quadratic part of $W$ on the twistor side, and whether anything replaces it when there is no theta
+divisor.
+(ii) Whether the normal-direction equations for $\tau$ (for Painlev\'e I, the Painlev\'e equation in bilinear form) can be
+stated for a general Joyce structure in terms of $\tau$ alone, and what they become for classes.
+(iii) The degree bound (Z3) in general.
+(iv) What the degree-three contact form of \S\ref{sec:Q} defines on $Q$ (a weighted spinor field
+$\psi=(J+c)\,o+K\,\iota$ satisfying a second-order equation is the guess; not derived).
+(v) The identity of the metric $g^*$.
+
+\begin{thebibliography}{9}
+\bibitem{tau} T.~Bridgeland, \emph{Tau functions from Joyce structures}.
+\bibitem{BT} T.~Bridgeland, I.~Tulli, preprint; as reproduced in the working notes \emph{From a Joyce structure to a genus
+expansion: the Zak transform programme} (20 October 2026), cited as ZP.
+\end{thebibliography}
+
+\end{document}

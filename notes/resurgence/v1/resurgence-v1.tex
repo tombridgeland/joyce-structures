@@ -1,0 +1,2302 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{remarks}[theorem]{Remarks}
+\numberwithin{equation}{section}
+
+\newcommand{\eps}{\epsilon}
+\newcommand{\bC}{\mathbb{C}}
+\newcommand{\bZ}{\mathbb{Z}}
+\newcommand{\bR}{\mathbb{R}}
+\newcommand{\bH}{\mathbb{H}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\bA}{\mathbb{A}}
+\newcommand{\bT}{\mathbf{T}}
+\newcommand{\dD}{\dot{\Delta}}
+\newcommand{\fS}{\mathfrak{S}}
+\newcommand{\sZ}{\mathsf{Z}}
+\newcommand{\sz}{\mathsf{z}}
+\newcommand{\sX}{\mathsf{X}}
+\newcommand{\Ztop}{Z^{\mathrm{top}}}
+\newcommand{\Ftot}{F^{\mathrm{tot}}}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\hx}{\hat{x}}
+\DeclareMathOperator{\Li}{Li}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\status}[1]{\textup{[}\textsc{#1}\textup{]}}
+\newcommand{\cD}{\mathcal{D}}
+
+\newcommand{\sS}{\mathsf{S}}
+\newcommand{\sG}{\mathsf{G}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cC}{\mathcal{C}}
+
+\begin{document}
+
+\title[Borel summability and resurgence for Joyce structures]{Gevrey bounds, Borel summability and resurgence for the formal Darboux co-ordinates of a Joyce structure}
+\date{1 December 2026}
+\thanks{Working notes, drafted with Claude. This is a rewritten version of the notes of 30 November 2026,
+organised around four results; the examples and the other topics of those notes are omitted. Nothing here has
+been independently refereed. The status of each proof is recorded in Section \ref{sec:status}.}
+
+\begin{abstract}
+Let $x_\gamma$ be the formal Darboux co-ordinates of a Joyce structure in the sense of Bridgeland and Tulli
+\cite{BT}, which are assumed to exist (Assumption 9.3 of \cite{BT}). We prove four results.
+(A) The series $x_\gamma$ are Gevrey-$1$, locally uniformly away from the poles of the structure. So are the
+formal $\tau$-function and, under Assumption 10.6 of \cite{BT}, the genus expansion: $|F_g|\le CK^{2g}(2g)!$,
+for every polarisation.
+(B) If the $x_\gamma$ are resurgent, then their Borel singularities lie at the central charges $z_\beta$ and the
+alien derivatives are $\dD_{z_\beta}x_\gamma=\kappa_\beta\,\eta(\beta,\gamma)\,e^{x_\beta}$, with one constant for each
+class. The $\tau$-function and the partition function $\Ztop=\exp\sum_g\eps^{2g-2}F_g$ are then resurgent, with
+the same singular points and the same constants.
+(C) Call a direction $d$ \emph{good} at a point $z$ of the base if the base contains the cone joining $z$ to the
+points $i\,w\operatorname{Im}(z/e^{id})$, $\operatorname{Re}(w/e^{id})\ge0$, at which all central charges are aligned.
+In a good direction the $x_\gamma$ are Borel summable, and the Borel sums are the limits of the truncated
+series along the parallel transport of the pencil to infinity over the path $z+i\,\eps\,s\operatorname{Im}(z/e^{id})$.
+(D) If the good directions at $z$ are dense in the circle, then the $x_\gamma$ are resurgent at $z$. Their Borel
+transforms continue endlessly, on all sheets; every singularity is a simple pole with a logarithm, at a sum of
+central charges; and the Stokes automorphisms are Poisson substitutions
+$x_\gamma\mapsto x_\gamma+\sum_\mu c_\mu(\gamma)\,e^{x_\mu}$, which form stability data in the sense of Kontsevich
+and Soibelman and satisfy the support property.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}
+Let $M$ be a complex manifold with a Joyce structure, possibly with poles, and let $\pi\colon X=T_M\to M$ be the
+tangent bundle, with its pencil of flat connections $h+\eps^{-1}v$. In \cite[Section 9]{BT} the pencil is
+trivialised formally: under an assumption on the structure (Assumption 9.3, recalled in Section
+\ref{sec:setting}) there are unique formal series
+\[
+x_\gamma=-\frac{z_\gamma}{\eps}+\theta_\gamma+\sum_{k\ge1}\eps^k\,x^{(k)}_\gamma,\qquad\gamma\in\Gamma,
+\]
+the \emph{formal Darboux co-ordinates}, which are flat for the pencil and homogeneous, and whose coefficients
+$x^{(k)}_\gamma$ are periodic functions on the complement $X^0$ of the polar locus. They determine the formal
+$\tau$-function of a Lagrangian submanifold $B\subset M$ and, through it, the free energies $F_g$ and the
+partition function $\Ztop=\exp\sum_{g\ge0}\eps^{2g-2}F_g$ of \cite[Section 10]{BT}.
+
+These series diverge. The question addressed here is what kind of divergent series they are: whether they
+are Gevrey, Borel summable, resurgent, and with what Stokes data. For the normalisation along the zero section
+the Gevrey property was proved by Tulli \cite{T}, who left the continuation of the Borel transform open.
+
+\emph{Assumption 9.3 of \cite{BT} is assumed throughout.} Its verification in examples is a separate matter
+and is not discussed in this paper.
+
+\subsection{Results}
+There are four.
+
+\begin{itemize}[leftmargin=2em]
+\item[\textbf{(A)}] \textbf{Gevrey bounds} (Theorem \ref{thm:gevrey}, Corollary \ref{cor:Fg}). Every point of
+$X^0$ has a neighbourhood $U$ with
+\[
+\sup_U\big|x^{(k)}_\gamma\big|\le C\,K^k\,k!\qquad(k\ge1).
+\]
+The Joyce structure may have poles. Consequently the coefficients of $\log\tau$ are Gevrey-$1$, and if
+Assumption 10.6 of \cite{BT} also holds then so are the reduced $\tau$-function and the genus expansion:
+$|F_g|\le CK^{2g}(2g)!$ locally uniformly on $B$, for every polarisation.
+
+\item[\textbf{(B)}] \textbf{Resurgence of the $x_\gamma$ gives that of $\tau$ and $\Ztop$} (Theorems
+\ref{thm:rigid}, \ref{thm:tau} and \ref{thm:Z}). Suppose that the $x_\gamma$ are resurgent (Hypothesis
+\ref{hyp:R}). Then the singular points of their Borel transforms are central charges $z_\beta$,
+$\beta\in\Gamma\setminus\{0\}$, and there are constants $\kappa_\beta$ with
+\[
+\dD_{z_\beta}x_\gamma=\kappa_\beta\,\eta(\beta,\gamma)\,e^{x_\beta};
+\]
+this is forced by flatness, periodicity, homogeneity and the Darboux property. The series $\log\tau$ and,
+under Assumption 10.6, the genus expansion are then resurgent, with the same singular points and the same
+constants:
+\[
+\dD_{z_\beta}\log\tau=\kappa_\beta\,\big(\tfrac12x_\beta-1\big)\,e^{x_\beta},\qquad
+\dD_{z_\beta}\Ztop=-\kappa_\beta\,\sigma(\beta)\,\Big(1+\frac{\sz_\beta}{\eps}\Big)\,e^{-\sz_\beta/\eps}\,\Ztop,
+\]
+where $\sz_\beta$ is the central charge with the dual periods replaced by derivatives. The first of these
+makes the Stokes automorphism of $\tau$ a Rogers dilogarithm; the second has the form found by
+Pasquetti--Schiappa, Gu--Mari\~no and Iwaki--Mari\~no \cite{PS,GM,IM}. For Borel sums on the two sides of an
+isolated singular ray the statements for the $x_\gamma$ and for $\tau$ hold without Hypothesis \ref{hyp:R}
+(Proposition \ref{prop:transition}(iv), Proposition \ref{prop:taujump}).
+
+\item[\textbf{(C)}] \textbf{A good direction gives Borel summability} (Theorems \ref{thm:escape} and
+\ref{thm:good}). Work in a conic chart $V\subset M$, in which the central charges are co-ordinates. For a
+direction $d$ put $m_d(z)=\operatorname{Im}(z/e^{id})\in\bR^n$. The direction $d$ is \emph{good} at $z^0\in V$ if
+\[
+\lambda\,z^0+i\,w\,m_d(z^0)\in V\qquad\text{for all }\lambda\ge0\text{ and }\operatorname{Re}(w/e^{id})\ge0,\ (\lambda,w)\ne(0,0)
+\]
+(Definition \ref{def:good}). Then near $z^0$ the $x_\gamma$ are Borel summable in the direction $d$, locally
+uniformly on $X^0$, and for every $N\ge1$ the Borel sum is
+\[
+\lim_{s\to\infty}\ \sum_{k=-1}^{N}\eps^k\,x^{(k)}_\gamma\big(x(s)\big),
+\]
+where $x(s)$ is the transport of the given point by the connection $h+\eps^{-1}v$ over a path in $V$ at bounded
+distance from $z+i\,\eps\,s\,m_d(z^0)$. Neither a linear problem nor any information about the poles is used.
+For spaces of stability conditions a direction is expected to be good when there is a gap in the phases of the
+semistable objects around it (Remark \ref{rem:gap}).
+
+\item[\textbf{(D)}] \textbf{Dense good directions give resurgence on all sheets} (Proposition
+\ref{prop:stokesdata}, Theorem \ref{thm:sheets}). Suppose that at $z^0$ the directions of Borel summability,
+for instance the good directions, are dense in the circle. Then at the points of $X^0$ over $z^0$:
+\begin{itemize}[leftmargin=1.5em]
+\item the Borel sums $x^d$, $x^{d'}$ in two such directions $d<d'<d+\pi$ are related by a convergent Poisson
+substitution $x^d=\fS_{d,d'}(x^{d'})$ with constant coefficients; these factorise into ray factors
+$\fS_\ell=\exp\{\sum_{\mu}a(\mu)\,e^{x_\mu},-\}$, which defines invariants $a(\mu)\in\bC$; and the classes which
+occur satisfy the support property $|z_\mu|\ge c\,\|\mu\|$;
+\item the Borel transforms $\hx_\gamma$ are analytic on the complement of the half-lines $[1,\infty)\,z_\mu$,
+for $\mu$ in the set $\Lambda=\{a(\mu)\ne0\}$ of active classes, whose central charges are discrete in $\bC$;
+\item across each of these half-lines the two branches differ by the Stokes substitution $\fS_\ell$, applied
+in the Borel plane (formula \eqref{eq:jump});
+\item $\hx_\gamma$ continues analytically along every path which at length $L$ avoids the finite set
+$\Omega_L$ of sums $z_{\mu_1}+\dots+z_{\mu_k}$ of central charges of active classes with $\sum|z_{\mu_i}|\le L$, and
+at each of these points every branch
+has a simple pole and a logarithmic singularity whose variation is a combination of the Borel transforms of
+the series $e^{x_\mu}$.
+\end{itemize}
+So the alien derivatives are those of (B), with $\kappa_\beta=a(\beta)$.
+\end{itemize}
+
+\subsection{How the proofs go}
+\emph{(A)} The coefficients are determined by the recursion $v_j\,x^{(k+1)}_\gamma=-h_j\,x^{(k)}_\gamma$, in which
+the constant of integration at each step is fixed by the periodicity of the next coefficient and by
+homogeneity. The bounds follow by an induction
+with Cauchy estimates on shrinking domains, in which the integration over a period regains the derivative
+which is lost.
+
+\emph{(B)} A flat, periodic, homogeneous expression $e^{-\omega/\eps}f$ is a constant multiple of some
+$e^{x_\beta}$; this gives the form of the alien derivatives. For $\tau$ one uses the identity
+$\eps\,\partial_\eps\log\tau=-J-\tfrac12\omega(x,\eps\,\partial_\eps x)$, and for $\Ztop$ the fact that the lattice sum
+of \cite[Corollary 10.11]{BT} intertwines multiplication by $e^{x_\beta}$ with a commuting family of shift
+operators.
+
+\emph{(C)} Since the Pleba\'nski function is homogeneous of degree $-1$, the structure becomes trivial at
+infinity in $M$, where $\theta_\gamma-z_\gamma/\eps$ is flat. Along the path $z+i\,\eps\,s\,m$ with $m$ real no
+exponential $e^{-z_\gamma/\eps}$ changes its modulus and the transported point stays in a compact part of the
+fibre modulo the lattice; the Gevrey bounds of (A) then show that the truncations of $x_\gamma$ converge
+along the transport, to functions which are Gevrey asymptotic to $x_\gamma$ on a sector of opening greater than
+$\pi$, and Watson's theorem applies.
+
+\emph{(D)} Two systems of honest Darboux co-ordinates on a common sector differ by a substitution
+$x_\gamma\mapsto x_\gamma+\sum c_\mu(\gamma)e^{x_\mu}$ with constant coefficients, supported on a strictly convex cone
+of classes, because their difference is a periodic function of the co-ordinates on a tube (Proposition
+\ref{prop:transition}). A Cauchy--Heine integral turns the difference of two Borel sums into an exact formula
+for the Borel transform in the sector between the two directions (Lemma \ref{lem:exactCH}). The formula
+involves the Borel transforms of the series $e^{x_\mu}$, which satisfy relations of the same kind, so the
+description closes up and gives the continuation to all sheets.
+
+\subsection{Status of the proofs, and what is omitted}\label{sec:status}
+\begin{itemize}[leftmargin=2em]
+\item (A): Theorem \ref{thm:gevrey} is proved in full. Corollary \ref{cor:Fg} uses standard properties of
+Gevrey series whose proofs are only sketched.
+\item (B): the algebra is complete. The analytic input, Hypothesis \ref{hyp:R}, is an assumption; in the
+situation of (D) its analytic part is a theorem, see Remark \ref{rem:sheets}(c). The transfer of resurgence
+and summability through the lattice sum to $\Ztop$ (Remark \ref{rem:transfer}) is not written out.
+\item (C): the proof is written out in full, and relies on (A). The relation between good directions and phase
+gaps for spaces of stability conditions (Remark \ref{rem:gap}) has not been checked against the literature.
+\item (D): the proofs are written out, and rely on Watson's theorem and on the factorisation property of
+pro-unipotent groups. Signs and orientations depend on the conventions of Section \ref{sec:conv}.
+\item None of this has been checked by anyone else.
+\end{itemize}
+Not discussed: the existence of the formal Darboux co-ordinates, that is, Assumption 9.3; examples; Joyce
+structures whose form has a kernel, to which the construction of Section \ref{sec:escape} does not apply as it
+stands; points with no good directions, or with good directions which are not dense; and the question whether
+the Stokes data determine the structure. Some of these are treated in the notes of 30 November 2026.
+
+
+\section{Setting and conventions}\label{sec:setting}
+
+\subsection{Joyce structures}
+$M$ is a connected complex manifold with a Joyce structure, possibly meromorphic in the sense of
+\cite[Remark 6.6]{BT}; $\pi\colon X=T_M\to M$; and $X^0\subset X$ is the complement of the polar locus, which is
+assumed to contain no fibre of $\pi$, so that the fibres $X^0_p$ are connected. All statements are local on
+$M$. We fix integral linear co-ordinates $(z_1,\dots,z_n)$ with fibre co-ordinates $(\theta_1,\dots,\theta_n)$;
+$\Gamma$ is the dual lattice, and $z_\gamma$, $\theta_\gamma$ are the functions defined by $\gamma\in\Gamma$. The
+matrices $\omega_{pq}$ and $\eta_{pq}$ are constant, and
+\[
+\{f,g\}=\sum_{p,q}\eta_{pq}\,\pd{f}{\theta_p}\,\pd{g}{\theta_q},\qquad
+\{\theta_{\gamma_1},\theta_{\gamma_2}\}=\eta(\gamma_1,\gamma_2)=2\pi i\,\langle\gamma_1,\gamma_2\rangle .
+\]
+The pencil of connections is spanned by the vector fields $h_j+\eps^{-1}v_j$, where
+\begin{equation}\label{eq:hj}
+v_j=\pd{}{\theta_j},\qquad h_j=\pd{}{z_j}+\{W_j,-\},\qquad W_j=\pd{W}{\theta_j},
+\end{equation}
+and $W$ is the Pleba\'nski function, normalised to be periodic and odd \cite[Lemma 6.8]{BT}; under
+\cite[Assumption 6.9]{BT} it satisfies $E(W)=-W$, where $E=\sum_jz_j\,\partial/\partial z_j$. We write
+$D=E+\eps\,\partial/\partial\eps$, $t_m$ for the translation by $2\pi i\,m$, $v(Z)=\sum_jz_jv_j$, and
+\begin{equation}\label{eq:J}
+J=v(Z)(W)=\sum_pz_p\,\pd{W}{\theta_p}
+\end{equation}
+as in \cite[(6.31)]{BT}. Note that
+\begin{equation}\label{eq:hZ}
+h(Z)=\sum_jz_jh_j=E+\{J,-\}.
+\end{equation}
+
+\emph{Assumption 9.3} of \cite{BT} is that for each $\gamma$ there is a flat formal series
+$x_\gamma=-z_\gamma/\eps+\theta_\gamma+\sum_{k\ge1}\eps^kx^{(k)}_\gamma$ with periodic coefficients
+$x^{(k)}_\gamma\in\cO(X^0)$. The \emph{formal Darboux co-ordinates} \cite[Definition 9.5]{BT} are the unique
+such series which are homogeneous. With $x^{(-1)}_\gamma=-z_\gamma$ and $x^{(0)}_\gamma=\theta_\gamma$ they satisfy,
+for all $k\ge-1$, $1\le j\le n$ and $m\in T_M^{\bZ}$,
+\begin{equation}\label{eq:flat}
+\pd{x^{(k+1)}_\gamma}{\theta_j}=-h_j\big(x^{(k)}_\gamma\big),\qquad
+E\big(x^{(k)}_\gamma\big)=-k\,x^{(k)}_\gamma,\qquad t_m^*\big(x^{(k)}_\gamma\big)=x^{(k)}_\gamma\ \ (k\ge1).
+\end{equation}
+They are additive in $\gamma$, satisfy $\{x_{\gamma_1},x_{\gamma_2}\}=\eta(\gamma_1,\gamma_2)$ and
+$\iota^*(x^{(k)}_\gamma)=(-1)^{k+1}x^{(k)}_\gamma$ \cite[Propositions 9.4, 9.7]{BT}, and
+$x^{(1)}_\gamma=\{\theta_\gamma,W\}$. We write $\phi_\gamma=x_\gamma+z_\gamma/\eps=\theta_\gamma+\delta_\gamma$, and
+$\bT$ for the substitution operator of \cite[(9.10)]{BT}.
+
+\subsection{Borel transforms and alien derivations}\label{sec:conv}
+A formal series $\tilde\varphi=\sum_{k\ge k_0}a_k\eps^k$ is called \emph{Gevrey-$1$} if there are constants with
+$|a_k|\le CK^kk!$ for all $k\ge0$. Its Borel transform (minor) is $\hat\varphi(\xi)=\sum_{k\ge1}a_k\,\xi^{k-1}/(k-1)!$, and its Borel sum in a
+direction $d$, when it exists, is
+\[
+S_d\tilde\varphi(\eps)=\sum_{k\le0}a_k\eps^k+\int_0^{e^{id}\infty}e^{-\xi/\eps}\,\hat\varphi(\xi)\,\dd\xi .
+\]
+$S_{d\pm}$ denote the lateral sums along the ray rotated slightly anticlockwise ($+$) or clockwise ($-$). If
+$\hat\varphi$ continues along the ray up to a first singular point $\omega$, where
+\begin{equation}\label{eq:sing}
+\hat\varphi(\omega+\zeta)=\frac1{2\pi i}\Big(-\frac{a}{\zeta^2}+\frac{c}{\zeta}+\hat\psi(\zeta)\log\zeta\Big)+\text{regular},
+\end{equation}
+with $\hat\psi$ the Borel transform of a series $\tilde\psi\in\eps\bC[[\eps]]$, then the alien derivative and its
+pointed version are
+\begin{equation}\label{eq:alien}
+\Delta_\omega\tilde\varphi=\frac a\eps+c+\tilde\psi,\qquad \dD_\omega=e^{-\omega/\eps}\Delta_\omega,
+\end{equation}
+and a residue computation gives $S_{d-}\tilde\varphi-S_{d+}\tilde\varphi=S_{d+}(\dD_\omega\tilde\varphi)+\cdots$, where
+the dots are the contributions of the further singular points on the ray. The Stokes automorphism is defined
+by $S_{d-}=S_{d+}\circ\fS_d$, and $\fS_d=\exp\big(\sum_\omega\dD_\omega\big)$, the sum being over the singular
+points on the ray. The operators $\dD_\omega$ are derivations, vanish on convergent series, commute with
+$\eps\,\partial/\partial\eps$, and commute with differentiation in any parameters on which $\tilde\varphi$ and
+$\omega$ depend holomorphically \cite{MS}. The signs of all Stokes constants below depend on these
+conventions.
+
+\subsection{Directions of Borel summability}\label{sec:summable}
+For an open subset $M'\subset M$ we write $X^0_{M'}=X^0\cap\pi^{-1}(M')$.
+
+\begin{definition}\label{def:summable}
+Let $z^0\in M$ and $d\in\bR$. The $x_\gamma$ are \emph{Borel summable in the direction $d$ near $z^0$} if there are a
+ball $M'$ around $z^0$ and $\alpha>0$ such that for every compact $K\subset X^0_{M'}$ there are constants
+$C,B,\varrho>0$ for which the Borel transforms $\hx_\gamma$, at the points of $K$, extend analytically in $\xi$ to the
+region $\{|\xi|<\varrho\}\cup\{|\arg\xi-d|<\alpha\}$ and satisfy $|\hx_\gamma(\xi)|\le C\,e^{B|\xi|}$ there, for $\gamma$
+in a basis of $\Gamma$. The \emph{Borel sums} are then the functions
+\[
+x^d_\gamma=-\frac{z_\gamma}{\eps}+\theta_\gamma+\int_0^{e^{id'}\infty}e^{-\xi/\eps}\,\hx_\gamma(\xi)\,\dd\xi,\qquad|d'-d|<\alpha,
+\]
+which are holomorphic in the point of $X^0_{M'}$ and in $\eps$, for $|\arg\eps-d|<\tfrac\pi2+\alpha$ and $|\eps|$
+small, locally uniformly. We write $\sS(z^0)\subset\bR/2\pi\bZ$ for the set of these directions. It is open.
+\end{definition}
+
+\begin{remark}[The equation in the $\eps$-direction]\label{rem:epseq}
+Flatness in the direction of $Z$, together with \eqref{eq:hZ} and $D(x_\gamma)=0$, gives
+\[
+\eps^2\,\pd{x_\gamma}{\eps}=v(Z)(x_\gamma)+\eps\,\{J,x_\gamma\},\qquad\text{and so}\qquad
+\big(v(Z)-\xi\big)\,\pd{\hx_\gamma}{\xi}=\hx_\gamma-\{J,\hx_\gamma\}
+\]
+for the Borel transform. This is a \emph{linear} equation on each fibre. If $\hx_\gamma$ and $J$ could be expanded
+in the characters $e^{\theta_\mu}$ of the fibre it would be a system of Okubo type, with singular points at the
+central charges $\xi=z_\mu$; this is the heuristic reason for the structure found below. It is not used in the
+proofs: for a Joyce structure with poles there is no such expansion. Note also that
+$\hx_\gamma(\lambda z,\theta,\lambda\xi)=\lambda^{-1}\,\hx_\gamma(z,\theta,\xi)$, by homogeneity.
+\end{remark}
+
+
+\section{Gevrey bounds}\label{sec:gevrey}
+
+This section proves result (A). The proof of Theorem \ref{thm:gevrey} is self-contained.
+
+\begin{theorem}\label{thm:gevrey}
+Suppose that Assumption 9.3 of \cite{BT} holds, and let $x_\gamma$ be the formal Darboux co-ordinates. Then
+every point of $X^0$ has an open neighbourhood $U\subset X^0$ for which there are constants $C,K>0$ such that
+\begin{equation}\label{eq:gevrey}
+\sup_U\big|x^{(k)}_\gamma\big|\le C\,K^k\,k!\qquad\text{for all }k\ge1 .
+\end{equation}
+In particular the Borel transform $\hx_\gamma(\xi)=\sum_{k\ge1}x^{(k)}_\gamma\,\xi^{k-1}/(k-1)!$ converges for
+$|\xi|<K^{-1}$, uniformly on $U$.
+\end{theorem}
+
+\begin{proof}
+Fix a point $(z^0,\theta^0)\in X^0$. On $\bC^n$ we use the norm $|u|=\max_i|u_i|$, and we measure the length of
+a path in a fibre by $\int\sum_i|\dd\theta_i|$. Let $e_1,\dots,e_n$ be the standard basis of $\bC^n$, so that the
+translations $t_m$ are the maps $\theta\mapsto\theta+2\pi i\,e$ with $e\in\bZ^n$.
+
+\smallskip\noindent\emph{Domains.}
+The fibre $X^0_{z^0}$ is connected and invariant under the translations, so for each $j$ there is a piecewise
+smooth path $\ell_j$ in $X^0_{z^0}$ from $\theta^0$ to $\theta^0+2\pi i\,e_j$. Put $P=\bigcup_j\ell_j$, and let $L$
+be the maximum of the lengths of the $\ell_j$. Since $P$ is compact and $X^0$ is open there are $R,r>0$ such
+that the compact set $\{|z-z^0|\le R\}\times\{\dist(\theta,P)\le r\}$ lies in $X^0$. For $0<s\le1$ put
+\[
+P_s=\{\theta:\dist(\theta,P)<sr\},\qquad\Omega_s=\{|z-z^0|<sR\}\times P_s,\qquad\|f\|_s=\sup_{\Omega_s}|f| .
+\]
+By \eqref{eq:hj} we can write $h_j=\partial/\partial z_j+\sum_qc_{jq}\,\partial/\partial\theta_q$ with
+$c_{jq}=\sum_p\eta_{pq}\,\partial^2W/\partial\theta_j\partial\theta_p$ holomorphic on $X^0$. Set
+\[
+A=\frac1R+\frac1r\,\max_j\sum_q\sup_{\Omega_1}|c_{jq}|,\qquad\Lambda=L+nr .
+\]
+We shall use two elementary facts.
+\begin{itemize}[leftmargin=3em]
+\item[(E1)] If $f$ is holomorphic and bounded on $\Omega_{s'}$ and $0<s<s'\le1$, then
+$\|h_jf\|_s\le A\,\|f\|_{s'}/(s'-s)$. Indeed, if $(z,\theta)\in\Omega_s$ then the disc of radius $(s'-s)R$ about
+$z_j$, and the disc of radius $(s'-s)r$ about $\theta_q$, the other co-ordinates being fixed, lie in
+$\Omega_{s'}$, and Cauchy's estimate applies.
+\item[(E2)] Every $\theta\in P_s$ can be joined to $\theta^0$ by a path in $P_s$ of length at most $\Lambda$:
+follow some $\ell_j$ from $\theta^0$ to a point $\theta^*\in P$ with $|\theta-\theta^*|<sr$, and then the segment
+from $\theta^*$ to $\theta$, whose length is at most $nsr$.
+\end{itemize}
+
+\smallskip\noindent\emph{Three identities.}
+Write $x^{(k)}=x^{(k)}_\gamma$, and for $k\ge1$ put
+\[
+\alpha_k(z)=x^{(k)}(z,\theta^0),\qquad\tilde x^{(k)}=x^{(k)}-\alpha_k .
+\]
+Then for all $k\ge1$, all $j$, and all $(z,\theta)\in\Omega_1$,
+\begin{align}
+\tilde x^{(k+1)}(z,\theta)&=-\int_{\theta^0}^{\theta}\sum_ih_i\big(x^{(k)}\big)\,\dd\theta_i,\label{eq:a}\\
+2\pi i\,\pd{\alpha_k}{z_j}(z)&=-\int_{\ell_j}\sum_ih_i\big(\tilde x^{(k)}\big)\,\dd\theta_i,\label{eq:b}\\
+k\,\alpha_k(z)&=-\sum_jz_j\,\pd{\alpha_k}{z_j}(z).\label{eq:c}
+\end{align}
+The integrals are taken in the fibre over $z$; in \eqref{eq:a} the path is any path in $P_1$. The first
+identity is the flatness condition in \eqref{eq:flat}, integrated; the integral does not depend on the path
+because $x^{(k+1)}$ is a single-valued function. For \eqref{eq:b}, the periodicity of $x^{(k+1)}$ gives
+$0=x^{(k+1)}(z,\theta^0+2\pi i\,e_j)-x^{(k+1)}(z,\theta^0)=-\int_{\ell_j}\sum_ih_i(x^{(k)})\,\dd\theta_i$, and we
+substitute $h_i(x^{(k)})=h_i(\tilde x^{(k)})+\partial\alpha_k/\partial z_i$ and $\int_{\ell_j}\dd\theta_i=2\pi
+i\,\delta_{ij}$. Finally \eqref{eq:c} is the homogeneity condition $E(x^{(k)})=-k\,x^{(k)}$ at $\theta=\theta^0$.
+
+Thus the constant of integration $\alpha_k$, which is zero in the normalisation of \cite{T}, is determined up
+to a constant by the periodicity of the \emph{next} coefficient, and the remaining constant is fixed by
+homogeneity.
+
+\smallskip\noindent\emph{The induction.}
+Let $M=\|x^{(1)}\|_1$ and
+\[
+q=e\,\Lambda A\,\Big(1+\frac{n\,L\,(R+|z^0|)\,e\,A}{\pi}\Big).
+\]
+We claim that for all $k\ge1$ and all $0<s<1$
+\begin{equation}\label{eq:ind}
+\big\|x^{(k)}\big\|_s\le M_k\,k!\,(1-s)^{-k},\qquad M_k=M\,q^{k-1}.
+\end{equation}
+This holds for $k=1$. Suppose that it holds for some $k\ge1$, and fix $0<s<1$.
+
+\emph{Step 1.} Apply (E1) with $s'=s+(1-s)/(k+1)$. Then $1-s'=(1-s)\,k/(k+1)$, so
+$\|x^{(k)}\|_{s'}\le M_kk!\,(1-s)^{-k}(1+1/k)^k\le e\,M_kk!\,(1-s)^{-k}$, and therefore
+\[
+\big\|h_i\big(x^{(k)}\big)\big\|_s\le e\,A\,M_k\,(k+1)!\,(1-s)^{-(k+1)} .
+\]
+
+\emph{Step 2.} By \eqref{eq:a} and (E2),
+$\|\tilde x^{(k+1)}\|_s\le e\,\Lambda A\,M_k\,(k+1)!\,(1-s)^{-(k+1)}$. This holds for all $0<s<1$.
+
+\emph{Step 3.} Apply (E1) again, to $\tilde x^{(k+1)}$, with $s'=s+(1-s)/(k+2)$. In the same way
+\[
+\big\|h_i\big(\tilde x^{(k+1)}\big)\big\|_s\le e^2\Lambda A^2M_k\,(k+2)!\,(1-s)^{-(k+2)} .
+\]
+
+\emph{Step 4.} By \eqref{eq:b} for $k+1$, since $\ell_j\subset P_s$ has length at most $L$,
+\[
+\sup_{|z-z^0|<sR}\Big|\pd{\alpha_{k+1}}{z_j}\Big|\le G\,(1-s)^{-(k+2)},\qquad
+G=\frac{L}{2\pi}\,e^2\Lambda A^2M_k\,(k+2)! .
+\]
+
+\emph{Step 5.} Letting $s\to0$ in Step 4 gives $|\partial\alpha_{k+1}/\partial z_j(z^0)|\le G$, and then
+\eqref{eq:c} for $k+1$ gives $|\alpha_{k+1}(z^0)|\le n\,|z^0|\,G/(k+1)$.
+
+\emph{Step 6.} For $|z-z^0|<sR$, integrating along the segment from $z^0$ to $z$ and using Step 4 at the
+point $z^0+t(z-z^0)$ with $ts$ in place of $s$,
+\[
+\big|\alpha_{k+1}(z)-\alpha_{k+1}(z^0)\big|\le n\,sR\,G\int_0^1(1-ts)^{-(k+2)}\dd t\le\frac{nR\,G}{k+1}\,(1-s)^{-(k+1)} .
+\]
+The integration gains the factor $(1-s)/(k+1)$ which was lost in Step 3.
+
+\emph{Step 7.} Since $(k+2)!/(k+1)\le2\,(k+1)!$, Steps 5 and 6 give
+$\sup_{|z-z^0|<sR}|\alpha_{k+1}|\le\pi^{-1}n\,L\,(R+|z^0|)\,e^2\Lambda A^2M_k\,(k+1)!\,(1-s)^{-(k+1)}$. Adding the
+bound of Step 2 we obtain $\|x^{(k+1)}\|_s\le q\,M_k\,(k+1)!\,(1-s)^{-(k+1)}$, which is \eqref{eq:ind} for $k+1$.
+
+Taking $s=\tfrac12$ gives \eqref{eq:gevrey} on $U=\Omega_{1/2}$ with $C=M/q$ and $K=2q$.
+\end{proof}
+
+\begin{remarks}\label{rem:gevrey}
+(a) The proof uses only the flatness of the pencil, the invariance of $X^0$ under the lattice
+translations, and the three properties \eqref{eq:flat} of the $x_\gamma$. It does not use the parity
+condition (J4), the Darboux property, or any information about the polar locus beyond the connectedness
+of the fibres $X^0_p$. The constants depend only on $R$, $r$, $L$, $n$, $|z^0|$, the size of the connection
+coefficients $c_{jq}$ on $\Omega_1$, and (linearly) on $\sup_{\Omega_1}|x^{(1)}_\gamma|$.
+
+(b) Homogeneity cannot be dropped: the series $x_\gamma+\sum_kc_k\eps^k$ is flat with periodic coefficients
+for arbitrary constants $c_k$. It enters only in Step 5.
+
+(c) Nothing is claimed about the size of $K$. The expected radius of convergence of $\hx_\gamma$ at a point
+over $z\in M$ is $\min|z_\beta|$, the minimum being over the classes $\beta$ with $\kappa_\beta\ne0$ in the
+notation of Section \ref{sec:rigid}; in the situation of Section \ref{sec:dense} the Borel transform is indeed analytic in the disc of this
+radius (Theorem \ref{thm:first}).
+
+(d) By Cauchy's estimates the derivatives of the $x^{(k)}_\gamma$ of any fixed order satisfy bounds of the
+same form on slightly smaller sets.
+\end{remarks}
+
+\subsection{The class \texorpdfstring{$\cG(U)$}{G(U)}}
+
+\begin{definition}
+For a complex manifold $U$ let $\cG(U)$ be the set of formal series $f=\sum_{k\ge k_0}\eps^kf_k$ with
+$f_k\in\cO(U)$ such that for every compact $K'\subset U$ there are constants with
+$\sup_{K'}|f_k|\le CK^kk!$ for all $k\ge0$.
+\end{definition}
+
+The following properties are standard \cite{MS}; a sketch of the proofs is given after the list.
+\begin{itemize}[leftmargin=3em]
+\item[(G1)] $\cG(U)$ is a $\bC[\eps^{\pm1}]$-algebra which is preserved by holomorphic differential operators on
+$U$, by $\eps\,\partial/\partial\eps$, and by the inverse of $\eps\,\partial/\partial\eps$ on series with no term
+of degree $0$.
+\item[(G2)] If $f\in\cG(U)$ has no terms of negative degree then $\exp(f)\in\cG(U)$, and $\log(f)\in\cG(U)$
+locally if $f_0$ has no zeros.
+\item[(G3)] If $U$ is an open subset of $M'\times\bC^n$ with fibre co-ordinates $\theta$, and
+$\delta_1,\dots,\delta_n\in\eps\,\cG(U)$ have no terms of degree $\le0$, then the substitution operator
+$G\mapsto\sum_\nu\delta^\nu\partial_\theta^\nu G/\nu!$ and its inverse preserve $\cG(U)$.
+\item[(G4)] If $f\in\cG(U\times U')$ and $c\subset U'$ is a compact real cycle then $\int_cf\in\cG(U)$.
+\end{itemize}
+\emph{Sketch of proofs.} (G1) follows from $\sum_{i+j=k}i!\,j!\le3\,k!$ and Cauchy's estimates. For (G2) and
+(G3) pass to Borel transforms on a disc $|\xi|<\varrho$, uniformly on a compact set. Products become
+convolutions, and $|\hat f^{*n}(\xi)|\le\|\hat f\|^n\,|\xi|^{n-1}/(n-1)!$, where $\|\hat f\|$ is the supremum on
+the disc. This gives the convergence of the exponential and logarithmic series, hence (G2). For (G3) combine it
+with Cauchy's estimate $|\partial^\nu_\theta G|\le\nu!\,\rho^{-|\nu|}\sup|G|$ on a slightly larger compact set:
+the Borel transform of $\sum_\nu\delta^\nu\partial^\nu_\theta G/\nu!$ is dominated by a constant times
+$\sum_\nu(\|\hat\delta\|/\rho)^{|\nu|}\,|\xi|^{|\nu|-1}/(|\nu|-1)!$, which converges. For the inverse operator the
+same estimate applies to the Lagrange--Good inversion formula
+$G\mapsto\sum_\nu\frac{(-1)^{|\nu|}}{\nu!}\,\partial_\theta^\nu\big[\delta^\nu\,G\,\det(1+\partial\delta/\partial\theta)\big]$.
+(G4) is immediate.
+
+\subsection{The \texorpdfstring{$\tau$}{tau}-function}\label{sec:tau}
+
+Let $B\subset M$ be a positive, conic, theta-flat Lagrangian submanifold with theta potential $\Upsilon$, and
+let $\tau=\exp\sum_{k\ge-1}\eps^kT_k$ be its formal $\tau$-function \cite[Definition 10.2]{BT}. Recall that
+$x=\sum_ix_i\,\partial/\partial z_i=-Z/\eps+\theta+\sum_{k\ge1}\eps^kx^{(k)}$, that
+\begin{equation}\label{eq:dlogtau}
+\dd\log\tau=\eps^{-2}\Theta_0+2i\,\eps^{-1}\Theta_I+\Theta_\infty-\Theta_\eps,\qquad
+\Theta_\eps=\tfrac12\,\omega(x,\dd x)=\tfrac12\sum_{i,j}\omega_{ij}\,x_i\,\dd x_j,
+\end{equation}
+with $\Theta_0=\tfrac12\beta_0$, $\Theta_I=\beta_I$ and $\Theta_\infty=\Upsilon+\beta_\infty$, and that
+$D(\log\tau)=\kappa_0$ is a constant. All forms are restricted to $X_B$.
+
+\begin{proposition}\label{prop:tauformula}
+Suppose that Assumption 9.3 of \cite{BT} holds. Then on $X^0_B$
+\begin{equation}\label{eq:tauformula}
+\eps\,\pd{}{\eps}\log\tau=-J-\tfrac12\,\omega\big(x,\eps\,\partial_\eps x\big),\qquad
+\omega\big(x,\eps\,\partial_\eps x\big)=\sum_{i,j}\omega_{ij}\,x_i\,\eps\,\pd{x_j}{\eps}.
+\end{equation}
+Equivalently $T_k=-\tfrac1{2k}\big[\omega(x,\eps\,\partial_\eps x)\big]_{\eps^k}$ for all $k\ne0$, and
+$\kappa_0=\Upsilon(E)-J$. In particular, for $k\ge1$ the coefficient $T_k$ is the restriction to $X^0_B$ of a
+holomorphic function on $X^0$ which does not depend on $B$: the Lagrangian enters $\log\tau$ only through $T_0$.
+\end{proposition}
+
+\begin{proof}
+Contract \eqref{eq:dlogtau} with $E$. By \cite[(6.28)]{BT} the forms $\beta_0$, $\beta_I$ and $\beta_\infty$ vanish on
+$E$. Since $D(x_i)=0$ we have $E(x_i)=-\eps\,\partial x_i/\partial\eps$, so
+$\Theta_\eps(E)=-\tfrac12\omega(x,\eps\,\partial_\eps x)$. Thus $E(\log\tau)=\Upsilon(E)+\tfrac12\omega(x,\eps\,\partial_\eps x)$,
+and $D(\log\tau)=\kappa_0$ gives
+\[
+\eps\,\pd{}{\eps}\log\tau=\kappa_0-\Upsilon(E)-\tfrac12\,\omega\big(x,\eps\,\partial_\eps x\big).
+\]
+The left-hand side has no term of degree $0$ in $\eps$, and the term of degree $0$ of $\omega(x,\eps\,\partial_\eps x)$
+is $-2\,\omega(Z,x^{(1)})=-2J$, because $x^{(1)}_j=\{\theta_j,W\}$ and $\sum_j\omega_{ij}\eta_{jq}=\delta_{iq}$. Hence
+$\kappa_0-\Upsilon(E)=-J$. The coefficient of $\eps^k$ gives the formula for $T_k$; for $k=-1$ it is
+$T_{-1}=-\tfrac12\omega(Z,\theta)$, as in \cite[Lemma 10.1]{BT}. The last statement can also be seen from
+$D(\Theta_\eps)=0$ and the Cartan formula, which give $[\Theta_\eps]_{\eps^k}=-\tfrac1k\,\dd\,[\Theta_\eps(E)]_{\eps^k}$
+on $X^0$ for $k\ge1$.
+\end{proof}
+
+\subsection{Gevrey bounds for \texorpdfstring{$\tau$}{tau}, \texorpdfstring{$\Psi$}{Psi} and the free energies}
+
+\begin{corollary}\label{cor:Fg}
+Suppose that Assumptions 9.3 and 10.6 of \cite{BT} hold, and let $B\subset M$ be a positive, conic, theta-flat
+Lagrangian submanifold. Then
+\begin{itemize}
+\item[(i)] $\delta_\gamma\in\cG(X^0)$ and $\sum_{k\ge1}\eps^kT_k\in\cG(X^0_B)$, where $\log\tau=\sum_{k\ge-1}\eps^kT_k$
+is the formal $\tau$-function of \cite[Definition 10.2]{BT};
+\item[(ii)] the reduced $\tau$-function satisfies $\Psi\in\cG(X_B)$;
+\item[(iii)] if $U\subset T_M|_B$ is a $\nabla$-flat Lagrangian sub-bundle, complementary to $T_B$, which is
+spanned by sections of the lattice, then the free energies of $B$ with respect to $U$ satisfy: for every
+compact $K'\subset B$ there are constants with $\sup_{K'}|F_g|\le CK^{2g}(2g)!$ for all $g\ge2$;
+\item[(iv)] the same holds for every polarisation: the functions $F_g$ on the bundle of polarisations $P_B$ of
+\cite[Section 5.1]{BT} satisfy $\sup_{K'}|F_g|\le CK^{2g}(2g)!$ for every compact $K'\subset P_B$. In
+particular this applies to the conjugate polarisation \cite[(5.6)]{BT}.
+\end{itemize}
+\end{corollary}
+
+\begin{proof}
+The first statement of (i) is Theorem \ref{thm:gevrey}. By Proposition \ref{prop:tauformula}, for
+$k\ge1$ the function $T_k$ is $-1/2k$ times the coefficient of $\eps^k$ in $\omega(x,\eps\,\partial_\eps x)$, and
+the second statement follows from (G1).
+For (ii), by \cite[(10.12)]{BT} the series $\tilde\tau=\exp(\tfrac1{2\eps}\omega(Z,\phi))\cdot\tau$ is
+\[
+\tilde\tau=\Psi_0\cdot\exp\Big(\sum_{m\ge1}\eps^m\big(T_m+\tfrac12\,\omega(Z,x^{(m+1)})\big)\Big),
+\]
+so $\tilde\tau\in\cG(X^0_B)$ by (G1) and (G2), and then $\Psi=\bT^{-1}(\tilde\tau)\in\cG(X^0_B)$ by (G3). By
+Assumption 10.6 the coefficients $\Psi_m$ are holomorphic on $X_B$. Near a point of the polar locus $\mathcal{D}$ choose co-ordinates $(w_1,w')$ on $X_B$
+in which $\mathcal{D}$ does not contain the $w_1$-axis; then for suitable $r_1>0$ the circles $|w_1|=r_1$ with
+$w'$ small do not meet $\mathcal{D}$, and by the maximum principle $|\Psi_m|$ on $\{|w_1|\le r_1\}$ is bounded by
+its supremum over these circles. Thus the bounds extend across $\mathcal{D}$.
+For (iii) we use the notation of \cite[(10.16)--(10.18)]{BT}. For each $\rho\in\alpha+\bZ^d$ the function
+$e^{\theta'\cdot\theta''/4\pi i+\rho\cdot\theta''}\,\Psi$ is $2\pi i$-periodic in the variables $\theta''_a$, and
+\cite[(10.17)]{BT} gives
+\[
+s_\rho\cdot\exp\Big(\sum_{h\ge1}\eps^{2h-2}F_h(b)\Big)
+=\frac{1}{(2\pi i)^d}\int_{c}\Big[e^{\theta'\cdot\theta''/4\pi i+\rho\cdot\theta''}\,\Psi(b;\theta',\theta'')\Big]_{\theta'=-2\pi i\rho}\,\dd\theta'',
+\]
+where $c$ is a product of segments $[c_a,c_a+2\pi i]$ in the variables $\theta''_a$. The claim follows from (ii),
+(G4) and (G2).
+
+For (iv), fix a rational polarisation $U$; by positivity it is complementary to $T_{B,b}$ for every $b$, and
+every polarisation at $b$ is $U+S$ with $S\in\operatorname{Sym}^2(T_{B,b})$. By
+\cite[Proposition 5.1(i), Remark 5.2]{BT}, in the flat co-ordinates on $B$ defined by $U$,
+\begin{align*}
+\exp\Big(F_1(b)+\sum_{g\ge2}\eps^{2g-2}F_g(b,U+S)\Big)&=\Big[\exp\big(\tfrac12\Delta_S\big)\,g_0\Big]_{y=0},\\
+g_0(y)&=\exp\big(\eps^{-2}\,r(\eps y)\big)\cdot a(\eps y;\eps),
+\end{align*}
+where $\Delta_S=\sum S^{ab}\partial_{y_a}\partial_{y_b}$, the function $r(Y)=F_0^{\ge3}(b-Y)$ vanishes to third
+order at $Y=0$, and $a(Y;\eps)=\exp\sum_{g\ge1}\eps^{2g-2}F_g(b-Y,U)$. By (iii) and (G2) the coefficients $a_k$ of
+$a$ satisfy $|a_k|\le CK^kk!$ on a polydisc $|Y|\le R_0$, on which also $|r|\le c$. In the variable $Y=\eps y$
+the operator $\Delta_S$ becomes $\eps^2\Delta_S$, so the right-hand side is the sum over $n,p,k\ge0$ of the terms
+\[
+\eps^{2n-2p+k}\,\frac{1}{2^n\,n!\,p!}\,\Delta_S^n\big[r^p\,a_k\big]_{Y=0},
+\]
+and only the terms with $2n\ge3p$ are non-zero. By Cauchy's estimate and $(2n)!\le4^n\,n!^2$ such a term is
+bounded by $C\,A^n\,c^p\,(n!/p!)\,K^kk!$ with $A=2\,d^2|S|/R_0^2$. Put $q=n-p$. Then $p\le2q$ and $n\le3q$, so
+$n!/p!\le(3q)^q\le(3e)^q\,q!$, the power of $\eps$ is $N=2q+k$, and $q!\,k!\le N!$. There are at most $(N+1)^2$
+terms for each $N$, so the coefficient of $\eps^N$ is bounded by $C'K'^N\,N!$, locally uniformly in $(b,S)$.
+Taking logarithms gives (iv).
+\end{proof}
+
+Part (i) of the corollary uses only Assumption 9.3.
+
+
+\section{Resurgence of the Darboux co-ordinates gives that of \texorpdfstring{$\tau$}{tau} and \texorpdfstring{$\Ztop$}{Ztop}}\label{sec:rigid}
+
+This section proves result (B). First we show that flatness, periodicity, homogeneity and the Darboux
+property leave very little freedom for the alien derivatives of the $x_\gamma$: they are determined by one
+constant for each class. Then we compute the alien derivatives of $\log\tau$ and of $\Ztop$ in terms of the same
+constants. The arguments are algebraic; the analytic input is isolated in Hypothesis \ref{hyp:R}.
+
+\subsection{Rigidity of the alien derivatives}
+Let $\bA=\bigoplus_{\beta\in\Gamma}\cO(X^0)((\eps))\cdot e^{x_\beta}$ be the free $\cO(X^0)((\eps))$-module on
+symbols $e^{x_\beta}$, with the product $e^{x_\beta}e^{x_{\beta'}}=e^{x_{\beta+\beta'}}$. The symbol $e^{x_\beta}$
+stands for $e^{-z_\beta/\eps}\,e^{\phi_\beta}$, where $e^{\phi_\beta}=e^{\theta_\beta}\exp(\delta_\beta)\in\cO(X^0)[[\eps]]$.
+The derivations $\xi=h_j,\,v_j,\,E,\,\eps\partial_\eps$ act on $\bA$ by
+$\xi(f\,e^{x_\beta})=(\xi(f)+f\,\xi(x_\beta))\,e^{x_\beta}$, the translations by
+$t_m^*(f\,e^{x_\beta})=t_m^*(f)\,e^{x_\beta}$, and the Poisson bracket extends to $\bA$. An element of $\bA$ is
+called flat if it is annihilated by the $h_j+\eps^{-1}v_j$, periodic if it is fixed by the $t_m^*$, and
+homogeneous if it is annihilated by $D$. Each $e^{x_\beta}$ has all three properties.
+
+\begin{lemma}\label{lem:rigid}
+Suppose that Assumption 9.3 of \cite{BT} holds.
+\begin{itemize}
+\item[(i)] The flat, periodic, homogeneous elements of $\bA$ are the finite sums $\sum_\beta c_\beta\,e^{x_\beta}$
+with $c_\beta\in\bC$.
+\item[(ii)] Let $\omega\in\cO(X^0)$, and let $f\in\cO(X^0)((\eps))$ be non-zero with periodic coefficients.
+Suppose that the formal expression $e^{-\omega/\eps}f$ is flat and homogeneous, in the sense that
+\[
+\big(h_j+\eps^{-1}v_j\big)(f)=\big(\eps^{-1}h_j(\omega)+\eps^{-2}v_j(\omega)\big)\,f,\qquad
+D(f)=\eps^{-1}\big(E(\omega)-\omega\big)\,f .
+\]
+Then $\omega=z_\beta$ for some $\beta\in\Gamma$, and $e^{-\omega/\eps}f=c\cdot e^{x_\beta}$ with $c\in\bC$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+For (i), the element $f\,e^{x_\beta}$ is flat, periodic or homogeneous precisely if $f$ is, and the components
+for different $\beta$ are independent, so the claim is the rigidity lemma \cite[Lemma 9.2]{BT}.
+
+For (ii), let $f_{k_0}$ be the leading coefficient of $f$. The coefficient of $\eps^{k_0-2}$ in the first
+relation is $v_j(\omega)\,f_{k_0}=0$, so $\omega$ is constant on the fibres of $\pi$, which are connected:
+$\omega=\pi^*(\omega_0)$. The coefficient of $\eps^{k_0-1}$ is then
+$v_j(f_{k_0})=(\partial\omega_0/\partial z_j)\,f_{k_0}$, so that
+$f_{k_0}=c(z)\exp\big(\sum_j(\partial\omega_0/\partial z_j)\,\theta_j\big)$ with $c\not\equiv0$. Since $f_{k_0}$ is
+periodic, $\partial\omega_0/\partial z_j\in\bZ$ for all $j$; thus $\dd\omega_0=\beta$ for some $\beta\in\Gamma$,
+and $\omega_0=z_\beta+\text{const}$. The coefficient of $\eps^{k_0-1}$ in the second relation is
+$(E(\omega_0)-\omega_0)\,f_{k_0}=0$, so the constant is zero. Finally $g=f\,e^{-\phi_\beta}\in\cO(X^0)((\eps))$ is
+flat, periodic and homogeneous, because $e^{-\omega/\eps}f=g\,e^{x_\beta}$, and so $g\in\bC$ by
+\cite[Lemma 9.2]{BT}.
+\end{proof}
+
+\begin{hypothesis}[R]\label{hyp:R}
+Locally on $M$, the series $\delta_\gamma$ are resurgent in $\eps$, with parameters in $X^0$ and singularities of
+the form \eqref{eq:sing}: each $\hx_\gamma$ is endlessly continuable, with singular points given by functions
+$\omega\in\cO(X^0)$, and the pointed alien derivations $\dD_\omega$ of Section \ref{sec:conv}
+are defined on the $\bC[\eps^{\pm1}]$-algebra generated by the $x_\gamma$ and their derivatives, with values in
+$e^{-\omega/\eps}\,\cO(X^0)((\eps))$. They are derivations, vanish on convergent series, and commute with
+$\partial/\partial z_j$, $\partial/\partial\theta_j$, $\eps\,\partial/\partial\eps$ and $t_m^*$.
+\end{hypothesis}
+
+The properties in the last sentence are automatic for alien derivations of resurgent series which depend
+holomorphically on parameters, as long as the singular points do not collide when the parameters vary. What
+Hypothesis \ref{hyp:R} really asserts is the endless continuation of the $\hx_\gamma$, with singularities no worse
+than \eqref{eq:sing}. In this section it is an assumption. Section \ref{sec:dense} proves the endless
+continuation, and determines the singularities, at every point of $M$ at which the directions of Borel
+summability are dense; and Proposition \ref{prop:transition} gives the analogue of the next theorem for the
+substitution relating two Borel sums, with no hypothesis of this kind.
+
+\begin{theorem}\label{thm:rigid}
+Suppose that Assumption 9.3 of \cite{BT} and Hypothesis \ref{hyp:R} hold. Then:
+\begin{itemize}
+\item[(i)] $\dD_\omega x_\gamma=0$ unless $\omega=z_\beta$ for some $\beta\in\Gamma\setminus\{0\}$; thus the singular
+points of the $\hx_\gamma$ are central charges;
+\item[(ii)] for each $\beta\in\Gamma\setminus\{0\}$ there is a constant $\kappa_\beta\in\bC$ such that for all $\gamma\in\Gamma$
+\begin{equation}\label{eq:alienx}
+\dD_{z_\beta}x_\gamma=\kappa_\beta\,\eta(\beta,\gamma)\,e^{x_\beta}=\big\{\kappa_\beta\,e^{x_\beta},\,x_\gamma\big\};
+\end{equation}
+\item[(iii)] $\kappa_{-\beta}=\kappa_\beta$.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+Let $\omega$ be a singular point and write $\dD_\omega x_\gamma=e^{-\omega/\eps}f$. Since $\dD_\omega$ commutes with
+$h_j$, $v_j$, $E$, $\eps\partial_\eps$ and $t_m^*$, and $t_m^*(x_\gamma)-x_\gamma$ is a constant, this expression is
+flat and homogeneous and $f$ has periodic coefficients. If $f\ne0$, Lemma \ref{lem:rigid}(ii) gives
+$\omega=z_\beta$ and $\dD_{z_\beta}x_\gamma=c_\beta(\gamma)\,e^{x_\beta}$ with $c_\beta(\gamma)\in\bC$, additive in $\gamma$.
+This proves (i). Now apply $\dD_{z_\beta}$ to the relation $\{x_{\gamma_1},x_{\gamma_2}\}=\eta(\gamma_1,\gamma_2)$:
+\[
+0=\{\dD x_{\gamma_1},x_{\gamma_2}\}+\{x_{\gamma_1},\dD x_{\gamma_2}\}
+=\big(c_\beta(\gamma_1)\,\eta(\beta,\gamma_2)-c_\beta(\gamma_2)\,\eta(\beta,\gamma_1)\big)\,e^{x_\beta}.
+\]
+Choosing $\gamma_2$ with $\eta(\beta,\gamma_2)\ne0$ gives $c_\beta(\gamma_1)=\kappa_\beta\,\eta(\beta,\gamma_1)$ with
+$\kappa_\beta=c_\beta(\gamma_2)/\eta(\beta,\gamma_2)$, which is (ii). For (iii), let $\hat\iota^*$ be the involution
+\cite[(9.4)]{BT}, which acts by $\iota^*$ on coefficients and by $\eps\mapsto-\eps$. The substitution
+$\eps\mapsto-\eps$ takes a series with Borel transform $\hat\varphi(\xi)$ to one with Borel transform
+$-\hat\varphi(-\xi)$, so $\dD_{-\omega}\circ\hat\iota^*=\hat\iota^*\circ\dD_\omega$. Applying this to
+$\hat\iota^*(x_\gamma)=-x_\gamma$ gives $-\kappa_{-\beta}\,\eta(-\beta,\gamma)\,e^{-x_\beta}=\kappa_\beta\,\eta(\beta,\gamma)\,e^{-x_\beta}$.
+\end{proof}
+
+\begin{corollary}\label{cor:stokesx}
+In the situation of Theorem \ref{thm:rigid}:
+\begin{itemize}
+\item[(i)] if $z_\beta$ is the first singular point on its ray then
+\[
+\hx_\gamma(z_\beta+\zeta)=\frac{\kappa_\beta\,\eta(\beta,\gamma)}{2\pi i}\Big(\frac{e^{\theta_\beta}}{\zeta}+\hat e_\beta(\zeta)\,\log\zeta\Big)+\textup{regular},
+\]
+where $\hat e_\beta$ is the Borel transform of $e^{\phi_\beta}-e^{\theta_\beta}=e^{\theta_\beta}(e^{\delta_\beta}-1)$. Thus
+the variation of $\hx_\gamma$ around $\xi=z_\beta$ is $\kappa_\beta\,\eta(\beta,\gamma)\,\hat e_\beta(\xi-z_\beta)$;
+\item[(ii)] let $\ell=\bR_{>0}\,z_\beta$ with $\beta$ primitive, at a point of $M$ where the classes with central
+charge on $\ell$ are the positive multiples of $\beta$. Then the Stokes automorphism is
+\begin{equation}\label{eq:stokesx}
+\fS_\ell(x_\gamma)=x_\gamma+\eta(\beta,\gamma)\sum_{k\ge1}k\,\kappa_{k\beta}\,e^{k x_\beta},
+\end{equation}
+the time-one flow of the Hamiltonian $\sum_{k\ge1}\kappa_{k\beta}\,e^{kx_\beta}$.
+\end{itemize}
+\end{corollary}
+
+\begin{proof}
+Part (i) is \eqref{eq:alienx} read through \eqref{eq:sing} and \eqref{eq:alien}. For (ii), since
+$\eta(\beta,\beta)=0$ the derivations $\dD_{kz_\beta}$ annihilate $x_\beta$, hence all $e^{jx_\beta}$; so they commute,
+and $\exp(\sum_k\dD_{kz_\beta})$ acts on $x_\gamma$ through its linear term.
+\end{proof}
+
+\begin{remarks}\label{rem:DT}
+(a) \emph{Donaldson--Thomas invariants.} Write $\kappa_\beta=-\sigma(\beta)\,\mathrm{DT}(\beta)/2\pi i$, and suppose
+that $\mathrm{DT}(k\beta)=\Omega(\beta)/k^2$ in the situation of Corollary \ref{cor:stokesx}(ii). Then
+\eqref{eq:stokesx} becomes
+\[
+\fS_\ell\colon\quad e^{x_\gamma}\longmapsto e^{x_\gamma}\,\big(1-\sigma(\beta)\,e^{x_\beta}\big)^{\Omega(\beta)\langle\beta,\gamma\rangle},
+\]
+which is the BPS automorphism of the Riemann--Hilbert problems of \cite{Br}. For Joyce structures obtained
+by solving those problems one therefore expects Hypothesis \ref{hyp:R} to hold with these values of
+$\kappa_\beta$. The orientation conventions (which side of the ray is $S_{d+}$) have not been matched with those of \cite{Br};
+they affect the overall sign of the $\kappa_\beta$. The normalisation is consistent with the conifold free
+energies, see Remark \ref{rem:lit}(a).
+
+(b) \emph{Wall-crossing.} Since the $x_\gamma$ are single-valued on $X^0$, the composite of the Stokes
+automorphisms over a fixed sector is locally constant on $M$. When central charges of non-proportional
+classes align, this is the Kontsevich--Soibelman wall-crossing formula for the $\kappa_\beta$.
+
+(c) \emph{Analytic version.} The same rigidity holds for honest functions: two systems of flat, homogeneous,
+periodic Darboux co-ordinates on a sector differ by a map $x_\gamma\mapsto x_\gamma+\sum_\mu c_\mu(\gamma)e^{x_\mu}$ with
+constant coefficients, and one recovers \eqref{eq:stokesx} without mentioning alien derivations. This is
+Proposition \ref{prop:transition}.
+\end{remarks}
+
+\subsection{Alien derivatives of the \texorpdfstring{$\tau$}{tau}-function}
+Let $B$, $\Upsilon$ and $\tau$ be as in Section \ref{sec:tau}. Recall the formula \eqref{eq:tauformula}, which
+expresses $\eps\,\partial_\eps\log\tau$ through the $x_\gamma$.
+
+\begin{theorem}\label{thm:tau}
+Suppose that Assumption 9.3 of \cite{BT} and Hypothesis \ref{hyp:R} hold. Then $\log\tau$ is resurgent, its
+singular points are among the $z_\beta$, and with $\kappa_\beta$ as in Theorem \ref{thm:rigid}
+\begin{equation}\label{eq:alientau}
+\dD_{z_\beta}\log\tau=\kappa_\beta\,\big(\tfrac12\,x_\beta-1\big)\,e^{x_\beta}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By Proposition \ref{prop:tauformula} the series $\sum_{k\ge1}\eps^kT_k$ is obtained from the $x_i$ by products,
+$\eps\,\partial_\eps$ and its inverse, which preserve resurgence. Apply $\dD=\dD_{z_\beta}$ to
+\eqref{eq:tauformula}; the function $J$ does not depend on $\eps$. Writing $\beta=\sum_pb_p\,\dd z_p$, so that
+$\dD x_i=\kappa_\beta\sum_pb_p\eta_{pi}\,e^{x_\beta}$ by \eqref{eq:alienx}, and using
+$\sum_i\eta_{pi}\omega_{ij}=\delta_{pj}$ and $\sum_j\omega_{ij}\eta_{pj}=-\delta_{ip}$,
+\[
+\omega\big(\dD x,\eps\,\partial_\eps x\big)=\kappa_\beta\,e^{x_\beta}\,\eps\,\partial_\eps x_\beta,\qquad
+\omega\big(x,\eps\,\partial_\eps\dD x\big)=-\kappa_\beta\,x_\beta\,\eps\,\partial_\eps\big(e^{x_\beta}\big).
+\]
+Hence
+\[
+\eps\,\partial_\eps\big(\dD\log\tau\big)=-\tfrac12\,\kappa_\beta\,(1-x_\beta)\,\eps\,\partial_\eps\big(e^{x_\beta}\big)
+=\kappa_\beta\,\eps\,\partial_\eps\Big[\big(\tfrac12x_\beta-1\big)e^{x_\beta}\Big].
+\]
+The difference of the two sides of \eqref{eq:alientau} is therefore independent of $\eps$. It is also
+$e^{-z_\beta/\eps}$ times a formal Laurent series, so it vanishes.
+\end{proof}
+
+\begin{corollary}\label{cor:tau}
+In the situation of Theorem \ref{thm:tau}:
+\begin{itemize}
+\item[(i)] $\log\tau$ and the $x_\gamma$ have the same singular points $z_\beta$ and the same Stokes constants
+$\kappa_\beta$, but the singularity of $\log\tau$ is one order worse. In the notation of \eqref{eq:sing},
+at $\xi=z_\beta$
+\begin{align*}
+\hx_\gamma:&\quad a=0,&&c=\kappa_\beta\,\eta(\beta,\gamma)\,e^{\theta_\beta};\\
+\log\tau:&\quad a=-\tfrac12\,\kappa_\beta\,z_\beta\,e^{\theta_\beta},&&
+c=\kappa_\beta\,e^{\theta_\beta}\big(\tfrac12\theta_\beta-1-\tfrac12z_\beta\,x^{(1)}_\beta\big).
+\end{align*}
+Thus $\hx_\gamma$ has a simple pole and the Borel transform of $\log\tau$ has a double pole, with leading
+coefficient $\frac{\kappa_\beta}{2\pi i}\cdot\frac{z_\beta}{2}\,e^{\theta_\beta}$;
+\item[(ii)] in the situation of Corollary \ref{cor:stokesx}(ii),
+\begin{equation}\label{eq:stokestau}
+\fS_\ell(\log\tau)=\log\tau+\sum_{k\ge1}\kappa_{k\beta}\,\big(\tfrac12\,k\,x_\beta-1\big)\,e^{k x_\beta};
+\end{equation}
+\item[(iii)] if moreover $\kappa_{k\beta}=-\sigma(\beta)^k\,\Omega(\beta)/2\pi i\,k^2$ as in Remark \ref{rem:DT}(a), then
+\[
+\fS_\ell(\tau)=\tau\cdot\exp\Big\{\frac{\Omega(\beta)}{2\pi i}\Big[\Li_2\big(\sigma(\beta)\,e^{x_\beta}\big)
++\tfrac12\,x_\beta\,\log\big(1-\sigma(\beta)\,e^{x_\beta}\big)\Big]\Big\},
+\]
+which for $\sigma(\beta)=1$ is $\exp\big(\tfrac{\Omega(\beta)}{2\pi i}L(e^{x_\beta})\big)$ with
+$L(X)=\Li_2(X)+\tfrac12\log X\,\log(1-X)$ the Rogers dilogarithm.
+\end{itemize}
+\end{corollary}
+
+\begin{proof}
+(i) is \eqref{eq:alienx} and \eqref{eq:alientau} written out with $e^{x_\beta}=e^{-z_\beta/\eps}e^{\theta_\beta}(1+\eps\,x^{(1)}_\beta+\cdots)$.
+For (ii), $\dD_{jz_\beta}$ annihilates $x_\beta$, hence the right-hand side of \eqref{eq:alientau} for $k\beta$, so the
+exponential series for $\fS_\ell$ stops at the linear term. (iii) is a resummation.
+\end{proof}
+
+\begin{remark}\label{rem:frame}
+The reason for \eqref{eq:alientau} is that only the Darboux frame jumps. The section $\tau_B$ of the line
+bundle $L_\eps$ of \cite[Proposition 7.10]{BT} involves no choice of frame, and $\tau$ is its expression in the
+frame with connection form $\Theta_\eps=\tfrac12\omega(x,\dd x)$. Under an infinitesimal symplectomorphism
+$\dD x_\gamma=\{H,x_\gamma\}$, with $H$ a function of the $x_i$, this form changes by the Lie derivative
+$\dd\big[(1-\tfrac12E_x)H\big]$, where $E_x=\sum_ix_i\,\partial/\partial x_i$. Hence in general
+$\dD\log\tau=(\tfrac12E_x-1)H$, which is \eqref{eq:alientau} for $H=\kappa_\beta\,e^{x_\beta}$. For the finite Stokes
+automorphism the corresponding generating function is the Rogers dilogarithm, as in \cite{APP}.
+\end{remark}
+
+\subsection{The partition function: the lattice sum}\label{sec:Z}
+
+We keep the Lagrangian $B$ of Section \ref{sec:tau}, assume Assumptions 9.3 and 10.6 of \cite{BT}, and take a
+$\nabla$-flat Lagrangian sub-bundle $U\subset T_M|_B$, complementary to $T_B$, which is spanned by sections of the
+lattice. As in \cite[Section 10.3]{BT} choose a basis $(\gamma_a,\gamma_a^\vee)$ of $\Gamma$ with
+$\langle\gamma_a,\gamma_b^\vee\rangle=\delta_{ab}$ such that $U$ is spanned by the $\eta^\flat(\gamma_a)$, write
+$z'_a=z_{\gamma_a}$, $z''_a=z_{\gamma_a^\vee}$ and similarly $x'_a$, $x''_a$, and define $\alpha\in\{0,\tfrac12\}^d$ by
+$\sigma(\gamma_a)=e^{2\pi i\alpha_a}$. Then $\omega=-(2\pi i)^{-1}\sum_a\dd z'_a\wedge\dd z''_a$, the $z'_a$ are flat
+co-ordinates on $B$, and \cite[Corollary 10.11]{BT} states that
+\begin{equation}\label{eq:lattice}
+\tau=\exp\Big(-\frac{x'\cdot x''}{4\pi i}\Big)\cdot\sum_{\rho\in\alpha+\bZ^d}s_\rho\,e^{-\rho\cdot x''}\,\Ztop\big(-\eps\,(x'+2\pi i\,\rho)\big),
+\end{equation}
+where $\Ztop=\exp\big(\sum_{g\ge0}\eps^{2g-2}F_g\big)$ and $F_0=(4\pi i)^{-1}z'\cdot z''$, so that
+$\partial F_0/\partial z'_a=z''_a/2\pi i$. We regard $\Ztop$ as a function of $z'$.
+
+For $\beta=\sum_a(n_a\gamma_a+m_a\gamma_a^\vee)$, which we write as $\beta=n\cdot\gamma+m\cdot\gamma^\vee$, we have
+$x_\beta=n\cdot x'+m\cdot x''$ and $z_\beta=n\cdot z'+m\cdot z''$. Define operators on functions of $z'$ by
+\begin{equation}\label{eq:ops}
+\sz_\beta=n\cdot z'+2\pi i\,\eps^2\,m\cdot\pd{}{z'},\qquad\sX_\beta=\sigma(\beta)\,\exp\big(-\sz_\beta/\eps\big).
+\end{equation}
+Thus $\sz_\beta$ is the central charge $z_\beta$ with the dual periods $z''_a$ replaced by the operators
+$2\pi i\,\eps^2\,\partial/\partial z'_a$; note that $2\pi i\,\eps^2\,\partial\Ztop/\partial z'_a=(z''_a+O(\eps^2))\,\Ztop$.
+Since $[\sz_\beta,\sz_{\beta'}]=-2\pi i\,\eps^2\langle\beta,\beta'\rangle$, the Baker--Campbell--Hausdorff formula and the
+defining property of the quadratic refinement give
+\begin{equation}\label{eq:torus}
+\sX_\beta=(-1)^{n\cdot m}\,\sigma(\beta)\,e^{-n\cdot z'/\eps}\,T_m,\qquad
+\sX_\beta\,\sX_{\beta'}=\sX_{\beta+\beta'},
+\end{equation}
+where $T_m$ is the shift $(T_mY)(z')=Y(z'-2\pi i\,\eps\,m)$.
+So the $\sX_\beta$ form a commuting family, and $\sX_\beta\Ztop$ is $e^{-z_\beta/\eps}\Ztop$ times a power series in
+$\eps$: explicitly
+\[
+\sX_\beta\Ztop=(-1)^{n\cdot m}\,\sigma(\beta)\,e^{-z_\beta/\eps}\,e^{\pi i\,m\cdot P\cdot m}\,\big(1+O(\eps)\big)\cdot\Ztop,
+\]
+where $P_{ab}=\partial z''_a/\partial z'_b$ is the period matrix, and $|e^{\pi i\,m\cdot P\cdot m}|<1$ for $m\ne0$ by
+the positivity of $B$.
+
+Let $Y$ be a formal expression of the same kind as $\Ztop$, that is, an element of the module
+$\bigoplus_{\mu\in\Gamma}\Ztop\,e^{-z_\mu/\eps}\,\cO(B)((\eps))$, which is preserved by the operators
+\eqref{eq:ops}. Put
+\[
+\sZ[Y]=\sum_{\rho\in\alpha+\bZ^d}s_\rho\,e^{-\rho\cdot x''}\,Y\big(-\eps\,(x'+2\pi i\,\rho)\big),
+\]
+defined by Taylor expansion and summed coefficientwise as in \cite[Corollary 10.11]{BT}. It is a formal function
+of the $x_i$ and $\eps$, and \eqref{eq:lattice} reads $\tau=\exp(-x'\cdot x''/4\pi i)\cdot\sZ[\Ztop]$.
+
+\begin{lemma}\label{lem:lattice}
+With the notation above:
+\begin{itemize}
+\item[(i)] $s_{\rho+m}=\sigma(m\cdot\gamma^\vee)\,s_\rho$ for all $m\in\bZ^d$.
+\item[(ii)] $\sZ[\sX_\beta\,Y]=e^{x_\beta}\cdot\sZ[Y]$.
+\item[(iii)] $\sZ\big[(\sz_\beta/\eps)\,Y\big]=\big(\{x_\beta,-\}-n\cdot x'\big)\,\sZ[Y]$, where
+$\{x_\beta,-\}=\sum_i\eta(\beta,\gamma_i)\,\partial/\partial x_i=2\pi i\,\big(n\cdot\partial/\partial x''-m\cdot\partial/\partial x'\big)$.
+\item[(iv)] $\sZ$ is injective.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+For (i), apply the quasi-periodicity \cite[Lemma 10.5(iii)]{BT} to the expansion \cite[(10.17)]{BT} for the
+lattice vector with co-ordinates $\theta'=2\pi i\,m$, $\theta''=0$, which is $\pm\eta^\flat(m\cdot\gamma^\vee)$;
+re-indexing the sum gives $s_{\rho-m}=\sigma(m\cdot\gamma^\vee)\,s_\rho$, which is (i) because
+$\sigma(-\mu)=\sigma(\mu)$. For (ii) and (iii) one checks from the definition that
+\[
+\sZ\big[e^{-n\cdot z'/\eps}Y\big]=\sigma(n\cdot\gamma)\,e^{n\cdot x'}\,\sZ[Y],\qquad
+\sZ[T_mY]=\sigma(m\cdot\gamma^\vee)\,e^{m\cdot x''}\,\sZ[Y],
+\]
+\[
+\sZ\Big[\eps\,\pd{Y}{z'_a}\Big]=-\pd{}{x'_a}\,\sZ[Y],\qquad
+\sZ\Big[\frac{z'_a}{\eps}\,Y\Big]=\Big(-x'_a+2\pi i\,\pd{}{x''_a}\Big)\,\sZ[Y],
+\]
+using $e^{2\pi i\rho\cdot n}=\sigma(n\cdot\gamma)$ for the first and (i) for the second. Then (ii) follows from
+\eqref{eq:torus} and $\sigma(\beta)=(-1)^{n\cdot m}\sigma(n\cdot\gamma)\,\sigma(m\cdot\gamma^\vee)$, and (iii) from
+\eqref{eq:ops}. For (iv), $Y$ can be recovered from any one Fourier coefficient of $\sZ[Y]$ with respect to
+the variables $x''_a$, as in the discussion after \cite[(10.18)]{BT}.
+\end{proof}
+
+\subsection{The partition function: alien derivatives}
+
+\begin{theorem}\label{thm:Z}
+Suppose that Assumptions 9.3 and 10.6 of \cite{BT} and Hypothesis \ref{hyp:R} hold, and let $B$ and $U$ be as
+above. Then the genus expansion $\sum_{g\ge2}\eps^{2g-2}F_g$ is resurgent, its singular points are among the
+$z_\beta(b)$, and with $\kappa_\beta$ as in Theorem \ref{thm:rigid}
+\begin{equation}\label{eq:alienZ}
+\dD_{z_\beta}\Ztop=-\kappa_\beta\,\Big(1+\frac{\sz_\beta}{\eps}\Big)\,\sX_\beta\,\Ztop
+=-\kappa_\beta\,\sigma(\beta)\,\Big(1+\frac{\sz_\beta}{\eps}\Big)\,e^{-\sz_\beta/\eps}\,\Ztop .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Resurgence follows from Theorem \ref{thm:tau} as in the proof of Corollary \ref{cor:Fg}; see Remark
+\ref{rem:transfer}. Write $\dD=\dD_{z_\beta}$ and $G=\exp(-x'\cdot x''/4\pi i)$. By \eqref{eq:alienx} and the chain
+rule for alien derivations,
+\begin{align*}
+\dD\big(\sZ[Y]\big)&=\sZ\big[\dD Y\big]+\kappa_\beta\,e^{x_\beta}\,\{x_\beta,\sZ[Y]\},\\
+\dD\log G&=\kappa_\beta\,e^{x_\beta}\Big\{x_\beta,-\frac{x'\cdot x''}{4\pi i}\Big\}=\tfrac12\,\kappa_\beta\,e^{x_\beta}\,(m\cdot x''-n\cdot x').
+\end{align*}
+By \eqref{eq:lattice} and \eqref{eq:alientau},
+$\dD\,\sZ[\Ztop]=(\dD\log\tau-\dD\log G)\,\sZ[\Ztop]=\kappa_\beta\,e^{x_\beta}\,(n\cdot x'-1)\,\sZ[\Ztop]$. Therefore
+\[
+\sZ\big[\dD\Ztop\big]=-\kappa_\beta\,e^{x_\beta}\,\big(1-n\cdot x'+\{x_\beta,-\}\big)\,\sZ[\Ztop]
+=-\kappa_\beta\,\sZ\Big[\sX_\beta\Big(1+\frac{\sz_\beta}{\eps}\Big)\Ztop\Big]
+\]
+by Lemma \ref{lem:lattice}(ii),(iii), and the result follows from Lemma \ref{lem:lattice}(iv).
+\end{proof}
+
+\begin{corollary}\label{cor:Z}
+In the situation of Theorem \ref{thm:Z}, put $\Ftot=\log\Ztop$ and let $F$ be the series
+$\sum_{g\ge2}\eps^{2g-2}F_g$.
+\begin{itemize}
+\item[(i)] For $\beta=n\cdot\gamma+m\cdot\gamma^\vee$, with $w=z'-2\pi i\,\eps\,m$,
+\begin{multline*}
+\dD_{z_\beta}F=-\kappa_\beta\,\sigma(\beta)\,(-1)^{n\cdot m}\,e^{-n\cdot z'/\eps}\\
+\times\Big[1+\frac{n\cdot z'}{\eps}-2\pi i\,n\cdot m+2\pi i\,\eps\,m\cdot\pd{\Ftot}{z'}(w)\Big]\,
+\exp\big(\Ftot(w)-\Ftot(z')\big) .
+\end{multline*}
+This is $e^{-z_\beta/\eps}$ times a Laurent series in $\eps$, with leading term
+\[
+-\kappa_\beta\,\sigma(\beta)\,(-1)^{n\cdot m}\,e^{\pi i\,m\cdot P\cdot m}\,\frac{z_\beta}{\eps}\,e^{-z_\beta/\eps}.
+\]
+\item[(ii)] If $m=0$, that is, if $z_\beta$ is an integral combination of the flat co-ordinates $z'_a$, then
+\begin{equation}\label{eq:PS}
+\dD_{z_\beta}F=-\kappa_\beta\,\sigma(\beta)\,\Big(1+\frac{z_\beta}{\eps}\Big)\,e^{-z_\beta/\eps}
+\end{equation}
+exactly: at $\xi=z_\beta$ the Borel transform of $F$ has a double pole and a simple pole and no logarithm.
+\item[(iii)] In the situation of Corollary \ref{cor:stokesx}(ii),
+\[
+\fS_\ell(\Ztop)=\exp\Big(-\sum_{k\ge1}\kappa_{k\beta}\,\Big(1+\frac{k\,\sz_\beta}{\eps}\Big)\,\sX_\beta^k\Big)\,\Ztop,
+\]
+and if $\kappa_{k\beta}=-\sigma(\beta)^k\,\Omega(\beta)/2\pi i\,k^2$ then
+\begin{equation}\label{eq:IM}
+\fS_\ell(\Ztop)=\exp\Big\{\frac{\Omega(\beta)}{2\pi i}\Big[\Li_2\big(e^{-\sz_\beta/\eps}\big)
+-\frac{\sz_\beta}{\eps}\,\log\big(1-e^{-\sz_\beta/\eps}\big)\Big]\Big\}\,\Ztop .
+\end{equation}
+\end{itemize}
+\end{corollary}
+
+\begin{proof}
+(i) is \eqref{eq:alienZ} written out using \eqref{eq:torus}; the leading term comes from
+$2\pi i\,\partial F_0/\partial z'_a=z''_a$ and
+$\Ftot(w)-\Ftot(z')=-m\cdot z''/\eps+\pi i\,m\cdot P\cdot m+O(\eps)$.
+(ii) is the case $m=0$. For (iii), the operators $(1+k\,\sz_\beta/\eps)\,\sX_\beta^k$ commute with each other and
+with the $\dD_{jz_\beta}$, and $\sz_{k\beta}=k\,\sz_\beta$, $\sX_{k\beta}=\sX_\beta^k$,
+$\sigma(\beta)^k\sX_\beta^k=e^{-k\sz_\beta/\eps}$.
+\end{proof}
+
+\begin{remarks}\label{rem:lit}
+(a) \emph{Conifold.} For the free energies $F^{\mathrm{con}}_g=\frac{B_{2g}}{2g(2g-2)}\,\nu^{2-2g}$, $\nu=z/2\pi i$,
+the Borel transform of $\sum_{g\ge2}\eps^{2g-2}F^{\mathrm{con}}_g$ is
+\[
+\frac1{4\pi^2}\sum_{k\ge1}\Big[\frac{z}{k\,(\xi-kz)^2}-\frac1{k^2(\xi-kz)}-\frac{z}{k\,(\xi+kz)^2}-\frac1{k^2(\xi+kz)}\Big],
+\]
+so that $\dD_{kz}F^{\mathrm{con}}=\frac{1}{2\pi i\,k^2}\,(1+kz/\eps)\,e^{-kz/\eps}$ for all $k\in\bZ\setminus\{0\}$, as in
+\cite{PS}. This is \eqref{eq:PS} with $\kappa_{k\beta}\,\sigma(k\beta)=-1/2\pi i\,k^2$, that is, with
+$\Omega(\beta)=1$ in the normalisation of Remark \ref{rem:DT}(a).
+
+(b) \emph{Shifts.} For $\beta=\gamma_a^\vee$ we have $\sz_\beta/\eps=\eps\,\partial/\partial\nu_a$ with
+$\nu=z'/2\pi i$, and \eqref{eq:IM} is, up to the normalisations of $\nu$ and of the string coupling, the
+formula \cite[(1.1)]{IM} of Iwaki and Mari\~no for the Stokes automorphism of the topological string partition
+function, with their Stokes constant $a=\Omega(\beta)/2\pi i=-\kappa_\beta\,\sigma(\beta)$. The lattice sum
+\eqref{eq:lattice} is \cite[(2.4)]{IM} up to the factor $\exp(-x'\cdot x''/4\pi i)$ and the constants $s_\rho$,
+and under it Corollary \ref{cor:tau}(iii) becomes \cite[(1.2)]{IM}: that factor accounts for the difference
+between $\Li_2$ and the Rogers dilogarithm, and the change of variables in \cite[(1.2)]{IM} is the inverse of
+\eqref{eq:stokesx}. In \cite{IM} the formula is
+derived for Painlev\'e I from summability assumptions, and conjectured in general. For general $\beta$,
+Corollary \ref{cor:Z}(i) has the form of the multi-instanton amplitudes of \cite{GM}: the partition function
+at a point shifted by $2\pi i\,\eps\,m$, with a prefactor linear in the shifted instanton action. The normalisations have not been compared with those of \cite{GM}.
+
+(c) \emph{Other polarisations.} The free energies for another polarisation are obtained from $\Ztop$ by the
+heat-type operator of \cite[Proposition 5.1]{BT}, which commutes with alien derivations. So the singular
+points and the constants $\kappa_\beta$ are the same for all polarisations, including the conjugate one. Only the
+operator $\sz_\beta$ should change, by a term proportional to $\eps^2$ times the propagator; this has not been written out.
+\end{remarks}
+
+\begin{remark}\label{rem:transfer}
+\emph{Transfer of summability.} The proof of Corollary \ref{cor:Fg} works with ``Gevrey'' replaced by
+``$1$-summable in a direction $d$, locally uniformly'', since that class is also stable under (G1)--(G4)
+\cite{MS}; the extension of $\Psi$ across the polar locus is obtained by applying Cauchy's integral formula on
+the circles $|w_1|=r_1$ to the continued Borel transform. So if the $\delta_\gamma$ are $1$-summable in the
+direction $d$ locally uniformly on $X^0$, then so are $\sum_{k\ge1}\eps^kT_k$ on $X^0_B$, $\Psi$ on $X_B$, and
+$\sum_{g\ge2}\eps^{2g-2}F_g$ on $B$, and the Borel sums are related by the same formulas.
+\end{remark}
+
+\subsection{Summary}
+Suppose that the $F_g$ arise from a Joyce structure as in \cite[Theorem 10.7]{BT}, and grant Hypothesis
+\ref{hyp:R} for the formal Darboux co-ordinates. Then:
+\begin{itemize}[leftmargin=2em]
+\item the Borel singularities of the genus expansion at a point $b\in B$ are at the central charges
+$z_\beta(b)$ of the classes with $\kappa_\beta\ne0$, the same points as for the $x_\gamma$ and for $\log\tau$;
+\item the Stokes data are the same constants $\kappa_\beta$, one for each class, subject to the wall-crossing
+formula (Remark \ref{rem:DT}(b));
+\item the alien derivations act on $\Ztop$ through the commuting operators $\sX_\beta$, which the lattice sum
+\eqref{eq:lattice} turns into multiplication by $e^{x_\beta}$. The complexity of the trans-series of $\Ztop$, with
+its shifts of the argument when $m\ne0$, is entirely produced by the lattice sum;
+\item for the $x_\gamma$ themselves the structure is as simple as it can be: a simple pole and a logarithm at
+$\xi=z_\beta$, with variation $\kappa_\beta\,\eta(\beta,\gamma)$ times the Borel transform of $e^{x_\beta}$ (Corollary
+\ref{cor:stokesx}(i)).
+\end{itemize}
+
+
+\section{Honest Darboux co-ordinates on sectors}\label{sec:sectorial}
+
+Results (C) and (D) are about honest functions with the properties of the formal Darboux co-ordinates, defined
+for $\eps$ in a sector. This section contains the definition; the basic fact that two such systems on the same
+sector differ by a substitution with constant coefficients, supported on a strictly convex cone of classes
+(Proposition \ref{prop:transition}); and the consequence for the $\tau$-function (Proposition
+\ref{prop:taujump}).
+
+\subsection{Definition and transition maps}
+Fix a point $z^0\in M$ and integral linear co-ordinates near it. For a ball $M'$ around $z^0$ put
+$X^0_{M'}=X^0\cap\pi^{-1}(M')$. A \emph{sector} is an open set $S=\{\eps\in\bC^*:a<\arg\eps<b\}$; we write
+$S'\Subset S$ for a closed subsector, and $S_r=S\cap\{|\eps|<r\}$.
+
+\begin{definition}\label{def:sectorial}
+\emph{Sectorial Darboux co-ordinates} on $S$ near $z^0$ are holomorphic functions $x^S_\gamma$, $\gamma\in\Gamma$,
+defined on an open subset $\mathcal U\subset X^0_{M'}\times S$ for some ball $M'$ around $z^0$, such that
+\begin{itemize}[leftmargin=3em]
+\item[(S0)] $\mathcal U$ is invariant under the translations $t_m$, and for every compact $K\subset X^0_{M'}$ and
+every $S'\Subset S$ it contains $K\times S'_r$ for some $r>0$;
+\item[(S1)] $x^S_{\gamma_1+\gamma_2}=x^S_{\gamma_1}+x^S_{\gamma_2}$;
+\item[(S2)] $(h_j+\eps^{-1}v_j)(x^S_\gamma)=0$ for all $j$;
+\item[(S3)] $(E+\eps\,\partial/\partial\eps)(x^S_\gamma)=0$;
+\item[(S4)] $t_m^*(x^S_\gamma)=x^S_\gamma+2\pi i\,\gamma(m)$;
+\item[(S5)] $x^S_\gamma+z_\gamma/\eps-\theta_\gamma\to0$ as $\eps\to0$, uniformly on $K\times S'_r$, for all $K$ and
+$S'$ as in (S0);
+\item[(S6)] $\{x^S_{\gamma_1},x^S_{\gamma_2}\}=\eta(\gamma_1,\gamma_2)$.
+\end{itemize}
+\end{definition}
+
+Thus (S1)--(S4) and (S6) are the properties of the formal Darboux co-ordinates, and (S5) asks only for the
+leading behaviour. No rate of convergence and no asymptotic expansion is assumed.
+
+\begin{proposition}[Transition maps]\label{prop:transition}
+Let $x$ and $x'$ be two systems of sectorial Darboux co-ordinates on the same sector $S$ near $z^0$, and let
+$S'\Subset S$. Then there are constants $c_\mu(\gamma)\in\bC$ for $\mu,\gamma\in\Gamma$, additive in $\gamma$ and
+independent of $S'$, and there is $\rho_1>0$, such that, with $M'$ the ball of radius $\rho_1/2$ around $z^0$:
+\begin{itemize}
+\item[(i)] for every compact $K\subset X^0_{M'}$ there is $r>0$ such that on $K\times S'_r$
+\begin{equation}\label{eq:transition}
+x'_\gamma=x_\gamma+\sum_{\mu\in\Gamma}c_\mu(\gamma)\,e^{x_\mu},
+\end{equation}
+the series converging absolutely and uniformly;
+\item[(ii)] if $c_\mu(\gamma)\ne0$ for some $\gamma$, then
+$\operatorname{Re}\big(e^{-i\varphi}z_\mu(z^0)\big)\ge\rho_1\,\|\mu\|$ for all $\varphi\in\arg S'$, where
+$\|\mu\|=\sum_i|\mu_i|$; in particular $\operatorname{Re}(z_\mu(z^0)/\eps)>0$ for all $\eps\in S$;
+\item[(iii)] $|x'_\gamma-x_\gamma|\le C\,e^{-\rho_1/4|\eps|}$ on $K\times S'_r$;
+\item[(iv)] the substitution $x_\gamma\mapsto x_\gamma+\sum_\mu c_\mu(\gamma)\,e^{x_\mu}$ preserves the Poisson
+bracket, and is $\exp\{H,-\}$ for a unique formal Hamiltonian $H=\sum_\mu\kappa_\mu\,e^{x_\mu}$, the sum being over
+the semigroup generated by the classes in (ii);
+\item[(v)] for every $A>0$ and every compact $K\subset X^0_{M'}$ there are $C,r>0$ such that, for all $\mu$, all
+$(z,\theta)\in K$ and all $\eps=t\,e^{ia}\in S'_r$,
+\[
+\big|c_\mu(\gamma)\,e^{x_\mu(z,\theta,\eps)}\big|\le C\,e^{-A\|\mu\|}\exp\Big(-\operatorname{Re}\big(e^{-ia}z_\mu(z)\big)\Big(\frac1t-\frac1r\Big)\Big).
+\]
+\end{itemize}
+\end{proposition}
+
+\subsection{Proof of Proposition \ref{prop:transition}}
+\begin{proof}
+Fix $\gamma$ and put $f=x'_\gamma-x_\gamma$. Let $x_i=x_{\gamma_i}$ for the basis $\gamma_i=\dd z_i$, and
+$g_i=x_i+z_i/\eps-\theta_i$. By (S5) and Cauchy's estimates the $g_i$ and their first derivatives tend to $0$ as
+$\eps\to0$ in $S'$, uniformly on compact subsets of $X^0$ near the fibre over $z^0$. The function $f$ is flat,
+homogeneous, invariant under the $t_m$, and tends to $0$ in the same sense.
+
+\smallskip\noindent\emph{Step 1: a Fourier expansion on a transversal.}
+Choose $\theta^0$ and $\rho>0$ such that $\bar B(z^0,\rho)\times\{\theta^0\}\subset X^0$, and paths $\ell_j$ in the
+fibre from $\theta^0+2\pi i\,e_j$ to $\theta^0$ which stay in $X^0$ over $\bar B(z^0,\rho)$, as in the proof of
+Theorem \ref{thm:gevrey}. For $\eps\in S'_r$ with $r$ small, the map
+\[
+z\longmapsto x(z,\theta^0,\eps)=-\eps^{-1}\big(z-\eps\,\theta^0-\eps\,g(z,\theta^0,\eps)\big)
+\]
+is injective on $B(z^0,\rho)$, being a small perturbation of an affine map, and its image contains the ball of
+radius $2\rho_1/|\eps|$ about $X_\eps=\theta^0-z^0/\eps$, where $\rho_1=\rho/4$. So there is a holomorphic
+function $F_\eps$ on that ball with $f(z,\theta^0,\eps)=F_\eps(x(z,\theta^0,\eps))$.
+
+We claim that $F_\eps(X+2\pi i\,e_j)=F_\eps(X)$ when both points lie in the ball. Let $X=x(z,\theta^0,\eps)$ and
+$X+2\pi i\,e_j=x(z',\theta^0,\eps)$. By (S4), $x(z,\theta^0+2\pi i\,e_j,\eps)=X+2\pi i\,e_j$. Lift the path $\ell_j$
+to the leaf of the distribution spanned by the $\eps h_k+v_k$ through the point $(z,\theta^0+2\pi i\,e_j)$; for
+small $\eps$ the lift exists and ends at a point $(z'',\theta^0)$ with $|z''-z|=O(|\eps|)$. Since $x$ and $f$ are
+constant along the lift, $x(z'',\theta^0,\eps)=X+2\pi i\,e_j$, so $z''=z'$ by injectivity, and
+$f(z',\theta^0,\eps)=f(z,\theta^0+2\pi i\,e_j,\eps)=f(z,\theta^0,\eps)$.
+
+Since the radius of the ball is much larger than $2\pi$, the function $F_\eps$ extends to a
+$2\pi i\,\bZ^n$-periodic holomorphic function on the tube
+$T_\eps=\{X:|\operatorname{Re}X-\operatorname{Re}X_\eps|<\rho_1/|\eps|\}$, and therefore has a Laurent expansion
+$F_\eps(X)=\sum_\mu c_\mu(\eps)\,e^{X_\mu}$ which converges absolutely and locally uniformly on $T_\eps$.
+
+\smallskip\noindent\emph{Step 2: the coefficients are constants.}
+By (S3) the functions $x_i$ and $f$ are invariant under $(z,\eps)\mapsto(\lambda z,\lambda\eps)$ for $\lambda$ near
+$1$. Hence $F_{\lambda\eps}=F_\eps$ on an open subset of $T_\eps\cap T_{\lambda\eps}$, which is a tube over a
+convex set, and so $c_\mu(\lambda\eps)=c_\mu(\eps)$ by the uniqueness of Laurent coefficients. Thus the
+$c_\mu=c_\mu(\gamma)$ are constant on the connected set $S'_r$, and
+\begin{equation}\label{eq:slice}
+f=\sum_\mu c_\mu(\gamma)\,e^{x_\mu}
+\end{equation}
+on the slice $\theta=\theta^0$, $|z-z^0|<\rho_1$. Both sides are flat, and the leaves of the pencil are
+transverse to the slice, so \eqref{eq:slice} holds on a neighbourhood of the slice. By the identity theorem it
+holds on $K\times S'_r$ for every compact $K\subset X^0_{M'}$, because $x$ maps this set into $T_\eps$ when
+$|z-z^0|\le\rho_1/2$ and $r$ is small. This is (i), except for the uniformity of the convergence.
+
+\smallskip\noindent\emph{Step 3: decay.}
+Let $m(\eps)$ be the supremum of $|f(z,\theta^0,\eps)|$ over $z\in B(z^0,\rho)$; it tends to $0$ as $\eps\to0$ in
+$S'$. Every point of $T_\eps$ is congruent modulo $2\pi i\,\bZ^n$ to a point of the image of $B(z^0,\rho)$, so
+$|F_\eps|\le m(\eps)$ on $T_\eps$, and Cauchy's inequality for Laurent coefficients gives
+$|c_\mu|\,e^{\mu(a)}\le m(\eps)$ for all $a\in\operatorname{Re}T_\eps$. Taking
+$a=\operatorname{Re}X_\eps+b/|\eps|$ with $b\in\bR^n$, $|b|<\rho_1$, and writing $\varphi=\arg\eps$,
+\begin{equation}\label{eq:cmu}
+|c_\mu|\le m(\eps)\,\exp\Big(-\mu(\operatorname{Re}\theta^0)+\frac{1}{|\eps|}\Big[\operatorname{Re}\big(e^{-i\varphi}z_\mu(z^0)\big)-\mu(b)\Big]\Big).
+\end{equation}
+Let $\eps\to0$ along a ray. If the bracket is negative for some admissible $b$ then $c_\mu=0$; since
+$\sup_b\mu(b)=\rho_1\|\mu\|$ this is (ii). For $\mu=0$ we get $|c_0|\le m(\eps)\to0$. The expansion
+\eqref{eq:transition} is unique, so the constants do not change when $S'$ is enlarged.
+
+For (iii), let $(z,\theta)\in K$ and $\eps\in S'_{r/2}$. Apply \eqref{eq:cmu} with $2\eps$ in place of $\eps$ and
+$\mu(b)\to\rho_1\|\mu\|$, and combine it with
+$|e^{x_\mu}|\le\exp\big(\mu(\operatorname{Re}\theta)-|\eps|^{-1}\operatorname{Re}(e^{-i\varphi}z_\mu(z))+\|\mu\|\big)$ and
+$|z_\mu(z)-z_\mu(z^0)|\le\tfrac12\rho_1\|\mu\|$. With $C_K=\sup_K|\operatorname{Re}\theta-\operatorname{Re}\theta^0|$ this gives
+\begin{align*}
+\big|c_\mu\,e^{x_\mu}\big|&\le\sup m\cdot\exp\Big(\|\mu\|\,(C_K+1)-\frac{1}{2|\eps|}\operatorname{Re}\big(e^{-i\varphi}z_\mu(z^0)\big)\Big)\\
+&\le\sup m\cdot\exp\Big(\|\mu\|\,\Big(C_K+1-\frac{\rho_1}{2|\eps|}\Big)\Big)
+\end{align*}
+by (ii). Summing over $\mu\ne0$ gives (iii) for small $|\eps|$, and the uniform convergence in (i).
+
+\smallskip\noindent\emph{Step 4: the Poisson bracket.}
+By (S6) for both systems and \eqref{eq:transition}, the functions $x_\gamma+\sum_\mu c_\mu(\gamma)e^{x_\mu}$ have the
+same brackets as the $x_\gamma$. By (ii) the classes $\mu$ which occur lie in a strictly convex cone, so the
+substitution is an automorphism of a completed algebra which is graded by the semigroup they generate, and it
+is unipotent. Its logarithm $D$ is a derivation of the Poisson bracket, and so is each graded component
+$D_\mu$, $D_\mu(x_\gamma)=d_\mu(\gamma)\,e^{x_\mu}$. As in the proof of Theorem \ref{thm:rigid} this forces
+$d_\mu(\gamma)=\kappa_\mu\,\eta(\mu,\gamma)$, which is (iv).
+
+\smallskip\noindent\emph{Step 5: the bound \textup{(v)}.}
+We may assume that the construction above is valid on $S'_{2r}$. Let $(z,\theta)\in K$ and $\eps=t\,e^{ia}\in S'_r$.
+Apply \eqref{eq:cmu} at the point $r\,e^{ia}$, with $\mu(b)\to\rho_1\|\mu\|$, and combine it with
+$|e^{x_\mu(z,\theta,\eps)}|\le\exp\big(\mu(\operatorname{Re}\theta)-t^{-1}\operatorname{Re}(e^{-ia}z_\mu(z))+\|\mu\|\big)$ and
+$\operatorname{Re}(e^{-ia}z_\mu(z^0))\le\operatorname{Re}(e^{-ia}z_\mu(z))+\tfrac12\rho_1\|\mu\|$. With $C_K$ as in Step 3,
+\[
+\big|c_\mu\,e^{x_\mu(z,\theta,\eps)}\big|\le\sup m\cdot
+\exp\Big(-\|\mu\|\,\Big(\frac{\rho_1}{2r}-C_K-1\Big)-\operatorname{Re}\big(e^{-ia}z_\mu(z)\big)\Big(\frac1t-\frac1r\Big)\Big),
+\]
+which is (v) as soon as $\rho_1/2r\ge C_K+1+A$.
+\end{proof}
+
+\subsection{Borel sums}
+For $d\in\bR$ and $\alpha>0$ put $S_{d,\alpha}=\{\eps:\ |\arg\eps-d|<\tfrac\pi2+\alpha\}$.
+
+\begin{lemma}\label{lem:borelsums}
+\begin{itemize}
+\item[(i)] Let $d\in\sS(z^0)$, with $\alpha$ and $M'$ as in Definition \ref{def:summable}. Then the Borel sums
+$x^d_\gamma$ are sectorial Darboux co-ordinates on $S_{d,\alpha}$ near $z^0$, and they are Gevrey-$1$ asymptotic to
+the $x_\gamma$: for every compact $K\subset X^0_{M'}$ and every $S'\Subset S_{d,\alpha}$ there are $C,K_0,r>0$ with
+\begin{equation}\label{eq:gevreyasym}
+\Big|x^d_\gamma-\sum_{k=-1}^{N-1}\eps^k\,x^{(k)}_\gamma\Big|\le C\,K_0^N\,N!\,|\eps|^N\qquad\text{on }K\times S'_r,\ \text{for all }N\ge0 .
+\end{equation}
+\item[(ii)] Conversely, let $y_\gamma$ be sectorial Darboux co-ordinates near $z^0$ on a sector $S$ which contains
+the closed half-plane $|\arg\eps-d|\le\pi/2$, and suppose that they satisfy \eqref{eq:gevreyasym} for all compact
+$K\subset X^0_{M'}$ and all $S'\Subset S$. Then $d\in\sS(z^0)$ and $y_\gamma=x^d_\gamma$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(i) Borel summation in the directions near $d$ is an injective homomorphism from the algebra of series which
+are $1$-summable in these directions, locally uniformly in the parameters, to an algebra of holomorphic
+functions; it commutes with $\eps\,\partial_\eps$ and with differentiation in the parameters, and the sum is
+Gevrey-$1$ asymptotic to the series \cite{Ba,MS}. So the identities \eqref{eq:flat}, the additivity in $\gamma$,
+the relations $\{x_{\gamma_1},x_{\gamma_2}\}=\eta(\gamma_1,\gamma_2)$ and
+$t_m^*x_\gamma=x_\gamma+2\pi i\,\gamma(m)$ hold for the sums; this gives (S1)--(S4) and (S6). (S5) holds because
+$\delta_\gamma$ has no constant term, and (S0) because the Borel transforms are periodic, so that the bounds on a
+compact set hold on its translates.
+(ii) is Watson's theorem \cite{Ba,MS}: a function which is Gevrey-$1$ asymptotic to a series on a sector of
+opening greater than $\pi$, uniformly on closed subsectors, is the Borel sum of that series in the bisecting
+directions; in particular the Borel transform has the continuation required in Definition
+\ref{def:summable}.
+\end{proof}
+
+So for sectors of opening greater than $\pi$, the existence of sectorial Darboux co-ordinates with the Gevrey
+property is \emph{equivalent} to Borel summability. The next proposition is the analogue of Theorem
+\ref{thm:tau} and Corollary \ref{cor:tau}(ii) for Borel sums; it does not use Hypothesis \ref{hyp:R}.
+
+\begin{proposition}[The jump of $\tau$]\label{prop:taujump}
+Let $B$ and $\tau=\exp\sum_{k\ge-1}\eps^kT_k$ be as in Section \ref{sec:tau}, let $z^0\in B$, and let $d_-<d_+<d_-+\pi$
+be two directions in $\sS(z^0)$, with Borel sums $x^\pm$.
+\begin{itemize}
+\item[(i)] The series $\sum_{k\ge1}\eps^kT_k$ is Borel summable in the directions $d_\pm$, locally uniformly on
+$X^0_B$ near $z^0$. If $\tau^\pm$ denote $\exp(\eps^{-1}T_{-1}+T_0)$ times the exponentials of its Borel sums, then
+$\eps\,\partial_\eps\log\tau^\pm=-J-\tfrac12\,\omega\big(x^\pm,\eps\,\partial_\eps x^\pm\big)$.
+\item[(ii)] Suppose that the classes which occur in the transition map between $x^+$ and $x^-$ are multiples
+of a single primitive class $\beta$, so that by Proposition \ref{prop:transition}(iv)
+\[
+x^-_\gamma=x^+_\gamma+\eta(\beta,\gamma)\,H'\big(x^+_\beta\big),\qquad H(u)=\sum_{k\ge1}\kappa_{k\beta}\,e^{ku}.
+\]
+Then, on the common domain,
+\begin{equation}\label{eq:taujump}
+\log\tau^--\log\tau^+=\sum_{k\ge1}\kappa_{k\beta}\,\big(\tfrac12\,k\,x^+_\beta-1\big)\,e^{k\,x^+_\beta}.
+\end{equation}
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+(i) By \eqref{eq:tauformula}, $\sum_{k\ge1}k\,\eps^kT_k=-J-\tfrac12\omega(x,\eps\,\partial_\eps x)+\eps^{-1}T_{-1}$. The
+right-hand side is obtained from the $\delta_\gamma$ by products and $\eps\,\partial_\eps$, so it is Borel summable
+in the directions $d_\pm$, with sum given by the same expression in $x^\pm$; and the inverse of
+$\eps\,\partial_\eps$ on series without constant term preserves summability.
+(ii) Write $u=x^+_\beta$ and $n_i=\eta(\beta,\gamma_i)$ for the basis $\gamma_i=\dd z_i$, so that
+$x^-_i=x^+_i+n_i\,H'(u)$. The series for $H$ and $H'$ converge by Proposition \ref{prop:transition}(i). As in
+the proof of Theorem \ref{thm:tau}, $\omega(n,y)=y_\beta$ and $\omega(y,n)=-y_\beta$ for every vector $y$, and
+$\omega(n,n)=\eta(\beta,\beta)=0$. Hence
+\[
+\omega\big(x^-,\eps\,\partial_\eps x^-\big)-\omega\big(x^+,\eps\,\partial_\eps x^+\big)
+=-u\;\eps\,\partial_\eps\big(H'(u)\big)+H'(u)\;\eps\,\partial_\eps u=\eps\,\partial_\eps\big[2H(u)-u\,H'(u)\big],
+\]
+and by (i) the two sides of \eqref{eq:taujump} have the same derivative with respect to $\eps$. Both tend to
+zero as $\eps\to0$ in the common sector: the left-hand side because the two Borel sums have the same
+asymptotic expansion, the right-hand side because it is exponentially small. So they are equal.
+\end{proof}
+
+In the notation of Section \ref{sec:conv} this is \eqref{eq:stokestau}, with $\tau^\pm=S_{d\pm}\tau$ for the ray
+through $z_\beta$. For a general Poisson substitution $\fS$ relating $x^-$ to $x^+$ the same proof gives
+$\log\tau^--\log\tau^+=-G(x^+)$, where $G$ is the generating function defined by
+$\dd G=\fS^*\Theta-\Theta$ for the form $\Theta=\tfrac12\omega(x,\dd x)$, as in Remark \ref{rem:frame}.
+
+\begin{remarks}\label{rem:sectorial}
+(a) \emph{Sectors covering the plane.} Suppose that sectors $S_1,\dots,S_p$ cover $\bC^*$ and that there are
+sectorial Darboux co-ordinates $x^i$ on each $S_i$ near $z^0$. Then every $x^i$ satisfies
+\eqref{eq:gevreyasym}. Indeed by Proposition \ref{prop:transition}(iii) the differences are exponentially
+small on the overlaps, so the Ramis--Sibuya theorem \cite{RS,Ba} gives a formal series to which each
+$x^i_\gamma+z_\gamma/\eps-\theta_\gamma$ is Gevrey-$1$ asymptotic, with coefficients in $\cO(X^0_{M'})$. Asymptotic
+expansions which are uniform on compact sets may be differentiated term by term, so by (S2)--(S4) this
+series is flat and homogeneous with periodic coefficients, and by uniqueness it is $\delta_\gamma$. (This argument
+does not use Assumption 9.3; it proves it near $z^0$.) With Lemma \ref{lem:borelsums}(ii), a sector containing
+a closed half-plane then gives a direction of Borel summability. This is not used below, since the
+co-ordinates constructed in Section \ref{sec:escape} come with their Gevrey asymptotics.
+
+(b) Without (S6) everything in Proposition \ref{prop:transition} holds except (iv). Part (ii) of the
+proposition is a support property for the classes which occur. It comes for free, from the fact that the
+transition map is holomorphic on a tube over an open cone; the same mechanism gives the exponential bound
+(v) on the coefficients.
+\end{remarks}
+
+
+\section{Good directions and Borel summability}\label{sec:escape}
+
+This section proves result (C). Sectorial Darboux co-ordinates on a sector of opening greater than $\pi$ are
+constructed from the Joyce structure alone, by parallel transport to infinity in the base. No linear problem,
+isomonodromy or Fourier analysis is used, the rank is arbitrary, and the poles of the Joyce structure play no
+role. The hypotheses are Assumption 9.3 and a condition on the base $M$ in the direction considered.
+
+\subsection{The idea}\label{sec:idea}
+Since $W$ is homogeneous of degree $-1$ in $z$, the Joyce structure becomes trivial at infinity in $M$: at the
+point $(\lambda z,\theta)$ the vector fields $h_j$ differ from $\partial/\partial z_j$ by $O(\lambda^{-1})$. For the
+trivial structure the functions $\theta_\gamma-z_\gamma/\eps$ are flat. So one expects honest flat co-ordinates to be
+the limits of $\theta_\gamma-z_\gamma/\eps$ along the leaves of $h_\eps$, as the leaf is followed out to infinity
+over $M$. Moving $z$ to $\lambda z$ at fixed $\eps$ is the same as moving $\eps$ to $\eps/\lambda$, so going to
+infinity turns the asymptotic statement as $\eps\to0$ into an exact one.
+
+The limit has to be taken in a direction in which these functions stay bounded. Fix $\eps$ and a point
+$x=(z^0,\theta^0)\in X^0$, let $m\in\bR^n$ be a \emph{real} vector, and transport $x$ by the connection
+$h_\eps=h+\eps^{-1}v$ along the path
+\[
+z(s)=z^0+i\,\eps\,s\,m,\qquad s\ge0,
+\]
+in the integral linear co-ordinates. Three things happen.
+
+\emph{(1) No exponential grows or decays.} For every class $\gamma$ the real part of $z_\gamma(s)/\eps$ is
+constant, so $|e^{-z_\gamma(s)/\eps}|$ does not change.
+
+\emph{(2) The fibre point stays in a bounded region.} To leading order in $\eps$ a leaf of $h_\eps$ is
+$\theta=\theta^0+(z-z^0)/\eps$, so the transported point is $\theta(s)\approx\theta^0+i\,s\,m$. Its real part is
+constant: it winds around a translate of the compact torus of the fibre, and so it stays in a compact set modulo
+the lattice. (For a vector $m$ which is not real, $\operatorname{Re}\theta$ grows linearly.) The torus may meet the
+polar locus, but the polar locus has real codimension two, and the path can be moved off it.
+
+\emph{(3) The truncated series become exact.} Put $x^{\le N}_\gamma=\sum_{k=-1}^N\eps^kx^{(k)}_\gamma$. Since
+$x^{(N)}_\gamma$ is homogeneous of degree $-N$ in $z$, and $|z(s)|\to\infty$, the derivative of $x^{\le N}_\gamma$
+along the transported path is $O(s^{-N-1})$ (Lemma \ref{lem:conserve}). So $x^{\le N}_\gamma$ has a limit, which is
+an exact first integral of $h_\eps$ and is Gevrey-asymptotic to $x_\gamma$.
+
+What has to be assumed is that the path stays in $M$, uniformly after rescaling. The rescaled points $z(s)/s$
+tend to $i\eps m$, a point at which all central charges lie on the real line $i\eps\,\bR$. So the condition is
+that $M$ contains such \emph{aligned} points, together with the cone joining them to $z^0$.
+
+\subsection{Statement}
+A \emph{conic chart} is a connected open subset $V\subset M$ on which the integral linear co-ordinates give an
+injective map $z\colon V\to\bC^n\setminus\{0\}$ whose image is invariant under multiplication by positive real
+numbers. We identify $V$ with its image. (Nothing changes if $V$ is only a manifold with a local isomorphism to
+$M$, for example an open subset of a covering space of $M$.) We write $X^\infty=X\setminus X^0$ for the polar
+locus, $\lambda\cdot(z,\theta)=(\lambda z,\theta)$ for $\lambda>0$, and $u_\gamma=\sum_j\gamma_ju_j$ for $u\in\bC^n$ and
+$\gamma\in\Gamma$. On $X_V=V\times\bC^n$ we use the distance
+$\dist\big((z,\theta),(z',\theta')\big)=\max(|z-z'|,|\theta-\theta'|)$. Since $E(W)=-W$, and by \eqref{eq:flat},
+the polar locus is invariant under the action of $\bR_{>0}$, the leaves of $h_\eps$ are taken to those of
+$h_{\lambda\eps}$, and
+\begin{equation}\label{eq:scale}
+x^{(k)}_\gamma(\lambda z,\theta)=\lambda^{-k}\,x^{(k)}_\gamma(z,\theta),\qquad
+x^{\le N}_\gamma(\lambda z,\theta;\lambda\eps)=x^{\le N}_\gamma(z,\theta;\eps).
+\end{equation}
+
+\begin{definition}\label{def:escape}
+Let $V$ be a conic chart, $U\subset V$ an open subset with compact closure $\bar U\subset V$, $m\in\bR^n$ a
+non-zero real vector, and $S$ a sector, with closure $\bar S$ in $\bC^*$. The triple $(U,m,S)$ is an \emph{escape
+datum} if
+\[
+\operatorname{Cone}(U,m,S)=\big\{\lambda z+i\,w\,m:\ z\in\bar U,\ \lambda\ge0,\ w\in\bar S\cup\{0\},\ (\lambda,w)\ne(0,0)\big\}\ \subset\ V .
+\]
+\end{definition}
+
+In particular the aligned points $i\,w\,m$, $w\in\bar S$, lie in $V$. The cone is compact modulo the action of
+$\bR_{>0}$.
+
+\begin{theorem}\label{thm:escape}
+Let $V$ be a conic chart over which Assumption 9.3 of \cite{BT} holds, and let $(U,m,S)$ be an escape datum.
+\begin{itemize}
+\item[(i)] There are sectorial Darboux co-ordinates $x^m_\gamma$ on $S$ near every point of $U$, in the sense of
+Definition \ref{def:sectorial}.
+\item[(ii)] They are Gevrey-$1$ asymptotic to the formal Darboux co-ordinates: for every compact $K\subset X^0_U$
+and every $S'\Subset S$ there are $C,K_0,r>0$ such that on $K\times S'_r$
+\begin{equation}\label{eq:escapegevrey}
+\Big|x^m_\gamma-\sum_{k=-1}^{N-1}\eps^k\,x^{(k)}_\gamma\Big|\le C\,K_0^N\,N!\,|\eps|^N\qquad\text{for all }N\ge0 .
+\end{equation}
+\item[(iii)] For $(x,\eps)\in K\times S'_r$, $x=(z,\theta)$, and every $N\ge1$,
+\begin{equation}\label{eq:escapelimit}
+x^m_\gamma(x;\eps)=\lim_{s\to\infty}x^{\le N}_\gamma\big(x(s);\eps\big),
+\end{equation}
+where $x(s)$ is the $h_\eps$-horizontal lift through $x$ of a path $z+\eps\,u(s)$ in $V$, with $u(0)=0$ and
+$u(s)-i\,s\,m$ bounded, chosen so as to avoid the polar locus (Step 1 of the proof). The lift exists for all
+$s\ge0$, the points $(1+|\eps|s)^{-1}\cdot x(s)$ stay in a subset of $X^0$ which is compact modulo the lattice
+translations, and the limit does not depend on the choice of $u$.
+\item[(iv)] If $S$ contains a closed half-plane $|\arg\eps-d|\le\pi/2$, then the series $\delta_\gamma$ are Borel
+summable in the direction $d$, locally uniformly on $X^0_U$, and the Borel sum of $x_\gamma$ is $x^m_\gamma$.
+\end{itemize}
+\end{theorem}
+
+\subsection{Proof}
+We fix a conic chart $V$ over which Assumption 9.3 holds. Constants called $C$, $K_0$ may change from line to
+line, but do not depend on $N$, on $\eps$, or on the point.
+
+\begin{lemma}[Uniform bounds]\label{lem:unif}
+Let $Q\subset X^0_V$ be a subset which is invariant under the lattice translations and compact modulo them.
+Then there are constants $C,K_0$ such that for all $(z,\theta)\in Q$,
+$\lambda>0$, $k\ge1$ and all $j$,
+\[
+\big|x^{(k)}_\gamma(\lambda z,\theta)\big|\le C\,K_0^k\,k!\,\lambda^{-k},\qquad
+\big|\big(h_jx^{(k)}_\gamma\big)(\lambda z,\theta)\big|\le C\,K_0^{k+1}\,(k+1)!\,\lambda^{-k-1}.
+\]
+\end{lemma}
+
+\begin{proof}
+$Q$ is covered by finitely many of the neighbourhoods of Theorem \ref{thm:gevrey} and their translates. Since the $x^{(k)}_\gamma$ with $k\ge1$ are periodic this gives the first
+bound for $\lambda=1$, and Remark \ref{rem:gevrey}(d) gives the same bound for
+$\partial x^{(k)}_\gamma/\partial\theta_j$. Now use \eqref{eq:scale}, and
+$h_jx^{(k)}_\gamma=-\partial x^{(k+1)}_\gamma/\partial\theta_j$ from \eqref{eq:flat}.
+\end{proof}
+
+\begin{lemma}[Near-conservation]\label{lem:conserve}
+Let $c\colon[a,b]\to V$ be a piecewise smooth path and $x(s)$ an $h_\eps$-horizontal lift of it in $X^0$. Then
+for every $N\ge0$
+\[
+\frac{\dd}{\dd s}\,x^{\le N}_\gamma\big(x(s);\eps\big)=\eps^N\sum_j\dot c_j(s)\,\big(h_jx^{(N)}_\gamma\big)\big(x(s)\big).
+\]
+\end{lemma}
+
+\begin{proof}
+The derivative of a function $f$ along the lift is $\sum_j\dot c_j\,(h_j+\eps^{-1}v_j)f$. By \eqref{eq:flat},
+$v_jx^{(k+1)}_\gamma=-h_jx^{(k)}_\gamma$ for $k\ge-1$ and $v_jx^{(-1)}_\gamma=0$, so the sum
+$\sum_{k=-1}^N\eps^k(h_j+\eps^{-1}v_j)x^{(k)}_\gamma$ telescopes to $\eps^Nh_jx^{(N)}_\gamma$.
+\end{proof}
+
+The next lemma is what makes the construction independent of choices. It says that the leaves of $h_\eps$ have
+no holonomy around loops which are short in the fibre co-ordinates, however they wind around the polar locus.
+
+\begin{lemma}[Short loops]\label{lem:loops}
+Let $D\subset V$ be compact and let $L,\delta,R_1>0$. There is $r_1>0$ with the following property. Let
+$z^1\in D$, let $\theta^1\in\bC^n$ with $|\operatorname{Re}\theta^1|\le R_1$, and let $\ell\colon[0,1]\to\bC^n$ be a
+piecewise smooth loop with $\ell(0)=\ell(1)=0$, of length at most $L$, such that
+$\dist\big((z^1,\theta^1+\ell(\sigma)),X^\infty\big)\ge\delta$ for all $\sigma$. Then for all $\lambda>0$ and all
+$\eps\in\bC^*$ with $|\eps|\le r_1\lambda$, the $h_\eps$-horizontal lift of the loop
+$\sigma\mapsto\lambda z^1+\eps\,\ell(\sigma)$ through the point $(\lambda z^1,\theta^1)$ exists and is closed.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:scale} we may take $\lambda=1$. Write $h_j=\partial/\partial z_j+\sum_qc_{jq}\,\partial/\partial\theta_q$
+as in the proof of Theorem \ref{thm:gevrey}. The lift is the solution of
+\[
+\frac{\dd\theta_q}{\dd\sigma}=\ell_q'(\sigma)+\eps\sum_j\ell_j'(\sigma)\,c_{jq}\big(z^1+\eps\,\ell(\sigma),\theta\big).
+\]
+The right-hand side is holomorphic in $(\eps,\theta)$ near $\eps=0$, and for $\eps=0$ the solution with initial
+value $\theta$ is $\theta+\ell(\sigma)$. The $c_{jq}$ are periodic, hence bounded on the set of points at distance
+at least $\delta/4$ from $X^\infty$ with $z$ in a compact neighbourhood of $D$ and
+$|\operatorname{Re}\theta|\le R_1+L+\delta$. So there is $r_1>0$, depending only on $D,L,\delta,R_1$, such that
+for $|\eps|<r_1$ and $|\theta-\theta^1|<\delta/4$ the solution exists on $[0,1]$ and stays within $\delta/2$ of
+$\theta^1+\ell(\sigma)$. Its value $\operatorname{Hol}_\eps(\theta)$ at $\sigma=1$ is holomorphic in $(\eps,\theta)$,
+including at $\eps=0$, and $\operatorname{Hol}_0$ is the identity. For $\eps\ne0$, Lemmas \ref{lem:conserve} and
+\ref{lem:unif} give
+$x^{\le N}_\gamma(z^1,\operatorname{Hol}_\eps\theta)-x^{\le N}_\gamma(z^1,\theta)=O(|\eps|^{N+1})$ for every fixed $N$,
+because the base loop has length at most $|\eps|L$. The terms $-z_\gamma/\eps$ cancel, so
+\[
+\big(\operatorname{Hol}_\eps\theta-\theta\big)_\gamma+\sum_{k=1}^N\eps^k\Big[x^{(k)}_\gamma\big(z^1,\operatorname{Hol}_\eps\theta\big)-x^{(k)}_\gamma\big(z^1,\theta\big)\Big]=O\big(|\eps|^{N+1}\big).
+\]
+Write $\operatorname{Hol}_\eps\theta-\theta=\sum_{j\ge1}\eps^ja_j(\theta)$. If $a_i=0$ for $i<j$ then the left-hand side
+with $N=j$ is $\eps^j(a_j)_\gamma+O(\eps^{j+1})$, so $a_j=0$. Hence $\operatorname{Hol}_\eps$ is the identity.
+\end{proof}
+
+By contrast, the paths used below have length of order $1/|\eps|$ in the fibre co-ordinates. For these the
+transport is not a regular perturbation of the case $\eps=0$, and it has holonomy; this is the source of the
+Stokes automorphisms.
+
+\begin{proof}[Proof of Theorem \ref{thm:escape}]
+Fix $K$ and $S'$. For $z\in\pi(K)$, $\eps\in S'$ and $s\ge0$,
+\[
+\frac{z+i\,\eps\,s\,m}{1+|\eps|s}=\lambda z+i\,w\,m,\qquad\lambda=\frac1{1+|\eps|s},\quad w=\eps\,s\,\lambda,\quad\lambda+|w|=1 .
+\]
+The points of the cone with $\lambda+|w|=1$ form a compact set; let $D\subset V$ be its closed
+$\rho$-neighbourhood, for some $\rho>0$. Let $R_K$ be the maximum of $|\operatorname{Re}\theta|$ on $K$, and for
+$\delta>0$ put
+\[
+Q_\delta=\big\{(b,\vartheta):\ b\in D,\ |\operatorname{Re}\vartheta|\le R_K+4,\ \dist\big((b,\vartheta),X^\infty\big)\ge\delta\big\}.
+\]
+This is a set as in Lemma \ref{lem:unif}.
+
+\smallskip\noindent\emph{Step 1: paths in the fibre.}
+Let $C_0,\delta>0$. A piecewise smooth path $u\colon[0,\infty)\to\bC^n$ is called \emph{admissible} for $(x,\eps)$,
+where $x=(z,\theta)$, if
+\begin{equation}\label{eq:path}
+u(0)=0,\qquad|u'|\le C_0,\qquad|u(s)-i\,s\,m|\le3,\qquad\dist\big((b(s),\theta+u(s)),X^\infty\big)\ge2\delta
+\end{equation}
+for all $s\ge0$, where $b(s)=(z+\eps\,u(s))/(1+|\eps|s)$. Note that $b(s)$ differs by at most $3|\eps|$ from the
+point $(z+i\,\eps\,s\,m)/(1+|\eps|s)$ of the cone, so that $b(s)\in D$ if $3|\eps|\le\rho$; and that
+$|b'(s)|\le C|\eps|$, where $C$ depends only on $C_0$ and $D$. We claim that there are $\delta\in(0,1)$ and
+$C_0,r_0>0$ such that for all $(x,\eps)\in K\times S'_{r_0}$ there is a path which satisfies \eqref{eq:path} with
+$4\delta$ in place of $2\delta$.
+
+The polar locus is a closed analytic subset of $X$ which is invariant under the lattice and meets each fibre in
+a proper analytic subset. We use two consequences.
+
+(a) \emph{There is $\delta_1>0$ such that for every $b\in D$ and every $c\in\bC^n$ with
+$|\operatorname{Re}c|\le R_K+4$, the ball of radius $\tfrac18$ about $c$ in the fibre over $b$ contains a point
+$\vartheta$ with $\dist((b,\vartheta),X^\infty)\ge2\delta_1$.} Otherwise there are $b_k\in D$ and $c_k$ such that every
+point of the ball about $c_k$ is within $1/k$ of $X^\infty$. Translating by the lattice we may assume that the
+$c_k$ are bounded, and pass to a limit $(b,c)$. Then every point of the open ball of radius $\tfrac18$ about $c$
+in the fibre over $b$ lies in the closed set $X^\infty$, which is impossible.
+
+(b) \emph{For all $\varrho,\delta_0>0$ there are $L,\delta_2>0$ such that any two points $\vartheta_1,\vartheta_2$ of the
+fibre over a point $b\in D$ with $|\vartheta_1-\vartheta_2|\le\varrho$, $|\operatorname{Re}\vartheta_i|\le R_K+4$ and
+$\dist((b,\vartheta_i),X^\infty)\ge\delta_0$ can be joined by a piecewise smooth path of length at most $L$, in the
+ball of radius $\varrho+1$ about $\vartheta_1$, all of whose points satisfy $\dist((b,\vartheta),X^\infty)\ge8\delta_2$.}
+Indeed, fix such a triple $(b^0,\vartheta^0_1,\vartheta^0_2)$. The complement of a proper analytic subset of a ball is
+connected, so there is a path $p$ from $\vartheta^0_1$ to $\vartheta^0_2$ in the ball of radius $\varrho+\tfrac12$ about
+$\vartheta^0_1$, in the fibre over $b^0$, which avoids the polar locus. Let $L_0$ be its length and $\eta_0>0$ its
+distance from $X^\infty$. For a triple $(b,\vartheta_1,\vartheta_2)$ of the same kind within
+$\min(\tfrac12\eta_0,\tfrac12\delta_0,\tfrac14)$ of the first one, the path in the fibre over $b$ which follows the
+segment from $\vartheta_1$ to $\vartheta^0_1$, then $p$, then the segment from $\vartheta^0_2$ to $\vartheta_2$, has length at
+most $L_0+n$, lies in the ball of radius $\varrho+1$ about $\vartheta_1$, and stays at distance at least
+$\min(\tfrac12\eta_0,\tfrac12\delta_0)$ from $X^\infty$, because the distance to $X^\infty$ is $1$-Lipschitz. The set of
+triples is compact modulo the lattice, and everything is invariant under the lattice, so finitely many such
+neighbourhoods suffice.
+
+Now let $\delta_1$ be as in (a), and smaller than the distance from $K$ to $X^\infty$; let $L$ and $\delta_2$ be given by
+(b) for $\varrho=1$ and $\delta_0=\delta_1$; and put $\delta=\min(\delta_2,\tfrac12)$, $T=1/(2|m|)$ and $C_0=L/T$. Given
+$(x,\eps)$ we construct $u$ on the intervals $[kT,(k+1)T]$ successively. Put $\vartheta_0=\theta$. Suppose that $u$
+has been defined on $[0,kT]$, with $\theta+u(kT)=\vartheta_k$, where
+\[
+\big|\vartheta_k-\theta-i\,kT\,m\big|\le\tfrac18,\qquad\dist\big((b_k,\vartheta_k),X^\infty\big)\ge\delta_1,\qquad b_k=b(kT);
+\]
+this holds for $k=0$. By (a) there is a point $\vartheta_{k+1}$ within $\tfrac18$ of $\theta+i\,(k+1)T\,m$ with
+$\dist((b_k,\vartheta_{k+1}),X^\infty)\ge2\delta_1$. Since $|\vartheta_{k+1}-\vartheta_k|\le\tfrac18+\tfrac12+\tfrac18$, (b)
+gives a path from $\vartheta_k$ to $\vartheta_{k+1}$ in the fibre over $b_k$, and we let $\theta+u(s)$,
+$kT\le s\le(k+1)T$, run through it at constant speed. Then $|u'|\le C_0$ and
+$|u(s)-i\,s\,m|\le2+\tfrac18+\tfrac12$ on this interval. During the step the base point $b(s)$ moves by at most
+$C|\eps|T$, which is less than $\delta_1$ and less than $4\delta_2$ if $r_0$ is small enough. Since the distance to
+$X^\infty$ is $1$-Lipschitz, $\dist((b(s),\theta+u(s)),X^\infty)\ge4\delta_2\ge4\delta$ on the interval and
+$\dist((b_{k+1},\vartheta_{k+1}),X^\infty)\ge\delta_1$, so the construction continues. This proves the claim.
+
+In Steps 2--4 the constants $C_0$ and $\delta$ are arbitrary, $u$ denotes a path which is admissible for
+$(x,\eps)\in K\times S'$, and $|\eps|$ is less than a bound which depends on $C_0$, $\delta$, $K$ and $S'$.
+
+\smallskip\noindent\emph{Step 2: the lift follows the path.}
+Put $z(s)=z+\eps\,u(s)$, and let $x(s)=(z(s),\theta(s))$ be the horizontal lift through $x$, as long as it
+exists. Since $z_\gamma(s)-z_\gamma=\eps\,u_\gamma(s)$,
+\[
+\theta_\gamma(s)-\theta_\gamma-u_\gamma(s)=\Big[x^{\le1}_\gamma\big(x(s)\big)-x^{\le1}_\gamma(x)\Big]-\eps\Big[x^{(1)}_\gamma\big(x(s)\big)-x^{(1)}_\gamma(x)\Big].
+\]
+As long as $|\theta(s)-\theta-u(s)|\le\delta$, the point $(1+|\eps|s)^{-1}\cdot x(s)=(b(s),\theta(s))$ lies in
+$Q_{\delta}$, so by Lemmas \ref{lem:conserve} and \ref{lem:unif}, applied with $Q=Q_\delta$ and $\lambda=1+|\eps|s$, the
+right-hand side is bounded by
+\[
+C\,|\eps|^2\int_0^\infty\frac{\dd\sigma}{(1+|\eps|\sigma)^2}+C\,|\eps|\ \le\ C_1\,|\eps| .
+\]
+If $C_1|\eps|<\delta$ it follows, by continuity in $s$, that the lift exists for all $s\ge0$, because the
+coefficients of the vector fields $h_j$ are bounded on the set of points $\lambda\cdot q$ with $q\in Q_\delta$ and
+$\lambda\ge1$, and that
+\[
+|\theta(s)-\theta-u(s)|\le C_1|\eps|,\qquad(1+|\eps|s)^{-1}\cdot x(s)\in Q_{\delta}\qquad\text{for all }s\ge0 .
+\]
+
+\smallskip\noindent\emph{Step 3: the limit and the estimate.}
+By Lemmas \ref{lem:conserve} and \ref{lem:unif}, for $N\ge1$ and $s<s'$,
+\begin{align*}
+\Big|x^{\le N}_\gamma\big(x(s')\big)-x^{\le N}_\gamma\big(x(s)\big)\Big|
+&\le C\,K_0^{N+1}(N+1)!\,|\eps|^{N+1}\int_s^{\infty}\frac{\dd\sigma}{(1+|\eps|\sigma)^{N+1}}\\
+&=\frac{C\,K_0^{N+1}(N+1)!\,|\eps|^{N}}{N\,(1+|\eps|s)^{N}} .
+\end{align*}
+So the limit \eqref{eq:escapelimit} exists. It does not depend on $N$, because
+$\eps^Nx^{(N)}_\gamma(x(s))=O((1+|\eps|s)^{-N})$. Taking $s=0$ gives
+$|x^m_\gamma-x^{\le N}_\gamma(x)|\le2\,C\,K_0^{N+1}N!\,|\eps|^N$, and adding $|\eps^Nx^{(N)}_\gamma(x)|$ gives
+\eqref{eq:escapegevrey} for $N\ge1$, with new constants; the case $N=0$ follows from $N=1$.
+
+\smallskip\noindent\emph{Step 4: independence of the path.}
+Let $u$ and $\tilde u$ be two admissible paths for $(x,\eps)$, with lifts $x(s)$ and $\tilde x(s)$ and rescaled base
+points $b(s)$, $\tilde b(s)$. For each integer $k\ge0$ the points $\theta+u(k)$ and $\theta+\tilde u(k)$ are at
+distance at most $6$, and $|b(k)-\tilde b(k)|\le6|\eps|$; so both are at distance at least $\delta$ from $X^\infty$ in
+the fibre over $b(k)$, and by (b) of Step 1, with $\varrho=6$ and $\delta_0=\delta$, they are joined by a path
+$\theta+\kappa_k$ in that fibre, of length at most $L'$ and at distance at least $8\delta_2'$ from $X^\infty$. We take
+$\kappa_0$ constant. Let $\ell_k$ be the loop based at $u(k)$ which follows $u$ from $k$ to $k+1$, then
+$\kappa_{k+1}$, then $\tilde u$ backwards, then $\kappa_k$ backwards. It has length at most $2C_0+2L'$, and since the
+rescaled base points involved are within $C|\eps|$ of $b(k)$, the points $(b(k),\theta+\ell_k(\sigma))$ are at
+distance at least $\delta'=\min(\delta,4\delta_2')$ from $X^\infty$. By Step 2 the point $\theta(k)$ is within
+$C_1|\eps|$ of $\theta+u(k)$. The base loop $z+\eps\,\ell_k$ starts at $z(k)=(1+|\eps|k)\,b(k)$. So Lemma
+\ref{lem:loops}, applied with $z^1=b(k)$, $\theta^1=\theta(k)$, $\lambda=1+|\eps|k$ and the loop $\ell_k-u(k)$, shows
+that for small $|\eps|$ the lift of $z+\eps\,\ell_k$ through $x(k)$ exists and is closed. By induction on $k$ it
+follows that $\tilde x(k)$ is the end point of the lift of $z+\eps\,\kappa_k$ which starts at $x(k)$: if this holds
+for $k$, the closed lift of $\ell_k$ through $x(k)$ runs from $x(k)$ to $x(k+1)$, then along the lift of
+$z+\eps\,\kappa_{k+1}$ to a point $y$, then backwards over $z+\eps\,\tilde u$ to a point $y'$, and then backwards
+over $z+\eps\,\kappa_k$ to $x(k)$; so $y'=\tilde x(k)$ and $y=\tilde x(k+1)$. By Lemmas \ref{lem:conserve} and
+\ref{lem:unif} the values of $x^{\le N}_\gamma$ at $x(k)$ and $\tilde x(k)$ differ by
+$O(|\eps|^{N+1}(1+|\eps|k)^{-N-1})$, which tends to zero. So the two limits agree.
+
+\smallskip\noindent\emph{Step 5: the properties \textup{(S0)--(S6)}.}
+Steps 1--4 define $x^m_\gamma$ on $K\times S'_r$, for some $r>0$, as the limit along any admissible path, for any
+constants. The definitions for different $K$ and $S'$ agree where both apply, by Step 4. Let
+$(x_1,\eps_1)\in K\times S'_r$ and let $u$ be the path of Step 1 for this point. The conditions \eqref{eq:path}
+are stable: the rescaled base point $b(s)$ is a Lipschitz function of $(z,\eps)$ near $(z_1,\eps_1)$, uniformly
+in $s$, so $u$ is admissible for all $(x,\eps)$ in a neighbourhood of $(x_1,\eps_1)$. On this neighbourhood the
+lift $x(s)$ depends holomorphically on $(x,\eps)$ for each $s$, and by Step 3 the convergence in
+\eqref{eq:escapelimit} is uniform. So $x^m_\gamma$ is holomorphic. The domain is invariant under the lattice
+because the pencil and the polar locus are. This gives (S0), and (iii).
+
+For (S2), let $x'$ be the end point of the horizontal lift through $x$ of a short path $c$ in the base, from
+$z$ to $z'$. The path $u$ is admissible for the points of this lift, so the lifts of the paths
+$c(\tau)+\eps\,u(s)$ through them exist for all $s$. Since the connection $h_\eps$ is flat, they sweep out a
+horizontal surface: $x'(s)$ is the end point of the horizontal lift through $x(s)$ of the translate
+$c+\eps\,u(s)$ of $c$. By Lemmas \ref{lem:conserve} and \ref{lem:unif} the values of $x^{\le N}_\gamma$ at $x(s)$
+and $x'(s)$ differ by $O((1+|\eps|s)^{-N-1})$. Hence $x^m_\gamma(x')=x^m_\gamma(x)$: the function $x^m_\gamma$ is
+constant on the leaves of $h_\eps$. Additivity (S1) is clear. The lattice translations $t_e$, $e\in\bZ^n$, and the maps
+$(z,\theta,\eps)\mapsto(\lambda z,\theta,\lambda\eps)$ with $\lambda>0$ near $1$, preserve the pencil, take paths
+of the form $z+\eps\,u$ to paths of the same form, which are again admissible, and satisfy
+$t_e^*x^{\le N}_\gamma=x^{\le N}_\gamma+2\pi i\,\gamma(e)$ and \eqref{eq:scale}. This gives (S4), and the invariance
+of the holomorphic function $x^m_\gamma$ under these rescalings, which is (S3). (S5) is \eqref{eq:escapegevrey}
+with $N=1$. For (S6), parallel transport preserves the Poisson bracket of the fibres, because the $v_j$ are
+translations and the $h_j$ are Hamiltonian in the fibre directions. So the bracket of the functions
+$x\mapsto x^{\le N}_{\gamma_i}(x(s))$, $i=1,2$, is the value at $x(s)$ of
+$\{x^{\le N}_{\gamma_1},x^{\le N}_{\gamma_2}\}$. This is $\eta(\gamma_1,\gamma_2)+O((1+|\eps|s)^{-N-1})$: the terms of
+order at most $N$ in $\eps$ are those of $\{x_{\gamma_1},x_{\gamma_2}\}=\eta(\gamma_1,\gamma_2)$, and the others are
+$\eps^p$ times functions which are homogeneous of degree $-p$ in $z$, with $p>N$, and bounded on $Q_\delta$. Uniform
+limits of holomorphic functions may be differentiated, so (S6) follows.
+
+\smallskip\noindent\emph{Step 6: Borel summability.}
+By \eqref{eq:escapegevrey} the co-ordinates $x^m_\gamma$ satisfy \eqref{eq:gevreyasym} on $S$. If $S$ contains a
+closed half-plane $|\arg\eps-d|\le\pi/2$, then (iv) is Lemma \ref{lem:borelsums}(ii).
+\end{proof}
+
+\begin{remark}[Dependence on $m$]\label{rem:chamber}
+The co-ordinates $x^m$ depend only on the connected component of $m$ in the set of real vectors for which
+$(U,m,S)$ is an escape datum: if $m_a$, $a\in[0,1]$, is a continuous family of such vectors then
+$x^{m_0}_\gamma=x^{m_1}_\gamma$. Here is a sketch of the proof, which has not been written out. For large $s$
+consider the triangle in the fibre with vertices $\theta$, $\theta+i\,s\,m_0$ and $\theta+i\,s\,m_1$, swept out by
+the segments in the directions $m_a$; the corresponding base points lie in the cones of the escape data.
+Divide it into cells of bounded size and move their vertices and edges off the polar locus as in Step 1. By
+Lemma \ref{lem:loops} the lift of the boundary of each cell is closed, hence so is that of the boundary of the
+triangle, and the third side, of length $O(s)$, changes $x^{\le N}_\gamma$ by $O(s\,(1+|\eps|s)^{-N-1})$.
+
+We call these components \emph{chambers}. For two chambers and the same $\eps$ the co-ordinates $x^m$,
+$x^{m'}$ are sectorial Darboux co-ordinates on a common sector, so by Proposition \ref{prop:transition} they
+differ by a Poisson substitution with constant coefficients, supported on classes with
+$\operatorname{Re}(z_\mu/\eps)>0$. In this description a Stokes automorphism is a scattering map: it compares two
+regions at infinity in $M$ in which the pencil becomes trivial. They are separated by directions $m$ with
+$m_\beta=0$ for some class $\beta$, along which $z_\beta/\eps$ stays bounded and the pencil does not become
+trivial. This remark is not used below.
+\end{remark}
+
+\subsection{Good directions}\label{sec:gap}
+For a direction $d$ put $\eps_d=e^{id}$ and
+\[
+m_d(z)=\operatorname{Im}\big(z/\eps_d\big)\in\bR^n,\qquad S_{d,\alpha}=\big\{\eps:\ |\arg\eps-d|<\tfrac\pi2+\alpha\big\}.
+\]
+The path of Section \ref{sec:idea} for $\eps=\eps_d$ and $m=m_d(z^0)$ is
+\begin{equation}\label{eq:canonical}
+\frac{z(s)}{\eps_d}=\operatorname{Re}\Big(\frac{z^0}{\eps_d}\Big)+i\,(1+s)\operatorname{Im}\Big(\frac{z^0}{\eps_d}\Big):
+\end{equation}
+it stretches the imaginary parts of the numbers $z_\gamma/\eps_d$ and leaves the real parts alone. In particular
+$|z_\gamma(s)|$ is non-decreasing for every class.
+
+\begin{definition}\label{def:good}
+Let $V$ be a conic chart and $z^0\in V$. A direction $d$ is \emph{good} at $z^0$ if
+\[
+\cC_d(z^0)=\big\{\lambda\,z^0+i\,w\,m_d(z^0):\ \lambda\ge0,\ \operatorname{Re}(w/\eps_d)\ge0,\ (\lambda,w)\ne(0,0)\big\}\ \subset\ V .
+\]
+We write $\sG(z^0)\subset\bR/2\pi\bZ$ for the set of good directions at $z^0$.
+\end{definition}
+
+Thus $d$ is good if $V$ contains the aligned points $i\,w\,m_d(z^0)$, for $w$ in the closed half-plane centred on
+the direction $d$, together with the cone which joins them to $z^0$. For every $\eps$ in this half-plane the path
+$z^0+i\,\eps\,s\,m_d(z^0)$, $s\ge0$, lies in the cone. Note that $m_d(z^0)\ne0$ if $d$ is good, because $0\notin V$.
+
+\begin{lemma}\label{lem:goodopen}
+\begin{itemize}
+\item[(i)] A direction $d$ is good at $z^0$ if and only if there are a neighbourhood $U$ of $z^0$ and $\alpha>0$
+such that $(U,m_d(z^0),S_{d,\alpha})$ is an escape datum.
+\item[(ii)] If $d$ is good at $z^0$, then every direction close to $d$ is good at every point close to $z^0$. In
+particular $\sG(z^0)$ is open.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(i) The cone of such an escape datum contains $\cC_d(z^0)$. Conversely let $d$ be good and $m=m_d(z^0)$. The
+points of $\cC_d(z^0)$ with $\lambda+|w|=1$ form a compact subset of the open set $V$, so its closed
+$\rho$-neighbourhood lies in $V$ for some $\rho>0$. Let $U$ be the ball of radius $\rho/2$ about $z^0$ and
+$\alpha<\rho/2|m|$. Let $z\in\bar U$, $\lambda\ge0$ and $w\in\bar S_{d,\alpha}\cup\{0\}$ with $\lambda+|w|=1$. There is
+$w_0$ with $\operatorname{Re}(w_0/\eps_d)\ge0$, $|w_0|=|w|$ and $|w-w_0|\le\alpha|w|$, and then
+\[
+\big|(\lambda z+i\,w\,m)-(\lambda z^0+i\,w_0\,m)\big|\le\tfrac12\lambda\rho+\alpha\,|w|\,|m|<\rho .
+\]
+So $\lambda z+i\,w\,m\in V$, and since $V$ is invariant under $\bR_{>0}$ the whole cone of $(U,m,S_{d,\alpha})$ lies in
+$V$. (ii) The same estimate applies to the points $\lambda z+i\,w\,m_{d'}(z)$ with
+$\operatorname{Re}(w/\eps_{d'})\ge0$, compared with $\lambda z^0+i\,w_0\,m$ for $w_0=w\,e^{i(d-d')}$, because
+$|m_{d'}(z)-m_d(z^0)|\le|z-z^0|+|z^0|\,|d'-d|$.
+\end{proof}
+
+\begin{theorem}\label{thm:good}
+Let $V$ be a conic chart, $z^0\in V$, and let $d$ be a good direction at $z^0$. Then $d\in\sS(z^0)$: near $z^0$ the
+$x_\gamma$ are Borel summable in the direction $d$, locally uniformly on $X^0$. The Borel sums are given by the
+limits \eqref{eq:escapelimit} with $m=m_d(z^0)$, and with $\alpha$ as in Lemma \ref{lem:goodopen}(i) the same
+functions are the Borel sums in every direction $d'$ with $|d'-d|<\alpha$. Thus
+\[
+\sG(z^0)\subset\sS(z^0).
+\]
+\end{theorem}
+
+\begin{proof}
+By Lemma \ref{lem:goodopen}(i) there is an escape datum $(U,m_d(z^0),S_{d,\alpha})$, and the sector $S_{d,\alpha}$
+contains the closed half-plane centred on $d'$ when $|d'-d|<\alpha$. Apply Theorem \ref{thm:escape}.
+\end{proof}
+
+Goodness is easy to check when the boundary of $V$ consists of hyperplanes $z_\beta=0$.
+
+\begin{lemma}\label{lem:hyper}
+Let $\mathcal W\subset\Gamma$ be a set of classes with $|z_\beta(z^0)|\ge c\,\|\beta\|$ for some $c>0$, and suppose
+that $V$ contains every point $z$ of an open cone $\mathcal K\subset\bC^n$ at which $z_\beta\ne0$ for all
+$\beta\in\mathcal W$, where $\mathcal K$ contains the points $\lambda z^0+i\,w\,m_d(z^0)$ with $\lambda\ge0$,
+$w\in\bar S_{d,\alpha}\cup\{0\}$, $(\lambda,w)\ne(0,0)$. If the directions $\pm\arg z_\beta(z^0)$,
+$\beta\in\mathcal W$, all differ from $d$ by more than $\alpha'$, where $\alpha'>\alpha$, then
+$(U,m_d(z^0),S_{d,\alpha})$ is an escape datum for every small enough neighbourhood $U$ of $z^0$. In particular
+$d$ is good at $z^0$.
+\end{lemma}
+
+\begin{proof}
+Let $\beta\in\mathcal W$ and put $\psi=\arg(z^0_\beta/\eps_d)$; replacing $\beta$ by $-\beta$ we may assume that
+$\alpha'<\psi<\pi-\alpha'$. At the point $\lambda z^0+i\,w\,m$ with $m=m_d(z^0)$ we have
+$z_\beta/\eps_d=\lambda\,z^0_\beta/\eps_d+i\,(w/\eps_d)\operatorname{Im}(z^0_\beta/\eps_d)$. The first term has
+argument $\psi$. The second has argument in $[-\alpha,\pi+\alpha]$, and so the opposite of the second has
+argument in $[-\pi-\alpha,\alpha]$, which does not contain $\psi$. So $z_\beta\ne0$, and the angle between the
+two terms is bounded away from $\pi$ uniformly in $\beta$. By the bound on $|z_\beta(z^0)|$ the same holds with
+$z^0$ replaced by a nearby point $z$ in the first term.
+\end{proof}
+
+\begin{remarks}\label{rem:gap}
+(a) \emph{Stability conditions.} Suppose that $V$ is an open subset of a space of stability conditions on a
+triangulated category, or is mapped to one by a local isomorphism, with $z$ the central charge; this is the
+situation expected for Joyce structures coming from Donaldson--Thomas theory.
+Rotate so that $d=0$, and measure the phase of an object by $\arg Z$, a real number which the shift increases
+by $\pi$. Then $d$ should be good at $z^0$, with an escape datum $(U,m_d(z^0),S_{d,\alpha})$, as soon as there is a
+\emph{phase gap}: no semistable objects of $z^0$ with phases in $[-\alpha',\alpha']+\pi\bZ$, for some
+$\alpha'>\alpha>0$. Indeed the heart
+$\mathcal A$ of objects with phases in $(0,\pi)$ then has finite length, with simple objects $S_1,\dots,S_n$
+whose classes are a basis of $\Gamma$, and $\alpha'<\arg Z^0(S_i)<\pi-\alpha'$. For $|\varphi|<\alpha'$ the
+stability conditions for which $\mathcal A$ is the heart of objects with phases in $(\varphi,\varphi+\pi]$ are
+parametrised by central charges with $Z(S_i)\in e^{i\varphi}\,\bH$ for all $i$, up to boundary points. The union
+$\mathcal C$ of these sets over $|\varphi|\le\alpha''$, where $\alpha<\alpha''<\alpha'$, is invariant under
+$\bR_{>0}$, and the central charge is injective on it: if all $Z(S_i)$ lie in $e^{i\varphi}\bH\cap e^{i\varphi'}\bH$
+then no object of $\mathcal A$ has a semistable factor with phase between $\varphi$ and $\varphi'$, so the two
+hearts coincide. A computation as in the proof of Lemma \ref{lem:hyper} shows that at each point of the cone
+the numbers $Z(S_i)$ lie in a common half-plane $e^{i\varphi}\bH$ with $|\varphi|\le\alpha''$, so the cone lies in
+$\mathcal C$.
+On the path \eqref{eq:canonical} itself nothing happens at all:
+$Z_s(S_i)=\operatorname{Re}Z^0(S_i)+i(1+s)\operatorname{Im}Z^0(S_i)$ stays in the cell of the heart $\mathcal A$,
+and after rescaling it converges to the point of that cell at which every object of $\mathcal A$ is semistable
+of phase $\pi/2$. So the only thing which the argument uses about $M$ is the existence of a finite-length
+heart, and the width of the gap is what gives a sector of opening greater than $\pi$. The details of this
+paragraph have not been checked against the literature on stability conditions.
+
+(b) \emph{Which directions are excluded.} As $d$ increases, $m_d(z^0)$ crosses the hyperplane $\beta^\perp$
+exactly when $d=\arg(\pm z_\beta(z^0))$. So in the situation of Lemma \ref{lem:hyper} the directions which are
+not shown to be good are those of the central charges $\pm z_\beta$, $\beta\in\mathcal W$, and their limits; the
+good directions are dense as soon as the closure of this set of directions has empty interior. For $d_\pm$ on
+the two sides of the ray through a single $z_\beta$, with $d_+>d_-$, the Borel sums are $x^m$ and $x^{m'}$ with
+$m=m_{d_+}(z^0)$ and $m'=m_{d_-}(z^0)$, and $m'_\beta>0>m_\beta$: the Stokes automorphism of the ray is the change of
+chamber of Remark \ref{rem:chamber}.
+
+(c) \emph{Forms with a kernel.} The construction uses periodicity in all fibre directions: the transported
+point has to stay in a compact set modulo the lattice. For a Joyce structure whose form has a kernel this
+fails, and Theorem \ref{thm:escape} does not apply as it stands.
+\end{remarks}
+
+
+\section{Dense good directions and resurgence}\label{sec:dense}
+
+This section proves result (D). Throughout, $z^0$ is a point of $M$ at which the set $\sS=\sS(z^0)$ of directions
+of Borel summability (Definition \ref{def:summable}) is \emph{dense} in the circle. By Theorem \ref{thm:good} this
+is the case if the good directions at $z^0$ are dense. For $d\in\sS$ we write $x^d$ for the Borel sums; by Lemma
+\ref{lem:borelsums} they are sectorial Darboux co-ordinates near $z^0$ on a sector which contains the closed
+half-plane centred on $d$. Directions are compared after lifting them to $\bR$. Central charges are evaluated
+at $z^0$, and the statements about Borel transforms concern the points of $X^0$ over $z^0$; they hold locally
+uniformly in these points.
+
+\subsection{Stokes data}\label{sec:stokesdata}
+\emph{Substitutions.} Let $c=(c_\mu(\gamma))$ be a family of complex numbers, indexed by
+$\mu\in\Gamma\setminus\{0\}$ and $\gamma\in\Gamma$ and additive in $\gamma$. For a system of functions $y=(y_\gamma)$
+which is additive in $\gamma$ we put
+\[
+(c\cdot y)_\gamma=y_\gamma+\sum_\mu c_\mu(\gamma)\,e^{y_\mu}
+\]
+when the series converge, and we call $c$ a \emph{substitution}. Substitutions are composed as maps:
+$(c'\circ c)\cdot y=c'\cdot(c\cdot y)$, the coefficients of $c'\circ c$ being obtained by formal expansion; this
+makes sense when the classes which occur lie in a strictly convex cone.
+
+\emph{The groups.} Let $I$ be a closed arc of the circle of length less than $\pi$ and $\rho>0$, and let
+$C=C(I,\rho)$ be the set of $\mu\in\Gamma$ with $\operatorname{Re}(e^{-ia}z_\mu)\ge\rho\,\|\mu\|$ for all $a\in I$. It
+is closed under addition; the phases of its non-zero elements lie in the open arc $I^\vee$ of the directions
+which make an angle less than $\pi/2$ with every direction of $I$, of length $\pi-|I|$; and for the bisector
+$a_0$ of $I$ the function $\mu\mapsto\operatorname{Re}(e^{-ia_0}z_\mu)$ is additive, positive on $C\setminus\{0\}$, and
+takes values below any bound only finitely often on $C$. So
+$\mathfrak g_C=\prod_{\mu\in C\setminus0}\bC\,e^{x_\mu}$, with the bracket
+$\{e^{x_\mu},e^{x_\nu}\}=\eta(\mu,\nu)\,e^{x_{\mu+\nu}}$, is a pro-nilpotent Lie algebra, and the substitutions
+\[
+x_\gamma\longmapsto\exp\{H,-\}\,x_\gamma,\qquad H=\sum_{\mu\in C\setminus0}\kappa_\mu\,e^{x_\mu}\in\mathfrak g_C,
+\]
+form a pro-unipotent group $G_C$ under composition. By Proposition \ref{prop:transition}(iv) these are exactly
+the substitutions supported on $C$ which preserve the Poisson bracket, and $H$ is determined by the
+substitution; we call it the Hamiltonian. For an arc $A\subset I^\vee$ let $G_{C,A}$ be the subgroup of the elements
+whose Hamiltonian is supported on classes with phase in $A$. We use the standard \emph{factorisation property}
+\cite{KS2}: if $I^\vee$ is the disjoint union of consecutive arcs $A_1,\dots,A_k$, in increasing order of phase, then
+every $g\in G_C$ can be written uniquely as
+\[
+g=g_1\circ g_2\circ\dots\circ g_k,\qquad g_i\in G_{C,A_i}.
+\]
+
+\begin{proposition}[Stokes data]\label{prop:stokesdata}
+Suppose that $\sS=\sS(z^0)$ is dense.
+\begin{itemize}
+\item[(i)] For $d<d'<d+\pi$ in $\sS$ there is a unique substitution $\fS_{d,d'}$ with
+\[
+x^d=\fS_{d,d'}\cdot x^{d'},\qquad\text{that is,}\qquad x^d_\gamma=x^{d'}_\gamma+\sum_\mu c_\mu(\gamma)\,e^{x^{d'}_\mu},
+\]
+on $K\times S'_r$, for every compact $K\subset X^0$ near the fibre over $z^0$, every closed sector $S'$ in a
+neighbourhood of $\Sigma_{d,d'}=\{d'-\tfrac\pi2\le\arg\eps\le d+\tfrac\pi2\}$, and small $r>0$; the series converge
+absolutely and uniformly there. It belongs to $G_{C(I,\rho)}$ for $I=[d'-\tfrac\pi2,d+\tfrac\pi2]$ and some
+$\rho>0$. In particular the classes which occur in it have phases in the open arc $(d,d')$.
+\item[(ii)] \emph{(Cocycle.)} $\fS_{d,d''}=\fS_{d,d'}\circ\fS_{d',d''}$ for $d<d'<d''<d+\pi$ in $\sS$.
+\item[(iii)] \emph{(Ray factors.)} For every ray $\ell=\bR_{>0}e^{i\varphi}$ there is a unique Poisson substitution
+\[
+\fS_\ell=\exp\{H_\ell,-\},\qquad H_\ell=\sum_{\arg z_\mu=\varphi}a(\mu)\,e^{x_\mu},
+\]
+such that for all $d<d'<d+\pi$ in $\sS$
+\begin{equation}\label{eq:rayfactors}
+\fS_{d,d'}=\prod^{\longrightarrow}_{d<\arg\ell<d'}\fS_\ell,
+\end{equation}
+the product being taken in increasing order of the phase from left to right; modulo the classes with
+$\operatorname{Re}(e^{-ia_0}z_\mu)>L$ it is a finite product, for every $L$. This defines a number $a(\mu)\in\bC$
+for every $\mu\in\Gamma\setminus\{0\}$. Let $\Lambda=\{\mu:a(\mu)\ne0\}$ be the set of \emph{active classes}. No
+active class has its phase in $\sS$.
+\item[(iv)] \emph{(Support property.)} Let $\Lambda^+$ be the set of sums of finitely many elements of $\Lambda$
+whose phases lie in an arc of length less than $\pi/2$. There is $c>0$ such that
+\[
+|z_\mu|\ge c\,\|\mu\|\qquad\text{for all }\mu\in\Lambda^+ .
+\]
+The classes which occur in the substitutions $\fS_\ell$, and in the $\fS_{d,d'}$ with $d'-d\le\pi/2$, belong to
+$\Lambda^+$. Consequently only finitely many $\mu\in\Lambda^+$ have $|z_\mu|$ below a given bound, and the set
+$\{z_\mu:\mu\in\Lambda^+\}$ is discrete in $\bC$.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+(i) The two sectors on which $x^d$ and $x^{d'}$ are sectorial Darboux co-ordinates contain an open sector
+$S\supset\Sigma_{d,d'}$. Proposition \ref{prop:transition}, applied on $S$ with $x=x^{d'}$ and $x'=x^d$, gives the
+constants, the convergence and the uniqueness. By part (ii) of that proposition a class which occurs satisfies
+$\operatorname{Re}(e^{-ia}z_\mu)\ge\rho\,\|\mu\|$ for all $a\in I$; these inequalities are preserved by addition, so
+by part (iv) the substitution lies in $G_{C(I,\rho)}$. The arc dual to $I$ is $(d,d')$.
+
+(ii) On $K\times S'_r$, with $S'$ in a neighbourhood of $\Sigma_{d,d''}\subset\Sigma_{d,d'}\cap\Sigma_{d',d''}$, both
+relations of (i) hold, so $x^d=\fS_{d,d'}\cdot(\fS_{d',d''}\cdot x^{d''})$. By Proposition
+\ref{prop:transition}(v) the series obtained by expanding the composite converges absolutely for small
+$|\eps|$, so it can be rearranged into a series $\sum_\mu C_\mu(\gamma)\,e^{x^{d''}_\mu}$ whose coefficients are those
+of $\fS_{d,d'}\circ\fS_{d',d''}$. By the uniqueness in (i) this is $\fS_{d,d''}$.
+
+(iii) Fix $d<d'$ and let $C=C(I,\rho)$ be the cone of (i) for $\fS_{d,d'}$. For $d''\in\sS$ between $d$ and $d'$
+the elements $\fS_{d,d''}$ and $\fS_{d'',d'}$ lie in groups of the same kind for larger arcs, hence in
+$G_{C(I,\rho')}$ for some $\rho'\le\rho$, and their Hamiltonians are supported on the phases in $(d,d'')$ and
+$(d'',d')$. So (ii) is a factorisation of $\fS_{d,d'}$ in $G_{C(I,\rho')}$ for the cut at $d''$. Since
+$\fS_{d,d'}$ also has such a factorisation in the subgroup $G_C$, the uniqueness shows that the two factors lie
+in $G_C$, and that no class of $\fS_{d,d'}$ has phase $d''$. In the same way, the factors of $\fS_{d,d'}$ in $G_C$
+for a cut of $(d,d')$ at finitely many directions of $\sS$ are the substitutions $\fS$ of the pieces. Modulo the
+classes with $\operatorname{Re}(e^{-ia_0}z_\mu)>L$ only finitely many classes of $C$ remain. Since $\sS$ is dense,
+there are directions of $\sS$ between any two of their phases, and cutting there gives factors each of which
+is supported, modulo these classes, on a single ray. Letting $L\to\infty$ defines $\fS_\ell\in G_C$; by the
+uniqueness of the factorisation it does not depend on the cuts, and by (ii) it does not depend on $d$ and $d'$.
+
+(iv) Choose directions $d_1<\dots<d_p<d_1+2\pi$ in $\sS$ with gaps less than $\pi/8$. For each pair $i<j$ with
+$d_j-d_i<3\pi/4$ let $C_{ij}=C(I_{ij},\rho_{ij})$ be the cone of (i) for $\fS_{d_i,d_j}$. By the proof of (iii) the
+ray factors $\fS_\ell$ with $d_i<\arg\ell<d_j$ lie in $G_{C_{ij}}$, so every active class with phase in $(d_i,d_j)$
+lies in $C_{ij}$, and so does every sum of such classes. Now let $\mu$ be a sum of active classes whose phases
+lie in an arc of length less than $\pi/2$. There is a pair $i<j$ with $d_j-d_i<3\pi/4$ such that $(d_i,d_j)$
+contains this arc. Hence $\mu\in C_{ij}$, and $|z_\mu|\ge\rho_{ij}\,\|\mu\|$. Take $c=\min\rho_{ij}$. The classes of
+$\fS_\ell$ are sums of active classes on $\ell$, and those of $\fS_{d,d'}$ are sums of active classes with phases
+in $(d,d')$, by \eqref{eq:rayfactors}.
+\end{proof}
+
+\begin{remarks}\label{rem:stokesdata}
+(a) \emph{Stability data.} The family of the $\fS_\ell$, with the support property (iv), is a stability data on
+the graded Lie algebra $\prod_\mu\bC\,e^{x_\mu}$ with central charge $\mu\mapsto z_\mu(z^0)$, in the sense of
+\cite{KS2}, and the $a(\mu)$ are its components. They are invariants of the Joyce structure at $z^0$. With the
+usual conventions $a(\mu)$ corresponds to $\sum_{k|\mu}\sigma\,\Omega(\mu/k)/k^2$, up to the factor $2\pi i$ and the
+signs of Section \ref{sec:conv}; compare Remark \ref{rem:DT}(a).
+
+(b) \emph{Analyticity.} The substitutions $\fS_{d,d'}$ are given by convergent series, with the exponential
+bound of Proposition \ref{prop:transition}(v) on their coefficients. This appears to be the statement that
+the stability data are analytic in the sense of \cite[Definition 3.4.1]{KS3}; the definitions have not been
+compared in detail. What does not follow from the argument here is the convergence of a single factor
+$\fS_\ell$ when $\ell$ is a limit of rays of active classes, and hence an exponential bound on the individual
+$a(\mu)$: that the factors of an analytic element are analytic is proved in \cite{KS3} for rational central
+charges and conjectured there in general. It is not needed below.
+
+(c) \emph{Wall-crossing.} For fixed $d,d'$ the substitution $\fS_{d,d'}$ is locally constant as the base point
+moves, as long as $d$ and $d'$ remain directions of summability, because the relation in (i) holds over a
+neighbourhood of $z^0$. Its factorisation into ray factors changes when central charges of active classes
+align; this is the wall-crossing formula.
+
+(d) \emph{Isolated rays.} If $\ell$ is the only ray of an active class with phase in $[d_-,d_+]$, for some
+$d_\pm\in\sS$ with $d_-<\arg\ell<d_+$, then $x^{d_-}=\fS_\ell\cdot x^{d_+}$: in the notation of Section \ref{sec:conv},
+$\fS_\ell$ is the Stokes automorphism of the ray, and Proposition \ref{prop:taujump} gives the jump of $\tau$. In
+general the lateral sums along $\ell$ need not exist, and the meaning of $\fS_\ell$ in the Borel plane is
+Proposition \ref{prop:jump} below.
+\end{remarks}
+
+
+\subsection{The Borel plane: notation}\label{sec:borelnotation}
+For $\mu\in\Gamma$ put
+\[
+E_\mu=e^{x_\mu+z_\mu/\eps}=e^{\theta_\mu}\big(1+O(\eps)\big)\in\cO(X^0)[[\eps]],\qquad
+\hat E_\mu=\text{the Borel transform of }E_\mu-e^{\theta_\mu},
+\]
+and for $d\in\sS$ let $E^d_\mu=e^{x^d_\mu+z_\mu/\eps}$, which is the Borel sum of $E_\mu$ in the direction $d$. Let
+\[
+\cF=\{\hx_\gamma:\gamma\in\Gamma\}\cup\{\hat E_\mu:\mu\in\Gamma\}.
+\]
+For $F\in\cF$ we write $f$ for the corresponding series $\delta_\gamma$ or $E_\mu-e^{\theta_\mu}$, and $f^d$ for its
+Borel sums. Given a substitution $c$ in one of the groups $G_C$, define $b_\nu(\mu)$ by
+$\sum_\nu b_\nu(\mu)\,e^{x_\nu}=\exp\big(\sum_\nu c_\nu(\mu)\,e^{x_\nu}\big)-1$, so that
+$e^{(c\cdot y)_\mu}=e^{y_\mu}\big(1+\sum_\nu b_\nu(\mu)\,e^{y_\nu}\big)$, and put
+\[
+\big(\beta_\nu(F),\kappa_F(\nu)\big)=\begin{cases}\big(c_\nu(\gamma),\ \nu\big)&\text{if }F=\hx_\gamma,\\[2pt]
+\big(b_\nu(\mu),\ \mu+\nu\big)&\text{if }F=\hat E_\mu.\end{cases}
+\]
+Then for $d<d'$ in $\sS$ with $d'-d\le\pi/2$ and $c=\fS_{d,d'}$, Proposition \ref{prop:stokesdata}(i) gives, on the
+common domain,
+\begin{equation}\label{eq:Etrans}
+f^d-f^{d'}=\sum_\nu\beta_\nu(F)\;e^{-z_\nu/\eps}\,E^{d'}_{\kappa_F(\nu)},
+\end{equation}
+the sum being over classes $\nu\in\Lambda^+$ with phase in $(d,d')$. Moreover, for every compact $K$ and small $r$
+there is $C$ such that for $u=t\,e^{ia}$ with $a\in[d'-\tfrac\pi2,d+\tfrac\pi2]$ and $0<t\le r$
+\begin{equation}\label{eq:Ebound}
+\Big|\beta_\nu(F)\,e^{-z_\nu/u}\,E^{d'}_{\kappa_F(\nu)}(u)\Big|\le C\,e^{-\|\nu\|}\exp\Big(-\operatorname{Re}\big(e^{-ia}z_\nu\big)\Big(\frac1t-\frac1r\Big)\Big).
+\end{equation}
+For $F=\hx_\gamma$ the left-hand side is $|c_\nu(\gamma)\,e^{x^{d'}_\nu}|$ and this is Proposition
+\ref{prop:transition}(v). For $F=\hat E_\mu$ it is $|E^{d'}_\mu|\cdot|b_\nu(\mu)\,e^{x^{d'}_\nu}|$. Here
+$E^{d'}_\mu$ is bounded, and
+\[
+b_\nu(\mu)=\sum_{j\ge1}\frac1{j!}\sum_{\nu_1+\dots+\nu_j=\nu}\ \prod_{i=1}^jc_{\nu_i}(\mu),
+\]
+so by Proposition \ref{prop:transition}(v) with $A=2$, applied to each factor, $|b_\nu(\mu)\,e^{x^{d'}_\nu}|$ is
+bounded by $e^{-\|\nu\|}\sum_j(C\|\mu\|s)^j/j!$ times the same exponential, where
+$s=\sum_{\nu'\ne0}e^{-\|\nu'\|}$.
+
+For a ray $\ell$ we write $\beta^\ell_\nu(F)$ for the coefficients defined in the same way by $\fS_\ell$. They vanish
+unless $\nu$ belongs to
+\[
+\Lambda_\ell=\big\{\text{sums of finitely many active classes with central charge on }\ell\big\}\subset\Lambda^+ .
+\]
+The set $Z_\ell=\{z_\nu:\nu\in\Lambda_\ell\}\subset\ell$ is discrete and closed under addition. Put
+\[
+U=\bC\setminus\bigcup_{\mu\in\Lambda}[1,\infty)\,z_\mu,\qquad c_0=\min_{\mu\in\Lambda}|z_\mu|>0 .
+\]
+By Proposition \ref{prop:stokesdata}(iv) the union is locally finite, so $U$ is open; it is star-shaped with
+respect to the origin and contains the disc of radius $c_0$. If a germ at the origin extends analytically to
+$U$ we call the extension its \emph{first-sheet branch}. For a ray $\ell$, the two sides of $\ell$ are the
+\emph{anticlockwise} side, where the argument is larger, and the \emph{clockwise} side.
+
+\subsection{The first sheet}
+
+\begin{lemma}[Cauchy--Heine]\label{lem:CH}
+Let $d_-<d_+$ be in $\sS$ with $d_+-d_-\le\pi/2$, let $F\in\cF$, and let $\beta_\nu=\beta_\nu(F)$ and
+$\kappa=\kappa_F$ be defined by $\fS_{d_-,d_+}$. Put $\Sigma=\{d_+-\tfrac\pi2\le\arg u\le d_-+\tfrac\pi2\}$ and
+$W=\{\zeta:\ d_-\le\arg\zeta\le d_+\}\cup\{0\}$. For small $r>0$ and $\eps_*=r\,e^{ia_*}\in\Sigma$ we have, near
+$\xi=0$,
+\begin{equation}\label{eq:CH}
+F=\hat G-\sum_\nu\hat H_\nu,\qquad
+\hat H_\nu(\xi)=\frac{\beta_\nu}{2\pi i}\int_0^{\eps_*}e^{(\xi-z_\nu)/u}\,E^{d_+}_{\kappa(\nu)}(u)\,\frac{\dd u}{u^2},
+\end{equation}
+where the sum is over the classes $\nu\in\Lambda^+$ with phase in $(d_-,d_+)$, and:
+\begin{itemize}
+\item[(i)] $\hat G$ extends to an analytic function on a neighbourhood $N$ of $W$;
+\item[(ii)] $\hat H_\nu$ extends to an analytic function on $\bC\setminus(z_\nu+W)$, and
+$z_\nu+W\subset\{|\xi|\ge|z_\nu|\}$;
+\item[(iii)] for $|\xi|<|z_\nu|$,
+\[
+\big|\hat H_\nu(\xi)\big|\le C\,e^{-\|\nu\|}\,e^{|\xi|/r}\Big(\frac1{|z_\nu|-|\xi|}+\frac1r\Big),
+\]
+so that for every $R>0$ the sum of the $\hat H_\nu$ with $|z_\nu|\ge R$ converges locally uniformly on the disc
+$|\xi|<R$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1.} Let $\varDelta=f^--f^+$, where $f^\pm$ are the Borel sums in the directions $d_\pm$. It is analytic on
+a neighbourhood of $\Sigma$ for small $|u|$, and summing \eqref{eq:Ebound} over $\nu$ gives
+$|\varDelta(u)|\le C\,e^{-\rho/|u|}$ there, for some $\rho>0$. The Cauchy--Heine integral
+\[
+H(\eps)=\frac1{2\pi i}\int_0^{\eps_*}\frac{\varDelta(u)}{u-\eps}\,\dd u
+\]
+is holomorphic off the segment $[0,\eps_*]$ and bounded near $0$. It continues analytically across the open
+segment from either side, because the path of integration can be rotated in $\Sigma$, where $\varDelta$ is analytic
+and exponentially small; and on the open segment the continuation from the anticlockwise side minus the
+continuation from the clockwise side is $\varDelta$. Expanding $1/(u-\eps)$ and using the bound on $\varDelta$ shows
+that, on both sides and for the continuations, $H$ is Gevrey-$1$ asymptotic to the series
+$\tilde H=\sum_{k\ge0}\eps^k\frac1{2\pi i}\int_0^{\eps_*}\varDelta(u)\,u^{-k-1}\dd u$, whose coefficients do not change
+when the path is rotated. Hence the function which is equal to $f^++H$ on the anticlockwise side of the segment
+and to $f^-+H$ on the clockwise side is analytic on a sector
+$\{d_--\tfrac\pi2-\alpha<\arg\eps<d_++\tfrac\pi2+\alpha\}$, $|\eps|$ small, and Gevrey-$1$ asymptotic to $f+\tilde H$
+there. This sector contains the closed half-plane centred on each direction of $[d_-,d_+]$. By Watson's theorem
+\cite{Ba,MS} the series $f+\tilde H$ is Borel summable in all these directions, so its Borel transform $\hat G$
+extends analytically to a neighbourhood of $W$. The Borel transform of $\tilde H$ is
+$\hat H(\xi)=\frac1{2\pi i}\int_0^{\eps_*}\varDelta(u)\,e^{\xi/u}\,\dd u/u^2$, so $F=\hat G-\hat H$ near $0$.
+
+\emph{Step 2.} By \eqref{eq:Etrans} and \eqref{eq:Ebound} the series for $\varDelta$ converges absolutely on the
+segment, and for $\xi$ near $0$ it may be integrated term by term against $e^{\xi/u}\dd u/u^2$; this gives
+$\hat H=\sum_\nu\hat H_\nu$ and \eqref{eq:CH}. For a direction $a$ of $\Sigma$ let $L_a$ be the path from $0$ to
+$r\,e^{ia}$ along the ray and then to $\eps_*$ along the arc $|u|=r$, and let $\hat H^{(a)}_\nu$ be defined as
+$\hat H_\nu$, with $L_a$ as the path of integration. By \eqref{eq:Ebound} it converges, and is analytic, in the
+half-plane $\Pi_a=\{\operatorname{Re}(e^{-ia}(\xi-z_\nu))<0\}$. If $\xi\in\Pi_a\cap\Pi_{a'}$ then $\xi\in\Pi_{a''}$ for
+all $a''$ between $a$ and $a'$, so the integrand tends to zero at $u=0$ in all these directions and
+$\hat H^{(a)}_\nu(\xi)=\hat H^{(a')}_\nu(\xi)$ by Cauchy's theorem. So these functions define one analytic function
+on the union of the $\Pi_a$, which is the complement of $z_\nu+W$, because $W$ is the set of $\zeta$ with
+$\operatorname{Re}(e^{-ia}\zeta)\ge0$ for all directions $a$ of $\Sigma$. Finally $|z_\nu+\zeta|\ge|z_\nu|$ for
+$\zeta\in W$, since $z_\nu\in W$ and $W$ has opening at most $\pi/2$. This is (ii).
+
+\emph{Step 3.} Let $|\xi|<|z_\nu|$ and take $a=\arg z_\nu$, which is a direction of $\Sigma$. On the ray,
+\eqref{eq:Ebound} bounds the integrand of $\hat H^{(a)}_\nu$ by
+$C\,e^{-\|\nu\|}e^{|z_\nu|/r}\,e^{-(|z_\nu|-|\xi|)/t}\,t^{-2}$, whose integral over $0<t\le r$ is
+$C\,e^{-\|\nu\|}e^{|\xi|/r}/(|z_\nu|-|\xi|)$; on the arc it is bounded by $C\,e^{-\|\nu\|}e^{|\xi|/r}r^{-2}$. This is
+(iii), and the convergence follows from Proposition \ref{prop:stokesdata}(iv).
+\end{proof}
+
+\begin{theorem}[First sheet]\label{thm:first}
+Suppose that $\sS(z^0)$ is dense. Then every $F\in\cF$ extends analytically to $U$. In particular the Borel
+transforms $\hx_\gamma$ are analytic on the complement of the half-lines $[1,\infty)\,z_\mu$, $\mu\in\Lambda$, and their
+radius of convergence is at least $c_0=\min_{\mu\in\Lambda}|z_\mu|$.
+\end{theorem}
+
+\begin{proof}
+Let $\xi_0\in U\setminus\{0\}$, let $\ell_0$ be the ray through $\xi_0$, and $R=2|\xi_0|$. Only finitely many classes
+of $\Lambda^+$ have $|z_\nu|<R$, so there are $d_\pm\in\sS$ with $d_-<\arg\xi_0<d_+$ and $d_+-d_-\le\pi/2$ such that
+every class $\nu\in\Lambda^+$ with phase in $[d_-,d_+]$ and $|z_\nu|<R$ has $z_\nu\in\ell_0$. Modulo the classes with
+$|z_\nu|\ge R$, which form an ideal in the semigroup of classes with phase in $(d_-,d_+)$ because
+$|z_\nu+z_{\nu'}|\ge|z_\nu|$ there, the product \eqref{eq:rayfactors} for $\fS_{d_-,d_+}$ reduces to the single
+factor $\fS_{\ell_0}$. So the classes $\nu$ with $\beta_\nu(F)\ne0$ and $|z_\nu|<R$ belong to $\Lambda_{\ell_0}$, and for them
+$|z_\nu|>|\xi_0|$, because $\xi_0\in U$. By Lemma \ref{lem:CH} the function
+$\hat G-\sum_{|z_\nu|\ge R}\hat H_\nu-\sum_{|z_\nu|<R}\hat H_\nu$ is analytic on a neighbourhood of the segment
+$[0,\xi_0]$, and equal to $F$ near $0$. Since $U$ is star-shaped, these continuations along segments define an
+analytic function on $U$.
+\end{proof}
+
+\subsection{The exact formula and the jump across a ray}
+
+\begin{lemma}[Exact formula]\label{lem:exactCH}
+In the situation of Lemma \ref{lem:CH}, let $\nu$ be one of the classes, $\kappa=\kappa(\nu)$, $\zeta=\xi-z_\nu$, and
+let $\eps_\nu$ be a sufficiently small number with $d_+-\tfrac\pi2<\arg\eps_\nu<d_-+\tfrac\pi2$. Then
+\begin{equation}\label{eq:exactCH}
+\hat H_\nu(\xi)=\frac{\beta_\nu}{2\pi i}\bigg(-\frac{e^{\theta_\kappa}\,e^{\zeta/\eps_\nu}}{\zeta}
++\int_0^{\infty e^{id_+}}\frac{\hat E_\kappa(s)\,e^{(\zeta-s)/\eps_\nu}}{s-\zeta}\,\dd s\bigg)+\text{an entire function of }\xi .
+\end{equation}
+The right-hand side is analytic for $\zeta$ off the ray $\bR_{\ge0}\,e^{id_+}$, and continues $\hat H_\nu$ to the
+complement of the ray $z_\nu+\bR_{\ge0}\,e^{id_+}$. Across this ray, oriented outwards, the values on the left minus
+the values on the right are $\beta_\nu\,\hat E_\kappa(\zeta)$. Near $\zeta=0$,
+\[
+\hat H_\nu(\xi)=-\frac{\beta_\nu}{2\pi i}\Big(\frac{e^{\theta_\kappa}}{\zeta}+\hat E_\kappa(\zeta)\,\log(-\zeta)\Big)+\text{an analytic function},
+\]
+where $\log(-\zeta)$ has its cut along the ray $\bR_{\ge0}\,e^{id_+}$.
+\end{lemma}
+
+\begin{proof}
+In \eqref{eq:CH} the end point $\eps_*$ may be replaced by $\eps_\nu$ at the cost of an entire function: for $\xi$
+near $0$ the path can be rotated as in Step 2 above, and the integral over a path which stays away from $u=0$
+is entire in $\xi$. Since $d_+\in\sS$, for small $u$ with $|\arg u-d_+|<\pi/2$ we have
+$E^{d_+}_\kappa(u)=e^{\theta_\kappa}+\int_0^{\infty e^{id_+}}e^{-s/u}\,\hat E_\kappa(s)\,\dd s$, with $\hat E_\kappa$ analytic near the
+ray and $|\hat E_\kappa(s)|\le C\,e^{B|s|}$. For $\operatorname{Re}(\zeta/\eps_\nu)<0$ and $s$ on the ray,
+$\operatorname{Re}((\zeta-s)/u)<0$ on the segment $u\in(0,\eps_\nu]$, so
+$\int_0^{\eps_\nu}e^{(\zeta-s)/u}\,\dd u/u^2=-e^{(\zeta-s)/\eps_\nu}/(\zeta-s)$, and by Fubini's theorem, for $|\eps_\nu|$
+small enough for convergence,
+\[
+\int_0^{\eps_\nu}e^{\zeta/u}\,E^{d_+}_\kappa(u)\,\frac{\dd u}{u^2}=-\frac{e^{\theta_\kappa}\,e^{\zeta/\eps_\nu}}{\zeta}
++\int_0^{\infty e^{id_+}}\frac{\hat E_\kappa(s)\,e^{(\zeta-s)/\eps_\nu}}{s-\zeta}\,\dd s .
+\]
+The right-hand side is analytic off the ray. The jump is the Sokhotski--Plemelj formula. Near $\zeta=0$ write
+$\hat E_\kappa(s)\,e^{(\zeta-s)/\eps_\nu}=\hat E_\kappa(\zeta)+(s-\zeta)\,h(s,\zeta)$ with $h$ analytic, and use
+$\int_0^{\varrho e^{id_+}}\dd s/(s-\zeta)=\log(\varrho e^{id_+}-\zeta)-\log(-\zeta)$.
+\end{proof}
+
+\begin{proposition}[The jump across a ray]\label{prop:jump}
+Suppose that $\sS(z^0)$ is dense. Let $\ell$ be a ray and $F\in\cF$, and write $\beta^\ell_\nu=\beta^\ell_\nu(F)$,
+$\kappa=\kappa_F$.
+\begin{itemize}
+\item[(i)] Let $w\in\ell\setminus Z_\ell$. The first-sheet branch of $F$ on the clockwise side of $\ell$ extends
+analytically to a neighbourhood of $w$, and on the anticlockwise side the extension $F^{\curvearrowleft}$
+satisfies
+\begin{equation}\label{eq:jump}
+F^{\curvearrowleft}(\xi)=F(\xi)+\sum_{\nu\in\Lambda_\ell,\ |z_\nu|<|w|}\beta^\ell_\nu\;\hat E_{\kappa(\nu)}(\xi-z_\nu),
+\end{equation}
+where $F$ and the $\hat E_{\kappa(\nu)}$ on the right are first-sheet branches on the anticlockwise side of $\ell$.
+\item[(ii)] In the situation of (i), the first-sheet branch of $F$ on the anticlockwise side of $\ell$ also
+extends analytically to a neighbourhood of $w$, and on the clockwise side the extension is $F$ plus a finite
+linear combination of functions $\hat E_{\kappa'}(\xi-q)$, where $q$ runs over the points of $Z_\ell$ with $|q|<|w|$ and
+the $\hat E_{\kappa'}$ are first-sheet branches on the clockwise side of $\ell$.
+\item[(iii)] Let $\omega\in Z_\ell$ and $\zeta=\xi-\omega$. The first-sheet branch of $F$ on the clockwise side of
+$\ell$ satisfies, for $\zeta$ near $0$,
+\begin{equation}\label{eq:simple}
+F(\omega+\zeta)=\sum_{\nu\in\Lambda_\ell,\ z_\nu=\omega}\frac{\beta^\ell_\nu}{2\pi i}\Big(\frac{e^{\theta_{\kappa(\nu)}}}{\zeta}
++\hat E_{\kappa(\nu)}(\zeta)\,\log(-\zeta)\Big)+\text{an analytic function of }\zeta ,
+\end{equation}
+where $\log(-\zeta)$ has its cut along a ray slightly anticlockwise of $\ell$. The branch on the anticlockwise side
+has the same form: a finite sum $\frac1{2\pi i}\sum_jb_j\big(e^{\theta_{\kappa_j}}/\zeta+\hat E_{\kappa_j}(\zeta)\log(-\zeta)\big)$,
+with constants $b_j$ and classes $\kappa_j$, plus an analytic function, for a determination of the logarithm
+with its cut along $\ell$.
+\end{itemize}
+\end{proposition}
+
+So the meaning of the substitution $\fS_\ell$ in the Borel plane is \eqref{eq:jump}: across $\ell$ the two branches
+of $\hx_\gamma$ differ by the terms $c^\ell_\nu(\gamma)\,e^{x_\nu}$ of $\fS_\ell\cdot x-x$, each read as the Borel transform
+of $E_\nu$ shifted by $z_\nu$. In the notation of Section \ref{sec:conv}, $\fS_\ell$ is the Stokes automorphism of
+the ray, and \eqref{eq:simple} is the form \eqref{eq:sing} with $a=0$, $c=\sum\beta^\ell_\nu\,e^{\theta_{\kappa(\nu)}}$ and
+$\hat\psi=\sum\beta^\ell_\nu\,\hat E_{\kappa(\nu)}$: a simple pole and a logarithm.
+
+\begin{proof}
+Let $R=|w|+1$, respectively $R=|\omega|+1$. As in the proof of Theorem \ref{thm:first} choose $d_\pm\in\sS$ with
+$d_-<\arg\ell<d_+$ and $d_+-d_-\le\pi/2$ such that every $\nu\in\Lambda^+$ with phase in $[d_-,d_+]$ and $|z_\nu|<R$
+has $z_\nu\in\ell$. Then for the classes with $|z_\nu|<R$ the coefficients $\beta_\nu$ defined by $\fS_{d_-,d_+}$ are the
+$\beta^\ell_\nu$, and they vanish unless $\nu\in\Lambda_\ell$. Let $N$ be as in Lemma \ref{lem:CH}(i), and put
+\[
+\Phi=\hat G-\sum_{|z_\nu|\ge R}\hat H_\nu-\sum_{\nu\in\Lambda_\ell,\ |z_\nu|<R}\hat H_\nu ,
+\]
+where the terms of the last sum are continued by Lemma \ref{lem:exactCH}. Then $\Phi$ is analytic on
+$N\cap\{|\xi|<R\}$ away from the finitely many rays $z_\nu+\bR_{\ge0}\,e^{id_+}$, $\nu\in\Lambda_\ell$, $|z_\nu|<R$, which
+leave $\ell$ on the anticlockwise side, and $\Phi=F$ near the origin. The part of $N\cap\{|\xi|<R\}$ between the
+direction $d_-$ and $\ell$ is connected, contains points near the origin, lies in $U$ and meets none of these
+rays. So $F=\Phi$ there.
+
+(i) Since $w\notin Z_\ell$, the function $\Phi$ is analytic near $w$; thus $F^{\curvearrowleft}=\Phi$. Let $\xi$ be a
+point near $w$ on the anticlockwise side of $\ell$. The segment from the origin to $\xi$ lies in $U$, and it
+crosses exactly the rays $z_\nu+\bR_{\ge0}\,e^{id_+}$ with $|z_\nu|<|w|$, each of them once, from its left-hand side
+to its right-hand side. Along the segment $F$ is analytic, while at each crossing $\Phi$ jumps: by Lemma
+\ref{lem:exactCH} its values on the left minus its values on the right are $-\beta^\ell_\nu\,\hat E_{\kappa(\nu)}(\xi-z_\nu)$.
+Hence $F(\xi)=\Phi(\xi)-\sum_{|z_\nu|<|w|}\beta^\ell_\nu\,\hat E_{\kappa(\nu)}(\xi-z_\nu)$, where $\xi-z_\nu$ lies between $\ell$
+and the direction $d_+$, a region in which $\hat E_{\kappa(\nu)}$ has no singular point of modulus less than $R$; so
+the value is that of the first-sheet branch on the anticlockwise side. This is \eqref{eq:jump}.
+
+(ii) By induction on the integer part of $|w|/c_0$, for all $F\in\cF$ at once. By \eqref{eq:jump} the branch on
+the anticlockwise side is $F^{\curvearrowleft}-\sum\beta^\ell_\nu\,\hat E_{\kappa(\nu)}(\xi-z_\nu)$. The points $w-z_\nu$ lie on
+$\ell$, have modulus at most $|w|-c_0$, and are not in $Z_\ell$, because $Z_\ell$ is closed under addition. By
+induction the branches of the $\hat E_{\kappa(\nu)}$ on the anticlockwise side extend to neighbourhoods of these
+points, with extensions of the stated form on the clockwise side; note that $|z_\nu+q|=|z_\nu|+|q|<|w|$ for
+$q\in Z_\ell$ with $|q|<|w-z_\nu|$.
+
+(iii) Near $\omega$ the terms of $\Phi$ other than the $\hat H_\nu$ with $z_\nu=\omega$ are analytic, and Lemma
+\ref{lem:exactCH} gives the form of these. This is \eqref{eq:simple}, for the branch $F=\Phi$ on the clockwise
+side. For the other branch use \eqref{eq:jump} at points of $\ell$ just before $\omega$: it is
+$\Phi-\sum_{|z_\nu|<|\omega|}\beta^\ell_\nu\,\hat E_{\kappa(\nu)}(\xi-z_\nu)$, and each term is the branch on the anticlockwise
+side of a function of $\cF$ near the point $\omega-z_\nu$ of $\ell$, which is covered by (ii) or, by induction on
+$|\omega|$, by (iii).
+\end{proof}
+
+
+\subsection{All sheets}
+For $L\ge0$ let
+\[
+\Omega_L=\Big\{z_{\mu_1}+\dots+z_{\mu_k}:\ k\ge1,\ \mu_i\in\Lambda,\ \sum_{i=1}^k|z_{\mu_i}|\le L\Big\}.
+\]
+By the support property this is a finite set; it increases with $L$, it is empty for $L<c_0$, and
+$\Omega_{L'}=\Omega_L$ for $L'>L$ close to $L$. The union of the $\Omega_L$ is in general dense in $\bC$. A rectifiable
+path $\gamma\colon[0,1]\to\bC$ with $\gamma(0)=0$ is called \emph{allowed} if
+\[
+\gamma(t)\notin\Omega_{\ell_\gamma(t)}\qquad\text{for all }t\in[0,1],
+\]
+where $\ell_\gamma(t)$ is the length of $\gamma|_{[0,t]}$. Thus a point of $\Omega_L$ is an obstacle only for paths which
+have already travelled a distance $L$.
+
+\begin{theorem}[Resurgence]\label{thm:sheets}
+Suppose that the set $\sS(z^0)$ of directions of Borel summability is dense in the circle; for instance,
+suppose that the good directions at $z^0$ are dense. Let $F$ be one of the Borel transforms $\hx_\gamma$,
+$\gamma\in\Gamma$, or $\hat E_\mu$, $\mu\in\Gamma$, at a point of $X^0$ over $z^0$.
+\begin{itemize}
+\item[(i)] \emph{(First sheet.)} $F$ is analytic on $U=\bC\setminus\bigcup_{\mu\in\Lambda}[1,\infty)\,z_\mu$.
+\item[(ii)] \emph{(Stokes automorphisms.)} Across each ray $\ell$ the two first-sheet branches of $F$ are
+related by \eqref{eq:jump}, with the coefficients of the substitution $\fS_\ell$.
+\item[(iii)] \emph{(Endless continuation.)} $F$ can be continued analytically along every allowed path. The
+germ at the end of an allowed path of length $L$ is a finite linear combination of functions
+$G(\xi-p)$, where $G\in\cF$ is a first-sheet branch and $p\in\Omega_L\cup\{0\}$.
+\item[(iv)] \emph{(Simple singularities.)} Let $\omega\in\bC$. Every branch of $F$ obtained by continuation
+along an allowed path to a point near $\omega$ is, for $\zeta=\xi-\omega$ near $0$, of the form
+\[
+\frac1{2\pi i}\sum_jb_j\Big(\frac{e^{\theta_{\kappa_j}}}{\zeta}+\hat E_{\kappa_j}(\zeta)\,\log\zeta\Big)+\text{an analytic function of }\zeta,
+\]
+with finitely many classes $\kappa_j\in\Gamma$ and constants $b_j\in\bC$; the sum is empty unless $\omega$ belongs to
+some $\Omega_L$. This is the form \eqref{eq:sing} with $a=0$, and the corresponding series
+$c+\tilde\psi=\sum_jb_j\,E_{\kappa_j}$ is a combination of the series $e^{x_\kappa+z_\kappa/\eps}$.
+\end{itemize}
+In particular the formal Darboux co-ordinates are resurgent at $z^0$.
+\end{theorem}
+
+\begin{proof}
+(i) is Theorem \ref{thm:first} and (ii) is Proposition \ref{prop:jump}(i). For (iii) we argue in three steps.
+
+\smallskip\noindent\emph{Terms.} A \emph{term} is a triple $(G,p,\sigma)$ with $G\in\cF$, $p\in\bC$ and $\sigma\ge0$, such that
+$p=z_{\mu_1}+\dots+z_{\mu_k}$ with $\mu_i\in\Lambda$ and $\sum_i|z_{\mu_i}|=\sigma$; here $k\ge0$, and $p=0$, $\sigma=0$ if $k=0$.
+Its function is the first-sheet branch $\xi\mapsto G(\xi-p)$, which is analytic on $p+U$; its \emph{cuts} are the
+half-lines $p+[1,\infty)\,z_\mu$, $\mu\in\Lambda$. At a point $p+w$ of a cut, with $w\in\ell\setminus Z_\ell$, the function
+of the term means one of the two one-sided branches, extended to a neighbourhood by Proposition
+\ref{prop:jump}(i),(ii). Fix $L>0$ and let $\cC_L$ be the finite set of half-lines $p+[1,\infty)\,z_\mu$ with
+$p\in\Omega_L\cup\{0\}$, $\mu\in\Lambda$ and $|z_\mu|\le L$. A polygonal path is \emph{in general position} if none of its
+vertices, other than its end points, lies on a half-line of $\cC_L$, and none of its edges is parallel to one.
+
+\smallskip\noindent\emph{Step (a): polygonal paths in general position.} Let $\gamma$ be an allowed polygonal
+path of length less than $L$, in general position. We claim that $F$ continues along $\gamma$ and that for every
+$t$ the germ at $\gamma(t)$ is a finite linear combination of the functions of terms $(G_i,p_i,\sigma_i)$ with
+\begin{equation}\label{eq:budget}
+\sigma_i+|\gamma(t)-p_i|\le\ell_\gamma(t).
+\end{equation}
+At $t=0$ the germ is that of the term $(F,0,0)$. Suppose that the claim holds at time $t$. By
+\eqref{eq:budget}, $p_i\in\Omega_L\cup\{0\}$, and if $\gamma(t)=p_i+z_\nu$ with $\nu\in\Lambda_\ell$ for some ray $\ell$ then
+$\gamma(t)\in\Omega_{\ell_\gamma(t)}$, which is excluded. So $\gamma(t)$ is not a singular point of any of the terms, and
+each of them is either analytic near $\gamma(t)$ or has $\gamma(t)$ on a cut $p_i+\ell$, at a point $p_i+w$ with
+$w\in\ell\setminus Z_\ell$ and $|w|\le L$. In the first case the same term serves for nearby times, and
+\eqref{eq:budget} is preserved because $|\gamma(t')-p_i|-|\gamma(t)-p_i|\le\ell_\gamma(t')-\ell_\gamma(t)$ for $t'>t$. In the
+second case the cut belongs to $\cC_L$, so by general position $\gamma$ crosses the line $p_i+\ell$ transversally
+at an interior point of an edge. By Proposition \ref{prop:jump}(i),(ii) the branch on the side from which
+$\gamma$ arrives extends across, and on the other side it is the function of the term $(G_i,p_i,\sigma_i)$ plus
+a finite combination of the functions of terms $(\hat E_{\kappa'},\,p_i+q,\,\sigma_i+|q|)$ with $q\in Z_\ell$,
+$|q|<|w|$. These satisfy \eqref{eq:budget}, because $p_i$, $p_i+q$ and $\gamma(t)=p_i+w$ lie on a line in this
+order, so that $\sigma_i+|q|+|w-q|=\sigma_i+|w|$. There are finitely many crossings, since $\cC_L$ is finite, and the
+claim follows for all $t$.
+
+\smallskip\noindent\emph{Step (b): the radius of convergence.} For $\xi\in\bC$ and $0\le\lambda<L$ let
+$r(\xi,\lambda)$ be the supremum of the $r\in[0,L-\lambda)$ with $D(\xi,r)\cap\Omega_{\lambda+r}=\emptyset$, where
+$D(\xi,r)$ is the open disc. Let $\gamma$ be as in Step (a), with end point $\xi'$ on no half-line of $\cC_L$ and
+length $\lambda'$. We claim that the germ of $F$ at the end of $\gamma$ has radius of convergence at least
+$r=r(\xi',\lambda')$. For all but finitely many directions $\varphi$, and all $\varrho<r$, the path $\gamma$ followed
+by the segment from $\xi'$ to $\xi'+\varrho\,e^{i\varphi}$ is allowed and in general position, so by Step (a) the
+germ continues along all these radii. Suppose that its Taylor series has radius of convergence $\varrho_0<r$,
+and let $G$ be its sum on $D(\xi',\varrho_0)$. Then $G$ extends analytically to a neighbourhood of every point
+$\xi'+\varrho_0\,e^{i\varphi}$ with $\varphi$ not exceptional. Let $\xi''=\xi'+\varrho_0\,e^{i\varphi_0}$ with $\varphi_0$
+exceptional. Choose $\xi_1$ close to $\xi'$ and $\xi_2$ slightly beyond $\xi''$ on the line from $\xi_1$ through
+$\xi''$, such that $\gamma$ followed by the segments $[\xi',\xi_1]$ and $[\xi_1,\xi_2]$ is in general position;
+this excludes finitely many lines for $\xi_1$. If $\xi_1$ and $\xi_2$ are close enough to $\xi'$ and $\xi''$ this
+path is allowed, because it stays in a disc $D(\xi',r')$ and has length less than $\lambda'+r'$ for some
+$r'<r$. By Step (a), $F$ continues along it. On the part of the two segments inside $D(\xi',\varrho_0)$ the
+continuation is $G$, so $G$ extends analytically to a neighbourhood of $\xi''$. Thus $G$ extends across every
+point of its circle of convergence, which is impossible.
+
+\smallskip\noindent\emph{Step (c): arbitrary paths.} Let $\gamma$ be an allowed path and $L$ greater than its
+length plus $1$. Since $\Omega_{L'}=\Omega_{\lambda}$ for $L'>\lambda$ close to $\lambda$, the function
+$t\mapsto r(\gamma(t),\ell_\gamma(t))$ is positive; and $r(\xi_1,\lambda_1)\ge r(\xi,\lambda)-a$ whenever
+$|\xi_1-\xi|\le a$ and $\lambda_1\le\lambda+a$, so it is continuous. Let $4\eta$ be its minimum. Choose
+$0=t_0<\dots<t_N=1$ with $\ell_\gamma(t_{i+1})-\ell_\gamma(t_i)<\eta$, and points $\xi_0=0$ and $\xi_i$ within $\eta/N$ of
+$\gamma(t_i)$, on no half-line of $\cC_L$, such that the polygon $\gamma'$ with vertices $\xi_0,\dots,\xi_N$ is in
+general position. Its length up to $\xi_i$ is at most $\ell_\gamma(t_i)+2\eta$, so
+$r(\xi_i,\ell_{\gamma'})\ge2\eta$ at the vertex $\xi_i$, and its edges are shorter than $2\eta$; hence $\gamma'$ is allowed.
+By Steps (a) and (b), $F$ continues along $\gamma'$, and the germ $F_i$ at $\xi_i$ converges on $D(\xi_i,2\eta)$,
+which contains $\xi_{i+1}$ and $\gamma([t_i,t_{i+1}])$. Since $F_{i+1}$ is the continuation of $F_i$ along an edge
+inside this disc, $F_{i+1}=F_i$ on the intersection of the two discs. So the $F_i$ form an analytic continuation
+of $F$ along $\gamma$. The description of the germ in (iii) is \eqref{eq:budget}.
+
+(iv) By (iii) the branch is a finite combination of functions of terms, and by Proposition
+\ref{prop:jump} each of these, near $\omega$, either is analytic, or extends analytically from one side of a cut,
+or has the form \eqref{eq:simple}.
+\end{proof}
+
+\begin{remarks}\label{rem:sheets}
+(a) \emph{Why it closes.} Nothing beyond the Stokes data enters: the set of functions
+$\hat E_\mu(\xi-p)$ is stable under continuation because the set of functions $e^{x_\mu}$ is stable under the
+substitutions $\fS_\ell$. No theory of convolution of resurgent functions is used. The points of the sets
+$\Omega_L$ are in general dense in $\bC$, so the continuation is endless in the sense of a finite set of
+obstacles depending on the length of the path, not in the sense of a fixed discrete set of singular points.
+
+(b) \emph{Discrete filtered sets.} The family $(\Omega_L)_{L\ge0}$ is a discrete filtered set, and (iii) says that
+$F$ is continuable with respect to it, apparently in the sense of \cite{KaS}; the definitions have not been
+compared in detail. In that framework convolution products of continuable germs are again
+continuable, for the filtered set of sums. This is what is needed to pass from the $x_\gamma$ to the series
+$\sum_k\eps^kT_k$ of Section \ref{sec:tau}, which is quadratic in them.
+
+(c) \emph{Alien derivations, and the relation with Section \ref{sec:rigid}.} By (ii) the Stokes
+automorphism of a ray $\ell$ is the substitution $\fS_\ell=\exp\{\sum_{z_\nu\in\ell}a(\nu)\,e^{x_\nu},-\}$. Its logarithm is
+a derivation, and its homogeneous components give
+\[
+\dD_\omega\,x_\gamma=\sum_{\nu\in\Lambda,\ z_\nu=\omega}a(\nu)\,\eta(\nu,\gamma)\,e^{x_\nu},
+\]
+which is \eqref{eq:alienx} with $\kappa_\nu=a(\nu)$ when $\nu$ is the only active class with central charge $\omega$.
+So where the directions of summability are dense, the content of Theorem \ref{thm:rigid} is a theorem, and
+the constants $\kappa_\beta$ are the invariants $a(\beta)$. Theorem \ref{thm:tau} then gives the alien derivatives of
+$\log\tau$, granted (b); for an isolated ray the jump of $\tau$ is Proposition \ref{prop:taujump}, with no
+further input. Hypothesis \ref{hyp:R} as stated also asks that the alien derivations commute with
+differentiation in the base point. When the rays of the active classes are dense this cannot hold in the
+naive sense, since singular points collide on a dense set of walls; the invariant statement is that the
+substitutions $\fS_{d,d'}$ are locally constant (Remark \ref{rem:stokesdata}(c)). The argument of Section
+\ref{sec:Z} for $\Ztop$, which differentiates along $B$, has not been rewritten in these terms.
+
+(d) \emph{Directions which are not summable.} At a direction $d\notin\sS$ nothing is claimed about the Laplace
+integral. If $d_n\to d$ with $d_n\in\sS$, the Borel sums $x^{d_n}$ converge formally, since
+$\fS_{d_n,d_m}\to1$ in the pro-unipotent topology by the support property; but their domains may shrink, and
+without a uniform bound there need be no Darboux co-ordinates on the half-plane centred on $d$. The theorem
+does not need them.
+
+(e) \emph{Other base points.} The hypothesis and the conclusions concern one point $z^0$. For a path of length
+less than $L$ only finitely many directions of $\sS(z^0)$ are used, and these remain directions of summability
+on a neighbourhood of $z^0$; so the continuation along such paths, and the relations \eqref{eq:CH}, persist on
+a neighbourhood which depends on $L$, with the substitutions $\fS_{d,d'}$ unchanged and the central charges
+evaluated at the point.
+\end{remarks}
+
+
+\section{Open points}\label{sec:open}
+
+\begin{enumerate}[leftmargin=2em]
+\item \emph{Assumption 9.3.} Everything here assumes the existence of the formal Darboux co-ordinates.
+\item \emph{On (A).} The properties (G1)--(G4) are used in the form stated, with proofs only sketched, and the
+analogous properties of summable series are used in Remark \ref{rem:transfer} without proof. Nothing is proved
+about the constant $K$ in general; in the situation of Section \ref{sec:dense} the radius of convergence of
+$\hx_\gamma$ is at least $\min_{\mu\in\Lambda}|z_\mu|$.
+\item \emph{On (B).} Hypothesis \ref{hyp:R} away from the situation of (D). The transfer of resurgence and of
+Borel summability from $\tau$ to $\Ztop$ through the reduced $\tau$-function and the lattice sum; the convergence
+of the sum over $k$ in the Stokes automorphism of $\Ztop$ (Corollary \ref{cor:Z}(iii)); a version of the
+argument for $\Ztop$ in terms of the substitutions $\fS_{d,d'}$ rather than of alien derivations (Remark
+\ref{rem:sheets}(c)). Conventions: the orientation of the Stokes automorphisms relative to \cite{Br}, and the
+normalisations in the comparison with \cite{GM}.
+\item \emph{On (C).} To decide which directions are good in examples. For spaces of stability conditions: to
+check that a phase gap gives a good direction (Remark \ref{rem:gap}(a)). The dependence of the co-ordinates on
+the vector $m$ (Remark \ref{rem:chamber}) is only sketched, and its relation with scattering diagrams is not
+explored. Joyce structures whose form has a kernel are not covered.
+\item \emph{On (D).} To decide when the good directions are dense. At a point where they are not, the support
+property alone gives paths $z+i\,\eps\,s\,m$ which stay in the base for $\eps$ in sectors of opening less than
+$\pi$, and it is not known whether the transport limits exist there. The convergence of the single ray factors
+$\fS_\ell$ at accumulation rays (Remark \ref{rem:stokesdata}(b)). The resurgence of products of the $x_\gamma$, and
+hence of $\tau$, in the sense of Theorem \ref{thm:sheets}(iii), through \cite{KaS} (Remark \ref{rem:sheets}(b)).
+\item \emph{Checking.} None of the proofs has been read by anyone else. The ones which most need it are those
+of Theorem \ref{thm:escape} and of Section \ref{sec:dense}.
+\end{enumerate}
+
+\begin{thebibliography}{APP}
+
+\bibitem[APP]{APP} S.~Alexandrov, D.~Persson and B.~Pioline, \emph{Wall-crossing, Rogers dilogarithm, and the QK/HK
+correspondence}, J. High Energy Phys. 2011, no.~12, 027.
+
+\bibitem[Ba]{Ba} W.~Balser, \emph{Formal power series and linear systems of meromorphic ordinary differential
+equations}, Universitext, Springer, 2000.
+
+\bibitem[Br]{Br} T.~Bridgeland, \emph{Riemann--Hilbert problems from Donaldson--Thomas theory}, Invent. Math. 216
+(2019), 69--124.
+
+\bibitem[BT]{BT} T.~Bridgeland and I.~Tulli, \emph{Joyce structures and genus expansions}, draft of 25 November
+2026.
+
+\bibitem[GM]{GM} J.~Gu and M.~Mari\~no, \emph{Exact multi-instantons in topological string theory}, SciPost Phys. 15
+(2023), 179.
+
+\bibitem[IM]{IM} K.~Iwaki and M.~Mari\~no, \emph{Resurgent structure of the topological string and the first
+Painlev\'e equation}, SIGMA 20 (2024), 028.
+
+\bibitem[KaS]{KaS} S.~Kamimoto and D.~Sauzin, \emph{Iterated convolutions and endless Riemann surfaces}, Ann. Sc.
+Norm. Super. Pisa Cl. Sci. (5) 20 (2020), 177--215; arXiv:1610.05453.
+
+\bibitem[KS2]{KS2} M.~Kontsevich and Y.~Soibelman, \emph{Stability structures, motivic Donaldson--Thomas
+invariants and cluster transformations}, arXiv:0811.2435.
+
+\bibitem[KS3]{KS3} M.~Kontsevich and Y.~Soibelman, \emph{Analyticity and resurgence in wall-crossing formulas},
+arXiv:2005.10651.
+
+\bibitem[MS]{MS} C.~Mitschi and D.~Sauzin, \emph{Divergent series, summability and resurgence I}, Lecture Notes in
+Math. 2153, Springer, 2016.
+
+\bibitem[PS]{PS} S.~Pasquetti and R.~Schiappa, \emph{Borel and Stokes nonperturbative phenomena in topological
+string theory and $c=1$ matrix models}, Ann. Henri Poincar\'e 11 (2010), 351--431.
+
+\bibitem[RS]{RS} J.-P.~Ramis and Y.~Sibuya, \emph{Hukuhara domains and fundamental existence and uniqueness
+theorems for asymptotic solutions of Gevrey type}, Asymptotic Anal. 2 (1989), 39--94.
+
+\bibitem[T]{T} I.~Tulli, \emph{Towards resurgence of Joyce structures}, arXiv:2602.08805.
+
+\end{thebibliography}
+
+\end{document}

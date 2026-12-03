@@ -1,0 +1,606 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\openup .3em
+
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{assumption}[thm]{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}[thm]{Remark}
+\newtheorem{example}[thm]{Example}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\fT}{\mathfrak{T}}
+\newcommand{\fF}{\mathfrak{F}}
+\newcommand{\fI}{\mathfrak{I}}
+\newcommand{\Ham}{\operatorname{Ham}}
+\newcommand{\crit}{\operatorname{crit}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Hb}{\hbar}
+\newcommand{\half}{\tfrac12}
+\newcommand{\Dhat}{\widehat{D}}
+\newcommand{\pii}{2\pi i}
+\newcommand{\Th}{\Theta}
+\newcommand{\vth}{\vartheta}
+
+\title{From a Joyce structure to a genus expansion:\\ the Zak transform programme}
+\author{Working notes}
+\date{20 October 2026}
+
+\begin{document}
+\maketitle
+
+\tableofcontents
+
+\section*{Introduction}
+
+These notes record what we have understood about the following programme, formulated in the preprint of Bridgeland--Tulli (``A2 nonsense'', referred to below as [BT]):
+\begin{quote}
+\emph{Starting from a Joyce structure on a complex manifold $M$, together with some extra geometric data, produce a function $Z(w;\eps)=\exp\sum_{g\ge0}\eps^{2g-2}\cF_g(w)$ on a complex Lagrangian $B\subset M$ with the formal properties of a topological string partition function, by taking the inverse Zak transform of the Joyce structure $\tau$-function restricted to $B$.}
+\end{quote}
+The extra data turns out to be a pair $(B,L)$: a \emph{good Lagrangian} $B\subset M=Z_0$ in the sense of [JQ, Def.~8.1], and a $\C^*$-invariant Lagrangian $L\subset Z_\infty$ in the fibre of the twistor space at $\eps=\infty$, satisfying one compatibility condition (\S\ref{sec:data}). The Zak transform itself requires no further choices beyond an integral Lagrangian splitting of the lattice, and the periodic formal gauge transformation of Tulli [T] is assumed to exist but is not a choice: it is unique (\S\ref{sec:gauge}).
+
+Sections \ref{sec:joyce}--\ref{sec:zak} set up the objects (Joyce structure, twistor space, the hyperholomorphic line bundle and its $\tau$-function, the formal gauge change, the Zak transform), reproducing the parts of [BT] that we need. Section \ref{sec:data} defines the extra data. Section \ref{sec:recipe} gives the step-by-step derivation of the genus expansion and states precisely which steps are theorems and which are still conditional. Section \ref{sec:A2} works through the $A_2$ / Painlev\'e~I example in detail, where everything has been checked explicitly through order $\eps^2$ (and the formal gauge change through $\eps^4$).
+
+References: [JT] Bridgeland, \emph{Joyce structures and their twistor spaces}; [JQ] Bridgeland, \emph{Joyce structures on spaces of quadratic differentials}; [BM] Bridgeland--Masoero, \emph{On the monodromy of the deformed cubic oscillator}; [T] Tulli, \emph{Formal gauge transformations of Joyce structures}; [I] Iwaki, \emph{2-parameter $\tau$-function for the first Painlev\'e equation}; [BLMST] Bonelli--Lisovyy--Maruyoshi--Sciarappa--Tanzini, \emph{On Painlev\'e/gauge theory correspondence}; [BT] Bridgeland--Tulli, preprint.
+
+\medskip
+\noindent\textbf{Conventions.} We follow [JT] for the geometry. For the $\tau$-function and the Zak transform we follow [BT], which in the $A_2$ case puts a factor $\frac{1}{\pii}$ in front of all the symplectic forms; to keep the two consistent we write the integral Darboux coordinates on $M$ as $(z_1,\dots,z_{2d})$ with
+\begin{equation}\label{conv}
+\Omega_0=\frac{1}{\pii}\sum_{a=1}^d dz_{a+d}\wedge dz_a,\qquad \omega^{\rm fib}=\frac{1}{\pii}\sum_{a=1}^d d\theta_{a+d}\wedge d\theta_a ,
+\end{equation}
+and fibre coordinates $\theta_i$ with periods $\pii$, so that $e^{\theta_i}$ are the cluster-type coordinates on the fibre torus. (In [JT] the $\frac1{\pii}$ is absent and $W$ is normalised accordingly; the Pleba\'nski function below is $\pii$ times that of [JT].) For readability most formulas are written for $d=1$ with $(z_1,z_2)$, $(\theta_1,\theta_2)$; the general case is obtained by summing over $a$.
+
+\section{Joyce structures and twistor spaces}\label{sec:joyce}
+
+\subsection{Data}
+A Joyce structure [JT, \S4] on a complex manifold $M$ of dimension $2d$ consists of: an integral affine structure, i.e.\ a lattice $T^\Z_M\subset T_M$ of flat sections of a flat torsion-free connection $\nabla^{\rm aff}$, with local flat coordinates $z_i$; a constant non-degenerate skew form $\Omega_0=\half\omega_{ij}dz_i\wedge dz_j$ with $\omega_{ij}$ integral in the flat coordinates (normalised as in \eqref{conv}); an Euler field $E=\sum z_i\partial_{z_i}$; and a holomorphic (in general meromorphic) function $W$ on the total space $X=T_M$, the \emph{Pleba\'nski function}, satisfying
+\begin{itemize}
+\item[(J1)] $W$ is odd under $\iota\colon\theta\mapsto-\theta$ and invariant under translation by $\pii\, T_M^\Z$ (periodicity);
+\item[(J2)] $W$ is homogeneous: $W(tz,\theta)=t^{-1}W(z,\theta)$;
+\item[(J3)] the vector fields
+\begin{equation}\label{hv}
+v_i=\frac{\partial}{\partial\theta_i},\qquad h_i=\frac{\partial}{\partial z_i}+\sum_{j,k}\eta_{jk}\frac{\partial^2W}{\partial\theta_i\partial\theta_j}\frac{\partial}{\partial\theta_k},\qquad \eta=\omega^{-1},
+\end{equation}
+satisfy $[h_i,h_j]=0$ (Pleba\'nski's second heavenly equation).
+\end{itemize}
+Here $(z_i,\theta_i)$ are the induced coordinates on $X=T_M$, $\theta_i$ being the fibre coordinates dual to $\partial_{z_i}$. The pencil of flat connections on $\pi\colon X\to M$ is
+\begin{equation}\label{pencil}
+h^\eps(\partial_{z_i})=h_i+\eps^{-1}v_i ,\qquad \eps\in\PP^1 ,
+\end{equation}
+flat for every $\eps$ by (J3). We write $\Ham(f)=\sum\eta_{jk}\,\partial_{\theta_j}f\,\partial_{\theta_k}$ for the Hamiltonian vector field of a function $f$ with respect to $\omega^{\rm fib}$, so that $h_i=\partial_{z_i}+\Ham(\partial_{\theta_i}W)$. The vertical fields $v_i$ translate the fibres; periodicity (J1) means that everything descends to the quotient $X/\pii T^\Z_M$, whose fibres are the tori $\mathbb T_z=T_zM/\pii\Gamma_z$ (we keep writing $X$ for this quotient when no confusion is possible).
+
+\subsection{Twistor space} The twistor space $p\colon Z\to\PP^1$ is the space of leaves of the foliation of $X\times\PP^1$ spanned by the $h^\eps(\partial_{z_i})$; its fibre $Z_\eps$ is the leaf space of $h^\eps$ on $X$. Two fibres are special:
+\begin{itemize}
+\item $\eps=0$: the leaves of $\eps h^\eps=\eps h+v$ at $\eps=0$ are the fibres of $\pi$, so $Z_0=M$ with the symplectic form $\Omega_0$;
+\item $\eps=\infty$: $Z_\infty$ is the leaf space of the connection $h$ (the ``$\eps=\infty$ transport''). The projection $q_\infty\colon X\to Z_\infty$ restricts on each fibre torus to a local isomorphism $\mathbb T_z\to Z_\infty$, and $Z_\infty$ carries a symplectic form $\Omega_\infty$ with $q_\infty^*\Omega_\infty|_{\mathbb T_z}=\omega^{\rm fib}$.
+\end{itemize}
+The twisted relative 2-form [BT, (rel)]
+\begin{equation}\label{rel}
+\Omega^{tw,rel}=\Big(\frac{\Omega_0}{\eps}+2i\Omega_I+\eps\,\Omega_\infty\Big)\otimes\eps\frac{\partial}{\partial\eps}
+\end{equation}
+descends to $Z$ and induces the symplectic form $\Omega_\eps$ on each $Z_\eps$ up to scale. Here $\Omega_0,2i\Omega_I,\Omega_\infty$ are closed 2-forms on $X$; $\Omega_0$ is pulled back from $M$, $2i\Omega_I=\frac1{\pii}(dz_1\wedge d\theta_2-dz_2\wedge d\theta_1)+\dots$ and $\Omega_\infty$ is pulled back from $Z_\infty$ (its fibre part is $\omega^{\rm fib}$). Explicit formulas in terms of $W$ are in [JT, \S5]; a cleaner description via the formal gauge change is in \S\ref{sec:gauge} below.
+
+\subsection{The Euler field and the Joyce function}
+The Euler field $E$ lifts to $X$ as $\sum z_i\partial_{z_i}$ (so $\theta_i$ have weight $0$ and $z_i$ weight $1$), and $Y=E+\eps\frac{d}{d\eps}$ on $X\times\PP^1$ descends to $Z$ [BT, \S1.1]. Thus $\C^*$ acts on $Z$ covering the standard action on $\PP^1$, fixing $Z_0$ and $Z_\infty$; in particular \emph{$Z_\infty$ carries a $\C^*$-action, and $\Omega_\infty$ has weight $0$}. Set $\alpha_0=i_E\Omega_0$, $\alpha_I=i_E\Omega_I$, $\alpha_\infty=i_E\Omega_\infty$; then $d\alpha_0=2\Omega_0$, $d\alpha_I=\Omega_I$, $d\alpha_\infty=0$. The \emph{Joyce function} [JT, Lemma 5.1] is
+\begin{equation}\label{Joycefn}
+F=v(E)(W)=\sum_i z_i\frac{\partial W}{\partial\theta_i},\qquad dF=-\alpha_\infty=-i_E\Omega_\infty ,
+\end{equation}
+and consequently $F$ descends to a function on $Z_\infty$ [JT, (72)] (it is annihilated by the $h_i$, which span the leaves of $q_\infty$). In [BT] the Joyce function is denoted $J$; we reserve $J$ for nothing and use $F$ throughout. Note also the sign: since $Y$ annihilates $\Omega$ below, \eqref{Joycefn} says that \emph{$F$ is the moment map of the $\C^*$-action on $(Z_\infty,\Omega_\infty)$}, $i_E\Omega_\infty=-dF$.
+
+\subsection{The global closed 2-form}
+\begin{lemma}[{[BT, Lemma 1.1]}]\label{lem:Omega}
+Define a meromorphic 2-form on $X\times\PP^1$ by
+\begin{equation}\label{Omega}
+\Omega=\frac{\Omega_0}{\eps^2}+\frac{2i\Omega_I}{\eps}+\Omega_\infty+\Big(\frac{\alpha_0}{\eps^2}+\frac{2i\alpha_I}{\eps}+\alpha_\infty\Big)\wedge\frac{d\eps}{\eps}.
+\end{equation}
+Then (i) $\Omega$ is closed and descends to $Z$; (ii) the annihilator of $\Omega$ is spanned by $Y$; (iii) $\Omega|_{Z_\eps}=\Omega_\eps$, more precisely $\Omega^{tw,rel}=\Omega^{rel}\otimes\eps^2\partial_\eps$.
+\end{lemma}
+\begin{proof}
+(i) $d\Omega=-\frac{d\eps}{\eps}\wedge(\frac{2\Omega_0}{\eps^2}+\frac{2i\Omega_I}{\eps})+(\frac{d\alpha_0}{\eps^2}+\frac{2i\,d\alpha_I}{\eps})\wedge\frac{d\eps}{\eps}=0$. For descent, let $h$ be a horizontal field for the foliation ($h$ has no $d\eps$-component); then $i_h\Omega=0$ because $i_h(\alpha_0/\eps^2+\dots)\wedge\frac{d\eps}{\eps}=i_hi_E(\Omega_0/\eps^2+\dots)\wedge\frac{d\eps}\eps$ and $i_hi_E=-i_Ei_h$, while $i_h$ of the first three terms vanishes by \eqref{rel}. (ii) $i_Y\Omega=(\alpha_0/\eps^2+2i\alpha_I/\eps+\alpha_\infty)-(\text{same})=0$ using $i_E\alpha_\bullet=0$. (iii) is clear.
+\end{proof}
+Properties (ii) and (iii) determine $\Omega$ [BT]. The polar divisor of $\Omega$ is $D=2Z_0+Z_\infty$, with logarithmic pole along $Z_\infty$ and residue $\res_{Z_\infty}\Omega=\alpha_\infty=-dF$; this is one of the places where the Joyce function enters. One can absorb it by replacing $\Omega_\infty$ with the $\C^*$-invariant form $\Omega'_\infty=\Omega_\infty+\alpha_\infty\wedge\frac{d\eps}{\eps}$, which satisfies $i_Y\Omega'_\infty=0$ and has the primitive $\Th'_\infty=\Th_\infty-F\frac{d\eps}{\eps}$ whenever $d\Th_\infty=\Omega_\infty$ [BT, Remark 1.5].
+
+\section{The hyperholomorphic line bundle and its $\tau$-function}\label{sec:line}
+
+\subsection{Existence}
+\begin{thm}[{[BT, Thm.\ 1.3]}]\label{thm:L}
+Assume $\frac1{\pii}[\Omega|_{Z\setminus D}]\in H^2(Z\setminus D,\Z)$. Then there is a holomorphic line bundle $L$ on $Z$ with meromorphic connection $\nabla$ whose curvature is $\Omega$ and whose polar part along $D$ is the prescribed class
+\begin{equation}\label{R}
+\cR=\frac{\alpha_0}{2\eps^2}+\frac{2i\alpha_I}{\eps}-F\frac{d\eps}{\eps}+d\Big(\frac{K}{\eps}\Big),\qquad K=\half\sum\omega_{ij}z_i\theta_j .
+\end{equation}
+$(L,\nabla)$ is unique up to tensoring with a flat meromorphic line bundle.
+\end{thm}
+\begin{proof}[Sketch]
+Cover $Z$ by opens $U_i$ with contractible intersections and choose meromorphic primitives $\Th_i$ of $\Omega|_{U_i}$ with the prescribed polar part. The differences $\Th_{ij}=\Th_i-\Th_j$ are closed holomorphic 1-forms, $\Th_{ij}=d\log\phi_{ij}$, and integrality allows the constants in $\phi_{ij}$ to be chosen so that the cocycle condition holds. Glue the trivial bundles with connections $d+\Th_i$ by $\phi_{ij}$.
+\end{proof}
+The term $d(K/\eps)$ is what makes $\cR$ descend (it cancels the $\eps^{-2}$ component of $i_h\cR$ for horizontal $h$ [BT, Lemma 1.2]); the function $K$ is the tautological 1-form $i_E\Omega_0$ viewed as a function on $X=T_M$. It is not invariant under the lattice, and this is a known source of discomfort in [BT]; everything we do below happens on the formal neighbourhood of $\eps=0$ in $X\times\PP^1$ and on $Z_\infty$, where this does not bite.
+
+\subsection{$L_\infty$ and the $\tau$-function}
+The restriction $L_\infty=L|_{Z_\infty}$ is a holomorphic line bundle with holomorphic connection $\nabla_\infty$ of curvature $\Omega_\infty$ (it requires only the integrality of $[\Omega_\infty]$). Since $\Omega-\Omega_\infty$ is exact with the explicit primitive $\cR$ \eqref{R}, we get:
+\begin{lemma}[{[BT, Lemma 1.4]}]\label{lem:flat}
+The line bundle $q_\infty^*(L_\infty)^\vee\otimes q^*(L)$ on $X\times\PP^1$ (here $q\colon X\times\PP^1\to Z$ and $q_\infty\colon X\times\PP^1\to Z_\infty$ the projections) carries a canonical flat meromorphic connection: given a local primitive $\Th_\infty$ of $\Omega_\infty$, the form $\Th=\Th_\infty+\cR$ is a primitive of $\Omega$ with the right polar part.
+\end{lemma}
+\begin{defn}[{[BT]}]
+The (non-perturbative) $\tau$-function is a flat section of this flat line bundle. It is unique up to scale, and analytic continuation around loops can multiply it by constants.
+\end{defn}
+In local trivialisations, with $\Th_\eps$ the connection form of a section of $L$ and $\Th_\infty$ that of a section of $L_\infty$, this reads
+\begin{equation}\label{dlogtau}
+d\log\tau=\frac{\Th_0}{\eps^2}+\frac{2i\Th_I}{\eps}+\Th_\infty-\Th_\eps ,
+\end{equation}
+where $\Th_0/\eps^2+2i\Th_I/\eps$ stands for the polar part $\cR$ (with $d\Th_0=\Omega_0$, $d(2i\Th_I)=2i\Omega_I$). \emph{All the freedom in $\tau$ is in the choice of the two trivialisations}: of $L$ near $\eps=0$ (this will be fixed canonically by the formal gauge change, \S\ref{sec:gauge}) and of $L_\infty$ (this is where the extra data of \S\ref{sec:data} enters).
+
+\subsection{Where the connection on $L_\infty$ comes from, and its fibre restriction}
+It is worth spelling out what $L_\infty$ looks like on a fibre torus. Pull $L_\infty$ back along $q_\infty|_{\mathbb T_z}\colon\mathbb T_z\to Z_\infty$. The result is a line bundle on the torus $\mathbb T_z=\C^{2d}/\pii\Gamma$ with holomorphic connection of curvature $\omega^{\rm fib}=\frac1{\pii}d\theta_2\wedge d\theta_1$. Concretely, in [BT, \S3.5] it is realised as the bundle whose sections are quasi-periodic functions,
+\begin{equation}\label{quasi}
+f(\theta_1+\pii,\theta_2)=e^{-\theta_2/2}f(\theta_1,\theta_2),\qquad f(\theta_1,\theta_2+\pii)=e^{\theta_1/2}f(\theta_1,\theta_2),
+\end{equation}
+with connection $\nabla=d+\frac1{4\pi i}(\theta_1d\theta_2-\theta_2d\theta_1)$. Since the curvature is a $(2,0)$-form this is a holomorphic line bundle with holomorphic connection, hence of Chern class zero; its ``degree one'' nature is only visible after quotienting by a Lagrangian subtorus (\S\ref{sec:theta}). The ambiguity in $(L_\infty,\nabla_\infty)$ is a flat bundle; in the $A_2$ case the flat bundle that appears in the matching with the Zak transform has holonomy $-1$ (the quadratic refinement, see \S\ref{sec:A2}).
+
+\section{The formal gauge change and the formal $\tau$-function}\label{sec:gauge}
+
+\subsection{Formal Darboux coordinates}
+Let $\Dhat=\operatorname{Spec}\C[[\eps]]$. The \emph{trivial} Joyce structure ($W=0$) has $h^\eps(\partial_{z_i})=\partial_{z_i}+\eps^{-1}\partial_{\theta_i}$, whose flat functions are $x_i=-z_i/\eps+\theta_i$ with
+\begin{equation}\label{trivial}
+\half\sum\omega_{ij}dx_i\wedge dx_j=\frac{\Omega_0}{\eps^2}+\frac{2i\Omega_I^{\rm st}}{\eps}+\Omega_\infty^{\rm st},\qquad 2i\Omega^{\rm st}_I=\tfrac1{\pii}(dz_1\wedge d\theta_2-dz_2\wedge d\theta_1),\ \ \Omega^{\rm st}_\infty=\omega^{\rm fib}.
+\end{equation}
+Tulli [T] constructs a formal automorphism of $X\times\Dhat$ over $M\times\Dhat$ which is the identity at $\eps=0$ and conjugates the pencil of the trivial Joyce structure to that of $W$. In terms of the generating vector field, $x_i=e^{L_{\dot g}}(\theta_i-z_i/\eps)$ with $\dot g=\sum_{k\ge1}\eps^k\dot g_k$ a vertical formal vector field; the result is a set of \emph{formal Darboux coordinates}
+\begin{equation}\label{x}
+x_i(z,\theta;\eps)=-\frac{z_i}{\eps}+\phi_i(z,\theta;\eps),\qquad \phi_i=\theta_i+\eps\,\alpha_i+\eps^2\beta_i+\dots,\qquad h^\eps(\partial_{z_j})\,x_i=0,
+\end{equation}
+with $\alpha_i=\pm\eta_{ij}\partial_{\theta_j}W$ (for $d=1$: $\alpha_1=\partial_{\theta_2}W$, $\alpha_2=-\partial_{\theta_1}W$ in the conventions \eqref{conv}). The $x_i$ are formal coordinates on the twistor fibres $Z_\eps$ near $\eps=0$; substituting them in \eqref{trivial} gives
+\begin{equation}\label{OmegaEps}
+\half\sum\omega_{ij}dx_i\wedge dx_j=\frac{\Omega_0}{\eps^2}+\frac{2i\Omega_I}{\eps}+\Omega_\infty\qquad\text{(exactly, as formal series)},
+\end{equation}
+which is the cleanest definition of $2i\Omega_I$ and $\Omega_\infty$: they are the $\eps^{-1}$ and $\eps^0$ coefficients of the Darboux form in the formal coordinates. In particular
+\begin{equation}\label{OmInf}
+\Omega_\infty=\frac1{\pii}\big(d\theta_2\wedge d\theta_1+dz_1\wedge d\alpha_2-dz_2\wedge d\alpha_1\big)\qquad(d=1).
+\end{equation}
+
+\subsection{Two normalisations, and uniqueness of the periodic one}
+Tulli's construction has a normalisation freedom: [T, \S5.1] exhibits for $A_1$ two solutions, one vanishing along the zero section $\theta=0$ and one periodic in $\theta$. For the Zak programme we need the \emph{periodic} one, since only then are the $x_i$ coordinates on the fibre tori and only then is $e^{x_i}$ a cluster-type coordinate. We assume throughout:
+
+\begin{assumption}\label{ass:gauge}
+There is a formal gauge change $\dot g$ whose coefficients $\dot g_k$ are periodic in $\theta$ (invariant under $\pii T_M^\Z$) and homogeneous (weight $-k$, so that $x_i$ has weight $0$ when $\eps$ has weight $1$).
+\end{assumption}
+
+This is not a choice:
+\begin{prop}\label{prop:unique}
+There is at most one such $\dot g$. It is automatically $\iota$-equivariant: $x_i(z,-\theta;-\eps)=-x_i(z,\theta;\eps)$.
+\end{prop}
+\begin{proof}
+If $\dot g,\dot g'$ are two solutions, $e^\delta:=e^{-\dot g'}e^{\dot g}$ preserves the trivial pencil $\partial_{z_i}+\eps^{-1}\partial_{\theta_i}$, so the components of the vertical field $\delta$ are flat functions, i.e.\ functions $f(\eps\theta-z,\eps)$. The $\eps^n$-coefficient of $f(\eps\theta-z,\eps)$ is a polynomial of degree $\le n$ in $\theta$ with coefficients $\partial^\alpha_zf(-z)$; periodicity in $\theta$ kills all $\theta$-dependence and hence all $z$-derivatives, so $\delta=\sum\eps^nc_n\partial_\theta$ with constants $c_n$, and homogeneity kills these. Parity: $\iota^*\dot g(-\eps)$ is another periodic homogeneous solution, hence equal to $\dot g$. (In $A_1$ there is no periodicity, and the two solutions of [T] differ by $\delta=\eps\frac{\pii}{24}(z-\eps\theta)^{-1}\partial_\theta$, which is indeed a flat function of $\eps\theta-z$.)
+\end{proof}
+
+\begin{cor}\label{cor:unique}
+(i) Any solution obtained by an algebraic ansatz, such as [T, Prop.~5.4], coincides with the one obtained from any other method (e.g.\ WKB in the $A_2$ case, \S\ref{sec:A2wkb}); (ii) the identity \eqref{OmegaEps} holds to all orders whenever one knows it for one periodic homogeneous solution (in the examples coming from opers the $x_i$ are the WKB expansions of exact Darboux coordinates); (iii) the fibrewise maps $\theta\mapsto\phi(\theta;\eps)$ are formal symplectomorphisms of $(\mathbb T_z,\omega^{\rm fib})$.
+\end{cor}
+
+\subsection{The formal trivialisation of $L$ near $\eps=0$}
+\begin{lemma}[{[BT, Lemma 2a]}]\label{lem:2a}
+The form $\Th^{\rm Darb}_\eps=\half\sum\omega_{ij}x_i\,dx_j$ is a primitive of $\Omega$ on $X\times\Dhat$ whose polar part is $\cR$ (up to the harmless replacement of $-F\frac{d\eps}{\eps}$ by $-\half F\frac{d\eps}\eps$; see the remark below). Hence it defines a formal trivialisation of $L$ over $X\times\Dhat$.
+\end{lemma}
+\begin{proof}
+$d\Th^{\rm Darb}_\eps=\half\omega_{ij}dx_i\wedge dx_j=\Omega$ by \eqref{OmegaEps} together with the $d\eps$-components. Expanding $x_i=-z_i/\eps+\theta_i+\eps\alpha_i+\dots$, the polar part of $\half\omega_{ij}x_idx_j$ is
+\[\frac1{2\eps^2}\omega_{ij}\big(z_idz_j-\eps(z_id\theta_j+\theta_idz_j)+\theta_iz_jd\eps\big)-\frac{d\eps}{2\eps}\sum z_i\alpha_i^\vee=\frac{\alpha_0}{2\eps^2}+\frac{2i\alpha_I}{\eps}-\frac{F\,d\eps}{2\eps}+d\Big(\frac K\eps\Big).\qedhere\]
+\end{proof}
+\begin{remark}
+The factor $\half$ in front of $F\frac{d\eps}{\eps}$ (a ``bogus 2'' in [BT]) shows that the $d\eps$-direction of $\cR$ is not yet correctly normalised in [BT]; equivalently, with an $\eps$-independent $\cR=\Th_0/\eps^2+2i\Th_I/\eps+\Th_\infty$ and $\Th_\eps=-\frac1{\pii}x_1d_Xx_2$ ($d_X$ not differentiating $\eps$) the form $\cR-\Th_\eps$ is not closed in the $d\eps$-direction: matching $d\eps$-components forces $\Th_0=-\frac{z_1dz_2}{4\pi i}$, $2i\Th_I=\frac{z_1d\theta_2}{\pii}$ and then leaves an obstruction starting at $\frac1{\pii}\alpha_1dz_2/\eps$. This affects only the $\eps$-dependence of the base normalisation $C(z,\eps)$ of $\tau$ (hence the constant terms of the $\cF_g$), never the dependence on the fibre coordinates, and we leave it aside: everything below is formulated at fixed $\eps$.
+\end{remark}
+
+\subsection{The formal Joyce $\tau$-function}
+We now fix the trivialisations in \eqref{dlogtau} as far as possible without extra data. We choose an integral Lagrangian splitting of the lattice, $\Gamma=\Gamma_A\oplus\Gamma_B$, with Darboux coordinates $(z_1,z_2)$ (for $d=1$; $z_1\leftrightarrow\Gamma_A$, $z_2\leftrightarrow\Gamma_B$), and take the \emph{polarised} choices
+\begin{equation}\label{polarised}
+\Th_0=\frac{1}{\pii}\cdot\frac{z_2dz_1-z_1dz_2}{2},\qquad 2i\Th_I=\frac{z_1d\theta_2-z_2d\theta_1}{\pii},\qquad \Th_\eps=-\frac{x_1\,dx_2}{\pii}.
+\end{equation}
+$\Th_0$ is the standard Euler primitive $\half i_E\Omega_0$ (it could also be replaced by the ``Hamiltonian system'' choice $\half i_E\Omega_0+b\,da$, see \S\ref{sec:A2}); $2i\Th_I=i_E(2i\Omega_I^{\rm st})$; and $\Th_\eps$ is the polarised version of $\Th^{\rm Darb}_\eps$, differing from it by $d(\frac{x_1x_2}{2\pii})$, i.e.\ by the function $e^{x_1x_2/2\pii}$. The trivialisation of $L_\infty$, i.e.\ $\Th_\infty$ with $d\Th_\infty=\Omega_\infty$, is left open for now. The formal Joyce $\tau$-function is then
+\begin{equation}\label{tauJ}
+d\log\tau_J=\frac{\Th_0}{\eps^2}+\frac{2i\Th_I}{\eps}+\Th_\infty+\frac{x_1\,dx_2}{\pii},
+\end{equation}
+a well-defined element of $e^{C(z)/\eps^2}\cdot e^{\text{(linear in }\theta)/\eps}\cdot\cO(X)[[\eps]]$ once $\Th_\infty$ is chosen. Two properties hold with no further input:
+
+\begin{lemma}[quasi-periodicity and parity]\label{lem:qp}
+(i) Under $\theta_1\mapsto\theta_1+\pii$ (resp.\ $\theta_2\mapsto\theta_2+\pii$) the formal coordinates shift by $x_1\mapsto x_1+\pii$ (resp.\ $x_2\mapsto x_2+\pii$), and
+\[\tau_J(\theta_1+\pii,\theta_2)=c_1\,e^{x_2}\,\tau_J(\theta_1,\theta_2),\qquad \tau_J(\theta_1,\theta_2+\pii)=c_2\,\tau_J(\theta_1,\theta_2),\]
+with constants $c_i$ determined by the trivialisation of $L_\infty$ (if $\Th_\infty$ is chosen periodic, $c_i=\pm1$). Here $e^{x_2}=e^{-z_2/\eps}e^{\phi_2}$ is the formal symbol of [BT, \S2.2].
+(ii) If $\Th_\infty$ is $\iota$-invariant, $\tau_J(-\theta;-\eps)=\tau_J(\theta;\eps)$.
+\end{lemma}
+\begin{proof}
+(i) is Assumption \ref{ass:gauge} plus $\Th_\eps(x_1+\pii,x_2)-\Th_\eps(x_1,x_2)=-dx_2$; $\Th_0,2i\Th_I$ are periodic. (ii) is Proposition \ref{prop:unique}: $x\mapsto-x$ and $\eps\mapsto-\eps$ leave $\Th_\eps$, $\Th_0/\eps^2$ and $2i\Th_I/\eps$ invariant.
+\end{proof}
+These are exactly the relations (rels) and (parity) of [BT, Lemma 2.3] for the Zak transform, with $z_2$ as the parameter $B$ of the formal symbol. What is \emph{not} automatic is the polynomiality (or ``jetness'') property of the zero Fourier mode, and that is where the extra data comes in.
+
+\section{The Zak transform}\label{sec:zak}
+
+This section reproduces [BT, \S2] in the form we need. Fix a point $b$ of a one-dimensional $B$ (for $d=1$) with integral coordinate $z_1$, and let $z_2(z_1)$, $\tau(z_1)$ be defined by a prepotential, $\partial_{z_1}\cF_0=\frac{z_2}{\pii}$, $\partial^2_{z_1}\cF_0=\frac{\tau}{\pii}$, $\operatorname{Im}\tau>0$.
+
+\subsection{Free energies and formal $\tau$-functions}
+A formal free energy at $b$ is an expression
+\begin{equation}\label{ztop}
+\cF_b(\phi_1,\eps)=\sum_{g\ge0}\eps^{2g-2}\cF_g(z_1-\eps\phi_1)=\sum_{g\ge0,n\ge0}\frac{\cF_g^{(n)}(z_1)}{n!}(-\phi_1)^n\eps^{2g-2+n}\in\eps^{-2}\C[\phi_1][[\eps]],
+\end{equation}
+where $\cF_g(z_1-\eps\phi_1)$ is shorthand for the Taylor expansion. The normalised versions are $\hat\cF_b=\cF_b(\phi_1,\eps)-\cF_b(0,\eps)$, $\hat Z_b=e^{\hat\cF_b}$. The set of normalised free energies is
+\begin{equation}
+\fF=\Big\{\sum_{k>-2}\Big(\sum_{n>0,\ k-n\in2\Z_{\ge-1}}A_{k,n}\phi_1^n\Big)\eps^k\ \Big|\ \operatorname{Re}A_{0,2}>0\Big\},
+\end{equation}
+i.e.\ the condition on an element of $\eps^{-1}\phi_1\C[\phi_1][[\eps]]$ to be of the form \eqref{ztop} is: $\deg_{\phi_1}[\eps^k]\le k+2$, $k-n$ even, and the Gaussian condition $\operatorname{Im}\tau>0$. The target is the monoid
+\begin{equation}
+\fT=\Big\{e^{-\frac{B\phi_1+C}{\eps}}A(\phi_1,\phi_2,\eps)\ \Big|\ B,C\in\C,\ A\in\cO(\C^2)[[\eps]]\Big\},
+\end{equation}
+where the exponential is a formal symbol; $\C^2$ acts by translating $\phi$ (and shifting $C$), and $\Z_2$ by $(\phi,\eps)\mapsto(-\phi,-\eps)$.
+
+\subsection{The transform}
+\begin{lemma}[{[BT, Lemma 2.1]}]\label{lem:zak}
+The formal sum
+\begin{equation}\label{tauzak}
+\hat\tau_b(\phi_1,\phi_2;\eps)=\sum_{k\in\Z}\exp\Big(k\Big(\frac{z_2}{\eps}-\phi_2\Big)\Big)\hat Z_b(\phi_1+\pii k;\eps)
+\end{equation}
+can be rewritten as
+\begin{equation}\label{tauanalytic}
+\hat\tau_b=\exp\Big(-\frac{z_2\phi_1}{\pii\,\eps}+\frac{\tau\phi_1^2}{4\pi i}\Big)\sum_{m\ge0}\Th_m(\phi_1,\phi_2)\eps^m,\qquad
+\Th_0=\vth\Big(\frac{\tau\phi_1-\phi_2}{\pii},\tau\Big),\quad \Th_m=P_m(\phi_1-\pii\,\partial_{\phi_2})\Th_0,
+\end{equation}
+where $\vth(u,\tau)=\sum_ne^{\pii nu+\pi in^2\tau}$ and $P_m\in\C[\phi_1]$ are defined by $\exp(\hat\cF_{>0}(\phi_1,\eps))=\sum_mP_m(\phi_1)\eps^m$, $\hat\cF_{>0}$ being the part of $\hat\cF_b$ with $2g-2+n>0$.
+\end{lemma}
+\begin{proof}
+Write $e^{kz_2/\eps}\hat Z_b(\phi_1+\pii k)=\exp(-\frac{z_2\phi_1}{\pii\eps}+\frac{\tau(\phi_1+\pii k)^2}{4\pi i})\sum_mP_m(\phi_1+\pii k)\eps^m$: the $\eps^{-1}$ terms cancel because $\cF_0'=z_2/\pii$, and the Gaussian is $\cF_0''=\tau/\pii$. Summing over $k$ and using $(\phi_1-\pii\partial_{\phi_2})e^{(\tau\phi_1-\phi_2)k+\pi ik^2\tau}=(\phi_1+\pii k)e^{(\dots)}$ gives \eqref{tauanalytic}.
+\end{proof}
+The functions $\widetilde\Th_m=e^{\tau\phi_1^2/4\pi i}\Th_m$ are entire and have Fourier expansions $\widetilde\Th_m=\sum_kF_m(\phi_1-\pii k)e^{k\phi_2}$, $F_m=P_me^{\tau\phi_1^2/4\pi i}$; hence $\hat\tau_b\in\fT$, satisfies
+\begin{equation}\label{rels}
+\hat\tau_b(\phi_1+\pii,\phi_2)=e^{\phi_2-z_2/\eps}\hat\tau_b,\qquad \hat\tau_b(\phi_1,\phi_2+\pii)=\hat\tau_b,\qquad \hat\tau_b(-\phi_1,-\phi_2;-\eps)=\hat\tau_b,
+\end{equation}
+and defines $\cZ\colon\fF\to\fT$ [BT, Lemmas 2.2, 2.3].
+
+\subsection{The image, and the inverse}
+Let $\fI\subset\fT$ be the set of $\hat\tau=e^{-(B\phi_1+C)/\eps}\sum_m\widetilde\Th_m\eps^m$ such that
+\begin{itemize}
+\item[(Z1)] $\hat\tau$ satisfies \eqref{rels} for some $z_2$;
+\item[(Z2)] the zero Fourier modes are Gaussians times polynomials: $\int_0^{\pii}\widetilde\Th_m\,d\phi_2=P_m(\phi_1)e^{\tau\phi_1^2/4\pi i}$ for some $\tau\in\mathbb H$ and polynomials $P_m$ with $P_0=1$, $P_m(0)=0$ for $m>0$;
+\item[(Z3)] $\deg[\eps^k]\log\sum_mP_m\eps^m\le k+2$ for all $k>0$.
+\end{itemize}
+\begin{prop}[{[BT, Prop.\ 2.4]}]\label{prop:bij}
+$\cZ$ is a bijection $\fF\to\fI$, with inverse
+\begin{equation}\label{inverse}
+\hat\tau\longmapsto\log\Big(\frac1{\pii}\int_0^{\pii}\hat\tau(\phi_1,\phi_2,\eps)\,d\phi_2\Big),
+\end{equation}
+integrating order by order in $\eps$ and reading $\log e^{-(B\phi_1+C)/\eps}=-(B\phi_1+C)/\eps$.
+\end{prop}
+\begin{proof}
+(Z1) gives $B=z_2/\pii$, $C=0$, the parity $\widetilde\Th_m(-\phi)=(-1)^m\widetilde\Th_m(\phi)$, and the Fourier form; (Z2) gives the polynomials $P_m$; (Z3) and $P_m(0)=0$ give $\log\sum P_m\eps^m=\sum_{k>0}f_k\eps^k$ with $f_k\in\phi_1\C[\phi_1]$ of degree $\le k+2$; parity makes $k+n$ even, so $A_{k,n}=\frac{C_{g,n}}{n!}(-1)^n$ with $k=2g-2+n$, which is an element of $\fF$. The zero mode of $\hat\tau$ reconstructs $\hat Z_b$ because the zero mode of $\widetilde\Th_m$ is $F_m$.
+\end{proof}
+The un-normalised $\tau_b=Z_b(0,\eps)\hat\tau_b$ has the same structure with $\Psi_m$ in place of $\widetilde\Th_m$ (finite linear combinations), and [BT, (usefultauexp)]
+\begin{equation}\label{usefultauexp}
+\tau_b=\exp\Big(\frac{\cF_0(z_1)}{\eps^2}-\frac{z_2\phi_1}{\pii\,\eps}+\cF_1(z_1)\Big)\Big(\sum_mQ_m(\nabla_{\partial_{\phi_2}})\eps^m\Big)\widetilde\Th_0,
+\end{equation}
+where $\nabla=d-\frac{\phi_1}{\pii}d\phi_2$ is the connection on the line bundle over $(\C^*)^2$ whose sections are the quasi-periodic $\widetilde\Th_m$, and $Q_m$ are polynomials with $Q_0=1$.
+
+\subsection{Two remarks}
+\begin{remark}[The Zak transform is a Fourier expansion in the formal coordinates]\label{rem:fourier}
+In terms of $x_i=-z_i/\eps+\phi_i$, \eqref{tauzak} is the ordinary Zak transform: with $f(x_1)=Z_b(x_1+z_1/\eps)$ and $g(x_1,x_2)=\tau_b(x_1+z_1/\eps,x_2+z_2/\eps)$,
+\[g(x_1,x_2)=\sum_ke^{-kx_2}f(x_1+\pii k),\qquad f(x_1)=\frac1{\pii}\int_0^{\pii}g\,dx_2 .\]
+So \emph{any} quasi-periodic function of $(x_1,x_2)$ is formally a Zak transform of its zero mode, and the content of (Z2)--(Z3) is entirely about how the zero mode depends on $z_1$: it must be a function of $z_1-\eps\phi_1=-\eps x_1$ only (``jetness''), with a pole of order $\le2$ at $\eps=0$. This is made precise in \S\ref{sec:recipe}, Step 4.
+\end{remark}
+\begin{remark}[Asymptotic validity]\label{rem:asymp}
+Lemma \ref{lem:zak} is an identity of formal series in $\eps$ (Iwaki's sense). As an asymptotic statement it holds only on the locus $\operatorname{Im}((\tau\phi_1-\phi_2)/\pii)=0$ (``$\operatorname{Im}(\phi+\rho)=0$'' in Painlev\'e language): elsewhere $\operatorname{Re}\cF_0$ is maximal at the origin and the sum \eqref{tauzak} is dominated by $k\approx-\phi_1/\pii$, exactly where the Taylor expansion defining $P_m$ breaks down. Numerically, in the $A_2$ case the $\Th$-form reproduces the direct sum with relative error $3\cdot10^{-13}$ on the real locus at $\nu_B=60$ (\S\ref{sec:A2}). This is the precise content of the ``non-rigorous'' caveat in [BT] and matches the role of $\operatorname{Im}\tau>0$ in $\fF$.
+\end{remark}
+
+\section{The extra data: a good Lagrangian $B\subset Z_0$ and a Lagrangian $L\subset Z_\infty$}\label{sec:data}
+
+\subsection{Good Lagrangians [JQ, \S8]}\label{sec:good}
+Let $B\subset M$ be a complex Lagrangian submanifold and $0\to T_B\to T_M|_B\xrightarrow{k}N_B\to0$ its normal sequence. The pencil $h^\eps$ restricts to a connection $h^\eps|_B$ on $X_B=T_M|_B\to B$.
+\begin{defn}[{[JQ, Def.\ 8.1]}]
+$B$ is \emph{good} if $h^\eps|_B$ descends along $k\colon X_B\to N_B$ to a connection $n$ on $N_B\to B$.
+\end{defn}
+Concretely, for $w\in T_bB$ and $x\in X_B$ over $b$, $n(w)=k_*(h^\eps(w))$ is independent of $\eps$ (since $k_*v(w)=0$) and the condition is that it depends on $x$ only through $k(x)$. By [JQ, Lemma 8.2] the connection $n$ is then flat. In adapted Darboux coordinates with $B=\{z_{d+1}=\dots=z_{2d}=0\}$ the condition reads [JQ, (71)]
+\begin{equation}\label{71}
+\frac{\partial^3W}{\partial\theta_i\partial\theta_j\partial\theta_k}=0\quad\text{for }1\le i,j,k\le d\ \text{ along }B,
+\end{equation}
+i.e.\ $W$ is at most quadratic in the fibre coordinates $\theta_B$ dual to $T_B$ (here $W$ is the Pleba\'nski function in the \emph{adapted} frame; if the adapted frame is related to the integral one by a non-constant symplectic change of coordinates on $M$ one must correct $W$ by the difference tensor of the two flat connections, cf.\ \S\ref{sec:A2good}). $B$ is \emph{non-degenerate} if $T_B\cap T^{\mathbb R}_M|_B=0$; then $k$ is injective on the lattice, with image $N^\Z_B$, and $n$ descends to a flat connection on the bundle of compact tori
+\begin{equation}\label{PB}
+P_B:=N_B/N_B^\Z\longrightarrow B,\qquad P_{B,z}=\mathbb T_z/V_{B,z},
+\end{equation}
+where $V_B\subset T\mathbb T_z$ denotes the vertical lift of $T_zB$ (the directions $\partial_{\theta_B}$); its leaves in $\mathbb T_z$ are the (non-compact, simply connected when $\Gamma\cap T_zB=0$) affine spaces $T_zB$. For the Joyce structures of [JQ], Lemma 8.3 shows that fixing the curve $C$ and varying the quadratic differential gives a good Lagrangian, with $P_B$ the family of Prym varieties.
+
+\paragraph{Goodness at $\eps=\infty$.} We will use goodness only at $\eps=\infty$, where it says: the $\eps=\infty$ transport $h|_B$ along $B$ maps $V_B$-leaves to $V_B$-leaves. Since the leaves of $h$ are the fibres of $q_\infty$, this means
+\begin{equation}\label{DB}
+\text{the image }D_B:=(q_\infty)_*V_B\text{ is a well-defined $d$-dimensional distribution on }Z_\infty^B:=q_\infty(X_B)\subset Z_\infty .
+\end{equation}
+In the $A_2$ example $D_B$ is spanned by $2a\,\partial_{\varphi_1}+\partial_{\varphi_2}$ in the Darboux coordinates of [JT] (\S\ref{sec:A2good}). Note that $D_B$ is isotropic: $\Omega_\infty$ pulls back to $\omega^{\rm fib}$ on the fibre, and $V_B$ is Lagrangian there because $B$ is.
+
+\subsection{The theta section of a fibre torus}\label{sec:theta}
+Fix $z\in B$ and consider $q_\infty^*L_\infty$ on $\mathbb T_z$, with curvature $\omega^{\rm fib}$. Because $V_B$ is Lagrangian, $q_\infty^*L_\infty$ is flat along the leaves of $V_B$.
+\begin{lemma}\label{lem:theta}
+Assume $B$ is non-degenerate and $\Gamma\cap T_zB=0$. Then
+\begin{itemize}
+\item[(i)] there is a unique-up-to-scale meromorphic section $\vth_{B,z}$ of $q_\infty^*L_\infty|_{\mathbb T_z}$ which is $\nabla$-flat along $V_B$; it is the pullback along $\mathbb T_z\to P_{B,z}$ of the theta function of the principally polarised abelian variety $P_{B,z}$ (period matrix $\tau_B(z)$), for the appropriate characteristics;
+\item[(ii)] in a $V_B$-flat gauge, with adapted fibre coordinates $(\theta_A,\theta_B)$ ($\theta_B$ along $V_B$), the connection form of $\vth_{B,z}$ is
+\begin{equation}\label{LambdaB}
+\Lambda_{B,z}:=\frac{\nabla\vth_{B,z}}{\vth_{B,z}}=\sum_a\big(\zeta_a(\theta_A)-\theta_{B,a}\big)d\theta_{A,a},
+\end{equation}
+with $\zeta=d\log$ of the theta function (meromorphic, poles along the theta divisor), so that
+\item[(iii)] the critical locus $Y^\vth_z:=\{\nabla\vth_{B,z}=0\}=\{\theta_B=\zeta(\theta_A)\}$ is a Lagrangian submanifold of $\mathbb T_z$, the graph of a closed meromorphic form over $P_{B,z}$ (a Lagrangian section of $\mathbb T_z\to P_{B,z}$ away from the theta divisor).
+\end{itemize}
+\end{lemma}
+\begin{proof}
+(i) A $V_B$-flat section descends to the compact torus $P_{B,z}$ as a section of the descended bundle, which has the Chern class of the principal polarisation (the integrality of $\Omega_\infty$ restricted to the real cycles of $P_B$ is where ``degree one'' lives); its space of holomorphic sections is one-dimensional, spanned by the Riemann theta function. The $V_B$-leaves being simply connected, flat transport along them is unambiguous. (ii) In a gauge flat along $\partial_{\theta_B}$ the connection form has no $d\theta_B$-component, $\Lambda=\lambda(\theta_A,\theta_B)d\theta_A$, and $d\Lambda=\omega^{\rm fib}=\frac{1}{\pii}d\theta_B\wedge d\theta_A$ (suitably normalised) forces $\lambda=-\theta_B+\zeta(\theta_A)$; the gauge freedom $e^{f(\theta_A)}$ is fixed by the periodicity of $\vth_{B,z}$. (iii) $\{\theta_B=\zeta(\theta_A)\}$ is the graph of the closed form $\zeta\,d\theta_A$, hence Lagrangian.
+\end{proof}
+In the $A_2$ case $\vth_{B,z}=\vth_{11}(v/\omega_1,\tau)$ (times a Gaussian), $\Lambda_{B,z}=(\zeta(\theta_a)-\theta_b)d\theta_a=r\,d\theta_a$ with $\zeta$ the Weierstrass zeta function, and $Y^\vth_z=\{r=0\}$ [BT, \S3.5].
+
+\subsection{The Lagrangian $L\subset Z_\infty$ and the compatibility condition}\label{sec:L}
+A priori $Y^\vth_z$ depends on $z\in B$ in two ways: through $\tau_B(z)$ and through the position of $V_B$ in $\mathbb T_z$; and $q_\infty|_{\mathbb T_z}$ is a different local symplectomorphism for each $z$. The extra piece of data is a Lagrangian in $Z_\infty$ which makes all of this $z$-independent.
+
+\begin{defn}\label{def:Zgood}
+Let $B\subset M$ be a good non-degenerate Lagrangian and $L\subset Z_\infty^B$ a $\C^*$-invariant Lagrangian submanifold such that $L_\infty|_L$ (which is flat, $L$ being Lagrangian) has a global flat section $\sigma_L$. Put $Y=q_\infty^{-1}(L)\subset X_B$ and $Y_z=Y\cap\mathbb T_z$. The pair $(B,L)$ is \emph{Zak-good} if for every $z\in B$
+\begin{equation}\label{Z}
+Y_z=\crit(\vth_{B,z}),\quad\text{i.e.}\quad q_\infty\big(\{\nabla\vth_{B,z}=0\}\big)=L\quad\text{independently of }z\in B .
+\end{equation}
+\end{defn}
+Two reformulations, which we use interchangeably below.
+\begin{prop}\label{prop:equiv}
+Under the standing simplifying assumptions (all sections single-valued, $Y_z$ a section of $\mathbb T_z\to P_{B,z}$ over the complement of a divisor $D_z$), the following are equivalent:
+\begin{itemize}
+\item[(a)] $(B,L)$ is Zak-good;
+\item[(b)] there is a meromorphic section $\vth_L$ of $L_\infty$ over $Z^B_\infty$ whose pullback $q_\infty^*\vth_L|_{\mathbb T_z}$ is $V_B$-flat for every $z\in B$; equivalently the connection form $\Lambda_B=\nabla\vth_L/\vth_L$ is a single 1-form on $Z^B_\infty$ annihilating $D_B$, and $L=\crit(\vth_L)$;
+\item[(c)] the $V_B$-parallel transport $s_{B,z}$ of $q_\infty^*\sigma_L|_{Y_z}$ to all of $\mathbb T_z$ is a holomorphic section of $q_\infty^*L_\infty|_{\mathbb T_z}$.
+\end{itemize}
+\end{prop}
+\begin{proof}
+(b)$\Rightarrow$(a): $q_\infty^*\vth_L|_{\mathbb T_z}$ is $V_B$-flat, hence equals $\vth_{B,z}$ up to scale by Lemma \ref{lem:theta}(i), and its critical locus is $q_\infty^{-1}(\crit\vth_L)\cap\mathbb T_z$. (a)$\Rightarrow$(c): on $Y_z=\crit\vth_{B,z}$ the section $\vth_{B,z}$ is flat along $Y_z$, hence a multiple of $q_\infty^*\sigma_L$ there; both $\vth_{B,z}$ and $s_{B,z}$ are $V_B$-flat and agree on $Y_z$, which meets every $V_B$-leaf over $P_{B,z}\setminus D_z$, so they agree, and $\vth_{B,z}$ is holomorphic. (c)$\Rightarrow$(b): by uniqueness $s_{B,z}=\vth_{B,z}$ up to scale; for $z,z'\in B$ the sections $\vth_{B,z},\vth_{B,z'}$, viewed through $q_\infty$ as sections of $L_\infty$ on the overlap of $q_\infty(\mathbb T_z)$ and $q_\infty(\mathbb T_{z'})$, are both $D_B$-flat (goodness, \eqref{DB}) and both restrict to $\sigma_L$ on $L$, hence agree on every $D_B$-leaf meeting $L$; so they glue to a section $\vth_L$ on $Z^B_\infty$.
+\end{proof}
+
+The reformulation (c) shows that condition \eqref{Z} is almost automatic once $L$ and $\sigma_L$ exist:
+\begin{prop}[degree count]\label{prop:degree}
+In the situation of (c), $s_{B,z}$ is a nowhere-vanishing meromorphic section of the polarisation bundle $\Th_{B,z}$ on $P_{B,z}\setminus D_z$, meromorphic along $D_z$, with divisor $\sum_in_iD_i$ supported on the components $D_i$ of the escape divisor $D_z$ (the locus over which $Y_z$ goes to infinity along $V_B$), where $n_i$ is the residue along $D_i$ of the graph form of $Y_z$ relative to a $V_B$-flat gauge. Hence $\sum n_iD_i\sim\Th_{B,z}$, and (c) holds iff all $n_i\ge0$. In particular, if $D_z$ is irreducible and $\Th_{B,z}$ is a principal polarisation, then $n=1$ is forced ($\Th_{B,z}$ ample, $D_z$ effective) and (c) holds automatically.
+\end{prop}
+\begin{proof}
+In a $V_B$-flat gauge $e$ with $\nabla e=(\zeta_e(\theta_A)-\theta_B)d\theta_A\,e$ write $s=f(\theta_A)e$; flatness of $s$ along $Y_z=\{\theta_B=\zeta(\theta_A)\}$ gives $f'/f=\zeta-\zeta_e$, so $f=\exp\int(\zeta-\zeta_e)d\theta_A$, single-valued by assumption, nowhere zero off $D_z$, and of order $n_i=\res_{D_i}(\zeta-\zeta_e)d\theta_A\in\Z$ along $D_i$. The rest is the statement that a meromorphic section of $\Th_{B,z}$ has divisor in its linear equivalence class.
+\end{proof}
+In $A_2$: $D_z=\{v=0\}\subset E$ is a single point, the residue is forced to be $+1$, $f=\sigma(v)$ (Weierstrass sigma), and $s_{B,z}=\vth_{B,z}$ with no further input. So in $A_2$ the Zak-goodness of $(B,L)$ is a consequence of $\sigma_L$ being global and of $Y_z$ being a section off a single point, and the theta function is an \emph{output} of the construction, as it should be for the inverse Zak transform.
+
+\begin{remark}[On the choice of $L$, and $\C^*$-fixed points]\label{rem:fixed}
+The $\C^*$-action on $Z_\infty$ has the Joyce function $F$ as moment map, $i_E\Omega_\infty=-dF$. When $W$ is regular along the zero section $M\subset X$, the zero section is a leaf of $h$ (the second derivatives of the odd function $W$ vanish at $\theta=0$) and is $\C^*$-invariant, so it gives a distinguished fixed point $p_0\in Z_\infty$. At an isolated fixed point $p$ with no zero weights, $\Omega_\infty$ pairs the weight-$k$ and weight-$(-k)$ subspaces, so the attracting cell $\{x\colon\lim_{t\to0}t\cdot x=p\}$ and the repelling cell are Lagrangian, and $F$ is constant on them: they are the components of the level set $F^{-1}(F(p))$. In $A_2$ this produces exactly the right $L=\{\varphi_2=0\}$ (\S\ref{sec:A2L}). But the Joyce structure may have poles along the zero section, and fixed points need not be isolated, so we prefer to regard $L$ as data satisfying: $L$ is $\C^*$-invariant and Lagrangian, $L_\infty|_L$ has trivial holonomy, and \eqref{Z} holds for the chosen $B$ (which, by Proposition \ref{prop:degree}, is automatic in the simplest situations).
+\end{remark}
+
+\begin{remark}[The connection form in the $(B,L)$-trivialisation]\label{rem:Lambda}
+Given Zak-goodness in the form (b), the section $\vth_L$ trivialises $L_\infty$ over $Z^B_\infty$ (away from its zeros), and its connection form $\Lambda_B=\nabla\vth_L/\vth_L$ is a meromorphic 1-form on $Z^B_\infty$ with $d\Lambda_B=\Omega_\infty$, $\Lambda_B|_{D_B}=0$, and zero locus $L$. In the $A_2$ case, in the Darboux coordinates $(\varphi_1,\varphi_2)$ of [JT],
+\[\Lambda_B=-\varphi_2\,d\varphi_1+d(a\varphi_2^2),\]
+which is the polarised primitive $-\varphi_2d\varphi_1$ of $\Omega_\infty=d\varphi_1\wedge d\varphi_2$ corrected by an exact form (\S\ref{sec:A2L}). The general shape ``polarised primitive plus exact form'' is what one would like to prove in general; for the derivation below only the properties $d\Lambda_B=\Omega_\infty$ and $\Lambda_B(D_B)=0$ are used.
+\end{remark}
+
+\section{Step by step: from the Joyce structure to the genus expansion}\label{sec:recipe}
+
+\noindent\textbf{Input.} A Joyce structure $(M,\Omega_0,E,W)$ satisfying Assumption \ref{ass:gauge}; a Zak-good pair $(B,L)$ (Definition \ref{def:Zgood}); an integral Lagrangian splitting $\Gamma=\Gamma_A\oplus\Gamma_B$ such that the $A$-coordinates $(z_1,\dots,z_d)$ restrict to local coordinates on $B$. The last condition says $B$ is locally the graph $z_{d+a}=\pii\,\partial_{z_a}\cF_0$ of a prepotential $\cF_0$ over the $A$-coordinates (Lagrangian), with $\tau_B=\pii\,\partial^2\cF_0$ the period matrix of $P_B$; non-degeneracy of $B$ is $\operatorname{Im}\tau_B>0$ (up to sign conventions).
+
+\medskip
+\noindent\textbf{Step 1: restrict to $X_B$ and fix the trivialisation of $L_\infty$.}
+Work on $X_B\times\Dhat$. Take the polarised choices \eqref{polarised} for $\Th_0$, $2i\Th_I$, $\Th_\eps$ (integral splitting), and
+\begin{equation}\label{ThInf}
+\Th_\infty:=q_\infty^*\Lambda_B-dF ,
+\end{equation}
+i.e.\ trivialise $L_\infty$ over $Z^B_\infty$ by the section $e^{-F}\vth_L$ (the Joyce function appears as the correction ``divide by $\exp(J)$'' observed in [BT, \S3.3]). Since $F$ is pulled back from $Z_\infty$, $d\Th_\infty=\Omega_\infty$. The formal Joyce $\tau$-function $\tau_J$ is then defined by \eqref{tauJ} on $X_B\times\Dhat$ up to a multiplicative constant.
+
+\medskip
+\noindent\textbf{Step 2: quasi-periodicity and parity.} By Lemma \ref{lem:qp}, $\tau_J$ satisfies (rels) and (parity) in the formal coordinates: $x_1\mapsto x_1+\pii$ multiplies $\tau_J$ by $c_1e^{x_2}$, $x_2\mapsto x_2+\pii$ by $c_2$, and $\tau_J(-x;-\eps)=\tau_J(x;\eps)$. (The constants $c_i$ are the holonomies of the flat bundle by which $L_\infty$ is ambiguous; in $A_2$, $c_i=\pm1$ and absorbing them is the quadratic refinement $\phi_i=\theta_i+\pi i$.)
+
+\medskip
+\noindent\textbf{Step 3: leaf-flatness along $B$ (the key step).} For a vector field $u$ on $B$ let $A_u=h^\eps(u)=h_u+\eps^{-1}v_u$ be its lift to $X_B\times\Dhat$, and write $A_u^{(0)}=h_u=\partial_u|_\theta+\Ham(\partial_{\theta_u}W)$ for the $\eps=\infty$ transport.
+
+\begin{thm}\label{thm:LF}
+If $(B,L)$ is Zak-good then for every vector field $u$ on $B$
+\begin{equation}\label{LF}
+A_u\log\tau_J=\frac{c_u(z)}{\eps^2},\qquad c_u(z)=\Th_0(u)+2i\Th_I(v_u)\in\cO(B),
+\end{equation}
+a function on $B$ with a double pole in $\eps$ and no dependence on the fibre coordinates.
+\end{thm}
+\begin{proof}
+Since $A_ux_i=0$, $A_u\log\tau_J=\cR_X(A_u)$ where $\cR_X=\Th_0/\eps^2+2i\Th_I/\eps+\Th_\infty$. Expand in $\eps$:
+\[\cR_X(A_u)=\frac{\Th_0(u)+2i\Th_I(v_u)}{\eps^2}+\frac{2i\Th_I(h_u)+\Th_\infty(v_u)}{\eps}+\Th_\infty(h_u).\]
+\emph{Order $\eps^{-2}$:} $\Th_0(u)$ is a function on $B$; $2i\Th_I(v_u)=\frac1{\pii}(z_1d\theta_2-z_2d\theta_1)(\sum u_i\partial_{\theta_i})$ is linear in $z$ with coefficients $u_i(z)$: a function on $B$.
+\emph{Order $\eps^{-1}$:} $2i\Th_I(\partial_u|_\theta)=0$, and $2i\Th_I(\Ham(\partial_{\theta_u}W))=v(E)(\partial_{\theta_u}W)=\partial_{\theta_u}F$ (the polarised $2i\Th_I$ is $i_E$ of the standard $2i\Omega_I$, so evaluating it on a Hamiltonian vector field gives $v(E)$ of the Hamiltonian; $v(E)=\sum z_i\partial_{\theta_i}$ commutes with $v_u$ since $u_i$ depends only on $z$). On the other hand $\Th_\infty(v_u)=\Lambda_B(v_u)-v_u(F)=-v_u(F)$ because $\Lambda_B$ annihilates $V_B\ni v_u$ by Zak-goodness (b). The two cancel.
+\emph{Order $\eps^0$:} $\Th_\infty(h_u)=\Lambda_B(h_u)-h_u(F)$. Both vanish: $h_u$ is tangent to the fibres of $q_\infty$, $\Lambda_B$ is pulled back from $Z_\infty$, and $F$ is pulled back from $Z_\infty$.
+\end{proof}
+
+\begin{remark}
+(i) Without the Euler correction $-dF$ in \eqref{ThInf} the $\eps^{-1}$ term would be $\partial_{\theta_u}F\neq0$; this is the computation that explains the $\exp(J)$ in [BT, \S3.3]. (ii) If one only knows $\Lambda_B$ on each fibre (condition (a) rather than (b)), the $\eps^0$ term is $\theta$-independent iff $\mathcal L_{h_u}(\Lambda_B|_{\rm fib})=0$, which is the form in which the identity was first found and verified in $A_2$ (\S\ref{sec:A2LF}); the equivalence (a)$\Leftrightarrow$(b) of Proposition \ref{prop:equiv} shows that this is the same thing. (iii) Nothing is claimed for vector fields transverse to $B$: in $A_2$, $A_a\log\tau_J$ is the Painlev\'e~I Hamiltonian, which depends on the fibre point (\S\ref{sec:A2LF}).
+\end{remark}
+
+\medskip
+\noindent\textbf{Step 4: pass to the formal coordinates and take the zero mode.}
+Theorem \ref{thm:LF} says that in the coordinates $(z,x)$ on $X_B\times\Dhat$, in which $A_u=\partial_u|_x$, one has $\partial_u|_x\log\tau_J=c_u/\eps^2$. To make this usable one must re-expand $\tau_J$ at fixed $\phi=x+z/\eps$ rather than at fixed $\theta$; the formal gauge change is an isomorphism $X\times\Dhat\to X\times\Dhat$, so both expansions are legitimate, but one should not substitute $x=-z/\eps+\theta+\dots$ naively (it has essential singularities in $\eps$). In the fixed-$\phi$ expansion $A_u=\partial_u|_\phi+\eps^{-1}\partial_{\phi_u}$ (the trivial connection), and \eqref{LF} becomes
+\begin{equation}\label{LFphi}
+\Big(\partial_u|_\phi+\frac1\eps\partial_{\phi_u}\Big)\log\tau_J=\frac{c_u}{\eps^2},\qquad \partial_{\phi_u}=\sum u_i\partial_{\phi_i}.
+\end{equation}
+Now take $d=1$ with $u=\partial_{z_1}|_B$ (so $u_1=1$, $u_2=\tau_B$). By Step 2, $\tau_J=e^{-z_2\phi_1/\pii\eps}\sum_m\Psi_m(\phi_1,\phi_2)\eps^m$ (times $e^{C(z)/\eps^2}$) with $\Psi_m$ quasi-periodic as in \eqref{rels}, so $\tau_J\in\fT$ satisfies (Z1). Define its zero mode
+\begin{equation}\label{zeromode}
+g(\phi_1;z_1,\eps):=\frac1{\pii}\int_0^{\pii}\tau_J\,d\phi_2 .
+\end{equation}
+Integrating \eqref{LFphi} over $\phi_2$, the term $\eps^{-1}\tau_B\partial_{\phi_2}\tau_J$ integrates to zero by periodicity in $\phi_2$, so
+\begin{equation}\label{jet}
+\Big(\partial_{z_1}+\frac1\eps\partial_{\phi_1}\Big)\log g=\frac{c(z_1)}{\eps^2}.
+\end{equation}
+
+\begin{lemma}[jetness $\Rightarrow$ polynomiality]\label{lem:jet}
+Let $\log g=\sum_{k\ge-2}\eps^kG_k(\phi_1,z_1)$ with $G_{-2}$ independent of $\phi_1$ (pole of order two at $\eps=0$) and each $G_k$ entire in $\phi_1$. If \eqref{jet} holds then $G_k$ is a polynomial in $\phi_1$ of degree $\le k+2$, and
+\begin{equation}\label{Phi}
+\log g=\Phi(z_1-\eps\phi_1;\eps)+C(z_1;\eps),\qquad \Phi(w;\eps)=\sum_{k\ge-2}\eps^k\Phi_k(w),\quad \partial_{z_1}C=\frac{c}{\eps^2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Order by order \eqref{jet} reads $\partial_{z_1}G_k+\partial_{\phi_1}G_{k+1}=c\,\delta_{k,-2}$. With $G_{-3}=0$: $k=-3$ gives $\partial_{\phi_1}G_{-2}=0$; inductively $\partial_{\phi_1}G_{k+1}$ is a polynomial of degree $\le k+2$, so $G_{k+1}$ is a polynomial of degree $\le k+3$. The general solution of $(\partial_{z_1}+\eps^{-1}\partial_{\phi_1})\log g=c/\eps^2$ is \eqref{Phi}, with $\Phi_k$ determined by $G_k(0,z_1)=\Phi_k(z_1)+C_k(z_1)$.
+\end{proof}
+Thus $\tau_J$ satisfies (Z2) and (Z3): the zero mode of $\Psi_m$ is $e^{\tau_B\phi_1^2/4\pi i}$ times a polynomial (the Gaussian is the degree-two part of $G_0$, $\partial_{\phi_1}^2G_0=-\partial_{z_1}\partial_{\phi_1}G_{-1}=\partial^2_{z_1}G_{-2}$, consistent with $G_{-2}=\cF_0$), and the degree bound is $\deg G_k\le k+2$. Parity (Step 2) makes $\Phi(w;\eps)$ invariant under $(w,\eps)\mapsto(-w,-\eps)$ hence, being a function of $w=z_1-\eps\phi_1$ with $\phi_1$-independent coefficients, kills the odd powers: $\Phi_k=0$ for $k$ odd. By Proposition \ref{prop:bij}, $\tau_J|_{X_B}$ is in the image of the Zak transform.
+
+\medskip
+\noindent\textbf{Step 5: read off the genus expansion.} Define
+\begin{equation}\label{Zdef}
+Z_B(w;\eps):=\exp\Phi(w;\eps)=\exp\sum_{g\ge0}\eps^{2g-2}\cF_g(w),\qquad \cF_g:=\Phi_{2g-2},
+\end{equation}
+so that, by construction, $\tau_J|_{X_B}=e^{C(z_1;\eps)}\cdot\cZ(\cF_B)$ is the Zak transform of $Z_B$. The first two coefficients are forced by the structure of $\tau_J$:
+\begin{equation}
+\cF_0'(z_1)=\frac{z_2}{\pii},\qquad \cF_0''(z_1)=\frac{\tau_B}{\pii},\qquad e^{\cF_1}=\text{the $\eps^0$ normalisation of the zero mode},
+\end{equation}
+i.e.\ $\cF_0$ is the prepotential of $B$ and $\cF_1$ is the function on $B$ by which the $\eps^0$ coefficient of $\tau_J$ (the Gaussian times the theta function of $P_B$) is normalised; the higher $\cF_g$ are determined by the $\eps^{2g-2}$ coefficients of the zero mode, equivalently by the polynomials $P_m$. The $\C^*$-action gives the homogeneity: $\tau_J$ has weight $0$ (all $\Th$'s are $E$-invariant), $w$ and $\eps$ have weight $1$, hence
+\begin{equation}
+\cF_g(tw)=t^{2-2g}\cF_g(w)\ \ (g\neq1),\qquad \cF_1(tw)=\cF_1(w)+\kappa\log t ,
+\end{equation}
+the constant $\kappa$ coming from the $\eps$-dependence of $C(z;\eps)$ (in $A_2$ it is the $s^{-1/10}$ of [BLMST]).
+
+\medskip
+\noindent\textbf{What is proved and what is not.} Steps 1--3 and 5 are theorems given the input (Assumption \ref{ass:gauge} and Zak-goodness); Step 4 uses Lemma \ref{lem:jet}, whose hypothesis that the coefficients $G_k$ (equivalently the $\Psi_m$) are \emph{entire} in $\phi$ is not proved in general: the coefficients of the formal gauge change have poles (in $A_2$ at $p=0$ and along $\Delta=0$), and one needs these to be cancelled by the zeros of the theta section. In $A_2$ this is confirmed through $\eps^2$ by the explicit matching with Iwaki's Zak transform (\S\ref{sec:A2match}), where the $\Psi_m$ are visibly entire. Two further points are open in general: the $d\eps$-direction of $\cR$ (which fixes the constants in the $\cF_g$, \S\ref{sec:gauge}), and the identification of $Z_B$ with a topological-recursion / topological-string partition function, which in $A_2$ holds through $\eps^2$.
+
+\section{The $A_2$ example in detail}\label{sec:A2}
+
+\subsection{The Joyce structure}
+The $A_2$ Joyce structure [BM] lives on $M=\{(a,b)\in\C^2:\Delta=4a^3+27b^2\neq0\}$, the space of cubics $Q_0=x^3+ax+b$, with $\Omega_0=da\wedge db$. The spectral curve is the elliptic curve $y^2=Q_0(x)$ with periods
+\begin{equation}
+z_i=\oint_{\gamma_i}y\,dx,\quad \omega_i=\oint_{\gamma_i}\frac{dx}{2y}=\partial_bz_i,\quad \eta_i=-\oint_{\gamma_i}\frac{x\,dx}{2y}=-\partial_az_i,\quad \omega_2\eta_1-\omega_1\eta_2=\pii,
+\end{equation}
+and $-dz_1\wedge dz_2=\pii\,da\wedge db$, i.e.\ $\Omega_0=\frac1{\pii}dz_2\wedge dz_1$ as in \eqref{conv}. Homogeneity: weights $(a,b,q,p,r,x,\eps)=(4,6,2,3,1,2,5)$, $z_i=\frac15(6b\omega_i-4a\eta_i)$. Picard--Fuchs: $\partial_b\omega=\frac{3(2a\eta-3b\omega)}{2\Delta}$, $\partial_a\omega=-\frac{2a^2\omega+9b\eta}{2\Delta}$, $\partial_a\eta=\frac{a(2a\eta-3b\omega)}{2\Delta}$, $\partial_b\eta=\frac{2a^2\omega+9b\eta}{2\Delta}$.
+
+The fibre of $X$ over $(a,b)$ is the space of pairs (line bundle of degree zero, holomorphic connection) on the curve, with coordinates $(q,r)$ (plus $p=\pm\sqrt{Q_0(q)}$): the point $(q,p)=(\wp(v),\half\wp'(v))$ and the connection $d-(\varpi_0+r)du$. The holonomy coordinates are [BM, (48)--(51)]
+\begin{equation}\label{A2theta}
+\theta_i=-\eta_i\theta_a+\omega_i\theta_b,\qquad \theta_a=-v,\quad\theta_b=-\zeta(v)-r,\qquad \partial_{\theta_a}=-2p\partial_q-q\partial_r,\quad\partial_{\theta_b}=-\partial_r,
+\end{equation}
+with $\omega^{\rm fib}=\frac1{\pii}d\theta_2\wedge d\theta_1=d\theta_a\wedge d\theta_b$. ([BM, (44), (53)] print $+r\,du$; (48), (52) and the Appendix require $-r\,du$, which is what we use.) The Pleba\'nski function of the periodic gauge is
+\begin{equation}\label{A2W}
+\frac{W}{\pii}=-\frac{2ap^2+3p(3b-2aq)r+(6aq^2-9bq+4a^2)r^2-2apr^3}{4p\Delta}
+\end{equation}
+(this is $\pii$ times [JT, (138)]; it is cubic in $r$, i.e.\ in $\theta_b$). The Joyce function and the Darboux coordinates on $Z_\infty$ are [JT, (141), (147)]
+\begin{equation}\label{A2F}
+\varphi_1=q+\frac{ar}{p},\qquad\varphi_2=\frac{r}{2p},\qquad \Omega_\infty=d\varphi_1\wedge d\varphi_2,\qquad F=\frac15\big(1-2\varphi_1\varphi_2\big),
+\end{equation}
+where we have normalised $F$ by a constant: $\frac{1}{\pii}\sum z_i\partial_{\theta_i}W=\frac1{10}\big(1-\frac{2qr}{p}-\frac{2ar^2}{p^2}\big)=F-\frac1{10}$. The $\eps=\infty$ transport along the base directions is
+\begin{equation}\label{A2h}
+h_a=\partial_a-\frac rp\partial_q-\frac{r^2(3q^2+a)-qpr}{2p^3}\partial_r,\qquad h_b=\partial_b+\frac{r}{2p^2}\partial_r,
+\end{equation}
+(these are the $\Hb^0$ parts of the isomonodromy flows [BM, (59)]), and one checks $h_a\varphi_i=h_b\varphi_i=0$, $h_aF=h_bF=0$. The weights of $(\varphi_1,\varphi_2)$ are $(2,-2)$, so $E=2\varphi_1\partial_{\varphi_1}-2\varphi_2\partial_{\varphi_2}$ on $Z_\infty$ and $i_E\Omega_\infty=2d(\varphi_1\varphi_2)=-5\,dF$, confirming that $F$ is the moment map.
+
+\subsection{The good Lagrangian $B=\{a=a_0\}$}\label{sec:A2good}
+Take $B=\{a=\text{const}\}$ (Painlev\'e time fixed), so $T_zB=\langle\partial_b\rangle$, $V_B=\langle\partial_{\theta_b}\rangle=\langle\partial_r\rangle$ and $P_B=\mathbb T_z/V_B=E$, the elliptic curve itself (coordinate $v$). $B$ is non-degenerate ($\partial_b=\omega_1\partial_{z_1}+\omega_2\partial_{z_2}$ with $\omega_2/\omega_1\notin\mathbb R$) and $\Gamma\cap T_zB=0$.
+
+\emph{Goodness.} In the adapted frame $(a,b;\theta_a,\theta_b)$ the function to which [JQ, (71)] applies is not $W$ but $K=W+C$, where $C$ is the cubic of [T, (5.29)] (the difference tensor between the flat connection of the $(a,b)$-frame and the integral one; $(a,b)=(t,H)$ are flat for the linear Joyce connection). One finds $\partial^3_{\theta_b}W=-\pii\frac{3a}{\Delta}$ and $\partial^3_{\theta_b}C=+\pii\frac{3a}{\Delta}$, so $K_{bbb}=0$ and $B$ is good. Directly: $h_b$ in \eqref{A2h} preserves the foliation by $r$-lines ($q$ is constant along $h_b$), so $k_*(h_b)=\partial_b|_q$, and the induced flat connection on $P_B\to B$ has flat sections $q=\text{const}$. At $\eps=\infty$ the distribution $D_B=(q_\infty)_*\langle\partial_r\rangle$ is spanned by
+\[\partial_r\varphi_1\,\partial_{\varphi_1}+\partial_r\varphi_2\,\partial_{\varphi_2}=\frac ap\partial_{\varphi_1}+\frac1{2p}\partial_{\varphi_2}\ \propto\ 2a\,\partial_{\varphi_1}+\partial_{\varphi_2},\]
+independent of $b$ and of the point, as goodness predicts.
+
+\subsection{The theta section, $Y$, and $L$}\label{sec:A2L}
+On $\mathbb T_z$ the bundle $q_\infty^*L_\infty$ is realised as in \eqref{quasi}; its $V_B$-flat section is [BT, \S3.5]
+\begin{equation}
+\vth_{B,z}=\exp\Big(\frac{\theta_1^2\tau}{4\pi i}\Big)\vth\Big(\frac{\theta_a}{\omega_1},\tau\Big)\ \ (\text{up to the gauge }e^{-\theta_1\theta_2/4\pi i}),\qquad \tau=\frac{\omega_2}{\omega_1},\quad \frac{\tau\theta_1-\theta_2}{\pii}=\frac{v}{\omega_1},
+\end{equation}
+which is indeed constant along $\partial_{\theta_b}=\omega_1\partial_{\theta_1}+\omega_2\partial_{\theta_2}$. Using $\partial_{\theta_a}\log\vth(\theta_a/\omega_1,\tau)=\zeta(\theta_a)-\eta_1\theta_a/\omega_1$ the connection form in this gauge is
+\begin{equation}\label{A2Lambda}
+\Lambda_{B,z}=(\zeta(\theta_a)-\theta_b)\,d\theta_a=r\,d\theta_a=-\frac{r\,dq}{2p}=-\varphi_2\,d\varphi_1+d\big(a\varphi_2^2\big),
+\end{equation}
+(the last equality: $-\varphi_2d\varphi_1=-\frac{r}{2p}dq-a\frac{r}{2p}d(\frac rp)=-\frac{r\,dq}{2p}-d(\frac{ar^2}{4p^2})$). Hence $Y_z=\crit\vth_{B,z}=\{r=0\}$, the locus of \emph{canonical} connections $d-\varpi_0du$ on each line bundle, and
+\begin{equation}
+L=q_\infty(Y)=\{\varphi_2=0\}\subset Z_\infty,
+\end{equation}
+independent of $(a,b)$: $(B,L)$ is Zak-good in the form (b) of Proposition \ref{prop:equiv} along $B$, with $\Lambda_B$ given by \eqref{A2Lambda} (the exact term $d(a\varphi_2^2)$ is basic along $B$ since $a$ is constant there). $L$ is $\C^*$-invariant, Lagrangian, and $L_\infty|_L$ is trivialised by the flat section $\sigma_L=\vth_{B,z}|_{r=0}$ (the sigma-function trivialisation). $Y_z=\{\theta_b=\zeta(\theta_a)\}$ is a section of $\mathbb T_z\to E$ over $E\setminus\{0\}$, escaping to infinity over $v=0$; the degree count of Proposition \ref{prop:degree} forces residue $+1$ there, $f=\sigma(v)$.
+
+\emph{$\C^*$-fixed points.} In the chart $(\varphi_1,\varphi_2)$ the origin is the leaf through $q=r=0$, and $L\cup\{\varphi_1=0\}=F^{-1}(1/5)$ is the union of its attracting and repelling cells. The zero section $\theta=0$ ($v=0$, $\theta_b=0$) maps to $\varphi_1\sim1/v^2\to\infty$, $\varphi_2\sim v^2/2\to0$, i.e.\ to the point at infinity of the line $L$: a second fixed point, missed by the chart. $L$ is the closure of the $\C^*$-orbit joining the two.
+
+\subsection{The periodic formal gauge change from WKB}\label{sec:A2wkb}
+The $A_2$ Joyce structure comes from the deformed cubic oscillator $y''=Qy$,
+\begin{equation}
+Q=\frac{Q_0}{\Hb^2}+\frac{Q_1}{\Hb}+Q_2,\quad Q_1=\frac{p}{x-q}+r,\quad Q_2=\frac{3}{4(x-q)^2}+\frac{r}{2p(x-q)}+\frac{r^2}{4p^2},
+\end{equation}
+and the exact Darboux coordinates on $Z_\eps$ are the Fock--Goncharov coordinates $X_i(\Hb)$, with $\eps=\Hb$. By Masoero's Theorem A.1 in [BM], with $S=\sum_{k\ge0}\Hb^{k-1}\alpha_k$ the formal WKB solution of the Riccati equation $S'+S^2=Q$,
+\begin{equation}
+\log X_i(\Hb)=-\frac{z_i}{\Hb}+\theta_i-\sum_{k\ge1}\Hb^k\oint_{\gamma_i}\alpha_{k+1}dx .
+\end{equation}
+Writing $\alpha_k=E_k+O_ky$, the even part integrates to zero for $k\ge2$, $\alpha_kdx$ is residue-free at $(q,\pm p)$ [BM, Cor.\ A.12], and reducing $O_kQ_0\frac{dx}{y}$ modulo exact forms to $(A_k+B_kx)\frac{dx}y$ with $A_k,B_k\in\C(a,q,p,r)$ gives
+\begin{equation}\label{A2x}
+\boxed{\;x_i(\eps)=-\frac{z_i}{\eps}-\eta_i\,\theta_a(\eps)+\omega_i\,\theta_b(\eps),\qquad \theta_a(\eps)=\theta_a-2\sum_{k\ge1}\eps^kB_{k+1},\quad\theta_b(\eps)=\theta_b-2\sum_{k\ge1}\eps^kA_{k+1}.\;}
+\end{equation}
+This is manifestly periodic (the corrections are algebraic functions on $X$) and homogeneous ($A_k$ has weight $6-5k$, $B_k$ weight $4-5k$), so by Proposition \ref{prop:unique} it \emph{is} the periodic formal gauge change. We computed $A_k,B_k$ for $k\le5$ ($x_i$ through $\eps^4$) and checked: (i) first order,
+\begin{equation}
+\delta^{(1)}\theta_a=-2B_2=-\frac1{\pii}\frac{\partial W}{\partial\theta_b},\qquad \delta^{(1)}\theta_b=-2A_2=+\frac1{\pii}\frac{\partial W}{\partial\theta_a},
+\end{equation}
+exactly, i.e.\ $\dot g_1=-\Ham(W)$ with $W$ as in \eqref{A2W}, including its $\theta$-linear part $\pii\frac{9b}{4\Delta}\theta_b=\pii\frac1{24}(\partial_b\log\Delta)\theta_b$ (the $A_2$ analogue of the $\theta/24z$ of [T, (5.10)]); (ii) flatness along the full isomonodromy flows [BM, (59)] through $O(\Hb^3)$, using the closed forms
+\begin{equation}
+\begin{aligned}
+\kappa_0&=\frac{-(4a^2+6aq^2-9bq)+6ap(\theta_b+r)-9bp\theta_a}{2p\Delta},\\
+\kappa_1&=\frac{2a^2q+6ab+9bq^2-2a^2p\theta_a-9bp(\theta_b+r)}{2p\Delta},\\
+\kappa_2&=\frac{2a^2q^2-3abq-9b^2+3abp\theta_a-2a^2p(\theta_b+r)}{2p\Delta}
+\end{aligned}
+\end{equation}
+for the functions of [BM, Lemma 3.6]; (iii) the fibrewise Jacobian of $\theta\mapsto\theta(\eps)$ is $\equiv1$ through $\eps^4$, so \eqref{OmegaEps} holds; (iv) second order: $\delta^{(2)}=\dot g_2+\half\dot g_1^2$ with $\dot g_2=\Ham(W_2)$, $\frac{W_2}{\pii}=\sum_{k=0}^4W_{2,k}r^k$,
+\begin{equation}
+\begin{aligned}
+W_{2,0}&=\tfrac{27abq^2}{4\Delta^2}+\tfrac{11q}{32\Delta}-\tfrac{3a^3q}{\Delta^2}\ (\mathrm{mod}\ f(a,b)),\qquad W_{2,1}=\tfrac{a}{8\Delta p}-\tfrac{27abp}{\Delta^2},\\
+W_{2,2}&=\tfrac{1}{16\Delta p^2}\big(-3aq+\tfrac{9b}{2}\big)+\tfrac{81abq}{2\Delta^2}+\tfrac{9a^3}{\Delta^2}-\tfrac{33}{32\Delta},\qquad
+W_{2,4}=\tfrac{27ab}{4\Delta^2}-\tfrac{3a}{16\Delta p^2},\\
+W_{2,3}&=\tfrac{1}{12\Delta p^3}\big(\tfrac{3aq^2}{2}-\tfrac{9bq}{4}+a^2\big)+\tfrac{1}{\Delta^2p}\big(-27abq^2+(-\tfrac{13\Delta}{16}+\tfrac{81b^2}{2})q-18a^2b\big),
+\end{aligned}
+\end{equation}
+which agrees with [T, (5.32)] except for $W_{2,2}$ ([T] has $\frac{147a^3}{16\Delta^2}$ for $\frac{9a^3}{\Delta^2}$) and $W_{2,4}$ ([T]'s second term has the wrong weight, $\Delta^2\to\Delta$, and $\frac{81}{16}\to\frac{27}4$); by Corollary \ref{cor:unique} these are misprints in (5.32).
+
+\subsection{The $\tau$-function on a fibre and the matching with the Zak transform}\label{sec:A2match}
+Fix $(a,b)$ and restrict \eqref{tauJ} to the fibre $\mathbb T_z$ with the choices of Step 1. Writing $\phi_i=\theta_i+\eps\alpha_i+\eps^2\beta_i+\dots$ for the series \eqref{A2x},
+\begin{equation}\label{A2taufibre}
+\log\tau_J|_{\mathbb T_z}=-\frac{z_2\theta_1}{\pii\,\eps}+\frac1{\pii}\Big[\int\phi_1d\phi_2-z_1\sum_{k\ge1}\eps^{k-1}\delta^{(k)}\theta_2\Big]+\int\Th_\infty|_{\mathbb T_z}+C(z,\eps),
+\end{equation}
+with $\Th_\infty|_{\mathbb T_z}=\Lambda_{B,z}-d_{\rm fib}F=r\,d\theta_a+\frac1{\pii}(z_1d\alpha_2-z_2d\alpha_1)$. (The fibre restriction of $i_E\Omega_\infty=-dF$ is $\frac1{\pii}(z_1d_{\rm fib}\alpha_2-z_2d_{\rm fib}\alpha_1)$ by \eqref{OmInf}; this is the Euler choice of primitive for the $dz\wedge d\alpha$ part of $\Omega_\infty$, and the other natural choice $-\alpha_2dz_1+\alpha_1dz_2$ differs from it by $dF$, which is the ``$\exp(J)$'' puzzle of [BT].) Using $\alpha_1d\theta_2-\alpha_2d\theta_1=dW$ and the identity [BT, \S3.1]
+\[\frac{\theta_1}{\pii}d\theta_2-r\,dv=d\Big(\frac{\tau\theta_1^2}{4\pi i}+\log\vth_{11}\Big(\frac v{\omega_1},\tau\Big)\Big),\]
+the first coefficients are
+\begin{equation}
+[\log\tau_J]_{\eps^0}=\frac{\tau\theta_1^2}{4\pi i}+\log\vth_{11}\Big(\frac v{\omega_1},\tau\Big)-\frac{z_2\alpha_1}{\pii},\qquad
+[\log\tau_J]_{\eps^1}=\frac1{\pii}\big(\theta_1\alpha_2+W-z_1\beta_2\big),
+\end{equation}
+with no freedom left at order $\eps^1$. (Closedness of $d\log\tau_J$ fixes the sign of the canonical-section form to $(\zeta(\theta_a)-\theta_b)d\theta_a=-r\,dv$, opposite to the sign printed in [BT, (choice)].)
+
+On the Zak side, Iwaki's $\tau_{PI}$ is the Zak transform of the topological-recursion partition function of the spectral curve. The dictionary with [BT]'s variables is
+\begin{equation}
+\Hb_{\rm Iwaki}=2\eps,\qquad \nu=\frac{z_1}{\pi i}\ \leadsto\ -\frac{\eps x_1}{\pi i},\qquad \rho=\frac{\eps x_2}{\pi i},\qquad \phi_i=\theta_i+\pi i+\eps\alpha_i+\eps^2\beta_i+\dots,
+\end{equation}
+and with [BLMST]: $\nu_B=\frac{ix_1}{2\pi}$, $\rho_B=-ix_2$, $X_1=e^{-\pii\nu_B}$, $X_2=e^{i\rho_B}$, i.e.\ their integration constants are the log cluster coordinates; their factor $e^{-i\pi\nu^2/4}$ is the shift $\operatorname{Re}\tau_{\rm ell}=-\half$, the quadratic refinement $\phi_i=\theta_i+\pi i$ converting $\vth_{11}$ into $\vth_{00}$; $(2\pi)^{-\nu_B/2}$ is a rescaling of $X_2$; and $s^{-1/10}$ is the non-scale-invariant part of $\cF_1$. Along the slice, $\partial_{z_1}=\omega_1^{-1}\partial_b$ and Picard--Fuchs give closed forms
+\begin{equation}
+\begin{gathered}
+\cF_0'''=-\frac{3a}{\omega_1^3\Delta},\qquad \cF_1'=-\frac{3(2a\eta_1+3b\omega_1)}{4\Delta\omega_1^2},\qquad
+\cF_0''''=\frac{54a^2\eta_1+243ab\omega_1}{2\omega_1^5\Delta^2},\\
+\cF_1''=\frac{-84a^3\omega_1^2+72a^2\eta_1^2+540ab\eta_1\omega_1+405b^2\omega_1^2}{8\omega_1^4\Delta^2}.
+\end{gathered}
+\end{equation}
+Comparing \eqref{A2taufibre} with \eqref{usefultauexp} re-expanded at fixed $\theta$ (numerically: $a=-3$, $b=1$, periods by contour integrals, $\wp,\zeta$ via Jacobi thetas, ten random fibre points, residuals $10^{-13}$ in double precision and $10^{-30}$ in mpmath at $\eps^1$; four points at 20 digits at $\eps^2$, with path-independence of the fibre primitive checked):
+\begin{equation}\label{A2result}
+\boxed{\;\tau_J=e^{-\phi_2/2}\cdot\tau_{\rm Zak}\quad\text{through }O(\eps^2),\qquad \cF_1=-\tfrac1{12}\log(\omega_1^6\Delta),\;}
+\end{equation}
+where $\tau_{\rm Zak}$ is the Zak transform of Iwaki's $Z_{\rm TR}$ with $\cF_0$ the prepotential and $\cF_1$ as stated. The factor $e^{-\phi_2/2}$ is the flat line bundle with holonomy $-1$ in the $\theta_1$-direction encoding the quadratic refinement; it is \emph{not} ``non-important'' beyond leading order, because $\phi_2=\theta_2+\eps\alpha_2+\eps^2\beta_2+\dots$ is a Darboux coordinate: it contributes $-\alpha_2/2$ at $\eps^1$ and $-\beta_2/2$ at $\eps^2$, and without it the $\eps^1$ residual is $10^{-1}$.
+
+\subsection{Leaf-flatness, the Painlev\'e Hamiltonian, and the degree bound}\label{sec:A2LF}
+Theorem \ref{thm:LF} was first found in the fibrewise form: with $\Th^{\rm fib}=r\,d\theta_a+\frac1{\pii}(z_1d\alpha_2-z_2d\alpha_1)$ the $\eps^0$ coefficient $\Th_\infty(h_b)$ is $\theta$-independent iff
+\begin{equation}\label{LFA2}
+\partial_b|_\theta\big(\Th^{\rm fib}(\partial_{\theta_j})\big)+\partial_{\theta_j}\big(\Th^{\rm fib}(h_b)\big)=\Omega_\infty(\partial_b|_\theta,\partial_{\theta_j}),\qquad j=1,2,
+\end{equation}
+and this is an identity of rational functions in $(a,q,p,r,\theta_a,\theta_b,\omega_i,\eta_i)$ once Picard--Fuchs, Legendre and the homogeneity relation $z_i=\frac15(6b\omega_i-4a\eta_i)$ are imposed (checked at random rational points; without the homogeneity relation it fails, which is the Euler field making itself felt). The conceptual proof is \eqref{A2Lambda}: $\Th^{\rm fib}=\Lambda_B-d_{\rm fib}F=-\varphi_2d\varphi_1+d_{\rm fib}(a\varphi_2^2-F)$, everything pulled back from $Z_\infty$ along $B$. The $a$-direction is different: $\mathcal L_{h_a}\Lambda_B=d_{\rm fib}(\varphi_2^2)=d_{\rm fib}\big(\frac{r^2}{4p^2}\big)\neq0$, and $\Th_\infty(h_a)=\partial_aC_0+\frac{r^2}{4p^2}$ is (with $\partial_a=2\partial_t$) the $\Hb^2$-term of the Painlev\'e~I Hamiltonian, cf.\ [BM, Remark 1.2] ($b\mapsto b+r\Hb+\frac{r^2\Hb^2}{4p^2}$) and Iwaki's (4.11): $A_a\log\tau$ is Painlev\'e time evolution and does depend on the fibre point, as it must. Numerically, $[A_b\log\tau_J]_{\eps^0}=0.006719878484$ at all fibre points, $=\partial_bC_0$ for the base normalisation of \S\ref{sec:A2match} (it vanishes identically for the normalisation \eqref{ThInf}).
+
+The degree bound (Z3) is visible in the WKB series: $\delta^{(k)}\theta$ is a polynomial in $r$ of degree $k+1$ (Riccati: $\alpha_k$ has $r$-degree $k$ since $Q_1$ is linear and $Q_2$ quadratic in $r$), $\theta_1$ is linear in $r$, so $[\log\tau_J]_{\eps^m}$ in \eqref{A2taufibre} is a polynomial in $r$ of degree exactly $m+2$ with coefficients elliptic in $v$; since $\phi_1=-\omega_1r+(\text{elliptic in }v)+\pi i$ and $u=v/\omega_1+\frac{1+\tau}2$, this is precisely the shape of $[\eps^m]\log\big(\sum P_m(\phi_1+\partial_u)\vth/\vth\big)$ on the Zak side.
+
+\subsection{Checks of the Zak transform itself}
+(i) [BLMST, (3.9)--(3.10)] with the exact Barnes function satisfy the $\sigma$-form of PI, $\ddot\sigma^2=2(\sigma-t\dot\sigma)-4\dot\sigma^3$, numerically on $\arg t=\pi$ with residual $\propto s^{-3}$ (the omitted $D_3$). (ii) From [BLMST, (3.13)], $P(k,\Hb)=\sum_m\Hb^mP_m(k)$ has $\deg P_m=3m$, $P_m(-k)=(-1)^mP_m(k)$, and $P_1(k)=\frac{k[(384s^2-2256i\nu s-15434\nu^2)k^2-(192s^2+408i\nu s+3677\nu^2)]}{2304\nu s^2}$, which is Iwaki's (4.7) ($k=-\phi_1/\pii$). (iii) The $\Th$-form of Lemma \ref{lem:zak} reproduces the direct Zak sum order by order on the real locus (Remark \ref{rem:asymp}).
+
+\subsection{Summary of the $A_2$ case in the language of \S\ref{sec:recipe}}
+Input: the $A_2$ Joyce structure; $B=\{a=\text{const}\}$ (good, non-degenerate, $P_B=E$); $L=\{\varphi_2=0\}\subset Z_\infty$ ($\C^*$-invariant Lagrangian, half of the critical level set of the Joyce function, $L_\infty|_L$ trivialised by the sigma-function); integral splitting $(z_1,z_2)$ with $z_2=\pii\cF_0'(z_1)$. The periodic gauge change is the WKB expansion \eqref{A2x}. Then $\tau_J$ is quasi-periodic and even (Step 2), leaf-flat along $B$ by \eqref{A2Lambda} (Step 3), its zero mode in $\phi_2$ is a jet (Step 4), and the resulting $Z_B(w;\eps)=\exp\sum\eps^{2g-2}\cF_g(w)$ has $\cF_0$ the prepotential, $\cF_1=-\frac1{12}\log(\omega_1^6\Delta)$, and agrees with the topological recursion partition function of the spectral curve $y^2=x^3+ax+b$ (Iwaki) through the order checked, $\eps^2$ (Step 5). The inverse Zak transform thus recovers the Painlev\'e~I / $(2,3)$-minimal-string genus expansion from the Joyce structure and the data $(B,L)$.
+
+\section*{Open points}
+\begin{enumerate}
+\item Entire-ness of the coefficients $\Psi_m$ in general (cancellation of the poles of the formal gauge change by the zeros of $\vth_L$), needed for Lemma \ref{lem:jet}.
+\item The $d\eps$-direction of $\cR$: closing $\cR-\Th_\eps$ in the $d\eps$-direction fixes $C(z;\eps)$ and hence the constants in the $\cF_g$ (e.g.\ the $\frac1{10}\log\Hb$ in $\cF_1$).
+\item A general proof that $\Lambda_B$ has the form ``polarised primitive on $Z_\infty$ plus an exact form'' (Remark \ref{rem:Lambda}), and more generally a criterion for Zak-goodness in terms of $W$ alone (in $A_2$ it reduces to a Hamilton--Jacobi equation $\pii\,\partial_bS+\partial_{\theta_b}K(\theta_a,\partial_{\theta_a}S)=c(b)$ for $S=\log\vth_{B}$, with $K$ quadratic in $\theta_b$ by goodness).
+\item Identification of $Z_B$ with topological recursion beyond $\eps^2$ in $A_2$, and in other examples (local $\PP^2$ being the motivating one, where a single good Lagrangian and a single $L$ are expected).
+\end{enumerate}
+
+\end{document}
