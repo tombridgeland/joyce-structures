@@ -1,0 +1,971 @@
+% =====================================================================================================
+%  Local del Pezzo free energies.
+%  Consolidated 4 December 2026 (single file): the standalone version of Chapter IX of the book
+%  (website/_standalone/release/delPezzo-Fg, 3 December 2026), with Section 12 of the withdrawn companion
+%  article (the direct computation of the local P^2 free energies from the tau-function) as Appendix B.
+%  The Joyce structures themselves are in local_P2_joyce_structure.tex (next to this file); the general
+%  theory (Zak transform, Poisson Joyce structures, NS limit, boundary conditions) is in ../../free_energies.
+%  Compile: pdflatex del_Pezzo_free_energies (three passes).
+% =====================================================================================================
+\documentclass[11pt]{amsart}
+% Shared preamble for the standalone notes (reconstructed).
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{booktabs,array,longtable}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz-cd}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{theorem}[thm]{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{proposition}[thm]{Proposition}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{corollary}[thm]{Corollary}
+\newtheorem{conj}[thm]{Conjecture}
+\newtheorem{conjecture}[thm]{Conjecture}
+\newtheorem{claim}[thm]{Claim}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{definition}[thm]{Definition}
+\newtheorem{assumption}[thm]{Assumption}
+\newtheorem{example}[thm]{Example}
+\newtheorem{examples}[thm]{Examples}
+\newtheorem{question}[thm]{Question}
+\newtheorem{problem}[thm]{Problem}
+\newtheorem{condition}[thm]{Condition}
+\theoremstyle{remark}
+\newtheorem{remark}[thm]{Remark}
+\newtheorem{remarks}[thm]{Remarks}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{notation}[thm]{Notation}
+\numberwithin{equation}{section}
+\newcommand{\thispart}{}
+\newcommand{\sv}{\varsigma}
+\newcommand{\vp}{\varpi}
+\newcommand{\vr}{\varrho}
+\newcommand{\qI}{\mathbf{I}}
+\newcommand{\qJ}{\mathbf{J}}
+\newcommand{\qK}{\mathbf{K}}
+\newcommand{\outputsfolder}{the supporting files of this note}
+
+\newcommand{\stat}[1]{\textup{[#1]}}
+
+% definitions recovered from the other sources
+\providecommand{\cZ}{\mathcal{Z}}
+\providecommand{\bC}{\mathbb{C}}
+\providecommand{\NS}{\mathrm{NS}}
+\providecommand{\gv}{\gamma^\vee}
+\providecommand{\todo}[1]{{\color{red!70!black}\textsf{[#1]}}}
+\providecommand{\e}{\epsilon}
+\providecommand{\bP}{\mathbb{P}}
+\providecommand{\pii}{2\pi i}
+\providecommand{\cP}{\mathcal{P}}
+\providecommand{\Sp}{\operatorname{Sp}}
+\providecommand{\bZ}{\mathbb{Z}}
+\providecommand{\De}{\Delta}
+\providecommand{\al}{\alpha}
+\providecommand{\Hom}{\operatorname{Hom}}
+\providecommand{\bB}{\mathbb{B}}
+\providecommand{\dbr}[1]{[\![#1]\!]}
+\providecommand{\ka}{\kappa}
+\providecommand{\sP}{\mathsf{P}}
+\providecommand{\bQ}{\mathbb{Q}}
+\providecommand{\reg}{\mathrm{reg}}
+\providecommand{\dd}{\mathrm{d}}
+\providecommand{\cO}{\mathcal{O}}
+\providecommand{\GW}{\mathrm{GW}}
+\providecommand{\Ham}{\operatorname{Ham}}
+\providecommand{\fD}{\mathfrak{D}}
+\providecommand{\Res}{\operatorname{Res}}
+\providecommand{\wt}{\operatorname{wt}}
+\providecommand{\vp}{\varphi}
+\providecommand{\bT}{\mathbf{T}}
+\providecommand{\btau}{\boldsymbol{\tau}}
+\providecommand{\vth}{\vartheta}
+\providecommand{\Imm}{\operatorname{Im}}
+\providecommand{\univ}{\mathrm{univ}}
+\providecommand{\cW}{\mathcal{W}}
+\providecommand{\hp}{\hat p}
+\providecommand{\cA}{\mathcal{A}}
+\providecommand{\cY}{\mathcal{Y}}
+\providecommand{\sY}{\mathsf{Y}}
+\providecommand{\sX}{\mathsf{X}}
+\providecommand{\sV}{\mathsf{V}}
+\providecommand{\sT}{\mathsf{T}}
+\providecommand{\cD}{\mathcal{D}}
+\providecommand{\cU}{\mathcal{U}}
+\providecommand{\fl}{\mathfrak{l}}
+\providecommand{\hal}{\hat\alpha}
+\providecommand{\hu}{\hat u}
+\providecommand{\hio}{\hat\iota}
+\providecommand{\half}{\tfrac12}
+\providecommand{\status}[1]{{\color{blue!60!black}\small\textsf{(#1)}}}
+\providecommand{\fib}{\mathrm{fib}}
+\providecommand{\bd}{\mathbf{d}}
+\providecommand{\tr}{\operatorname{tr}}
+\providecommand{\SL}{\operatorname{SL}}
+\providecommand{\cQ}{\mathcal{Q}}
+\providecommand{\sH}{\mathsf{H}}
+\providecommand{\sZ}{\mathsf{Z}}
+\providecommand{\bN}{\mathbb{N}}
+\providecommand{\cL}{\mathcal{L}}
+\providecommand{\bR}{\mathbb{R}}
+\providecommand{\cS}{\mathcal{S}}
+\providecommand{\fh}{\mathfrak{h}}
+\providecommand{\fe}{\mathfrak{e}}
+\providecommand{\fg}{\mathfrak{g}}
+\providecommand{\disc}{\operatorname{disc}}
+\providecommand{\cT}{\mathcal{T}}
+\providecommand{\cM}{\mathcal{M}}
+\providecommand{\topo}{\mathrm{top}}
+\providecommand{\fc}{\mathsf c}
+\providecommand{\la}{\lambda}
+
+\providecommand{\cQ}{\mathcal Q}
+\providecommand{\TS}{\mathrm{TS}}
+\providecommand{\chiq}{\chi}
+\providecommand{\half}{\tfrac12}
+\providecommand{\status}[1]{{\color{blue!60!black}\small\textsf{(#1)}}}
+\providecommand{\vth}{\vartheta}
+\renewcommand{\outputsfolder}{the folder \texttt{code\_and\_data} next to this file}
+
+\title{Local del Pezzo free energies}
+\author{Tom Bridgeland}
+\address{School of Mathematics and Statistics, University of Sheffield}
+\email{t.bridgeland@sheffield.ac.uk}
+\date{Consolidated version, 4 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+\cite{JS-BT} and~\cite{JS-III} attach to a Joyce structure a sequence of free energies $F_g$, defined by the expansion of its $\tau$-function as a Zak transform. In this note we study the free energies of the structures attached to local del Pezzo surfaces in \cite{JS-dP}, and ask in each case which properties determine them completely and how they compare with the free energies of topological string theory. The answer has the same form throughout: the free energies of genus at least two are polynomials in a ratio of periods which are homogeneous, satisfy the holomorphic anomaly equation, and have the gap property along the conifold divisors, together with growth conditions at the remaining special points of the base when there are any. For local $\bP^2$ we prove that the anomaly equation, the gap at the conifold points and boundedness at large volume characterise the Gromov--Witten potentials up to constants, and that the free energies of a Joyce structure of local $\bP^2$ type are these potentials, in the variable $g_s=4\pi^2i\e/\al$, under hypotheses which are stated precisely. For $\bP^1\times\bP^1$ and the surfaces $dP_n$ with $n\le5$, and for the massless leaves of the $E_5$--$E_8$ families, we describe relations which express the free energies of genus two and three through the Pleba\'nski function along $B$, and report exact computations in which they reproduce the Gopakumar--Vafa invariants. The Nekrasov--Shatashvili free energies are treated in parallel. The note ends with a summary of the characterising properties, a comparison with the literature, and a list of open questions.
+\end{abstract}
+
+\maketitle
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+% ---------------------------------------------------------------------------------------------
+% ---------------------------------------------------------------------------------------------
+\section{Introduction}\label{N-sec:dPintro}
+
+\subsection{The question}
+
+\cite{JS-BT} and~\cite{JS-III} attach to a Joyce structure, together with a Lagrangian family in its base and a theta potential, a sequence of \emph{free energies} $F_g$, $g\ge0$: under two assumptions, the existence of periodic formal twistor coordinates and a regularity property, the $\tau$-function of the structure is the Zak transform of the partition function $\exp\sum_g\e^{2g-2}F_g$. The free energies depend on a symplectic frame of the lattice, and the general theory gives three kinds of information about them: their dependence on the frame, which is the propagator rule and implies the holomorphic anomaly equation; their behaviour along a conifold divisor of the base, the gap property (\cite{JS-V}); and, for Poisson Joyce structures, their dependence on the Casimirs.
+
+In this note we apply the theory to the structures attached to the local del Pezzo surfaces, which are described in \cite{JS-dP}. The examples of class $S[A_1]$ are treated in the same way in \cite{JS-VII}. For each example we ask two questions.
+
+\begin{itemize}[leftmargin=2em]
+\item \emph{Which properties determine the free energies completely?} The answer has the same form in all cases: the free energies of genus $g\ge2$ are polynomials in one function $\chi$ on the space of frames, a ratio of periods, with coefficients which are functions on the base; they are homogeneous; they satisfy an anomaly equation, which determines them up to one function on the base at each genus; and this function is fixed by the gap property at the conifold divisors, together with conditions at the other special loci of the base when there are any. The precise statements are collected in Section \ref{N-sec:dPsummary} (Table \ref{N-tab:dPsummary}).
+\item \emph{How do they compare with the free energies of topological string theory?} For the local del Pezzo surfaces the free energies are, conjecturally in general and conditionally for local $\bP^2$, the Gromov--Witten potentials of the canonical bundle of the surface, in the variable $g_s=4\pi^2i\,\e/\al$, where $\al$ is the central charge of a point. The properties which determine the free energies are exactly those by which they are computed in that literature: the holomorphic anomaly equation and the gap condition. See Section \ref{N-sec:dPliterature}.
+\end{itemize}
+
+The examples are at different stages. For local $\bP^2$ the characterisation is proved, and the identification of the free energies of the Joyce structure with the functions so characterised is conditional on hypotheses which are stated precisely. For the other toric del Pezzo surfaces there are exact computations in genus two and three which rest on relations found by computer algebra. \emph{Nothing in this note should be read as a claim beyond what is stated in the status paragraphs and remarks.}
+
+\subsection{The examples and the results}
+
+\smallskip\noindent\emph{Local $\bP^2$} (Section \ref{N-sec:VIP2}; the structure itself is described in \cite{JS-dP}, \cite{JS-dP}). The base is constructed from the mirror family alone. Let $B$ be the cone over the moduli space of the mirror curve $x+y+1/xy=\lambda$. Its central charges, the periods of the mirror, immerse $B$ as a conic surface in $\bC^3$ and so define the germ $M$ of a three-dimensional manifold along $B$, with a period structure and a Poisson structure whose Casimir $z^0$ is one third of the central charge $\al$ of a point (\cite{JS-dP}). The Lagrangian family is $B$ itself, fibred over the Casimir line. The lattice is that of the mirror curve, for which the form is unimodular modulo its kernel; it contains the lattice of the derived category of local $\bP^2$ with index nine, and for the latter lattice the structure is not leafwise periodic (\cite{JS-dP}).
+
+\begin{thm}[\cite{JS-dP} and \ref{B-prop:P2data}, Theorems \ref{B-thm:P2unique}, \ref{B-thm:P2GW} and \ref{B-thm:P2main}]\label{B-thm:introB}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.5em]
+\item The restriction $W_B$ to $B$ of the Pleba\'nski function of \cite{companion} is an explicit cubic polynomial in the fibre coordinate with coefficients on the mirror curve. Its polar part at the conifold points is the universal one of Section 2 of \cite{JS-V}, the associated flow along $B$ fixes the point of the mirror curve, and there is an explicit theta potential. The resulting free energies of genus zero and one are the genus-zero and genus-one potentials of local $\bP^2$; in particular $F_1=-\frac12\log\varpi-\frac1{12}\log(\lambda^3-27)$, where $\varpi$ is a period of the holomorphic differential.
+\item There is, up to additive constants, exactly one sequence of polynomials $\sP_g$, $g\ge2$, in the ratio $\mathsf e$ of a period of the second kind to a period of the first kind, with coefficients holomorphic on the moduli space including the orbifold point, which satisfies the anomaly equation, has the gap property at the conifold points and is bounded at large volume; and $\sP_g(\mathsf e_A)$, in the large volume frame, is the generating series of the Gromov--Witten invariants of local $\bP^2$ of genus $g$.
+\item For a Poisson Joyce structure on $M$ which restricts to $W_B$ and satisfies \textup{(A$_P$)} and \textup{(R$_P$)}, the free energies are of the form $F_g=(4\pi^2i/\al)^{2g-2}\,\sP_g(\mathsf e)$ for polynomials satisfying the anomaly equation. If the structure is regular along the conifold divisors of $M$, they have the gap property; and if in addition they are bounded at large volume, then
+\[
+\sum_{g\ge2}\e^{2g-2}F_g=\sum_{g\ge2}g_s^{2g-2}\,\big(\GW_g+k_g\big),\qquad g_s=\frac{4\pi^2i\,\e}{\al},
+\]
+with constants $k_g$ which are the ambiguity of Theorem 1.2 of \cite{JS-III}\textup{(iii)}.
+\end{enumerate}
+\end{thm}
+
+Part (ii) combines a uniqueness statement proved here with the results of Coates--Iritani \cite{CoatesIritani} and Lho--Pandharipande \cite{LhoPandharipande,LhoPandharipandeCR} on the anomaly equation and orbifold regularity, and the recent proof of the conifold gap by Brini \cite{Brini} (see also \cite{CGYZ}). The polynomials $\sP_2$ and $\sP_3$, and their Nekrasov--Shatashvili analogues, are given explicitly; they reproduce the Gopakumar--Vafa invariants. The normalisation in (iii) shows that the genus expansion parameter is the ratio of $\e$ to the central charge of a point, and it accounts for the factor $3^{g-1}$ in the conifold gap of local $\bP^2$.
+
+\smallskip\noindent\emph{The other del Pezzo surfaces} (Sections \ref{N-sec:VIdP} and \ref{N-sec:VIEn}). For $\bP^1\times\bP^1$ and for $dP_n$ with $n\le5$ the Pleba\'nski function is known only along $B$, where it is given by the formula of \cite{JS-dP} on every leaf of fixed masses. The free energies of genus zero and one are those of the mirror family. For genus two and three there are universal relations, found by computer algebra, which express the free energies through the Taylor coefficients of $W_B$ at the zero section; their output satisfies the anomaly equation, has the gap property at all conifold points and is bounded at large volume, and these three properties characterise it up to a constant (Proposition \ref{N-prop:dPunique}). Evaluated in exact arithmetic it reproduces the Gopakumar--Vafa invariants of genus two and three in the ranges computed, with all the masses as indeterminates for $n\le3$ and two of them for $n=4,5$. The same is done on the leaves of the $E_5$, $E_6$, $E_7$ and $E_8$ families on which the masses vanish (Section \ref{N-sec:VIEn}); there the leaf has a further special point, at which the correct condition on the free energies is not known. The free energies through genus three do not depend on the one part of $W_B$ which is not forced, the function $\beta$ of \cite{JS-dP} (Proposition \ref{D-prop:see}).
+
+
+
+
+\subsection{What is proved and what is assumed}
+
+For local $\bP^2$ the situation is delicate, because the Joyce structure itself is at present known only along $B$ and, off $B$, as a transverse series which converges on a region of each fibre (Part~III of \cite{JS-dP}): parts (i) and (ii) of Theorem \ref{B-thm:introB} are proved, part (iii) is conditional, and its conclusion has been verified through genus three in \cite{companion} (Appendix~\ref{app:tau} and Remark~\ref{B-rem:P2status}). For the del Pezzo surfaces other than $\bP^2$ no Joyce structure off $B$ is known, even formally, and the statements about genus two and three depend in addition on the derivation of the relations of Section \ref{N-sec:kernel}, which has not been written out as a proof. The open questions are collected in Section \ref{N-sec:dPquestions}.
+
+\subsection{Plan and sources}
+
+Section \ref{N-sec:VIP2} is the second half of the section on local $\bP^2$ of the second of the two papers on the Zak transform whose general theory forms \cite{JS-BT}--\cite{JS-V}; its first half is \cite{JS-dP}. Sections \ref{N-sec:VIdP} and \ref{N-sec:VIEn}, on the other del Pezzo surfaces, are taken from the working notes on the del Pezzo surfaces. Section \ref{N-sec:dPsummary} is the summary: the characterising properties, the comparison with the literature, and the open questions. The programs which verify the statements of this note are described in Appendix \ref{N-app:dPfiles}.
+
+The stability conditions on local $\bP^2$ are described in \cite{BridgelandP2,BayerMacri}. The idea that the $\tau$-function of a Joyce structure on a space of stability conditions should encode the topological string partition function, and all the computations for local $\bP^2$ on which \cite{JS-dP} relies, are from \cite{companion}; what is new here is the intrinsic construction of the base from the mirror family, the proofs of the properties of $W_B$, and the characterisation of the free energies.
+
+The notation is that of \cite{JS-I}--\cite{JS-V} and of \cite{JS-dP}. A frame is denoted by $(\gamma_1,\gamma_2)$ or by $(\gamma,\gv)$. The periods of the differentials of the first and second kind are $\vp_\gamma$ and $\vr_\gamma$. The $B_{2g}$ are the Bernoulli numbers, and the $F_n^\NS$ are the Nekrasov--Shatashvili free energies of \cite{JS-IV}.
+
+% ---------------------------------------------------------------------------------------------
+% origin: claude joyce structures files/notes/theory/partII_v2/sec09_P2.tex (Sections 9.4-9.7)
+% copied with edits; new opening paragraphs
+% ---------------------------------------------------------------------------------------------
+\section{Local \texorpdfstring{$\bP^2$}{P2}}\label{N-sec:VIP2}
+
+The base $M$ and the Pleba\'nski function $W_B$ along $B$ are described in \cite{JS-dP}, whose notation is used without change.
+
+\medskip
+We consider the Poisson Joyce structures of local $\bP^2$ type of \cite{JS-dP}: structures on the germ $M$ of \cite{JS-dP} which restrict to the function $W_B$ of \cite{JS-dP} along the cone $B$ and have vanishing Joyce function. The Lagrangian family is $B$ itself, fibred over the Casimir line by $\rho=z^0$ (\cite{JS-dP}). We determine the potentials and the free energies of genus zero and one (Proposition \ref{B-prop:P2data}). For higher genus we prove that the anomaly equation, the gap at the conifold points and boundedness at large volume determine a sequence of polynomials $\sP_g$ uniquely up to additive constants (Theorem \ref{B-thm:P2unique}), and that this sequence is the sequence of Gromov--Witten potentials of local $\bP^2$ (Theorem \ref{B-thm:P2GW}, which rests on \cite{CoatesIritani,LhoPandharipande,LhoPandharipandeCR,Brini}); the additive constants are exactly the ambiguity of Theorem 4.11 of \cite{JS-III}\textup{(iii)}. Finally Theorem \ref{B-thm:P2main} states what the general theory gives for the free energies of the Joyce structure; in particular, by Section 3 of \cite{JS-V}, the gap at the conifold points is a consequence of the regularity of the structure along the conifold divisors of the base. As for Painlev\'e II, not all hypotheses of the general theory are proved; the status is described in \cite{JS-dP} and \ref{B-rem:P2status}.
+
+\subsection{The potentials, and the free energies of genus zero and one}\label{B-sec:P2pot}
+
+\begin{prop}\label{B-prop:P2data}
+Consider a structure of local $\bP^2$ type.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.5em]
+\item On $Y_B$, $\Omega_\infty^Y=\dd\log x\wedge\dd\mathsf r$, and
+\begin{equation}\label{B-eq:P2Lambda}
+\Lambda:=\Big(\frac12-\mathsf r\Big)\,\frac{\dd x}x
+\end{equation}
+is a theta potential on $Y_B$. Its restriction to a leaf-fibre is $-c\,\dd\mathsf w$; it is holomorphic except for simple poles with residue $1$ along the lines $L_0$. Its characteristic is $(\frac12,\frac12)$, and $\ka_0=\Lambda(E)-J=0$. Every theta potential on $Y_B$ is of the form $\Lambda+k\,\dd\log\al$ with $k\in\bC$.
+\item An adapted potential is $\lambda=\al\,\mathsf a(\lambda)\,\dd\al$, where $\mathsf a$ is determined up to a constant by $\al^2\,\partial_\lambda\mathsf a=-\frac1{\pii}(z_{\gamma_1}\partial_\lambda z_{\gamma_2}-z_{\gamma_2}\partial_\lambda z_{\gamma_1})$. The corresponding function $F_0=\frac12\lambda(Z)+\frac1{4\pi i}z_{\gamma_1}z_{\gamma_2}$ is homogeneous of degree two, is determined up to a multiple of $\al^2$, and satisfies $\partial_\lambda F_0=z_{\gamma_2}\,\mathsf p_\sigma/\pii$. In a frame with $\gamma_1=A$,
+\begin{equation}\label{B-eq:P2F0}
+F_0=\mathsf k^{-2}\Big(-\frac{T^3}{18}+\sum_{d\ge1}n^0_d\,\mathrm{Li}_3(Q^d)\Big)+\al^2\cdot(\text{a quadratic polynomial in }T),
+\end{equation}
+where $n^0_d=3,-6,27,-192,1695,\dots$ are the genus-zero Gopakumar--Vafa invariants of local $\bP^2$.
+\item The function $F_1$ of Proposition 4.5 of \cite{JS-III}, for the theta potential \eqref{B-eq:P2Lambda}, is
+\begin{equation}\label{B-eq:P2F1}
+F_1^\sigma=-\frac12\,\log\varpi_{\gamma_1}-\frac1{12}\,\log\De+\mathrm{const} .
+\end{equation}
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(i) The form $\dd\log x\wedge\dd\mathsf r$ is closed, is annihilated by $h_{\partial_\lambda}=\partial_\lambda$ and by $h_Z=\al\,\partial_\al$, and restricts to $\dd\mathsf w\wedge\dd\mathsf s=-\frac1{\pii}\dd\theta_{\gamma_1}\wedge\dd\theta_{\gamma_2}$ on the leaf-fibres, since $\dd x=xG\,\dd\mathsf w$ and $\dd\mathsf r=\dd\mathsf s/G$ modulo $\dd\mathsf w$. By Proposition 3.6 of \cite{JS-III} the same is true of $\Omega_\infty^Y$, and a $2$-form on $Y_B$ with these properties is unique. Hence $\dd\Lambda=\Omega^Y_\infty$. Clearly $\Lambda$ vanishes on $h_{\partial_\lambda}$, $v_{\partial_\lambda}$ and $E$, and is invariant under $E$, $\iota$ and the leaf translations. On a leaf-fibre $\Lambda=(\frac12G-r)\,\dd\mathsf w=-c\,\dd\mathsf w=\dd\log\sigma(\mathsf w)-(\mathsf s+\frac1{12}\lambda^2\mathsf w)\,\dd\mathsf w$, with $\sigma$ the Weierstrass function; this is ($\Lambda$3). The entire function $\Psi_b$ of the proof of \cite{JS-BT} is the product of $\sigma(\mathsf w)$ and the exponential of a quadratic form, hence odd, so the characteristic is $(\frac12,\frac12)$. The last statement is Proposition 4.5 of \cite{JS-III}\textup{(iv)} (cf.\ Proposition 2.8 of \cite{JS-III}\textup{(iii)}), since a closed $1$-form on $S=\bC^*$ which is invariant under rescaling is a multiple of $\dd\log\al$.
+
+(ii) The conditions of Section 3 of \cite{JS-III} for $\lambda=a\,\dd\al+a'\,\dd\lambda$ are $a'=0$, the homogeneity of $a$, and $\dd\lambda=-\omega^\sharp|_B$; with $z_\gamma=\al\,\partial_\al z_\gamma$ this gives the stated equation, and the formula for $\partial_\lambda F_0$ is (2.9) of \cite{JS-III}. Hence $\partial_w^2F_0=\btau/\pii$ for $w=z_A$, and \eqref{B-eq:P2F0} is equivalent, by \cite{JS-dP}, to the statement that the modular parameter of the mirror curve is given by $\pii\,\btau=-9\,\partial_T^2F_0^{\topo}$, where $F_0^{\topo}$ is the expression in brackets in \eqref{B-eq:P2F0}. This is genus-zero mirror symmetry for local $\bP^2$ in the form of \cite{ABK}; in terms of $j(\btau)=\lambda^3(\lambda^3-24)^3/\De$ it reads $e^{\pii\btau}=-Q^3\prod_d(1-Q^d)^{9d^2n^0_d}$, which we have checked to order $Q^8$.
+
+(iii) By Proposition 4.5 of \cite{JS-III}, $\Lambda=\Lambda^\univ_Y+\dd(F_1+\log\vth_{\frac12,\frac12}(\theta;\btau))$, and $F_1$ is computed by evaluating this identity on $h_{\partial_\lambda}$, on which $\Lambda$ vanishes. In the coordinates $(\lambda,\mathsf w,\mathsf s)$ one has $\log\vth_{\frac12,\frac12}=\log\sigma(\mathsf w)+q_\lambda(\mathsf w,\mathsf s)+3\log\eta(\btau)-\log\varpi_{\gamma_1}+\mathrm{const}$, where $q_\lambda$ is a quadratic form with coefficients in the periods and $\eta$ is the Dedekind function, and $\eta(\btau)^{24}=\De\cdot(\varpi_{\gamma_1}/2\pi)^{12}$. The derivative of $\log\sigma$ with respect to $\lambda$ at fixed $\mathsf w$ is given by Weierstrass's partial differential equation for $\sigma$ and Euler's relation, and the remaining terms by \cite{JS-dP} and the formulas in the proof of \cite{JS-dP}. The result is that the terms depending on the fibre coordinates cancel, as they must, and that $\partial_\lambda\big(F_1+3\log\eta(\btau)-\log\varpi_{\gamma_1}\big)=\lambda^2/8\De$, which is \eqref{B-eq:P2F1}. This computation is carried out in \cite{companion}; we have verified it independently.
+\end{proof}
+
+The formula \eqref{B-eq:P2F1} has the same form as for the Painlev\'e structures (cf.\ Theorem 2.12 and (4.24) of \cite{JS-VII}): $\De$ is the discriminant of the mirror curve. It is consistent with $Z(F_1)=\ka_0=0$, since $\varpi_\gamma$ does not depend on $\al$. In a frame with $\gamma_1=A$ it reads, by \cite{JS-dP},
+\[
+F_1=-\frac T{12}+\sum_{d\ge1}\Big(n^1_d+\frac{n^0_d}{12}\Big)\mathrm{Li}_1(Q^d)+\mathrm{const},\qquad n^1_d=0,\ 0,\ -10,\ 231,\ -4452,\ 80948,\dots,
+\]
+the genus-one free energy of local $\bP^2$ \cite{ABK,HKR}. By \cite{JS-dP}\textup{(iv)}, the zero section $j$ of $Y_0$ over $B$ is contained in $X^0$, and
+\begin{equation}\label{B-eq:P2zero}
+j^*\cW=\dd N,\qquad N=-\frac1{24}\log\De ,
+\end{equation}
+since $\cW(E)=J=0=Z(N)$. Note that genus zero and genus one involve only the restriction $W_B$ of the Pleba\'nski function to $Y_B$.
+
+\subsection{The free energies of higher genus: characterisation}\label{B-sec:P2higher}
+
+Let $\cO(\cM)[\mathsf E]$ be the ring of polynomials in an indeterminate $\mathsf E$ whose coefficients are holomorphic functions on $\cM$, with the derivation
+\begin{equation}\label{B-eq:P2D}
+\cD_\lambda:=\frac{\partial}{\partial\lambda}-\frac{9\,\mathsf E^2-2\lambda^2\,\mathsf E+3\lambda}{\De}\,\frac{\partial}{\partial\mathsf E},
+\end{equation}
+so that $\partial_\lambda\big(\sP(\mathsf e_\sigma)\big)=(\cD_\lambda\sP)(\mathsf e_\sigma)$ for every adapted frame, by \cite{JS-dP}. For a conifold point $\lambda_0$, with vanishing cycle $\gamma$, let $z_\gamma$ be the central charge of class $\gamma$ which vanishes at $\lambda_0$, and
+\begin{equation}\label{B-eq:P2y}
+\mathsf y_\gamma:=\frac{\mathsf k\,z_\gamma}{\pii}=-\frac1{2\pi}\int_{\lambda_0}^\lambda\varpi_\gamma(\lambda')\,\dd\lambda' ,
+\end{equation}
+a holomorphic function near $\lambda_0$ with a simple zero at $\lambda_0$, by \cite{JS-dP}.
+
+\begin{thm}\label{B-thm:P2unique}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.5em]
+\item There is, up to the addition of constants, at most one sequence of polynomials $\sP_g\in\cO(\cM)[\mathsf E]$, $g\ge2$, with the following properties:
+\begin{itemize}[leftmargin=2.2em]
+\item[\textup{(a)}] \textup{(anomaly equation)} with the conventions $\cD_\lambda\sP_1:=\dfrac{\lambda^2-18\,\mathsf E}{4\,\De}$ and $\cD^2_\lambda\sP_1:=\cD_\lambda(\cD_\lambda\sP_1)$,
+\begin{equation}\label{B-eq:P2HAE}
+\frac{\partial\sP_g}{\partial\mathsf E}=-\frac12\Big(\cD_\lambda^2\sP_{g-1}-\frac{9\,\mathsf E-\lambda^2}{\De}\,\cD_\lambda\sP_{g-1}+\sum_{h=1}^{g-1}\cD_\lambda\sP_h\cdot\cD_\lambda\sP_{g-h}\Big);
+\end{equation}
+\item[\textup{(b)}] \textup{(gap)} for every $\lambda_0$ with $\lambda_0^3=27$, with vanishing cycle $\gamma$, the function
+\[
+\sP_g(\mathsf e_\gamma)-\frac{B_{2g}}{2g\,(2g-2)}\,\mathsf y_\gamma^{\,2-2g}
+\]
+extends holomorphically to a neighbourhood of $\lambda_0$;
+\item[\textup{(c)}] \textup{(large volume)} the function $\sP_g(\mathsf e_A)$ is bounded as $\lambda\to\infty$.
+\end{itemize}
+\item If $\sP_2,\dots,\sP_g$ satisfy \textup{(a)--(c)}, then $\sP_g$ has degree at most $3g-3$ in $\mathsf E$, and, after the addition of a constant, $\De^{2g-2}\,\sP_g\in\bQ[\lambda,\mathsf E]$ and $\sP_g$ is invariant under $(\lambda,\mathsf E)\mapsto(\zeta\lambda,\zeta^2\mathsf E)$ for $\zeta^3=1$.
+\item Given $\sP_2,\dots,\sP_{g-1}$ satisfying \textup{(a)--(c)}, the $\mu_3$-invariant polynomials $\sP_g$ which satisfy \textup{(a)} and \textup{(c)} and for which $\mathsf y_\gamma^{2g-2}\,\sP_g(\mathsf e_\gamma)$ is bounded near the conifold points form an affine space over the space of functions $p(\lambda^3)/\De^{2g-2}$, with $p$ a polynomial of degree at most $2g-2$; and \textup{(b)} is a system of $2g-2$ linear equations with rational coefficients on this space of dimension $2g-1$.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(i) Let $(\sP_g)$ and $(\sP_g')$ be two such sequences, with $\sP_h-\sP'_h$ constant for $h<g$. Constants do not contribute to the right-hand side of \eqref{B-eq:P2HAE}, so $c:=\sP_g-\sP'_g$ is a holomorphic function on $\cM$. By (b) it extends holomorphically to the three points $\lambda_0$, and by (c) it is bounded at infinity. Hence it is constant, by Liouville's theorem.
+
+(ii), (iii) The bound on the degree follows from \eqref{B-eq:P2HAE} by induction, since $\cD_\lambda$ raises the degree in $\mathsf E$ by at most one. Suppose that $\sP_h\in\De^{2-2h}\bQ[\lambda,\mathsf E]+\bC$ for $h<g$. Then the right-hand side of \eqref{B-eq:P2HAE} lies in $\De^{2-2g}\bQ[\lambda,\mathsf E]$, so every solution of (a) is of the form $\sP_g=\sP_g^\circ+c_g$, where $\sP_g^\circ\in\De^{2-2g}\bQ[\lambda,\mathsf E]$ has no constant term in $\mathsf E$ and $c_g\in\cO(\cM)$. Assign the degrees $1$, $-1$ and $3$ to $\lambda$, $\mathsf E$ and $\De$. Then $\cD_\lambda$ lowers degrees by at least one and integration in $\mathsf E$ lowers them by one; since $\cD_\lambda\sP_1$ has degree $-1$, induction shows that $\sP_g^\circ$ has degree at most $-3$, so that $\sP_g^\circ(\mathsf e_A)=O(\lambda^{-3})$ by \cite{JS-dP}. Thus (c) holds if and only if $c_g$ is bounded at infinity. Since $\mathsf e_\gamma$ is holomorphic at $\lambda_0$ and $\mathsf y_\gamma$ has a simple zero there, boundedness of $\mathsf y_\gamma^{2g-2}\sP_g(\mathsf e_\gamma)$ means that $\De^{2g-2}c_g$ extends holomorphically to $\lambda_0$. Hence $\De^{2g-2}c_g$ is a polynomial in $\lambda$ of degree at most $6g-6$; if $\sP_g$ is $\mu_3$-invariant it is a polynomial in $\lambda^3$, because $\sP_g^\circ$ is $\mu_3$-invariant by induction. This gives the description of the solutions in (iii). In terms of the local coordinate $\delta:=\De/\lambda^3$ at $\lambda_0=3$, the functions $9\,\mathsf e_\gamma/\lambda^2$ and $3\,\mathsf y_\gamma^2$ are power series in $\delta$ with rational coefficients, by \cite{JS-dP}:
+\begin{equation}\label{B-eq:P2conexp}
+\frac{9\,\mathsf e_\gamma}{\lambda^2}=1-\frac\delta3-\frac{2\,\delta^2}{27}-\cdots,\qquad \sqrt3\,\mathsf y_\gamma=\pm\Big(\delta+\frac{11}{18}\,\delta^2+\frac{109}{243}\,\delta^3+\cdots\Big).
+\end{equation}
+Hence (b) at $\lambda_0=3$ amounts to $2g-2$ linear equations with rational coefficients for the coefficients of $p$, and by $\mu_3$-invariance it implies (b) at the other two points. If a solution exists it is unique up to a constant by (i), hence rational after the addition of a constant; and since the conditions (a)--(c) are invariant under $\mu_3$, so is the solution, up to a constant. This proves (ii).
+\end{proof}
+
+Compared with Theorems 2.12 and 4.7 of \cite{JS-VII} there are two differences. First, $\cM$ is not the complement of a divisor in a space with positive weights: besides the conifold points it has the cusp $\lambda=\infty$, where the growth condition (c) is needed, while regularity at the orbifold point $\lambda=0$ is built into the requirement that the coefficients be holomorphic on $\cM$ when the $\sP_g$ are written in the variable $\mathsf E$. Secondly, the sequence is determined only up to additive constants. By \cite{JS-dP} a constant in $\sP_g$ corresponds to a multiple of $\al^{2-2g}$ in $\mathsf k^{2g-2}\sP_g$; this is precisely the ambiguity of the free energies of a Poisson Joyce structure without conic leaf (Theorem 4.11 of \cite{JS-III}\textup{(iii)}, Remark 4.19 of \cite{JS-III}\textup{(a)}).
+
+\begin{prop}[genus two and three]\label{B-prop:P2genus23}
+The conditions \textup{(a)}, \textup{(b)}, \textup{(c)} of Theorem \ref{B-thm:P2unique} have solutions for $g=2$ and $g=3$, namely
+\begin{equation}\label{B-eq:P2P2}
+\sP_2=\frac{-72900\,\mathsf E^3+4860\,\lambda^2\,\mathsf E^2-135\,\lambda^4\,\mathsf E+2\,\lambda^6-27\,\lambda^3}{4320\,\De^2}
+\end{equation}
+and
+\begin{equation}\label{B-eq:P2P3}
+\begin{aligned}
+\sP_3=\frac1{1088640\,\De^4}\Big[&2232052200\,\mathsf E^6-124002900\,\lambda^2\,\mathsf E^5+\big(2755620\,\lambda^4+1041624360\,\lambda\big)\,\mathsf E^4\\
+&-\big(25515\,\lambda^6+2755620\,\lambda^3-446410440\big)\,\mathsf E^3-\big(1653372\,\lambda^5-76881798\,\lambda^2\big)\,\mathsf E^2\\
+&+\big(51030\,\lambda^7-1240029\,\lambda^4+14880348\,\lambda\big)\,\mathsf E\\
+&-2\,\lambda^{12}-324\,\lambda^9-1458\,\lambda^6+393660\,\lambda^3\Big].
+\end{aligned}
+\end{equation}
+Their expansions at large volume are, with $c_2=\frac1{2160}$ and $c_3=-\frac1{544320}$,
+\begin{equation}\label{B-eq:P2GV}
+\begin{aligned}
+\sP_2(\mathsf e_A)-c_2&=\sum_{d\ge1}\Big(n^2_d+\frac{n^0_d}{240}\Big)\mathrm{Li}_{-1}(Q^d),\\
+\sP_3(\mathsf e_A)-c_3&=\sum_{d\ge1}\Big(n^3_d-\frac{n^2_d}{12}+\frac{n^0_d}{6048}\Big)\mathrm{Li}_{-3}(Q^d),
+\end{aligned}
+\end{equation}
+where the integers
+\begin{align*}
+n^2_d&=0,\ 0,\ 0,\ -102,\ 5430,\ -194022,\ 5784837,\ -155322234,\dots,\\
+n^3_d&=0,\ 0,\ 0,\ 15,\ -3672,\ 290853,\ -15363990,\ 649358826,\dots
+\end{align*}
+are the Gopakumar--Vafa invariants of local $\bP^2$ of genus two and three.
+\end{prop}
+\begin{proof}
+Equation \eqref{B-eq:P2HAE} for $g=2$ reads $\partial_{\mathsf E}\sP_2=-(1620\,\mathsf E^2-72\lambda^2\mathsf E+\lambda^4)/32\De^2$, and for $g=3$ it is verified in the same way by substitution. Condition (c) holds because the numerators have degree at most $6g-6$ for the grading used in the proof of Theorem \ref{B-thm:P2unique}; the constants $c_g$ are the limits at $\lambda=\infty$. For (b) one substitutes the expansions \eqref{B-eq:P2conexp} and finds that the negative powers of $\delta$ in $\sP_g(\mathsf e_\gamma)-\frac{B_{2g}}{2g(2g-2)}\mathsf y_\gamma^{2-2g}$ cancel. The expansions \eqref{B-eq:P2GV} were computed from \cite{JS-dP}, through order $Q^8$.
+\end{proof}
+
+That these integers are the Gopakumar--Vafa invariants is a special case of the following theorem, which summarises the present state of knowledge about the Gromov--Witten theory of local $\bP^2$. Let $N_{g,d}$ be the Gromov--Witten invariants of the total space of $\omega_{\bP^2}$ in genus $g$ and degree $d\ge1$, and $\GW_g:=\sum_{d\ge1}N_{g,d}\,Q^d$, regarded as a function of $\lambda$ via \cite{JS-dP}.
+
+\begin{thm}[\cite{CoatesIritani,LhoPandharipande,LhoPandharipandeCR,Brini}]\label{B-thm:P2GW}
+For every $g\ge2$ the conditions \textup{(a)--(c)} of Theorem \ref{B-thm:P2unique} have a solution, and for the solution, which is unique up to constants,
+\[
+\sP_g(\mathsf e_A)=\GW_g+\mathrm{const}.
+\]
+\end{thm}
+\begin{proof}
+We use the formulation of \cite[\S1.2]{Brini}, whose variables are related to ours by
+\[
+y=-\lambda^{-3},\qquad \mathsf C=\frac{\lambda\,\varpi_A}{\pii},\qquad \mathsf X=\frac{\lambda^3}{\De},\qquad \mathsf F=y\,\partial_y\log\mathsf C+\frac{1-\mathsf X}3=-\frac{3\lambda\,\mathsf e_A}{\De},
+\]
+the last equality by \cite{JS-dP}. By the finite generation and orbifold regularity properties, proved in \cite{CoatesIritani,LhoPandharipande} and \cite{LhoPandharipandeCR}, $\GW_g$ is a rational linear combination of the monomials $\mathsf X^n\mathsf F^m$ with $0\le m\le3g-3$, $1-g\le n\le2g-2$ and $3n+m\ge0$. Since $\mathsf X^n\mathsf F^m=(-3)^m\lambda^{3n+m}\,\mathsf e_A^m/\De^{n+m}$, this means that $\GW_g=\sP_g(\mathsf e_A)$ for a polynomial $\sP_g\in\cO(\cM)[\mathsf E]$, and (c) holds since $\mathsf X\to1$ and $\mathsf F\to0$ at large volume. The holomorphic anomaly equation of \cite{CoatesIritani,LhoPandharipande}, in the form \cite[\S1.2\,(ii)]{Brini}, becomes \eqref{B-eq:P2HAE} under this substitution, including the initial datum $\cD_\lambda\sP_1$. Finally (b) is the conifold gap property proved in \cite{Brini} (see also \cite{CGYZ}): the conifold flat coordinate of \cite{Brini} is $t_{\mathrm{CF}}=\pm\sqrt3\,\mathsf y_\gamma$, by \eqref{B-eq:P2conexp}, the generating series in the conifold polarisation is $\sP_g(\mathsf e_\gamma)$, and $\frac{B_{2g}}{2g(2g-2)}\mathsf y_\gamma^{2-2g}=\frac{3^{g-1}B_{2g}}{2g(2g-2)}\,t_{\mathrm{CF}}^{2-2g}$. We have checked that all normalisations agree by recomputing $\sP_2$ and $\sP_3$ from (a)--(c), as in Proposition \ref{B-prop:P2genus23}, and comparing with the known invariants.
+\end{proof}
+
+In particular the well-known factor $3^{g-1}$ in the conifold gap of local $\bP^2$ \cite{HKR,Brini} is absent in the normalisation \eqref{B-eq:P2y}: it is accounted for by the fact that the vanishing cycle is primitive in the lattice of the mirror curve, and that $\mathsf y_\gamma$ is its central charge in the units set by $\mathsf k$.
+
+\subsection{The free energies of the Joyce structure}\label{B-sec:P2main}
+
+We can now state what the general theory gives.
+
+\begin{thm}\label{B-thm:P2main}
+Consider a structure of local $\bP^2$ type, possibly formal in the transverse direction, which satisfies Assumption \textup{(A$_P$)}, and Assumption \textup{(R$_P$)} on $Y_B$ for the Lagrangian family $(B,\rho)$ and the potentials of Proposition \ref{B-prop:P2data}.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.5em]
+\item The $\tau$-function on $Y_B$ is the Zak transform (4.12) of \cite{JS-III}, with characteristic $(\frac12,\frac12)$, of $\exp\sum_{g\ge0}\e^{2g-2}F_g$, where $F_0$ and $F_1$ are given by Proposition \ref{B-prop:P2data} and, for $g\ge2$, $F_g$ is a holomorphic function on $B$, homogeneous of degree $2-2g$, which is determined by the structure up to the addition of a constant multiple of $\al^{2-2g}$.
+\item There are polynomials $\sP_g\in\cO(\cM)[\mathsf E]$, $g\ge2$, independent of the frame and unique up to additive constants, such that
+\[
+F_g^\sigma=\mathsf k^{2g-2}\,\sP_g(\mathsf e_\sigma),\qquad \mathsf k=\frac{4\pi^2i}{\al},
+\]
+for every adapted frame $\sigma$; they have degree at most $3g-3$ and satisfy the anomaly equation \eqref{B-eq:P2HAE}.
+\item Suppose in addition that the structure is convergent and regular near the conifold divisors of \cite{JS-dP}: every point of $D\cap\overline B$ has a conifold neighbourhood $U$ in $\overline M$ such that the structure is defined on $U\setminus D$ and \textup{(K2$_P$)} holds, for the slice $Y_0$ and the theta potential \eqref{B-eq:P2Lambda}. Then the free energies have the gap property of Theorem 3.7 of \cite{JS-V}\textup{(iii)} at the conifold points, that is, the polynomials $\sP_g$ satisfy condition \textup{(b)} of Theorem \ref{B-thm:P2unique}; moreover the dual coordinate is single-valued and regular along the conifold divisors.
+\item If moreover $F_g^\sigma$ is bounded at large volume in a frame with $\gamma_1=A$, then the $\sP_g$ are the polynomials of Theorem \ref{B-thm:P2unique}, and in such a frame
+\begin{equation}\label{B-eq:P2final}
+\sum_{g\ge2}\e^{2g-2}F_g=\sum_{g\ge2}g_s^{2g-2}\big(\GW_g+k_g\big),\qquad g_s:=\mathsf k\,\e=\frac{4\pi^2i\,\e}{\al},
+\end{equation}
+for some constants $k_g$. Moreover \eqref{B-eq:P2F0} and \eqref{B-eq:P2F1} say that $F_0$ and $F_1$ are, in the same normalisation, the genus-zero and genus-one potentials.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(i) By \cite{JS-dP} and \ref{B-prop:P2data} the hypotheses of Theorem 4.11 of \cite{JS-III} are satisfied on the slice $Y_0$, which is preserved by $\iota$; by Theorem 3.4 of \cite{JS-III}\textup{(iv)} the dual coordinate may be chosen anti-invariant under $\hio$, and then the coefficients of odd order vanish by Theorem 4.11 of \cite{JS-III}\textup{(ii)}. The ambiguity is that of Theorem 4.11 of \cite{JS-III}\textup{(iii)}, with $z^0=\al/3$.
+
+(ii) By Corollary 4.16 of \cite{JS-III}\textup{(iii)}, applied with the coordinate $\lambda$ on the fibres of $\rho$ and the vector field $\nu$ of \cite{JS-dP}, there are polynomials $\tilde\sP_g$ with holomorphic coefficients on $B$ such that $F_g^\sigma=\tilde\sP_g(\chi_\sigma)$ and $\partial_X\tilde\sP_g(\chi_\sigma)=-\frac12\big(\partial_\lambda^2F^\sigma_{g-1}-(\partial_\lambda\log\mathsf p_\sigma)\,\partial_\lambda F^\sigma_{g-1}+\sum_h\partial_\lambda F^\sigma_h\,\partial_\lambda F^\sigma_{g-h}\big)$. Since $F_g^\sigma$ is homogeneous of degree $2-2g$ and $\chi_\sigma=\mathsf k^2\mathsf e_\sigma$, the polynomial $\sP_g(\mathsf E):=\mathsf k^{2-2g}\tilde\sP_g(\mathsf k^2\mathsf E)$ has coefficients which depend on $\lambda$ only, and the equation becomes \eqref{B-eq:P2HAE}, by \cite{JS-dP} and with $\cD_\lambda\sP_1=\partial_\lambda F_1^\sigma$ computed from \eqref{B-eq:P2F1}.
+
+(iii) By \cite{JS-dP} and the hypothesis, Assumption (K$_P$) holds at the conifold points, for the slice $Y_0$ and the frame $(\gamma,\gv,\gamma_0)$, so Theorem 3.7 of \cite{JS-V} applies. By \eqref{B-eq:P2y}, $(z_\gamma/\pii)^{2-2g}=\mathsf k^{2g-2}\,\mathsf y_\gamma^{\,2-2g}$, so the gap property for $F_g^\sigma=\mathsf k^{2g-2}\sP_g(\mathsf e_\gamma)$ in this frame is condition (b) for $\sP_g$. The statement about the dual coordinate is part of Theorem 3.7 of \cite{JS-V}\textup{(ii)}.
+
+(iv) Boundedness at large volume is condition (c). The rest is Theorems \ref{B-thm:P2unique} and \ref{B-thm:P2GW}.
+\end{proof}
+
+Thus \emph{the genus expansion parameter of the topological string is the ratio of $\e$ to the central charge of a point}, up to the universal factor $4\pi^2i$. The constants $k_g$ cannot be determined by the present methods: they depend on the choice of the dual coordinate, which is not canonical because $M$ has no conic leaf. This matches the fact that the degree-zero terms of the Gromov--Witten potentials of the non-compact threefold are not well defined without equivariant parameters, see \cite[\S1.2]{Brini}; a natural normalisation of the dual coordinate would amount to a definition of these terms.
+
+\begin{remark}[status and evidence]\label{B-rem:P2status}
+(a) \emph{What is proved.} \cite{JS-dP} and \ref{B-prop:P2data}, which concern genus zero and one and involve only $W_B$, hold for any structure of local $\bP^2$ type; \cite{JS-dP}, Theorems \ref{B-thm:P2unique} and \ref{B-thm:P2GW} and Proposition \ref{B-prop:P2genus23} are independent of the Joyce structure. Theorem \ref{B-thm:P2main} is conditional: besides the existence of the structure it assumes (A$_P$) and (R$_P$), in part (iii) regularity along the conifold divisors, and in part (iv) boundedness at large volume. The gap property itself is no longer a hypothesis.
+
+(b) \emph{What has been verified.} For the structure of \cite{JS-dP}, known to fifth order in the transverse direction, the formal twistor coordinates along $Y_B$ and the dual coordinate have been computed in \cite{companion} through order $\e^6$, at several values of $\lambda$ and in exact arithmetic. Their coefficients are leaf-periodic to this order, and they have the behaviour described in Theorems 3.3 and 3.7 of \cite{JS-V}\textup{(ii)} at the conifold points. The resulting $\tau$-function is of the form (4.12) of \cite{JS-III} through order $\e^4$, with vanishing coefficients of odd order, and $F_2$ and $F_3$ are found to be of the form $\mathsf k^{2g-2}\sP_g(\mathsf e_\sigma)$, the terms of degree zero in $\mathsf E$ being determined there from their values at several points $\lambda$. We have checked that these terms agree, up to constants, with those of \eqref{B-eq:P2P2} and \eqref{B-eq:P2P3}. Thus the conclusion of Theorem \ref{B-thm:P2main}\textup{(iv)} holds for $g\le3$: the Joyce structure reproduces the Gromov--Witten invariants of local $\bP^2$ through genus three. The term involving the dual coordinate in (3.14) of \cite{JS-III} is essential for this; without it the genus-two identities fail \cite{companion}.
+
+(c) \emph{What is open.} The existence of a structure of local $\bP^2$ type to all orders and the convergence of the transverse series are now the subject of Part~III of \cite{JS-dP} (formal existence to all orders, uniqueness, and convergence on an explicit region of the fibre away from the lines over the punctures and the lines $G=0$; the proofs are written out but have not yet been checked by a second person), but the sum is not a Joyce structure in the sense of the definition on whole fibres: it has a fold (Part~IV of \cite{JS-dP}); Assumptions (A$_P$) and (R$_P$); the regularity of the structure along the conifold divisors of $\overline M$, of which \cite{JS-dP}\textup{(iii)} is the restriction to $B$, and which is supported by the computations described in \cite{JS-dP}\textup{(a)}; and the behaviour of the structure at large volume, which should imply condition (c). For a structure which is only formal in the transverse direction, part (iii) of Theorem \ref{B-thm:P2main} requires in addition a version of Section 3 of \cite{JS-V} for formal structures; we expect the arguments given there to apply, with regularity understood coefficientwise in a transverse coordinate which is regular along the divisor, but we have not checked the details.
+\end{remark}
+
+\subsection{The Nekrasov--Shatashvili free energies}\label{B-sec:P2NS}
+
+Assume (A$_P$). By \eqref{B-eq:P2zero} and Remark 6.3 of \cite{JS-IV} the quantum periods $\Pi_\gamma=-\e\,x_\gamma|_{\theta=0}$ on $B$ and the Nekrasov--Shatashvili free energies $F_n^{\NS,\sigma}$ are defined along the fibres of $\rho$; we fix their dependence on $\al$ by homogeneity, which determines $F_n^\NS$ for $n\ge2$ up to a multiple of $\al^{2-2n}$. By \eqref{B-eq:P2zero}, $F_1^\NS=N=-\frac1{24}\log\De$.
+
+\begin{thm}\label{B-thm:P2NS}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.5em]
+\item For a structure of local $\bP^2$ type satisfying \textup{(A$_P$)} there are polynomials $\sP_n^\NS\in\cO(\cM)[\mathsf E]$, $n\ge2$, of degree at most $2n-3$, independent of the frame and unique up to constants, such that $F_n^{\NS,\sigma}=\mathsf k^{2n-2}\,\sP_n^\NS(\mathsf e_\sigma)$; they satisfy
+\begin{equation}\label{B-eq:P2NSHJ}
+\frac{\partial\sP_n^\NS}{\partial\mathsf E}=-\frac12\sum_{r=1}^{n-1}\cD_\lambda\sP_r^\NS\cdot\cD_\lambda\sP_{n-r}^\NS,\qquad \cD_\lambda\sP_1^\NS:=-\frac{\lambda^2}{8\,\De} .
+\end{equation}
+\item There is, up to constants, at most one sequence $(\sP_n^\NS)_{n\ge2}$ in $\cO(\cM)[\mathsf E]$ which satisfies \eqref{B-eq:P2NSHJ}, is such that $\sP_n^\NS(\mathsf e_A)$ is bounded at large volume, and such that for every conifold point
+\[
+\sP_n^\NS(\mathsf e_\gamma)-\frac{(1-2^{1-2n})\,B_{2n}}{2n\,(2n-1)(2n-2)}\,\mathsf y_\gamma^{\,2-2n}
+\]
+extends holomorphically to a neighbourhood of $\lambda_0$. For $n=2$ and $n=3$ these conditions are satisfied by
+\begin{equation}\label{B-eq:P2NS23}
+\begin{aligned}
+\sP_2^\NS&=\frac{-45\,\lambda^4\,\mathsf E+8\,\lambda^6-648\,\lambda^3}{5760\,\De^2},\\
+\sP_3^\NS&=\frac1{967680\,\De^4}\Big[2835\,\lambda^6\,\mathsf E^3+51030\,\lambda^5\,\mathsf E^2+\big(16443\,\lambda^7+1102248\,\lambda^4\big)\,\mathsf E\\
+&\hspace{6.5em}-32\,\lambda^{12}+3867\,\lambda^9+346923\,\lambda^6+16218792\,\lambda^3\Big].
+\end{aligned}
+\end{equation}
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(i) By Remark 6.3, Corollary 6.2 of \cite{JS-IV} applies on each fibre of $\rho$, with $\mathsf p_\sigma$ and $\chi_\sigma$ as in \cite{JS-dP}; the passage to the variable $\mathsf E$ is as in the proof of Theorem \ref{B-thm:P2main}\textup{(ii)}, and $\cD_\lambda\sP_1^\NS=\partial_\lambda N$. (ii) Uniqueness is proved as in Theorem \ref{B-thm:P2unique}\textup{(i)}. For $n=2$, \eqref{B-eq:P2NSHJ} reads $\partial_{\mathsf E}\sP_2^\NS=-\lambda^4/128\De^2$; the remaining verifications are as in Proposition \ref{B-prop:P2genus23}.
+\end{proof}
+
+The gap condition in (ii) is the one of Proposition 4.1 of \cite{JS-V}. By Proposition 4.2 of \cite{JS-V} it holds for the polynomials of (i) under the hypotheses of Theorem \ref{B-thm:P2main}\textup{(iii)}, provided that the zero section of $Y_0$ lies in the conifold chart. In the generators $\mathsf X=\lambda^3/\De$ and $\mathsf S=-3\lambda\mathsf E/\De$ of the proof of Theorem \ref{B-thm:P2GW} the first formula in \eqref{B-eq:P2NS23} reads $\sP_2^\NS=\frac1{384}\mathsf X\mathsf S-\frac1{360}\mathsf X^2+\frac1{240}\mathsf X$. The functions $\sP_n^\NS$ are the free energies of local $\bP^2$ in the Nekrasov--Shatashvili limit, which are related in \cite{BFGW} to the Gromov--Witten theory of the pair consisting of $\bP^2$ and a smooth cubic; the expression for $\sP_2^\NS$ agrees with the genus-two formula of \cite{BFGW} (see \cite{companion} for the comparison), and the gap condition in (ii) is \cite[Conjecture 1.9]{BFGW}, whose leading order is proved in \cite{BriniSchuler}. In \cite{companion} the quantum periods of the structure of \cite{JS-dP} are computed through order $\e^6$, and the resulting $F_2^\NS$ and $F_3^\NS$ are of the form \textup{(i)} with the polynomials \eqref{B-eq:P2NS23}, for $n=3$ after taking into account the sign conventions used there.
+
+% ---------------------------------------------------------------------------------------------
+% origin: claude del Pezzo/Claude outputs/note_delPezzo_WB.tex, Sections 3.4, 5, 6, 7 (the sections on free
+%         energies), with the references converted and the table restricted to the toric cases; the
+%         subsection on the kernel formalism summarises HANDOVER_delPezzo_2026-11-14.md, Sections 2-3 and 6,
+%         and NOTE_delPezzo_results_2026-11-14.md, Sections 4-8.  The opening subsection is new.
+% ---------------------------------------------------------------------------------------------
+\section{The other del Pezzo surfaces: leaves with masses}\label{N-sec:VIdP}
+
+\todo{The notation is that of \cite{JS-dP}. Status labels: \stat{exact} means checked in exact arithmetic by the script named, \stat{hand} derived by hand and not machine-checked, \stat{open} not established. In contrast to Section \ref{N-sec:VIP2}, the statements about genus $g\ge2$ in this section are not consequences of the theorems of \cite{JS-BT}--\cite{JS-V}: they rest on relations derived by computer algebra, which are described in Section \ref{N-sec:kernel}.}
+
+\subsection{The setting, and what is compared}\label{N-sec:dPsetting}
+
+Let $S$ be $\bP^2$, $\bP^1\times\bP^1$ or one of the surfaces $dP_n$ with $n\le5$, and fix the mass parameters, so that the mirror family is an elliptic fibration $E_\la$ over the $\la$-line, a leaf in the sense of \cite{JS-dP}, with the function $W_B$ of \cite{JS-dP} on the part of $Y_B$ over the leaf. We assume that there is a Poisson Joyce structure of local del Pezzo type (\cite{JS-dP}) on the germ $M$, satisfying the hypotheses of Theorem 4.11 of \cite{JS-III}, as in Theorem \ref{B-thm:P2main} for local $\bP^2$; no such structure is known to exist except, formally and to finite order, for $\bP^2$ (\cite{JS-dP}). The Lagrangian family is $B$, fibred over the Casimirs, which are the central charge $\al$ of a point and the masses. Its free energies, restricted to a leaf, are functions $F_g^\sigma$ of $\la$ which depend on a frame $\sigma=(\gamma_1,\gamma_2)$ of $H_1(E_\la,\bZ)$.
+
+The statement to be tested is the analogue of \eqref{B-eq:P2final}:
+\begin{equation}\label{N-eq:dPfinal}
+\sum_{g\ge2}\e^{2g-2}F_g=\sum_{g\ge2}g_s^{2g-2}\,\big(\GW_g+k_g\big),\qquad g_s=\frac{4\pi^2i\,\e}{\al},
+\end{equation}
+in the frame $\gamma_1=A$ adapted to large volume, where $\GW_g$ is the Gromov--Witten potential of genus $g$ of the canonical bundle of $S$, as a function of the K\"ahler parameters determined by the mirror map, and the $k_g$ do not depend on $\la$. The Gromov--Witten potentials are encoded by the Gopakumar--Vafa invariants $n^g_\beta$, $\beta\in H_2(S,\bZ)$:
+\[
+\GW_2=\sum_\beta\Big(n^2_\beta+\frac{n^0_\beta}{240}\Big)\mathrm{Li}_{-1}(Q_\beta),\qquad
+\GW_3=\sum_\beta\Big(n^3_\beta-\frac{n^2_\beta}{12}+\frac{n^0_\beta}{6048}\Big)\mathrm{Li}_{-3}(Q_\beta),
+\]
+up to constants, with $Q_\beta=m^\beta\,y^{c_1\cdot\beta}$, where $m^\beta$ is a monomial in the masses, $y=-e^{-t}$ and $t=\int s\,\dd\la$ is the flat coordinate, $s=\vp_A/\pii=1/\la+\cdots$.
+
+\subsection{Genus zero and one}
+
+By \cite{JS-dP}\textup{(ii)} the fibres of $B$ over the Casimirs are good Lagrangians, with $\partial^2F_0/\partial z_{\gamma_1}^2=\btau/\pii$ for the modular parameter $\btau$ of the frame; thus the genus-zero free energy is the prepotential of the mirror family, as in Proposition \ref{B-prop:P2data}. The form $\Lambda=\fc\,\dd X$ is a theta potential with characteristic $(\frac12,\frac12)$ (\cite{JS-dP}\textup{(v)}), and
+\begin{equation}\label{N-eq:dPF1}
+F_1^\sigma=-\frac12\log\vp_{\gamma_1}-\frac1{12}\log\De+\mathrm{const},
+\end{equation}
+where $\De$ is the discriminant of the leaf, of degree $n+3$ for $dP_n$. For local $\bP^2$ this is \eqref{B-eq:P2F1}. For a general leaf \eqref{N-eq:dPF1} has not been derived by the computation with theta functions in the proof of Proposition \ref{B-prop:P2data}\textup{(iii)}; it is the output of the kernel formalism described next, and it is confirmed by the genus-one Gopakumar--Vafa invariants in all cases run. \stat{exact}
+
+\subsection{The kernel formalism}\label{N-sec:kernel}
+
+We describe the method by which the free energies of genus two and three were obtained from $W_B$. It uses nothing off $B$. The conventions of this subsection are those of the working notes, in which the Pleba\'nski function is divided by $\pii$.
+
+\smallskip\noindent\emph{Set-up.} Fix a leaf and a frame $(\gamma_v,\gamma_d)$ of $H_1(E_\la,\bZ)$ with $\langle\gamma_d,\gamma_v\rangle=1$. Put $\nu=z_{\gamma_v}/\pii$ and $D=-\dd/\dd\nu$, the derivative along the leaf, and $f_{g,n}=D^nF_g$; then $f_{02}=\pii\,\btau=\log q$. Over a point of the leaf let
+\[
+\ell=\btau\,\theta_v-\theta_d,\qquad\vartheta=\frac{\theta_v}{\pii},
+\]
+so that $\ell$ is the coordinate on the Jacobian of $E_\la$, with periods $\pii$ and $\log q$; let $\wp$, $\wp'$, $\zeta$ be the Weierstrass functions of the lattice $\pii(\bZ+\btau\bZ)$, so that $\wp'^2=4\wp^3-\frac{E_4}{12}\wp+\frac{E_6}{216}$ with the Eisenstein series $E_k=E_k(q)$, and
+\[
+\kappa_1=\zeta(\ell)+\frac{E_2}{12}\,\ell,\qquad\kappa_2=\kappa_1'=-\wp+\frac{E_2}{12},\qquad\kappa_3=-\wp',\qquad T=\vartheta+\kappa_1(\ell).
+\]
+The function $T$ is invariant under both translations of the lattice; it is $\vp_{\gamma_v}/\pii$ times the function $c$ of \cite{JS-dP}.
+
+\smallskip\noindent\emph{The kernel.} The identity of order $\e$ of the main theorem of \cite{JS-BT}, that is, the genus-one \cite{JS-BT}, has on a good Lagrangian of dimension one the general solution
+\begin{equation}\label{N-eq:kernelW}
+\frac{W_B}{\pii}=\frac{f_{03}}6\,T^3+A(\ell)\,T^2-\Big(f_{11}+\frac{f_{03}\,\kappa_2}2\Big)T-\frac{f_{03}\,\kappa_3}{12},
+\end{equation}
+in which $A$ is an odd function of $\ell$ and is otherwise arbitrary: \emph{the free energies of genus zero and one determine $W_B$ up to one odd function on the family of curves, the kernel}. \stat{hand; verified in the examples} Regularity of $W_B$ along the zero section forces
+\[
+A=-\frac{f_{03}}{2\,\ell}+a_1\,\ell+a_3\,\ell^3+a_5\,\ell^5+\cdots,\qquad a_1=f_{11}+\frac{f_{03}E_2}{24} .
+\]
+For the function \cite{JS-dP} the kernel is elliptic with simple poles at the three points of order two,
+\[
+A=\frac{f_{03}\,\wp^2+\al_1\,\wp+\al_0}{\wp'},\qquad a_3=-\frac{E_4}{160}\,f_{03}-\frac{\al_0}2,\qquad a_5=\frac{E_6}{3024}\,f_{03}-\frac{E_4}{240}\,\al_1,
+\]
+with $\al_1$, $\al_0$ as in \cite{JS-dP}.
+
+\smallskip\noindent\emph{The relations.} The generating Hamiltonians $H_1=W,H_2,\dots,H_5$ of the formal twistor flow on $Y_B$ are constructed, with $A$ an arbitrary function and $F_2$, $F_3$ as symbols, from two identities: transport along $B$, and the homogeneity form of the Zak identity. All consistency conditions vanish identically through order $\e^5$. On the line $\vartheta=0$ the functions $H_3$ and $H_5$ have a simple pole at $\ell=0$ whose residue is linear in $f_{21}$, respectively $f_{31}$, and regularity at the zero section gives relations which express the free energies of genus two and three through the Taylor coefficients of the kernel. \stat{computer algebra; scripts \texttt{engine.py}, \texttt{rel5.py}, \texttt{post5.py}} At genus two, in integrated form and with $\mathfrak f=f_{11}+\frac{E_2f_{03}}{12}$,
+\begin{equation}\label{N-eq:F2rel}
+F_2=\tfrac14\,D\,a_3-\tfrac12\,\mathfrak f\,a_3+\mathcal K+\mathrm{const},
+\end{equation}
+\begin{multline*}
+\mathcal K=-\frac{5}{41472}E_2^3f_{03}^2-\frac{1}{288}E_2^2f_{03}f_{11}-\frac{1}{1152}E_2^2f_{04}+\frac{1}{4608}E_2E_4f_{03}^2-\frac1{24}E_2f_{11}^2\\
+-\frac1{24}E_2f_{12}-\frac{1}{320}E_4f_{03}f_{11}+\frac{1}{720}E_4f_{04}-\frac{37}{103680}E_6f_{03}^2 .
+\end{multline*}
+At genus three the relation gives $f_{31}=DF_3$ as a polynomial with $304$ terms in $E_2,E_4,E_6$, the $f_{0n}$, $f_{1n}$, $f_{2n}$ and the derivatives of $a_3$, $a_5$; it is linear in $a_5$, and is stored in the file \texttt{relations.json}. The relation of genus four has not been derived.
+
+\smallskip\noindent\emph{Three properties.} The relations hold for every kernel: the Zak identities never constrain the kernel, they convert it into the free energies. They have the following properties. \stat{exact or numerical to high precision, in the scripts named}
+\begin{itemize}[leftmargin=2em]
+\item \emph{Covariance.} Under a change of the frame at fixed Casimirs the relations are covariant, the free energies transforming by the propagator rule of \cite{JS-BT} with propagator $-1/f_{02}$ (\texttt{frame\_cov.py}). So their output satisfies the holomorphic anomaly equation, for every kernel.
+\item \emph{The conifold.} At a simple root of $\De$, in the frame of the vanishing cycle, $f_{02}=\log\nu+{}$regular and the kernel of \cite{JS-dP} tends to the kernel $-\frac{f_{03}}4\coth\frac\ell2$ of the $A_1$ structure, that is, $a_{2g-1}\to-\frac{f_{03}}2\frac{B_{2g}}{(2g)!}$; this is \cite{JS-dP}\textup{(iii)} in the present variables. For every kernel of the form ``this pole plus regular'' the output has the gap property: $F_g=\frac{B_{2g}}{2g(2g-2)}\,\nu^{2-2g}+O(1)$ for $g=2,3$ (\texttt{gap\_check.py}, \texttt{con\_gapgen.py}).
+\item \emph{Regularity.} At any other point of the leaf the output is regular if the coefficients of the kernel are regular in the frame adapted to that point.
+\end{itemize}
+
+\subsection{The anomaly equation and the polynomial of genus two}
+
+With $\mathsf e_\sigma=\vr_{\gamma_1}/\vp_{\gamma_1}$, the discussion of Section \ref{B-sec:P2higher} carries over to an arbitrary leaf, with the Gauss--Manin connection \cite{JS-dP} in place of \cite{JS-dP}: the derivation \eqref{B-eq:P2D} becomes
+\[
+\cD_\la=\frac{\partial}{\partial\la}-\frac{A_{12}\,\mathsf E^2+2A_{11}\,\mathsf E-A_{21}}{\De}\,\frac{\partial}{\partial\mathsf E},\qquad \cD_\la\sP_1=-\frac{A_{11}+A_{12}\,\mathsf E}{2\De}-\frac{\De'}{12\De},
+\]
+and the anomaly equation is \eqref{B-eq:P2HAE} with $(9\mathsf E-\la^2)/\De$ replaced by $(A_{12}\mathsf E+A_{11})/\De$. From the relation \eqref{N-eq:F2rel},
+\[
+F_2^\sigma=\mathsf k^2\,\sP_2(\mathsf e_\sigma),\qquad\mathsf k=\frac{4\pi^2i}{\al},
+\]
+where $\sP_2$ is a polynomial of degree three in $\mathsf E$ whose coefficients are polynomials in $\la$, $g_2$, $g_3$ and their first two derivatives divided by $92160\,\De^2$, with leading term $-43200\,(2g_2g_3'-3g_3g_2')^2\,\mathsf E^3$. It does not depend on the frame, it satisfies the anomaly equation identically in $g_2$ and $g_3$, and for $\bP^2$ it is the polynomial \eqref{B-eq:P2P2} minus $\frac1{2160}$. \stat{exact, \texttt{symbolic\_P2.py}, \texttt{check\_HAE\_P2.py}} The polynomial of genus three has not been extracted in this form.
+
+\subsection{Method and results}\label{D-sec:results}
+
+Since the relations are covariant they can be applied directly in the frame $\gamma_1=A$ at large volume, in exact arithmetic, with no numerical periods:
+\[
+q_A=J^{-1}\Big(\frac{\De}{1728\,g_2^3}\Big),\qquad s^2=-\frac{g_2\,E_6(q_A)}{18\,g_3\,E_4(q_A)},\quad s=\frac1\la+\cdots,\qquad D=\frac1s\frac{\dd}{\dd\la},
+\]
+\[
+f_{03}=D\log q_A,\qquad f_{11}=D\big(-\tfrac12\log s-\tfrac1{12}\log\De\big),
+\]
+and then $a_3$, $a_5$, $F_2$ and $DF_3$ from the formulas of Section \ref{N-sec:kernel}. All quantities are Laurent series in $1/\la$ with coefficients in $\bQ[\text{masses}]$. In these units \eqref{N-eq:dPfinal} reads $F_g=(-1)^{g-1}\GW_g+\mathrm{const}$. The genus-zero invariants are read off from $\log q_A$, those of genus one from \eqref{N-eq:dPF1}.
+
+\begin{center}\small
+\begin{tabular}{llll}\toprule
+surface & masses & range of $c_1\cdot\beta$ & compared with\\\midrule
+$\bP^2$ & -- & $\le30$ (degree $10$) & Propositions \ref{B-prop:P2data}, \ref{B-prop:P2genus23}; \cite{CoatesIritani}\\
+$\bP^1\times\bP^1$ & symbolic & $\le16$ & \cite{HKR}, Tables B.3--B.6\\
+$dP_1$ & symbolic & $\le18$ & the classes of $\bP^2$; published tables\\
+$dP_2$ & symbolic & $\le12$ & integrality and blow-down only ($108$ numbers)\\
+$dP_3$ & symbolic & $\le9$ & integrality and blow-down only ($135$ numbers)\\
+$dP_4$ & two symbolic; massless & $\le10$ & integrality and blow-down only ($253$ numbers)\\
+$dP_5$ & two symbolic; massless & $\le10$ & sums over classes: \cite{KKV} ($468$ numbers)\\\bottomrule
+\end{tabular}\end{center}
+
+\noindent In every case all the numbers $n^g_\beta$, $g\le3$, in the range are integers, and they agree with the published values where a comparison was made; for instance, for $\bP^1\times\bP^1$ the invariants of genus $0,1,2,3$ are $-756,1016,-580,156$ in bidegree $(3,3)$ and $-27264,95313,-167936,184056$ in bidegree $(4,4)$. \stat{exact; \texttt{test\_p2.py}, \texttt{run\_toric.py}; the complete tables are in the logs} Note that older tables list numbers $\tilde n^1$ of genus one which are related to the Gopakumar--Vafa invariants by $n^1_d=\sum_{k|d}\tilde n^1_{d/k}$.
+
+\begin{remark}[$dP_4$ and $dP_5$]\label{N-rem:VInontoric}
+For $dP_4$ and $dP_5$ the curves are those of \cite{JS-dP}, which come from polygons with edges of length two, and the computation was made with two of the masses as indeterminates and the others at their massless values, and on the massless leaves. The classes of the $(-2)$-curves of the toric models have $c_1=0$ and are not seen. On the massless leaves the sums of the invariants over the classes of degree $d=c_1\cdot\beta$ are, for $d=1,2,3,\dots$,
+\[
+dP_4:\quad n^0_d=10,\,-10,\,15,\,-40,\,135,\,-510,\,2100,\dots,\qquad n^1_5=-6,\quad n^2_7=45,\quad n^3_8=55,
+\]
+the invariants of higher genus being zero in lower degree; for $dP_5$ they are the numbers of the row $E_5$ of the table in Section \ref{N-sec:VIEn}. \stat{exact, \texttt{run\_weak.py}} The surfaces $dP_6$, $dP_7$, $dP_8$ with masses have not been treated; their massless leaves are the subject of Section \ref{N-sec:VIEn}.
+\end{remark}
+
+\subsection{What the free energies see}\label{D-sec:see}
+
+\begin{prop}\label{D-prop:see}
+On any leaf, in the units of Section \ref{D-sec:results}, $F_2=\mathcal K+\frac14\frac{\dd}{\dd\la}\big(\frac{a_3}{s}\big)$. Hence $F_2$ determines $a_3$ up to the addition of $s\,(c_0+c_1\la)$, and a change $\delta\beta$ of the function $\beta$ of \cite{JS-dP} changes $F_2$ by $\frac1{16}\,\delta\beta''$.
+\end{prop}
+\begin{proof}
+$Ds=2\,\mathfrak f\,s$, so $(\frac14D-\frac12\mathfrak f)(sf)=\frac14f'$ for every function $f$ of $\la$; and $\delta a_3=\frac s4\,\delta\beta'$.
+\end{proof}
+
+At genus three, $\delta F_3=\frac1{72}\frac{\dd^3}{\dd\la^3}\big(\frac{\delta a_5}{s^3}\big)$ for $\delta a_5=s^3\la^j$, $j\le6$ \stat{exact, \texttt{kernel\_directions.py}, on $\bP^1\times\bP^1$}; so $F_3$ determines $a_5$ up to $s^3$ times a cubic polynomial in $\la$. If the pattern continues there are $2g-2$ undetermined constants at genus $g$.
+
+Thus, for $\beta$ a polynomial of degree two, $F_2$ changes by a constant and $F_3$ not at all: \emph{the agreement of Section \ref{D-sec:results} tests the class of the kernel, and not the function $\beta$}. Controls on $\bP^1\times\bP^1$ \stat{exact, \texttt{controls.py}}: the choices $\beta=0$ and $\beta=\la^2/12-5\la$ give the same invariants of genus two and three; a term proportional to $\la^3$ in $\beta$, the choice $\beta=-\la^{-2}$, the change $\al_0\mapsto\al_0+f_{03}E_4/720$ and the change $a_5\mapsto1.1\,a_5$ all fail, in the sense that the resulting numbers are not integers. For local $\bP^2$ the class is described as follows: the Taylor coefficients of the kernel at the zero section are holomorphic at large volume and at the orbifold point, and have the $A_1$ value at the conifold point; any kernel in this class, for instance $A=-\frac{f_{03}}4\,\tilde s\coth\frac{\tilde s\ell}2$ with $\tilde s={}_2F_1(\frac13,\frac23;1;1-27u)$, gives the same free energies of genus two and three. \stat{numerical to $95$ digits; \texttt{trig\_kernel.py}, \texttt{family.py}}
+
+This is the higher-order form of a general fact: on a fibre over $B$ the term of order $\e$ of the $\tau$-function involves $W$ only through $(2-\rho\,\partial_\rho)W$ for a coordinate $\rho$ along the fibre of the second kind, which kills exactly the quadratic part. On $B$ the $\tau$-function contains the free energies and nothing else, and any constraint on the quadratic term of $W_B$ must come from the directions normal to $B$.
+
+\subsection{The gap, and the characterisation}\label{D-sec:gap}
+
+For a leaf with generic masses the singular fibres are the $n+3$ conifold points and the fibre at $\la=\infty$, and the argument of Theorem \ref{B-thm:P2unique}\textup{(i)} applies without change:
+
+\begin{prop}\label{N-prop:dPunique}
+On a leaf all of whose singular fibres at finite distance are of type $I_1$ there is, up to additive constants, at most one sequence of polynomials $\sP_g\in\cO(\bC\setminus\{\De=0\})[\mathsf E]$, $g\ge2$, which satisfies the anomaly equation of the leaf, has the gap property at every root of $\De$, and for which $\sP_g(\mathsf e_A)$ is bounded as $\la\to\infty$.
+\end{prop}
+\begin{proof}
+As for Theorem \ref{B-thm:P2unique}\textup{(i)}: the difference of two solutions is, by induction on $g$, a holomorphic function on the complement of the roots of $\De$, which extends over these roots by the gap property and is bounded at infinity, hence is constant.
+\end{proof}
+
+It is expected that the Gromov--Witten potentials of the canonical bundle of $S$ are of this form; for $\bP^2$ this is Theorem \ref{B-thm:P2GW}, and in general the anomaly equation and the gap are the basis of the computations in the physics literature \cite{HKR,ASYZ,HKP}. \todo{For the surfaces other than $\bP^2$ we have not located proofs of the anomaly equation and of the gap for the Gromov--Witten potentials; to be checked. For toric surfaces the anomaly equation should follow from the remodelling theorem \cite{BKMP,EOproof,FLZ} and \cite{EO}.}
+
+On the side of the Joyce structure, for $g=2,3$ the three conditions hold for the output of the relations, by the three properties of Section \ref{N-sec:kernel}: the anomaly equation by covariance; the gap because the kernel tends to the $A_1$ kernel at every simple root of $\De$; and boundedness because in the frame $\gamma_1=A$ all inputs are power series in $1/\la$. The gap was checked exactly, in the frame of the vanishing cycle: $F_2=-\frac1{240\,T^2}+O(1)$ and $F_3=\frac1{1008\,T^4}+O(1)$, with $T$ the flat coordinate vanishing at the conifold point, at $\la=3$ for $\bP^2$ and at all four conifold points of $\bP^1\times\bP^1$ with $m=4$. \stat{exact, \texttt{conifold\_check.py}, with a control} So at genus two and three the agreement with the Gromov--Witten invariants is explained by Proposition \ref{N-prop:dPunique}, and the tables of Section \ref{D-sec:results} are a check of it and of the normalisations.
+
+The general statement which is needed in the presence of masses is that of \cite{JS-V} (Theorems 3.3 and 3.7 of \cite{JS-V}): along a conifold divisor the singular parts of the free energies are the universal ones, with constants independent of the Casimir coordinates, provided that the structure exists, satisfies \textup{(A$_P$)} and \textup{(R$_P$)}, and is regular along the divisor in all fibre directions, including those of the Casimir angles.
+
+\subsection{Status and questions}
+
+Everything in this section about $F_g$, $g\ge2$, assumes a Poisson Joyce structure on the germ $M$ which restricts to $W_B$, with $J=0$, \textup{(A$_P$)}, \textup{(R$_P$)} and regularity at the zero section, and it assumes the derivation of the relations of Section \ref{N-sec:kernel}, which was made for a leaf of dimension one in a cone of dimension two on which the $\bC^*$-action is free, for a Zak transform of rank one with characteristic $(\frac12,\frac12)$, and for a dependence of shift type on a single Casimir angle. With several Casimirs the relations are applied at fixed ratios of the masses to $\al$; this has not been justified in writing. That the results agree with the Gromov--Witten invariants for all values of the masses is evidence that it is right.
+
+\begin{question}\label{N-q:dP1}
+Derive the relations of Section \ref{N-sec:kernel} from the theory of \cite{JS-BT}--\cite{JS-V}, in all genera: show that for a structure of local del Pezzo type the free energies of Theorem 4.11 of \cite{JS-III} are given by universal expressions in the Taylor coefficients of the kernel of $W_B$ at the zero section, and that these expressions have the three properties of Section \ref{N-sec:kernel} in every genus. Together with Proposition \ref{N-prop:dPunique} this would prove \eqref{N-eq:dPfinal} for the toric del Pezzo surfaces, conditionally on the existence of the structures and on the corresponding statement for the Gromov--Witten potentials. Is the number of constants in $a_{2g-1}$ which the free energy of genus $g$ does not see equal to $2g-2$?
+\end{question}
+
+\begin{question}\label{N-q:dP2}
+Does the free energy of genus four depend on the function $\beta$ of \cite{JS-dP}? This requires the relation of genus four, that is, the construction of Section \ref{N-sec:kernel} at order $\e^7$.
+\end{question}
+
+\begin{question}\label{N-q:dP3}
+What are the conditions at singular fibres which are not of type $I_1$: the $E_n$ points of the massless leaves, where $F_1$ is already singular, and fibres of type $I_k$, $k\ge2$, on special leaves, such as the fibre at $\la=0$ of the diagonal leaf of $\bP^1\times\bP^1$, where one expects the $A_1$ law with multiplicity?
+\end{question}
+
+% ---------------------------------------------------------------------------------------------
+% origin: new section (17 November 2026), assembled from NOTE_delPezzo_results_2026-11-14.md (Sections 2, 6, 8, 9, 10)
+%         and the logs log_En_massless.txt, log_conifold_check.txt, log_control_isogeny.txt of delPezzo_leaf.
+%         Nothing new has been computed.
+% ---------------------------------------------------------------------------------------------
+\section{The massless leaves of the \texorpdfstring{$E_5$}{E5}--\texorpdfstring{$E_8$}{E8} families}\label{N-sec:VIEn}
+
+For $dP_n$ with $n=5,\dots,8$ the leaves on which all masses vanish are described in \cite{JS-dP}, \cite{JS-dP}: the mirror family is an elliptic fibration over the $u$-line with three singular fibres, at the large volume point $u=\infty$, at the conifold point $u_c=16,27,64,432$, and at the $E_n$ point $u=0$. The method of Section \ref{D-sec:results} applies to these leaves without change, the Weierstrass data being those of \cite{JS-dP} and the normalisation $\vp_A=\pii/u+\cdots$, which corresponds to $g_s=4\pi^2i\,\e/\al$ with $\al$ the central charge of a point, as in \eqref{N-eq:dPfinal}. On such a leaf the classes of curves are seen only through their degree $d=c_1\cdot\beta$, and the numbers obtained are the sums $n^g_d=\sum_{c_1\cdot\beta=d}n^g_\beta$ of the Gopakumar--Vafa invariants.
+
+\subsection{Results}
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{llrrrrr}\toprule
+ & $g$ & $d=1$ & $2$ & $3$ & $4$ & $5$\\\midrule
+$E_5$ & $0$ & $16$ & $-20$ & $48$ & $-192$ & $960$\\
+ & $1$ & $0$ & $0$ & $0$ & $5$ & $-96$\\
+ & $2$ & $0$ & $0$ & $0$ & $0$ & $0$\\
+ & $3$ & $0$ & $0$ & $0$ & $0$ & $0$\\\midrule
+$E_6$ & $0$ & $27$ & $-54$ & $243$ & $-1728$ & $15255$\\
+ & $1$ & $0$ & $0$ & $-4$ & $135$ & $-3132$\\
+ & $2$ & $0$ & $0$ & $0$ & $0$ & $189$\\
+ & $3$ & $0$ & $0$ & $0$ & $0$ & $0$\\\midrule
+$E_7$ & $0$ & $56$ & $-272$ & $3240$ & $-58432$ & $1303840$\\
+ & $1$ & $0$ & $3$ & $-224$ & $12045$ & $-574896$\\
+ & $2$ & $0$ & $0$ & $0$ & $-844$ & $116880$\\
+ & $3$ & $0$ & $0$ & $0$ & $7$ & $-12112$\\\midrule
+$E_8$ & $0$ & $252$ & $-9252$ & $848628$ & $-114265008$ & $18958064400$\\
+ & $1$ & $-2$ & $760$ & $-246790$ & $76413833$ & $-23436186176$\\
+ & $2$ & $0$ & $-4$ & $30464$ & $-26631112$ & $16150498760$\\
+ & $3$ & $0$ & $0$ & $-1548$ & $5889840$ & $-7785768630$\\\bottomrule
+\end{tabular}\end{center}
+
+\noindent The computation was carried to $d=8$ in each case; the first values which do not fit in the table are $n^2_6=-80$ and $n^3_7=-160$ for $E_5$, and $n^3_6=789$ for $E_6$. All the numbers are integers. \stat{exact, \texttt{run\_En.py}; the complete lists are in \texttt{logs/log\_En\_massless.txt}} They were compared with the literature as follows.
+\begin{itemize}[leftmargin=2em]
+\item $E_5$: the same numbers are obtained from the Weierstrass data and from the square polygon of \cite{JS-dP} with all masses equal to $1$; and with two masses kept as indeterminates the sums over the classes of given degree of the invariants of $dP_5$ are, in degree $10$, $-11436720$, $17416392$, $-13552940$, $6643472$ for $g=0,1,2,3$, the row $d=10$ of \cite[Table 6]{KKV}.
+\item $E_6$ and $E_7$: \cite[Tables 7 and 8]{KKV}.
+\item $E_8$: all the entries of \cite[Table 1]{SakaiE8}.
+\end{itemize}
+In genus one the older tables list numbers $\tilde n^1$ which are related to the Gopakumar--Vafa invariants by $n^1_d=\sum_{k|d}\tilde n^1_{d/k}$; for instance $n^1_2=760=762-2$ for $E_8$, $n^1_4=12045=12042+3$ for $E_7$ and $n^1_6=62972=62976-4$ for $E_6$. \todo{The comparison with the published tables was made when the computations were run (14 November 2026); the table and equation numbers in the cited papers should be checked.}
+
+\subsection{The conifold point}
+
+At the conifold point $u_c$, in the frame of the vanishing cycle and with $T$ the flat coordinate which vanishes there, the free energies computed from $W_B$ have the gap property in genus two and three: $F_2=-\frac1{240\,T^2}+O(1)$ and $F_3=\frac1{1008\,T^4}+O(1)$, with no other negative powers and no logarithm, on each of the four leaves. \stat{exact, \texttt{conifold\_check.py}} This is the statement of Section \ref{D-sec:gap} for these leaves, and it has the same explanation: the kernel of $W_B$ tends to the $A_1$ kernel at a simple root of the discriminant.
+
+\subsection{The \texorpdfstring{$E_n$}{En} point, and what determines the free energies}
+
+On these leaves the complement of the three special points is $\bC\setminus\{0,u_c\}$, and the argument of Proposition \ref{N-prop:dPunique} shows only this: \emph{two sequences of polynomials which satisfy the anomaly equation of the leaf, have the gap property at $u_c$ and are bounded at $u=\infty$ differ, at each genus, by a function which is holomorphic on $\bC\setminus\{0\}$ and bounded at infinity, that is, by a polynomial in $1/u$.} A condition at the $E_n$ point is therefore needed, and we do not know the correct one from the point of view of the Joyce structure. The free energy of genus one is singular at $u=0$, since the discriminant vanishes there to order $n+2$; the behaviour of the free energies of higher genus computed from $W_B$ has not been examined; and, as explained in \cite{JS-dP}, the function $W_B$ itself may require a correction at this point. In the physics literature the free energies of these families are quasi-modular forms for the groups $\Gamma_0(N)$ with $N=4,3,2,1$, and the ambiguity is fixed by the gap at the conifold point together with regularity at the remaining points \cite{ASYZ,HKP}. \todo{The last sentence is from memory.}
+
+\begin{question}\label{N-q:En}
+What is the behaviour at the $E_n$ point of the free energies of the massless leaves, and which property of a Poisson Joyce structure near a divisor of the base along which the monodromy of the lattice has finite order implies it? Do the free energies of genus two and three computed from \cite{JS-dP} satisfy the condition which is used in the literature, and is the result sensitive to an additional term in $W_B$ at the $E_n$ point of the kind found for the type $(5,2)$ in \cite{JS-dP}\textup{(ii)}?
+\end{question}
+
+% ---------------------------------------------------------------------------------------------
+% ---------------------------------------------------------------------------------------------
+\section{Summary: what determines the free energies, and comparison with the literature}\label{N-sec:dPsummary}
+
+\subsection{The characterising properties}\label{N-sec:dPproperties}
+
+The free energies of genus $g\ge2$ of the del Pezzo examples have the structure described in Section 6.1 of \cite{JS-VII}, and they are determined by properties of the four kinds \textup{(I)}--\textup{(IV)} listed there: polynomiality in a ratio of periods, here denoted $\mathsf e$, and homogeneity; the anomaly equation; the gap at the conifold divisors; and conditions at the remaining special loci of the base, which here are boundedness at large volume and, for local $\bP^2$, holomorphy at the orbifold point, which is part of \textup{(I)}. The free energy of genus zero is the prepotential of the Lagrangian family, and that of genus one is $-\frac12\log\omega_{\gamma_1}-\frac1{12}\log\De$ in every example, where $\omega_{\gamma_1}$ is the period of the holomorphic differential along the first cycle of the frame and $\De$ the discriminant. Table \ref{N-tab:dPsummary} lists, for each of the del Pezzo examples, the form which the four properties take, the statement which asserts that they determine the free energies, and what is proved.
+
+\begin{table}[ht]
+\renewcommand{\arraystretch}{1.35}\small
+\begin{tabular}{p{0.15\textwidth}p{0.36\textwidth}p{0.4\textwidth}}
+\toprule
+example & properties which determine $F_g$, $g\ge2$ & status\\
+\midrule
+local $\bP^2$ & \textup{(I)} with coefficients holomorphic on the moduli space including the orbifold point; \textup{(II)}; \textup{(III)} at the three conifold points; bounded at large volume. Theorem \ref{B-thm:P2unique}. & Uniqueness up to additive constants is proved, and the solution is the sequence of Gromov--Witten potentials (Theorem \ref{B-thm:P2GW}, resting on \cite{CoatesIritani,LhoPandharipande,LhoPandharipandeCR,Brini}). That the $F_g$ of a Joyce structure of local $\bP^2$ type are this solution is conditional on its existence, \textup{(A$_P$)}, \textup{(R$_P$)}, regularity along the conifold divisors and boundedness at large volume (Theorem \ref{B-thm:P2main}); verified through genus three by computer.\\
+$\bP^1\times\bP^1$ and $dP_n$, $n\le5$ & on a leaf of fixed generic masses: \textup{(I)}; \textup{(II)}; \textup{(III)} at the $n+3$ conifold points; bounded at large volume. Proposition \ref{N-prop:dPunique}. & Uniqueness up to constants is proved. For $g=2,3$ the free energies computed from $W_B$ by the relations of Section \ref{N-sec:kernel} have the three properties and reproduce the Gopakumar--Vafa invariants in exact arithmetic. Everything else is open.\\
+massless leaves of $E_5$--$E_8$ & \textup{(I)}; \textup{(II)}; \textup{(III)} at the conifold point; bounded at large volume; a condition at the $E_n$ point which is not known. Section \ref{N-sec:VIEn}. & The conditions listed determine the free energies only up to a polynomial in $1/u$ at each genus. For $g=2,3$ the free energies computed from $W_B$ reproduce the invariants of the literature in exact arithmetic.\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The properties which determine the free energies: the del Pezzo examples.}\label{N-tab:dPsummary}
+\end{table}
+
+The three remarks which follow Table 2 of \cite{JS-VII} apply to these examples. The uniqueness statements are elementary, but they leave the constants $k_g$ undetermined: the Casimir $\al$ never vanishes, so that homogeneity gives no information, and the constants are the ambiguity $c_g\,(z^0)^{2-2g}$ of Theorem 4.11 of \cite{JS-III}\textup{(iii)}. The conditions of type \textup{(IV)}, here boundedness at large volume, are not consequences of any known property of a Joyce structure (Question 6.3 of \cite{JS-VII}). And the slice $\theta^0=0$ of vanishing Casimir angle has been used without justification beyond the agreement of the results (\cite{JS-dP}).
+
+\subsection{Comparison with the topological string literature}\label{N-sec:dPliterature}
+
+The general structure of the comparison, and the role of the $\tau$-function, are discussed in Section 6.2 of \cite{JS-VII}. For the del Pezzo examples the situation is the following.
+
+\smallskip\noindent\emph{Local $\bP^2$.} The free energies of genus zero and one are the classical ones \cite{CKYZ,KlemmZaslow,ABK,HKR}. In higher genus the anomaly equation for the Gromov--Witten potentials and their regularity at the orbifold point are results of Coates and Iritani \cite{CoatesIritani} and of Lho and Pandharipande \cite{LhoPandharipande,LhoPandharipandeCR}, and the conifold gap was proved recently by Brini \cite{Brini} (see also \cite{CGYZ}). Theorem \ref{B-thm:P2unique} adds the remark that these properties, with boundedness at large volume, characterise the potentials up to constants, which is the mathematical form of the method of \cite{HKR}. The normalisation $g_s=4\pi^2i\,\e/\al$ identifies the genus expansion parameter with the ratio of $\e$ to the central charge of a point, and accounts for the factor $3^{g-1}$ in the conifold gap of local $\bP^2$ in the usual variables. The Nekrasov--Shatashvili free energies are compared in Section \ref{B-sec:P2NS} with the logarithmic Gromov--Witten invariants of $(\bP^2,E)$ of \cite{BFGW} and with \cite{BriniSchuler}.
+
+\smallskip\noindent\emph{The other del Pezzo surfaces.} The Gopakumar--Vafa invariants \cite{GV} obtained in Section \ref{D-sec:results} agree with the tables of \cite{HKR} for $\bP^1\times\bP^1$, and those of $dP_5$ and of the massless leaves of the $E_6$, $E_7$, $E_8$ families with \cite{KKV,SakaiE8} (Section \ref{N-sec:VIEn}). The computations of the physics literature for these surfaces use the anomaly equation and the gap \cite{HKR,ASYZ,HKP}; for toric surfaces the free energies are also those of topological recursion on the mirror curve, by the remodelling conjecture of \cite{BKMP}, proved in \cite{EOproof,FLZ}, which gives the anomaly equation through \cite{EO}. \todo{We have not located a proof of the conifold gap for the Gromov--Witten potentials of the del Pezzo surfaces other than $\bP^2$.}
+
+\smallskip\noindent\emph{The constants.} The Gromov--Witten potential of genus $g\ge2$ has a constant term, the contribution of constant maps, which is $(-1)^{g-1}\chi\,B_{2g}B_{2g-2}/\big(4g\,(2g-2)\,(2g-2)!\big)$ for a threefold of Euler characteristic $\chi$ \cite{FaberPandharipande}, with a suitable interpretation in the non-compact case. On the side of the Joyce structure the constants $k_g$ of \eqref{B-eq:P2final} and \eqref{N-eq:dPfinal} are not determined: they are the ambiguity of Theorem 4.11 of \cite{JS-III}\textup{(iii)}, which is removed by regularity along the conic leaf when there is one, and for the del Pezzo surfaces there is none. See Question \ref{N-q:VIconstants}.
+
+\subsection{Results}\label{N-sec:dPresults}
+
+We collect the main statements of this note.
+\begin{itemize}[leftmargin=2em]
+\item For local $\bP^2$: the base $M$ is the germ defined by the periods of the mirror, and it extends across the conifold loci (\cite{JS-dP}); the Pleba\'nski function along $B$, its flows and potentials, and the free energies of genus zero and one are explicit (\cite{JS-dP}, \ref{B-prop:P2data}); the anomaly equation, the gap and boundedness at large volume characterise the Gromov--Witten potentials up to constants (Theorems \ref{B-thm:P2unique}, \ref{B-thm:P2GW}); and the free energies of a structure of local $\bP^2$ type are these potentials, in the variable $g_s=4\pi^2i\e/\al$, provided (A$_P$), (R$_P$), regularity along the conifold divisors and boundedness at large volume hold (Theorem \ref{B-thm:P2main}).
+\item For $\bP^1\times\bP^1$ and the surfaces $dP_n$ with $n\le5$: on a leaf of fixed generic masses the anomaly equation, the gap and boundedness at large volume characterise a sequence of polynomials up to constants (Proposition \ref{N-prop:dPunique}); the free energies of genus zero and one of a structure of local del Pezzo type are given by the mirror family (Section \ref{N-sec:VIdP}); and the free energies of genus two and three computed from $W_B$ by the kernel relations satisfy the three conditions and reproduce the Gopakumar--Vafa invariants in the ranges of Section \ref{D-sec:results}.
+\item For the massless leaves of the $E_5$, $E_6$, $E_7$, $E_8$ families: the same computation reproduces the invariants of genus at most three of the literature, and the free energies have the gap property at the conifold point; the condition at the $E_n$ point which would complete the characterisation is not known (Section \ref{N-sec:VIEn}).
+
+\end{itemize}
+
+\subsection{Open questions}\label{N-sec:dPquestions}
+
+\begin{question}
+Prove that there is a Poisson Joyce structure of local $\bP^2$ type on the germ $M$: that the recursion of \cite{JS-dP} can be solved to all orders with coefficients holomorphic along the lines over $P_0$, that the resulting series converges, and that the structure is regular along the conifold divisors of \cite{JS-dP}, so that Theorem 3.7 of \cite{JS-V} applies. Is there a description of this structure by a linear problem, such as a $q$-difference equation quantising the mirror curve, which would play the role of the opers for the Painlev\'e structures and lead to proofs of (A$_P$) and (R$_P$)?
+\end{question}
+
+\begin{question}
+The characterisation of Theorem \ref{B-thm:P2unique} requires a growth condition at large volume, which has no analogue for the Painlev\'e structures. Which property of a Joyce structure near such a cusp of the base implies that the free energies are bounded there?
+\end{question}
+
+\begin{question}\label{N-q:VIconstants}
+Is there a natural normalisation of the $\tau$-function of a Poisson Joyce structure without a conic leaf which determines the constants $k_g$, and do they then agree with the constant map contributions to the Gromov--Witten potentials? In the Painlev\'e examples the corresponding constants are fixed by homogeneity.
+\end{question}
+
+\begin{question}\label{N-q:VIallgenus}
+For the del Pezzo surfaces, the comparison of Section \ref{N-sec:VIdP} is made at genus two and three through relations found by computer. Give a proof in all genera (Question \ref{N-q:dP1}); this presupposes the existence of the structures off $B$ (Questions \cite{JS-dP}).
+\end{question}
+
+
+\appendix
+\section{Supporting files}\label{N-app:dPfiles}
+
+The folder \texttt{code\_and\_data} next to this file (shared with \cite{JS-dP}) contains the programs and data on which the computational statements of this note rest. Programs are run from their own folder and use exact rational arithmetic unless stated otherwise; they need Python~3 with \texttt{sympy} and \texttt{mpmath}.
+
+\begin{center}\small
+\begin{tabular}{p{0.46\textwidth}p{0.48\textwidth}}\toprule
+file & statement\\\midrule
+\texttt{theory\_checks/lp2\_free\_energies.py}, \texttt{lp2\_ns.py}, \texttt{lp2\_genus0.py}, \texttt{lp2\_tex\_check.py}, \texttt{lp2\_compare\_companion.py} & Section \ref{N-sec:VIP2}: Propositions \ref{B-prop:P2data}, \ref{B-prop:P2genus23}, Theorems \ref{B-thm:P2unique}, \ref{B-thm:P2NS}\\
+\texttt{delPezzo\_leaf/test\_p2.py}, \texttt{run\_toric.py}, \texttt{leaf.py}, \texttt{toric.py}, \texttt{relations.json}, \texttt{logs/} & Section \ref{D-sec:results}; the logs contain all the tables of Gopakumar--Vafa invariants\\
+\texttt{delPezzo\_leaf/symbolic\_P2.py}, \texttt{check\_HAE\_P2.py} & the polynomial of genus two of a general leaf\\
+\texttt{delPezzo\_leaf/controls.py}, \texttt{kernel\_directions.py} & Section \ref{D-sec:see}\\
+\texttt{delPezzo\_leaf/conifold\_check.py} & Section \ref{D-sec:gap}\\
+\texttt{delPezzo\_leaf/run\_weak.py}; \texttt{logs/log\_dP4\_*}, \texttt{log\_dP5\_*} & Section \ref{D-sec:results} for $dP_4$, $dP_5$ (Remark \ref{N-rem:VInontoric})\\
+\texttt{delPezzo\_leaf/run\_En.py}, \texttt{control\_isogeny.py}; \texttt{logs/log\_En\_massless.txt} & Section \ref{N-sec:VIEn}\\
+\texttt{delPezzo\_scripts/engine.py}, \texttt{rel5.py}, \texttt{post5.py}, \texttt{frame\_cov.py}, \texttt{gap\_check.py}, \texttt{con\_gapgen.py}, \texttt{trig\_kernel.py}, \texttt{family.py} & Section \ref{N-sec:kernel}: derivation and properties of the relations\\
+\texttt{companion\_engines/engines/p3/lp2\_direct.py}, \texttt{p6/lp2\_jets.py}, \texttt{p6/lp2\_x4\_jets.py}, \texttt{p6/p2run/w4\_reconstruct.py}, \texttt{w5\_reconstruct.py} & Appendix \ref{app:tau}: the formal twistor coordinates of local $\bP^2$ to $\e^6$, $x_4$, $\widehat W_4$, $\widehat W_5$\\
+\texttt{companion\_engines/engines/p4/tau\_lp2\_F2.py}, \texttt{tau\_lp2\_F3.py} (drivers \texttt{lp2\_g3\_run*.sh}), \texttt{hae3\_lp2.py}, \texttt{gap3\_lp2.py}, \texttt{gv2\_lp2.py}, \texttt{gv3\_lp2.py}, \texttt{x4\_lp2\_g3\_check.py}, \texttt{lp2\_F0\_GW.py}, \texttt{lp2\_F1\_GW.py}, \texttt{ns\_localP2*.py}, \texttt{p6/lp2\_NS3.py} & Appendix \ref{app:tau}: genus two and three, the anomaly and gap checks, the Gopakumar--Vafa and log Gromov--Witten invariants\\
+\texttt{companion\_engines/data/p3}, \texttt{p4/localP2\_free\_energies.txt}, \texttt{p6} & the results of these computations in readable form\\\bottomrule
+\end{tabular}\end{center}
+The pickle files of the engines of Appendix~\ref{app:tau} (about $77$\,MB) were never in this folder; the computations take hours, and the scripts write and read the pickles by bare file name in their own directory, in the order described in the reproduction section of the README of the original repository (\texttt{Desktop/claude joyce structures files}).
+
+\section{The local $\bP^2$ free energies computed from the $\tau$-function}\label{app:tau}
+\noindent\emph{Source.} This appendix is Section~12 of the companion article \cite{companion} (November 2026), in the notation of that article (Part~I of \cite{JS-dP}): it computes the free energies of local $\bP^2$ directly from the $\tau$-function of the structure, through genus three, without using the characterisation of Section~\ref{N-sec:VIP2}. The general definitions it uses are those of \cite{JS-I,JS-III,JS-IV}.
+
+
+We apply the construction of the formal twistor coordinates, the $\tau$-function and its inverse Zak transform \cite{JS-I,JS-III} to the structure of \cite{JS-dP} on the locus $B=\{t=0\}$. The base direction on $B$ is $u$ (or $\lambda$), the ``time'' $t$ is frozen at $0$ but enters through its jets (the hierarchy $\widehat W_n$ and the $t$-jets of the period map), and the leaf is $Z(D_0)=\al$ fixed. All formulas are at $\ka=\frac12$; the $\theta_3$-dependence is the elliptic translation of the shift theorem for local $\bP^2$ (Theorem 4.3 of \cite{JS-dP}). We use $Y:=i\tilde Z$ and $\omega:=i\tilde w$ to keep expressions real, and the frame $(\tilde L_\gamma,\tilde H_\gamma)$ in place of $(\partial_tz_\gamma,\partial_uz_\gamma)$: $x_\gamma=\tilde L_\gamma X_L+\tilde H_\gamma X_H$.
+
+\subsection{The formal twistor coordinates}\label{sec:P2formal}
+
+The ingredients of the recursion for the formal twistor coordinates in the chart (\cite[Section 3]{JS-III}; the companion article, Section 6) on $B$ are: the vertical lifts $V_\lambda=C\partial_Y$, $V_t=C(\hat A_0\partial_Y+\hat B_0\partial_\omega)$ in the $\lambda$-chart ($\hat A_0=-\lambda/12$, $\hat B_0=-1/\lambda$, with $\partial_\omega q=-qG$, $\partial_\omega G=-\frac12(\cQ'-\cQ/q)$, $\partial_\omega Y=\wp=1/q-\lambda^2/12$ in the variables of Theorem 3.1 of \cite{JS-dP}); the Poisson tensor $\eta_w^{\lambda t}=-4\pi^2\lambda$ (at $\al=\pii$); the horizontal lift $H_\lambda=D_\lambda$ (a rational derivation of the chart) and $H_t=\partial_t$ at fixed chart point; the Gauss--Manin matrix from $\tilde\Gamma$; and the Joyce flows $h_\lambda=D_\lambda-\frac{3\lambda}8[\widehat W_{YY}\partial_t-\widehat W_{Yt}\partial_Y]$, $h_t=\partial_t-\frac{3\lambda}8[\widehat W_{tY}\partial_t-\widehat W_{tt}\partial_Y]$ (with $\partial_t:=\hat A_0\partial_Y+\hat B_0\partial_\omega$ on the fibre). Consistency: $h_\lambda(q)=0$ and $h_\lambda(Z/G)=0$ exactly, the statement of the shift theorem for local $\bP^2$ (Theorem 4.3 of \cite{JS-dP}) that the Joyce-horizontal lift of $\partial_\lambda$ fixes the chart point; the order-two equations hold to first order in $t$ (tying $\widehat W_2$ to the $t$-jets of the period map); and the Joyce connection is flat at $t=0$.
+
+\begin{prop}\label{prop:P2x}
+On $B$,
+\begin{align}
+x^{(1)}_\gamma&=i\big(\tilde L_\gamma\,W_w-\tilde H_\gamma\,W_S\big),\label{eq:P2x1}\\
+x^{(2)}_\gamma&=\frac{6\pi^4}{\al^2}\Big[\lambda\tilde L_\gamma\Big(\widehat W_1+\frac\lambda{12}D_\lambda\widehat W_0\Big)+\tilde H_\gamma\,D_\lambda\widehat W_0\Big]\qquad(\text{no base-function term}),\label{eq:P2x2}
+\end{align}
+and $x^{(3)}$ is rational on the chart with the order-three base functions (in the normalisation $X^{(k)}=(-\pi^2/\al)^k\hat X^{(k)}$, $\xi^{(k)}_c=(-\pi^2/\al)^{k}\pi^2 i\,\hat\xi^{(k)}_c$)
+\[
+\hat c^{(3)}_\lambda=\frac{16\lambda(2L+9)(5L+351)}{15(L-27)^3},\qquad \hat c^{(3)}_t=\frac{16\lambda^3(59L+1809)}{5(L-27)^3},
+\]
+fixed by the rationality of the Hamiltonian $W_3$ (equivalently by periodicity at order four; the two criteria agree on Painlev\'e I). The order-three equations are solvable with no obstruction, so the order-two base functions vanish. The $X^{(k)}_{L,H}$ are polynomials of degree $k+2$ in $Y$, linear in $G$, with poles only at the conifold ($(L-27)^{-k}$), at the branch points $\cQ=0$ and at $q=0$. Explicitly
+\[
+\hat X^{(1)}_L=\frac{N^{(1)}_L}{12\,q\,(L-27)\,\cQ},\qquad \hat X^{(1)}_H=-\frac{N^{(1)}_H}{q\,(L-27)\,\cQ},
+\]
+\[
+\begin{aligned}
+N^{(1)}_H&=10GY\lambda^2q^2-6GY\lambda q^3-72GYq+18Y^2\lambda^2q^2-36Y^2\lambda q^3+18Y^2q^4-72Y^2q\\&\qquad+\lambda^4q^2-2\lambda^3q^3+\lambda^2q^4-22\lambda^2q+36\lambda q^2-18q^3+72 ,
+\end{aligned}
+\]
+and the numerators at orders two and three (122 and 95 terms at order three) are in the data files. \todo{Decide whether to print $N^{(1)}_L$, $N^{(2)}$, $N^{(3)}$ in an appendix.}
+\end{prop}
+
+The recursion was subsequently carried to order $\e^5$, and then $\e^6$, with the full triangle of $t$-jets (order $\e^k$ to jet depth $5-k$, resp.\ $6-k$; this needs $\widehat W_4$, resp.\ $\widehat W_5$, of Remark 5.3 of \cite{JS-dP} and the period-map jets $\hat A_n,\hat B_n$ to $n=5$, e.g.\ $\hat A_2=\frac{L-108}{4\lambda^2D^2}$, $\hat B_2=\frac{27}{\lambda D^2}$, $\hat A_3=\frac{3(L-513)}{4\lambda^2D^3}$, $\hat B_3=\frac{3(4L^2-9L+1701)}{\lambda^4D^3}$). The base functions vanish at orders $2$ and $4$; at order $3$ they are the values above, now obtained from periodicity at order $4$, with $t$-jets ($\partial_t\hat c^{(3)}_\lambda|_0=\frac{16\lambda(L+15)(2L^2+486L+5103)}{15D^4}$, \dots); at order $5$,
+\begin{gather*}
+\hat c^{(5)}_\lambda=\frac{128\lambda(14L^4+11847L^3+752463L^2+7347591L+7302393)}{315D^5},\\
+\hat c^{(5)}_t=\frac{128\lambda^3(127L^3+59631L^2+2105271L+7726671)}{105D^5},
+\end{gather*}
+from the rationality of $W_5$, confirmed by the $A_1$ test ($B_6$, constant $\frac1{42}$). $\hat X^{(k)}$ has $Y$-degree $k+1$ and poles $(L-27)^{-k}$, $\cQ^{-\lceil k/2\rceil}$, $q^{-\lceil k/2\rceil}$.
+
+\emph{Conifold.} At $\lambda\to3$ the node is $q=1$, $G=(q-1)g$, $g^2=(q-4)/q$; for the vanishing cycle $\tilde L_S=2\pi/\sqrt3$, $\tilde H_S=\tilde L_S/4$, $\theta_S=\frac{2\pi}{\sqrt3}m$, $m=Y-g/2$, $z_S\approx C\tilde L_S(\lambda-3)$; with $\langle\gamma,S\rangle=-(\tilde L_\gamma\tilde H_S-\tilde H_\gamma\tilde L_S)/\pii$ the $A_1$ prediction (the universal conifold behaviour of the formal twistor coordinates, \cite{JS-V}) reads $X^{(k)}_L\approx-(-\pii)^{k-1}B_{k+1}(w)\tilde H_S/(k(k+1)z_S^k)$, $X^{(k)}_H\approx(-\pii)^{k-1}B_{k+1}(w)\tilde L_S/(k(k+1)z_S^k)$, and it holds exactly for $k=1,\dots,5$. At $k=3$ and $k=5$ the $\theta$-independent constants $-\frac1{30}$ of $B_4$ and $\frac1{42}$ of $B_6$ are reproduced only with the base functions $\hat c^{(3)},\hat c^{(5)}$ (without $\hat c^{(3)}$ the two components are off by $-\frac{14}{45}$ and $\frac{56}{45}$).
+
+\emph{Large volume} ($\lambda\to\infty$ at fixed $v=q/\lambda$, $\omega$; $G=\lambda(v-1)$, $Y=-\lambda\omega$): $X_L^{(k)}\sim\lambda$, $X_H^{(k)}\sim\lambda^{-1}$, polynomial in $\omega$ of degree $k+1$, e.g.\ $\hat X^{(1)}_L\sim\frac{\lambda(6\omega^2v+18\omega^2-6\omega v+10\omega-v+1)}{12(v-1)}$, $\hat X^{(3)}_L\sim-\frac{2\lambda\omega^3v(9\omega v^2-21\omega v+8\omega+4v^2-6v+2)}{3(v-1)^3}$: the pure-power structure of Section 6 of \cite{JS-dP}.
+
+\begin{remark}
+There is no oper here, so no WKB theorem guarantees periodicity a priori; the rational solvability at orders two and three (with vanishing obstruction at order three) is the local $\bP^2$ analogue of Masoero's theorem. A quantum-curve ($q$-difference WKB) description would turn the recursion into a one-variable one; this has not been pursued.
+\end{remark}
+
+\subsection{Periods and $F_0$}
+
+The periods $\tilde L_\gamma$ satisfy $(L-27)\tilde L''+3\lambda^2\tilde L'+\lambda\tilde L=0$; at large volume, with $x=1/\lambda$, $u=x^3$,
+\[
+\tilde L_A=x\sum_na_nu^n,\quad a_n=\frac{(3n)!}{(n!)^3},\qquad \tilde L_B=\tilde L_A\log x+x\sum_nb_nu^n,\quad b=(0,5,\tfrac{171}2,\tfrac{5018}3,\dots),
+\]
+so $z_A=-\frac C3T$ with $T=\log u+\sum_na_nu^n/n$ the mirror map and $z_B=-\frac C9\big[\frac{(\log u)^2}2+\sum a_nu^n(\frac{\log u}n-\frac1{n^2})+3\sum\frac{b_nu^n}n\big]$. With $Q:=-e^T$ the relation $\partial_{z_A}F_0=z_B/\pii$ gives
+\begin{equation}\label{eq:P2F0}
+\frac{F_0}{\kappa_0}=-\frac{T^3}{18}+\sum_{d\ge1}n^0_d\,\mathrm{Li}_3(Q^d),\qquad \kappa_0=-\frac{i}{72\pi^3}\ (\al=\pii),
+\end{equation}
+with $n^0_d=3,-6,27,-192,1695,-17064,188454,-2228160,\dots$, the genus-zero Gopakumar--Vafa invariants of local $\bP^2$.
+
+\subsection{The NS form: log Gromov--Witten invariants of $(\bP^2,E)$}\label{sec:P2NS}
+
+The zero section is $\tilde S=0$, $\tilde w\to0$, the puncture $q\to0$ of the mirror curve, with $Y=-i\zeta(w)$. The exact uniformisation gives finite limits (no negative powers of $w$):
+\[
+\hat X^{(1)}_L\big|_0=-\frac{\lambda(L-36)}{24(L-27)},\qquad \hat X^{(1)}_H\big|_0=-\frac{\lambda^2}{2(L-27)},\qquad \hat X^{(2)}\big|_0=0,
+\]
+\[
+\hat X^{(3)}_L\big|_0=-\frac{\lambda(47L^2-2187L-67068)}{120(L-27)^3},\qquad \hat X^{(3)}_H\big|_0=-\frac{3\lambda^2(29L+2619)}{10(L-27)^3},\qquad \hat X^{(4)}\big|_0=0,
+\]
+\begin{gather*}
+\hat X^{(5)}_L\big|_0=-\frac{\lambda(27L^4+42539L^3-1485135L^2-113218803L-270601884)}{420(L-27)^5},\\
+\hat X^{(5)}_H\big|_0=-\frac{\lambda^2(137L^3+363285L^2+27479655L+176694291)}{105(L-27)^5},
+\end{gather*}
+and $x^{(1)}|_0=\eta\,\dd S$ with
+\begin{equation}\label{eq:P2S}
+\begin{gathered}
+\partial_\lambda S=-\frac{\lambda^2}{8(L-27)},\qquad \partial_tS=\frac3{8(L-27)},\\
+F_1^{\NS}=S=-\frac1{24}\log(L-27)=\frac1{24}\log\frac u{1-27u}+\text{const},
+\end{gathered}
+\end{equation}
+consistent with the $t$-jet of the discriminant, $L-27-9t+\dots$. The conifold coefficient $-\frac1{24}\log(1-27u)$ is the universal one and the large-volume behaviour $S\simeq\frac{t_2}{24}$ is the classical term of the genus-one NS free energy of local $\bP^2$.
+
+\begin{prop}\label{prop:P2NS2}
+Feeding the quantum periods $\Pi_\gamma=z_\gamma-\e^2x^{(1)}_\gamma|_0-\e^4x^{(3)}_\gamma|_0$ into the definition of the Nekrasov--Shatashvili free energies \cite{JS-IV} and re-expanding through the classical mirror map gives, in the normalisation of \eqref{eq:P2F0},
+\begin{equation}\label{eq:P2NS2}
+F_2^{\NS}=\frac{\chiq_u\,\mathcal S}{384}-\frac{\chiq_u^2}{360}+\frac{\chiq_u}{240}-\frac1{720},\qquad \chiq_u:=\frac1{1-27u},\quad \mathcal S:=u\frac{\dd}{\dd u}\Big(\log\big(u\tfrac{\dd T}{\dd u}\big)+\tfrac13\log(1-27u)\Big),
+\end{equation}
+verified exactly through $u^8$. \todo{The relative normalisation of $F_2^{\NS}$ with respect to $F_0,F_1$ (the constants $\kappa_0$ and $\hbar=4\pi^2\e$ of the project files) is to be rederived with $Z(D_0)=\pii$.}
+\end{prop}
+
+Equation \eqref{eq:P2NS2} is precisely Theorem 1.5 of Bousseau--Fan--Guo--Wu \cite{BFGW} for the genus-two generating function of maximal-contact log Gromov--Witten invariants of $(\bP^2,E)$, and \eqref{eq:P2S} is their Theorem 1.4 (with $F_g^{\rm BFGW}=(-1)^gF_g^{\NS}$, i.e.\ $\hbar_{\rm BFGW}=i\hbar$). Since they prove that the NS limit of local $\bP^2$ equals the log GW theory of $(\bP^2,E)$, the NS free energies of the Joyce structure are generating functions of log GW invariants: with $F_g^{\bP^2/E}=-\frac{\delta_{g0}}{18}(\log Q)^3-\frac{\delta_{g1}}{24}\log Q+\sum_d\frac{(-1)^{d+g-1}}{3d}N_{g,d}Q^d$, $N_{g,d}=\int_{[\overline M_g(\bP^2/E,d)]^{\rm vir}}(-1)^g\lambda_g$,
+\[
+\begin{array}{c|cccccc} d&1&2&3&4&5&6\\\hline N_{0,d}&9&\frac{135}4&244&\frac{36999}{16}&\frac{635634}{25}&307095\\[2pt]
+N_{1,d}&-\frac{21}8&-\frac{387}8&-\frac{1767}2&-\frac{129027}8&-\frac{1178073}4&-\frac{10760319}2\\[2pt]
+N_{2,d}&\frac{87}{640}&\frac{621}{32}&\frac{166023}{160}&\frac{1580577}{40}&\frac{80781435}{64}&\frac{289582371}8\end{array}
+\]
+(the genus-zero row is Gathmann's/Takahashi's). Equivalently, the formal twistor coordinates through $\e^3$ know the genus-$\le2$ log GW theory of $(\bP^2,E)$.
+
+\begin{prop}\label{prop:P2NS3}
+With $x^{(5)}|_{\theta=0}$ the same procedure gives, in the generators $\chiq_u=(1+27q)^{-1}$ and $\mathcal S$ of \eqref{eq:P2NS2},
+\begin{equation}\label{eq:P2NS3}
+\begin{aligned}
+F_3^{\NS}=&\frac{\chiq_u\mathcal S^3}{9216}+\frac{(\chiq_u-\chiq_u^2)\mathcal S^2}{4608}+\Big(\frac{101\chiq_u^3}{138240}-\frac{173\chiq_u^2}{138240}+\frac{\chiq_u}{1920}\Big)\mathcal S\\
+&-\frac{635\chiq_u^4}{435456}+\frac{1189\chiq_u^3}{322560}-\frac{26531\chiq_u^2}{8709120}+\frac{103\chiq_u}{120960}-\frac1{30240},
+\end{aligned}
+\end{equation}
+i.e.\ $F_3^{\bP^2/E}=\frac{137}{322560}Q-\frac{7573}{13440}Q^2+\frac{608717}{8960}Q^3-\frac{21873839}{5040}Q^4+\frac{2178008575}{10752}Q^5-\frac{8772338649}{1120}Q^6+\dots$ and
+\[
+N_{3,d}=-\tfrac{137}{107520},\ -\tfrac{7573}{2240},\ -\tfrac{5478453}{8960},\ -\tfrac{21873839}{420},\ -\tfrac{10890042875}{3584},\ -\tfrac{78951047841}{560}\qquad(d=1,\dots,6).
+\]
+The $\mathcal S$-dependence is the one prescribed by the holomorphic anomaly equation of \cite[Thm.\ 1.8]{BFGW} ($\deg_{\mathcal S}F_3=3=2g-3$), and the degree-four polynomial in $\chiq_u$ is the holomorphic ambiguity, here an output (BFGW fix it only through a conifold-gap conjecture, their Conj.\ 1.9); $Q^1,\dots,Q^4$ agree with Huang--Klemm's $F^{(3,0)}$ \cite{HuangKlemm}, who impose the gap.
+\end{prop}
+
+\subsection{The TS form: genus one and the Gopakumar--Vafa invariants}\label{sec:P2TS}
+
+With the leaf prescription for the $\tau$-function of a Poisson Joyce structure \cite[Section 3]{JS-III} the Zak construction on $B$ is well defined. The ingredients: $2i\Theta_I=\frac1{\pii}(z_A\dd\theta_B-z_B\dd\theta_A)$ and $J_{\rm leaf}=z_AW_{\theta_A}+z_BW_{\theta_B}=\big[(z_A\tilde H_B-z_B\tilde H_A)W_Y-(z_A\tilde L_B-z_B\tilde L_A)W_\omega\big]/(-\pii)$ (using $\tilde L_A\tilde H_B-\tilde L_B\tilde H_A=-\pii$); the $h$-invariant functions $q$ and $Z/G$ as Darboux coordinates on $\mathcal Z_\infty$, $\varphi_1=q$, $\varphi_2=-Y/(qG)$, $\dd\varphi_1\wedge\dd\varphi_2=\frac1{\pii}\dd\theta_A\wedge\dd\theta_B$ on the fibre; $\Lambda=-\varphi_2\dd\varphi_1$, which annihilates $V_\lambda$ and has residue $-1$ at the puncture (theta section $\theta_3=0$); and the Zak side $\frac{\tau_{\rm ell}\theta_A^2}{4\pi i}+\log\vth_{11}(iw/\tilde L_A,\tau_{\rm ell})+F_1$, $\tau_{\rm ell}=\tilde L_B/\tilde L_A$, with no explicit refinement term (adding $-\theta_B/2$ breaks the identity, as in Painlev\'e II at $\ka=\frac12$).
+
+\begin{prop}\label{prop:P2F1}
+The genus-one identity holds exactly on $B$ (poles at the puncture cancel, $w^0$ coefficient $\vartheta$-independent, $w^1$ coefficient zero), and
+\begin{equation}\label{eq:P2F1}
+\begin{gathered}
+\frac{\dd F_1}{\dd\lambda}=-\frac{36\tilde H_A+\lambda^2\tilde L_A}{8\tilde L_A(\lambda^3-27)},\\
+F_1=-\frac12\log\tilde L_A-\frac1{12}\log\frac{1-27u}u=-\frac12\log\frac{\dd T}{\dd u}-\frac1{12}\log\big(u^7(1-27u)\big)+\text{const}.
+\end{gathered}
+\end{equation}
+\end{prop}
+
+This is the genus-one free energy of local $\bP^2$ in BCOV form \cite{HKR}, with the exponent $7$ of $u$ \emph{derived} (it is what remains of the coefficient of $\log u$ after the term $-\frac12\log\partial_\lambda z_A$ is rewritten in $u$). Its instanton expansion,
+\begin{equation}\label{eq:P2GV1}
+F_1=-\frac T{12}+\sum_d\Big(n^1_d+\frac{n^0_d}{12}\Big)\mathrm{Li}_1(Q^d),\qquad n^1_d=0,\,0,\,-10,\,231,\,-4452,\,80948,\,-1438086,\,25301295 ,
+\end{equation}
+reproduces the genus-one Gopakumar--Vafa invariants of local $\bP^2$. None of the numbers in \eqref{eq:P2F0}, \eqref{eq:P2GV1} or the table above is an input anywhere: the inputs were $\widehat W_0$ and the Joyce flows.
+
+\subsection{Genus two: the Gopakumar--Vafa invariants}\label{sec:P2genus2}
+
+With the leaf prescription alone the $\e^1$ identity fails on $B$ exactly as for Painlev\'e II at $\al\neq0$, since $Z(D_0)\neq0$ throughout. With the $\tau$-function of a Poisson Joyce structure \cite[Section 3]{JS-III} --- the extension by the class dual to $D_0$, with $x_4$ computed from the formula for $x_4$ of \cite[Section 3]{JS-III} ($f_1=\partial_{\theta_{D_0}}W=-\al^{-1}\sum_jz_j\partial_{\theta_j}W=-J_{\rm leaf}/\al$ by the shift theorem for local $\bP^2$ (Theorem 4.3 of \cite{JS-dP}), which requires second-order $t$-jets of the period map and $\widehat W$ to order $t^3$) and the order-three base functions of $x_4$ fixed by periodicity at order four,
+\begin{gather*}
+\hat c^{(3)}_{x_4}:\quad a=\frac{24(2L+9)}{5\pi D^2},\qquad b=\frac{2\lambda(19L^2-1179L-12636)}{45D^3},\\
+e=\frac{8\lambda^2(59L+1809)}{15D^3}\qquad(D:=L-27)
+\end{gather*}
+(coefficients of $1$, $m_L=\tilde L_Az_B-\tilde L_Bz_A$ and $m_H=\tilde H_Az_B-\tilde H_Bz_A$, in the hat normalisation $f_k=(\pi^2i)^{k-1}(-3\pi/4)\hat f_k$ at $\al=i$) --- the computation closes:
+
+\begin{thm}\label{thm:P2F2}
+On $B$, with the $\tau$-function of the $\tau$-function of a Poisson Joyce structure \cite[Section 3]{JS-III}, all genus-two identities hold (at $\lambda_0=1,2,4$), the terms linear in the periods $m_L,m_H$ cancel identically, and
+\begin{equation}\label{eq:P2F2}
+F_2=P_3(X)+a_{\TS},\qquad X:=\frac{\tilde H_A}{\tilde L_A},\qquad a_{\TS}=\frac{\pi^4\,(7641-582\,\lambda^3)}{160\,D^2}+\text{const}\quad(\al=i),
+\end{equation}
+where $P_3$ is the cubic polynomial in $X$ determined by $F_1$ through the holomorphic anomaly equation (Section~\ref{N-sec:VIP2}), and $a_{\TS}$ is the holomorphic ambiguity. The value of $a_{\TS}$ coincides with the one fixed by the conifold gap ($F_2z_c^2\to\frac1{80}$ in the unit of $z_c$ fixed by $F_0\sim\frac12\nu_c^2\log\nu_c$, no $1/z_c$ term) and, after the large-radius expansion with the mirror map $Q=-e^T$, gives
+\begin{equation}\label{eq:P2GV2}
+\begin{gathered}
+n^2_d=0,\,0,\,0,\,-102,\,5430,\,-194022,\,5784837,\\
+-155322234,\,3894455457,\,-93050366010\qquad(d=1,\dots,10),
+\end{gathered}
+\end{equation}
+the genus-two Gopakumar--Vafa invariants of local $\bP^2$.
+\end{thm}
+
+\begin{remark}[normalisations]\label{rem:P2norm}
+(i) The dictionary between the $\e$-expansion and the Gromov--Witten genus expansion was fixed at the conifold through the Barnes function (the normalisation of Its--Lisovyy--Prokhorov, \cite{JS-VII}): on the slice $\al=i$, $g_s=-4\pi^2\e$, $t_{\rm K}=-2\pi z$, so that $F_1=F_1^{\rm GV}$ and $F_2=16\pi^4F_2^{\rm GV}$ (this is the origin of the factors $\pi^4$ in \eqref{eq:P2F2}); on the slice $\al=\pii$ the same relations read $g_s=-2\pi\e$, $F_2=4\pi^2F_2^{\rm GV}$. (ii) The normalisation of the periods was fixed by the conifold Frobenius basis: with $w=\lambda-3$, regular solution $\tilde L_c=1-\frac w9+\dots$, $\tilde H_c=\frac14-\frac{7w}{36}+\dots$, Wronskian and Legendre relation, the true conifold period is $\kappa\tilde L_c$ with $\kappa^2=4\pi^2/3$; the monodromy identification of the conifold vanishing cycle with the (primitive) dual large-radius cycle then fixes the large-radius normalisation $\tilde L_t^{\rm true}=-\pii\tilde L_t$, $\tilde L_t=x+6x^4+90x^7+\dots$ ($x=1/\lambda$), and $Q_{\rm std}=-Q^3$ with $Q:=e^{2\pi z_t}=x(1-2x^3-\dots)$. \todo{TB: these normalisation statements are transcribed from the project files at $\al=i$ and should be unified with \eqref{eq:P2F0}--\eqref{eq:P2NS2}.}
+\end{remark}
+
+\begin{remark}[without the extension]
+The same pipeline without $x_4$ (leaf $\tau$-function corrected by $e^{\e S_1+\e^2S_2}$, nine base points $\lambda_0\in\{\frac12,1,\frac32,2,\frac52,4,5,6,7\}$) gives the same $P_3(X)$ and a non-rational ambiguity $a+b\,m_L+e\,m_H$ with $a=-\frac{3\pi^4(298\lambda^3-819)}{160D^2}$, $b=\frac{\pi^5\lambda(47L^2-2187L-67068)}{240D^3}$, $e=\frac{3\pi^5\lambda^2(29L+2619)}{20D^3}$, differing from $a_{\TS}$ by $-\frac{3\pi^4(13L+216)}{20D^2}+b\,m_L+e\,m_H$; the $x_4$ contribution $-\sigma\al[f_3]_{\rm base}$ removes exactly this difference. (Note that $b$ and $e$ are, up to constants, the zero-section values $\hat X^{(3)}_{L,H}|_0$ of Section \ref{sec:P2NS}.) A first attempt in which the order-three base functions of $x_4$ were set to zero (and which, through a transcription error, used a wrong $\widehat W_3$) left a mismatch; the base functions are essential, exactly as in Painlev\'e II.
+\end{remark}
+
+\subsection{Genus three}\label{sec:P2genus3}
+
+The pipeline extends to $\e^4$ without new ideas but with two further inputs: the formal coordinates $x^{(4)},x^{(5)}$ (Section \ref{sec:P2formal}, hence $\widehat W_4$), and the Casimir-dual coordinate $x_4$ to order five \emph{including its order-five base function} $c_5=a_5+b_5m_L+e_5m_H$. The $\e$-counting is the one of Painlev\'e II: $f_k$ enters at $\e^{k-1}$, so genus two used $f_3$ with $c_3$ and genus three uses $f_5$ with $c_5$; and $c_5$ is fixed by periodicity only at order six, which requires $\widehat W_5$ of the hierarchy (Remark 5.3 of \cite{JS-dP}). In the hat normalisation of $c_3$ above,
+\begin{equation}\label{eq:c5}
+\begin{aligned}
+a_5&=\frac{32\,(445L^3+91800L^2+1264815L+708588)}{945\,\pi\,D^4},\\
+b_5&=\frac{16\,\lambda\,(71L^4+12243L^3-904581L^2-21663693L-29209572)}{945\,D^5},\\
+e_5&=\frac{64\,\lambda^2(127L^3+59631L^2+2105271L+7726671)}{315\,D^5},
+\end{aligned}
+\end{equation}
+with $c_4=0$ (as $c_2=0$): base functions appear at odd orders only, and $e_3,e_5$ are proportional to the zero-section values $\hat c^{(3)}_t,\hat c^{(5)}_t$ of the $x_\gamma$ base functions.
+
+\begin{thm}\label{thm:P2F3}
+On $B$, with the $\tau$-function of the $\tau$-function of a Poisson Joyce structure \cite[Section 3]{JS-III} and $x_4$ to order five with \eqref{eq:c5}, all genus-three identities hold (fibre identities and pole cancellations at $\lambda_0=2$ and $\lambda_0=4$), the terms linear in $m_L,m_H$ in $\dd F_3/\dd\lambda$ vanish identically, and
+\begin{equation}\label{eq:P2F3}
+\begin{gathered}
+F_3=P_6(X)+a^{(3)}_{\TS},\\
+a^{(3)}_{\TS}=\frac{\pi^8\,(1527212L^3-17262990L^2+576361980L-3681331173)}{80640\,D^4}+\text{const}
+\end{gathered}
+\end{equation}
+at $\al=i$,
+where $P_6(X)=\sum_{k=1}^6c_kX^k$ is the polynomial determined by $F_1,F_2$ through the genus-three holomorphic anomaly equation $\partial_XF_3=-\frac12\big(F_2''+2F_1'F_2'\big)$ (total $z$-derivatives, $F_2$ the TS value of Theorem \ref{thm:P2F2}; e.g.\ $c_6=\frac{524880\pi^8}{D^4}$, $c_5=\frac{233280\pi^8\lambda^2}{D^4}$), and $a^{(3)}_{\TS}$ is the ambiguity fixed by the conifold gap $F_3z_c^4\to\frac{\pi^4}{63}$ in the normalisation of Remark \ref{rem:P2norm}(ii) (i.e.\ $F_g^{\rm ours}z_c^{2g-2}\to(4\pi^2)^{g-1}(-1)^{g-1}\frac{B_{2g}}{2g(2g-2)}$, no $z_c^{-3},z_c^{-2},z_c^{-1}$ terms). With $F_3=256\pi^8F_3^{\rm GV}$ and the mirror map of Theorem \ref{thm:P2F2}, the large-radius expansion gives
+\begin{equation}\label{eq:P2GV3}
+\begin{gathered}
+n^3_d=0,\,0,\,0,\,15,\,-3672,\,290853,\,-15363990,\\ 649358826,\,-23769907110,\,786400843911\qquad(d=1,\dots,10),
+\end{gathered}
+\end{equation}
+the genus-three Gopakumar--Vafa invariants of local $\bP^2$ (Klemm--Zaslow), with constant term $F_3^{\rm GV}(0)=-\frac{199}{589824}$ up to the shift.
+\end{thm}
+
+\begin{remark}[the r\^ole of $c_5$]
+The run at $\lambda_0=2$ was first made with $c_5=0$. All fibre identities and the $X^1,\dots,X^7$ parts of $\dd F_3/\dd\lambda$ (the anomaly polynomial) were already correct, but the $X^0$ components in the sectors $m^0,m_L,m_H$ missed $a^{(3)\prime}_{\TS}$ by three definite numbers ($-\frac{684493184\pi^8}{37141485}$, $+\frac{14363938160\pi^9}{987963501}m_L$, $-\frac{64371400416\pi^9}{1646605835}m_H$). Since $c_5$ is fibre-constant and enters $F_3$ linearly, its contribution is $D_\lambda(\al c_5)$ with the $m$-rules of Section \ref{sec:P2formal}; with \eqref{eq:c5}, obtained independently from periodicity at order six, it reproduces exactly these three numbers. The full rerun at $\lambda_0=4$ with the complete $x_4$ then gives $\dd F_3/\dd\lambda$ with vanishing $m$-sectors and $X^0$ part equal to $a^{(3)\prime}_{\TS}(4)=-\frac{7298753504\pi^8}{1040159355}$. So, as at genus two, the base functions of the Casimir-dual coordinate are exactly what converts the leaf $\tau$-function into the topological string partition function; and the agreement is at the same time an independent check of $\widehat W_5$ and of the criterion ``$W_k$ rational $\Leftrightarrow$ periodicity at order $k+1$'' on the $x_4$ component. On the NS side genus three is Proposition \ref{prop:P2NS3}. \status{settled 8 Nov 2026}
+\end{remark}
+
+\subsection{Summary of the evidence}
+
+The programme behind these computations has three steps: (i) from genus-zero and genus-one data determine $W|_B$; (ii) solve the heavenly hierarchy to obtain the full $W$, equivalently the $x^{(k)}$; (iii) the $\tau$-function and the inverse Zak transform give all $F_g$. What has been established: (iii) through genus two for Painlev\'e I with the holomorphic ambiguity derived; through genus two for Painlev\'e II at all $\al$ and through genus three for local $\bP^2$ on $B$ with the $\tau$-function of the $\tau$-function of a Poisson Joyce structure \cite[Section 3]{JS-III}, with the genus-one, -two and -three GV invariants of local $\bP^2$ as output; (ii) to order $\e^{15}$ for Painlev\'e I, $\e^4$ for Painlev\'e II and $\e^6$ for local $\bP^2$, the base-function fixing being confirmed by WKB (Painlev\'e I), by the $A_1$ constant terms (local $\bP^2$) and by the agreement with \cite{BFGW,HuangKlemm} through genus three; (i) in the forward direction for local $\bP^2$, where the $W_0$ singled out by genus-zero information produces the correct genus-one, -two and -three free energies.
+
+
+\begin{thebibliography}{99}
+\bibitem{ABK} M.~Aganagic, V.~Bouchard, A.~Klemm, \emph{Topological strings and (almost) modular forms}, Comm. Math. Phys. 277 (2008), 771--819.
+\bibitem{ASYZ} M.~Alim, E.~Scheidegger, S.-T.~Yau, J.~Zhou, \emph{Special polynomial rings, quasi modular forms and duality of topological strings}, Adv. Theor. Math. Phys. 18 (2014), 401--467.
+\bibitem{BayerMacri} A.~Bayer, E.~Macr\`i, \emph{The space of stability conditions on the local projective plane}, Duke Math. J. 160 (2011), 263--322.
+\bibitem{BKMP} V.~Bouchard, A.~Klemm, M.~Mari\~no, S.~Pasquetti, \emph{Remodeling the B-model}, Comm. Math. Phys. 287 (2009), 117--178.
+\bibitem{BFGW} P.~Bousseau, H.~Fan, S.~Guo, L.~Wu, \emph{Holomorphic anomaly equation for $(\bP^2,E)$ and the Nekrasov--Shatashvili limit of local $\bP^2$}, Forum Math. Pi 9 (2021), e3.
+\bibitem{companion} T.~Bridgeland, \emph{Joyce structures, tau functions and topological string free energies: Painlev\'e I, II and local $\bP^2$}, unpublished draft, November 2026, now withdrawn: its description of the local $\bP^2$ structure is Parts~I and~II of \cite{JS-dP}, its computation of the free energies is Appendix~\ref{app:tau} of this note, and its general theory is superseded by \cite{JS-I,JS-III}.
+\bibitem{BridgelandP2} T.~Bridgeland, \emph{Stability conditions on a non-compact Calabi--Yau threefold}, Comm. Math. Phys. 266 (2006), 715--733.
+\bibitem{Brini} A.~Brini, \emph{Conifold gap and all-genus mirror symmetry for local $\bP^2$}, arXiv:2509.19298.
+\bibitem{BriniSchuler} A.~Brini, Y.~Sch\"uler, \emph{Refined Gromov--Witten invariants}, arXiv:2410.00118.
+\bibitem{CGYZ} H.-L.~Chang, S.~Guo, L.~You, H.~Zhang, \emph{Conifold gap for the quintic threefold}, arXiv:2609.13921.
+\bibitem{CKYZ} T.-M.~Chiang, A.~Klemm, S.-T.~Yau, E.~Zaslow, \emph{Local mirror symmetry: calculations and interpretations}, Adv. Theor. Math. Phys. 3 (1999), 495--565.
+\bibitem{CoatesIritani} T.~Coates, H.~Iritani, \emph{Gromov--Witten invariants of local $\bP^2$ and modular forms}, Kyoto J. Math. 61 (2021), 543--706.
+\bibitem{EOproof} B.~Eynard, N.~Orantin, \emph{Computation of open Gromov--Witten invariants for toric Calabi--Yau 3-folds by topological recursion, a proof of the BKMP conjecture}, Comm. Math. Phys. 337 (2015), 483--567.
+\bibitem{EO} B.~Eynard, N.~Orantin, \emph{Invariants of algebraic curves and topological expansion}, Commun. Number Theory Phys. 1 (2007), 347--452.
+\bibitem{FaberPandharipande} C.~Faber, R.~Pandharipande, \emph{Hodge integrals and Gromov--Witten theory}, Invent. Math. 139 (2000), 173--199.
+\bibitem{FLZ} B.~Fang, C.-C.~M.~Liu, Z.~Zong, \emph{On the remodeling conjecture for toric Calabi--Yau 3-orbifolds}, J. Amer. Math. Soc. 33 (2020), 135--222.
+\bibitem{GV} R.~Gopakumar, C.~Vafa, \emph{M-theory and topological strings II}, arXiv:hep-th/9812127.
+\bibitem{HuangKlemm} M.-x.~Huang, A.~Klemm, \emph{Direct integration for general $\Omega$ backgrounds}, Adv. Theor. Math. Phys. 16 (2012), arXiv:1009.1126.
+\bibitem{HKR} B.~Haghighat, A.~Klemm, M.~Rauch, \emph{Integrability of the holomorphic anomaly equations}, J. High Energy Phys. 2008, no.~10, 097.
+\bibitem{HKP} M.-x.~Huang, A.~Klemm, M.~Poretschkin, \emph{Refined stable pair invariants for E-, M- and $[p,q]$-strings}, J. High Energy Phys. 2013, no.~11, 112.
+\bibitem{KKV} S.~Katz, A.~Klemm, C.~Vafa, \emph{M-theory, topological strings and spinning black holes}, Adv. Theor. Math. Phys. 3 (1999), 1445--1537.
+\bibitem{KlemmZaslow} A.~Klemm, E.~Zaslow, \emph{Local mirror symmetry at higher genus}, in: Winter School on Mirror Symmetry, Vector Bundles and Lagrangian Submanifolds, AMS/IP Stud. Adv. Math. 23, Amer. Math. Soc., 2001, 183--207.
+\bibitem{LhoPandharipandeCR} H.~Lho, R.~Pandharipande, \emph{Crepant resolution and the holomorphic anomaly equation for $[\bC^3/\bZ_3]$}, with an appendix by T.~Coates and H.~Iritani, Proc. Lond. Math. Soc. (3) 119 (2019), 781--813.
+\bibitem{LhoPandharipande} H.~Lho, R.~Pandharipande, \emph{Stable quotients and the holomorphic anomaly equation}, Adv. Math. 332 (2018), 349--402.
+\bibitem{SakaiE8} K.~Sakai, \emph{Topological string amplitudes for the local half K3 surface}, arXiv:1111.3967.
+\bibitem{JS-BT} T.~Bridgeland and I.~Tulli, \emph{Joyce structures and genus expansions}, in preparation.
+\bibitem{JS-I} T.~Bridgeland, \emph{Joyce structures and $\tau$-functions}, notes (2026).
+\bibitem{JS-III} T.~Bridgeland, \emph{The Zak transform and the free energies: families and Poisson Joyce structures}, notes (2026).
+\bibitem{JS-IV} T.~Bridgeland, \emph{Quantum periods and the Nekrasov--Shatashvili limit}, notes (2026).
+\bibitem{JS-V} T.~Bridgeland, \emph{Boundary conditions for the free energies}, notes (2026).
+\bibitem{JS-VI} T.~Bridgeland, \emph{Joyce structures and the Painlev\'e equations}, notes (2026).
+\bibitem{JS-VII} T.~Bridgeland, \emph{Class $S[A_1]$ free energies}, notes (2026).
+\bibitem{JS-dP} T.~Bridgeland, \emph{The Joyce structure of local $\bP^2$: a detailed study}, notes (December 2026), the file \texttt{local\_P2\_joyce\_structure.tex} next to this one; it contains the material of Chapter~VIII of the book draft, \emph{Joyce structures for local del Pezzo surfaces}, that was available, and in its Part~V the functions $W_B$ of the other local del Pezzo surfaces. Section numbers refer to that file.
+\end{thebibliography}
+
+
+\end{document}
