@@ -13,72 +13,23 @@
 <main class="wrap">
 <h1>Joyce structures</h1>
 <p class="subtitle">A geometric approach to non-perturbative topological strings</p>
-<p class="lead">Joyce structures provide a possible geometric, non-perturbative approach
-to topological string theory. Their main selling point is that they know about both
-the Gromov&ndash;Witten invariants (through the free energies \(F_g\)) and the
-Donaldson&ndash;Thomas invariants (as Stokes constants), and that both appear very
-naturally. The theory has an attractive geometric flavour &mdash; complex hyperk&auml;hler
-structures, twistor spaces &mdash; and is well motivated mathematically by the analogy
-with Frobenius structures.</p>
+<p class="lead">The theory of Joyce structures aims to provide a geometric, non-perturbative
+approach to topological string theory. So far it has only been shown to work for certain
+particular classes of non-compact Calabi&ndash;Yau threefolds, essentially those of class
+S[A<sub>1</sub>] and, to a lesser extent, local del Pezzo surfaces. The main selling point is
+that Joyce structures know about both the Gromov&ndash;Witten invariants (through the free
+energies \(F_g\)) and the Donaldson&ndash;Thomas invariants (as Stokes constants), and that
+both these systems of invariants appear completely naturally. The theory also has an
+attractive geometric flavour &mdash; complex hyperk&auml;hler structures, twistor spaces &mdash;
+and is well motivated mathematically by the analogy with Frobenius structures. It is
+completely unclear for now whether the theory applies to compact examples like the quintic
+threefold.</p>
 
 <p>This site collects expository and research notes on the
 subject, with the aim of making it easier for others to get involved. Much of the
 material was developed in discussions with Claude, an AI model, and is being checked
 and polished over time: each document carries a <a href="about.html#status">status
 label</a> saying how far it has got.</p>
-
-<h2>Where things stand</h2>
-<p>In one line the hierarchy of examples is
-<strong>A<sub>2</sub> &rarr; local \(\mathbb{P}^2\) &rarr; quintic</strong>.
-The first is essentially completely understood, the second only very partially, and the
-third not at all.</p>
-<ul>
-<li><strong>Class S[A<sub>1</sub>].</strong> There is a construction of Joyce structures for
-all these examples, though when some pole orders are even it is a Poisson Joyce
-structure, and in genus \(g&gt;0\) it is multi-valued. <a href="class-S.html">Section 4</a>.</li>
-<li><strong>Local \(\mathbb{P}^2\) and del Pezzo surfaces.</strong> There is a formula for the
-Plebański function \(W\) on the good Lagrangian \(B\subset M\) and a unique formal extension
-off \(B\), enough to define the free energies; their large-volume expansion gives the
-expected GW invariants at least in genus 2. <a href="del-Pezzo.html">Section 5</a>.</li>
-<li><strong>The quintic.</strong> The basic obstruction is that the Griffiths intermediate
-Jacobian is not algebraic, so there is no room for the required meromorphic function
-\(W\). This case is essentially stuck. <a href="further-directions.html">Further directions</a>.</li>
-</ul>
-
-<h2>Difficulties and doubts</h2>
-<p>The programme also has real weaknesses, and it is worth being clear about them.</p>
-<ul>
-<li><strong>Physical motivation.</strong> From the point of view of physics the story is
-not well motivated. So far the theory has been shown to work only for theories of class
-S[A<sub>1</sub>] and, to some extent, for local \(\mathbb{P}^2\). It is not at all understood
-whether it extends to compact examples such as the quintic, and there is at least one major
-obstacle to this: the Griffiths Jacobian is not algebraic.</li>
-<li><strong>A weakening definition.</strong> As more general classes of examples are
-considered, the definition of a Joyce structure has had to be weakened (Poisson Joyce
-structures, multivalued Joyce structures), and this reduces the analytic control of the
-objects of interest, the free energies and the Stokes constants.</li>
-<li><strong>Possible arbitrariness.</strong> There is a suspicion that the part of the
-structure determined by the free energies \(F_0,F_1\) is natural and unique, but that the
-rest of the Joyce structure is somewhat arbitrary. The existence of two different
-constructions in the class S[A<sub>1</sub>] case &mdash; via opers, or via pencils of flat
-connections &mdash; feeds this uncertainty, and it is open whether the second gives the
-correct free energies.</li>
-<li><strong>From DT invariants to Joyce structures.</strong> Constructing a Joyce structure
-from the DT invariants of a CY3 category is far out of reach. The original idea was to use
-the Riemann&ndash;Hilbert problems defined by the DT invariants, but the existence and
-uniqueness of their solutions is far from clear; a more geometric alternative is to use the
-DT invariants to build the twistor space. Even for the A<sub>2</sub> Joyce structure it is
-not understood how the solutions of the Riemann&ndash;Hilbert problem should behave near
-\(\epsilon=\infty\), nor what the twistor fibre \(Z_\infty\) looks like. The
-Bridgeland&ndash;Masoero paper on the A<sub>2</sub> example contains a major mistake on exactly this
-point: its treatment of the Riemann&ndash;Hilbert problem and the twistor fibre at
-\(\epsilon=\infty\) is not correct.</li>
-<li><strong>Local \(\mathbb{P}^2\).</strong> It is not understood how to continue \(W\)
-analytically off \(B\): the known extension does not give complete fibres, and there seems to
-be a folding phenomenon which prevents a Poisson Joyce structure over a neighbourhood of
-\(B\). The Stokes constants are far out of reach, because the approach to them uses escape
-paths which leave \(B\).</li>
-</ul>
 
 <h2>Where to start</h2>
 <ol class="path">
@@ -89,7 +40,7 @@ paths which leave \(B\).</li>
 <li>Resurgence and the DT invariants as Stokes constants: <a href="resurgence.html">Section 3</a>.</li>
 <li>Then the <a href="open-problems.html">open problems</a>.</li>
 </ol>
-<h2>Sections</h2><ul class="sections"><li><a href="basic-definitions.html">1. Basic definitions and geometry</a></li><li><a href="free-energies.html">2. Free energies</a></li><li><a href="resurgence.html">3. Resurgence and DT invariants</a></li><li><a href="class-S.html">4. Class S[A<sub>1</sub>] examples</a></li><li><a href="del-Pezzo.html">5. Local \(\mathbb{P}^2\) and other del Pezzos</a></li><li><a href="further-directions.html">Further directions</a></li></ul><h2>Recently posted</h2><ul class="news"><li>2026-12-04: <a href="free-energies.html#genus-expansions">Joyce structures and genus expansions (with Iván Tulli)</a></li><li>2026-12-04: <a href="class-S.html#connection-joyce">Joyce structures on spaces of meromorphic quadratic differentials: the connection construction</a></li><li>2026-12-04: <a href="del-Pezzo.html#localP2-joyce">The Joyce structure of local \(\mathbb{P}^2\): a detailed study</a></li><li>2026-12-04: <a href="del-Pezzo.html#delPezzo-Fg">Local del Pezzo free energies</a></li><li>2026-12-03: <a href="basic-definitions.html#joyce-tau">Joyce structures and \(\tau\)-functions</a></li><li>2026-12-03: <a href="resurgence.html#resurgence">Gevrey bounds, Borel summability and resurgence for the formal Darboux co-ordinates of a Joyce structure</a></li><li>2026-12-03: <a href="class-S.html#quad-joyce">Poisson Joyce structures on spaces of meromorphic quadratic differentials</a></li><li>2026-12-03: <a href="class-S.html#painleve-joyce">Joyce structures and the Painlevé equations</a></li></ul>
+<h2>Sections</h2><ul class="sections"><li><a href="basic-definitions.html">1. Basic definitions and geometry</a></li><li><a href="free-energies.html">2. Free energies</a></li><li><a href="resurgence.html">3. Resurgence and DT invariants</a></li><li><a href="class-S.html">4. Class S[A<sub>1</sub>] examples</a></li><li><a href="del-Pezzo.html">5. Local \(\mathbb{P}^2\) and other del Pezzos</a></li><li><a href="further-directions.html">Further directions</a></li></ul>
 </main>
 <footer><div class="wrap">Maintained by <a href="https://tom-bridgeland.staff.shef.ac.uk/">Tom Bridgeland</a>,
 University of Sheffield &middot; <a href="about.html">How this site works</a> &middot; <a href="conventions.html">Conventions</a>
