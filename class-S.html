@@ -13,24 +13,33 @@
 <main class="wrap">
 <h1>4. Class S[A<sub>1</sub>] examples</h1>
 
-<p>These examples are parameterised by a genus \(g\geq 0\) and pole orders
-\(m_i\geq 2\), with at least one pole. (If all poles have order \(m_i\leq 1\) the
-quadratic differentials define finite-area flat surfaces and the DT theory is
-qualitatively different.) Two subclasses stand out:</p>
-<ul>
-<li><strong>Moy type:</strong> \(g=0\) and all \(m_i\) odd. The Joyce structures are
-constructed in Moy's paper.</li>
-<li><strong>Painlevé type:</strong> \(g=0\) and the Poisson structure on
-\(\operatorname{Quad}(g,m)\) has rank 2. There are ten examples, in bijection with the
-Lax pairs of the Painlevé equations.</li>
-</ul>
-<p>The two classes meet in the A<sub>2</sub> quiver (Painlevé I) and the Kronecker quiver
-(Painlevé III<sub>3</sub>). There is a construction of Joyce structures for all class
-S[A<sub>1</sub>] examples using opers; it is Poisson when some \(m_i\) are even and
-multivalued when \(g&gt;0\). A rival construction uses pencils of flat connections, as in
-<em>Joyce structures on spaces of quadratic differentials</em>; in the meromorphic setting it
-seems to work only when all poles have odd order, and gives a different Joyce structure.
-Whether it leads to the correct free energies is open.</p>
+<p>This section constructs and studies the main class of examples of Joyce structures. They are
+related to supersymmetric gauge theories of class S[A<sub>1</sub>]. They are indexed by a genus
+\(g\geq 0\) and a collection of pole orders \(m_i\). The base \(M\) of the Joyce structure then
+parameterises pairs consisting of a compact Riemann surface of genus \(g\) equipped with a
+meromorphic quadratic differential with poles of order \(m_i\) and simple zeroes.</p>
+<p>There are two confusing points. First, there are actually two constructions of Joyce
+structures in this context, which we call the oper and connection Joyce structures, and they
+are strictly different, although they give rise to the same free energies \(F_g\), and
+conjecturally, the same Stokes constants. Second, the outputs of these constructions are a
+slight weakening of the usual notion of a Joyce structure. When some of the pole orders are even
+we can certainly only expect a Poisson&ndash;Joyce structure. But worse, the oper Joyce structure
+is only defined on a \(2^g:1\) cover of the periodic tangent bundle of \(M\), and when there are
+even order poles, the connection Joyce structure has some issues with the existence of the
+involution \(\theta\mapsto -\theta\). These are subtle issues to be studied further.</p>
+<p>One subclass of examples is obtained by taking \(g=0\) and all \(m_i\) odd and \(&gt;1\). The
+corresponding oper Joyce structures were constructed in <span class="cite">[<a href="literature.html#ref-Moy" title="T. Moy, Joyce structures from quadratic differentials on the sphere">10</a>]</span>, and our general
+construction builds heavily on this paper.</p>
+<p>Another natural subclass of examples is given by setting \(g=0\) and insisting that the
+Poisson structure on \(\operatorname{Quad}(g,m)\) has rank 2. There are 10 such examples, in
+bijection with the Lax pairs of the Painlev&eacute; equations.</p>
+<p>These two subclasses have 2 examples in common; one is \(g=0\), \(m=(7)\), which corresponds
+to the A<sub>2</sub> quiver and Painlev&eacute; I, and was studied in <span class="cite">[<a href="literature.html#ref-BM" title="T. Bridgeland and D. Masoero, On the monodromy of the deformed cubic oscillator">4</a>]</span>; the other
+corresponds to the Kronecker quiver and Painlev&eacute; III<sub>3</sub> and was constructed in
+<span class="cite">[<a href="literature.html#ref-BDM" title="T. Bridgeland and F. Del Monte, Joyce structures and poles of Painlevé equations">8</a>]</span>.</p>
+<p>Rigorous theorems giving complete descriptions of the free energies and Stokes constants of
+the class S[A<sub>1</sub>] examples are a realistic possibility and would make interesting
+research projects.</p>
 <h2>The general construction</h2><article class="doc" id="quad-joyce">
 <div class="doc-head"><h3><span class="label">CS1</span> Poisson Joyce structures on spaces of meromorphic quadratic differentials</h3><span class="badge claude-draft">Claude draft</span></div>
 <div class="meta"><span class="kind">Article draft</span><span>v1, 2026-12-03</span></div>
@@ -49,7 +58,7 @@ Whether it leads to the correct free energies is open.</p>
 <p class="summary">The ten types of genus-one spectral curves, and a Poisson Joyce structure for each from isomonodromic deformations of opers with one apparent singularity.</p>
 <div class="links"><a class="btn" href="notes/painleve-joyce/painleve-joyce-latest.pdf">PDF (latest, v1)</a> &middot; <a href="notes/painleve-joyce/v1/painleve-joyce-v1-source.zip">LaTeX source (zip)</a></div>
 <details><summary>All versions</summary><ul class="versions"><li><a href="notes/painleve-joyce/v1/painleve-joyce-v1.pdf">v1</a> &middot; 2026-12-03 &middot; First posted &middot; <a href="notes/painleve-joyce/v1/painleve-joyce-v1-source.zip">source</a></li></ul></details>
-</article><h2 id="open-problems">Open problems</h2><p class="todo">To be added.</p>
+</article><h2 id="open-problems">Open problems</h2><p class="todo">To be added.</p><h2>References</h2><ol class="lit refs"><li value="4"><a href="literature.html#ref-BM">[4]</a> T. Bridgeland and D. Masoero, <em>On the monodromy of the deformed cubic oscillator</em></li><li value="8"><a href="literature.html#ref-BDM">[8]</a> T. Bridgeland and F. Del Monte, <em>Joyce structures and poles of Painlevé equations</em></li><li value="10"><a href="literature.html#ref-Moy">[10]</a> T. Moy, <em>Joyce structures from quadratic differentials on the sphere</em></li></ol>
 </main>
 <footer><div class="wrap">Maintained by <a href="https://tom-bridgeland.staff.shef.ac.uk/">Tom Bridgeland</a>,
 University of Sheffield &middot; <a href="about.html">How this site works</a> &middot; <a href="conventions.html">Conventions</a>
