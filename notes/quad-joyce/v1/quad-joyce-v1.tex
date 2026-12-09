@@ -45,22 +45,43 @@
 \DeclareMathOperator{\Ham}{Ham}
 \DeclareMathOperator{\rk}{rk}
 \DeclareMathOperator{\Quad}{Quad}
+\newcommand{\Gb}{\overline{\Gamma}}
+\newcommand{\cV}{\mathscr{V}}
+\newcommand{\cA}{\mathscr{A}}
+\newcommand{\cN}{\mathscr{N}}
+\newcommand{\cE}{\mathscr{E}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\ub}{\bar u}
+\newcommand{\gt}{\tilde\gamma}
+\newcommand{\dlog}{\dd\log}
+\newcommand{\JC}{\rho^*J_C}
+\newcommand{\evm}{\mathsf{e}}
+\newcommand{\mAJ}{\mathsf{A}}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Int}{Int}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
 
 \begin{document}
 
 \title[Poisson Joyce structures on spaces of quadratic differentials]{Poisson Joyce structures on spaces of\\ meromorphic quadratic differentials}
 
 % \author{}  % to be filled in
-\date{1 December 2026}
+\date{9 December 2026 (second version; the first version is dated 1 December 2026)}
 
 \begin{abstract}
-We show that the isomonodromic deformations of pencils of opers with apparent singularities define a Poisson Joyce structure on the space of meromorphic quadratic differentials with simple zeros and poles of prescribed orders at least two, on Riemann surfaces of arbitrary genus; holomorphic differentials are included. The structure is multivalued in general: its non-linear connection is defined on the space of pencils, and the periods of a meromorphic differential on the spectral curve define a local biholomorphism from this space to the quotient of the tangent bundle of the space of differentials by a lattice of translations.
+We show that the isomonodromic deformations of pencils of opers with apparent singularities define a Poisson Joyce structure on the space of meromorphic quadratic differentials with simple zeros and poles of prescribed orders at least two, on Riemann surfaces of arbitrary genus $g$; holomorphic differentials are included, and the residues at the poles of even order are arbitrary. The non-linear connection of the structure is defined on the space of pencils, and the periods of a meromorphic differential on the spectral curve $\Sigma$ define a local biholomorphism from this space to the quotient of the tangent bundle of the space of differentials by the lattice of translations defined by $H_1(\Sigma,\bZ)$. In genus $0$ this map is an open embedding and the complement of its image is an analytic hypersurface, which we describe, so that the structure is single-valued. In genus $g\ge1$ the map is $2^g$ to one in general and the connection is a multivalued object on the quotient.
 \end{abstract}
 
 \maketitle
-\section{Introduction}
+\section{Introduction}\label{s:intro}
 
 A Joyce structure on a complex manifold $M$ is a pencil of flat non-linear connections on the tangent bundle of $M$, subject to conditions of periodicity, homogeneity and parity. Such structures are expected to exist on spaces of stability conditions of three-dimensional Calabi--Yau categories and to encode their Donaldson--Thomas invariants \cite{BGeomDT,BTwistor}. When the skew form which enters the definition is allowed to be degenerate one obtains the Poisson Joyce structures of \cite[Chapter~I]{B}. Spaces of meromorphic quadratic differentials with simple zeros on Riemann surfaces are spaces of stability conditions \cite{BS}, and a construction of Joyce structures on them, by isomonodromic deformation of pencils of opers with apparent singularities, was proposed in \cite[\S4]{BTau} and \cite[\S4]{BDM}. The cases treated so far are the holomorphic differentials \cite{BJQ} and several classes of differentials on the Riemann sphere \cite{BM,BDM,Moy}, \cite[Chapter~VI]{B}. In this paper the construction is carried out in general: for differentials on curves of arbitrary genus with poles of arbitrary orders $m_i\ge2$, and with arbitrary residues at the poles of even order.
+
+In brief, the result is as follows; the precise statements are Theorems \ref{t:main} and \ref{t:final} and Propositions \ref{p:poles} and \ref{p:image}. Let $M$ be a space of differentials of the given type, $\Sigma$ the spectral curve of a differential, and $X=T_M$. The points of the structure over a differential $Q_0$ are the pencils of opers $y''=(\e^{-2}Q_0+\e^{-1}Q_1+Q_2)\,y$ with $d$ apparent singularities, where $2d$ is the rank of the Poisson structure of\/ $M$. They form a manifold $\cP$ of the same dimension as $X$, on which the isomonodromic deformations of these equations, for the different values of\/ $\e$, are the leaves of a pencil of flat connections $h+\e^{-1}v$. The periods of the differential $-Q_1/2\sqrt{Q_0}$ on $\Sigma$ define a local biholomorphism $\Theta$ from $\cP$ to the quotient of\/ $X$ by the lattice $\Lambda$ of the translations defined by the classes in $H_1(\Sigma,\bZ)$, and to no larger covering space of that quotient. The hypotheses are that all poles have order at least two and that the differentials have zeros; the parity of the orders plays no role, and the residues are arbitrary. In genus $0$ the map $\Theta$ is an open embedding and the complement of its image is an analytic hypersurface: the structure is then a Poisson Joyce structure whose connection is holomorphic off this hypersurface and invariant under $\Lambda$. In genus $g\ge1$ the fibres of\/ $\Theta$ have $2^g$ points in general and the connection takes different values at these points. There is no periodicity in the directions of the residues; none is required by the definition of a Poisson Joyce structure, whose axiom \textup{(J2)} concerns only the Hamiltonian translations, which act along the symplectic leaves.
 
 \subsection{Poisson Joyce structures}\label{ss:pjs}
 We recall the definition from \cite[Chapter~I, \S2]{B}. Let $M$ be a complex manifold of dimension $n$. A \emph{period structure} on $M$ is a local system $\Gamma$ of free abelian groups of rank $n$ on $M$ together with a homomorphism of sheaves $\Gamma\to\cO_M$, $\gamma\mapsto z_\gamma$, the \emph{central charge}, such that for every local basis $(\gamma_1,\dots,\gamma_n)$ of $\Gamma$ the functions $z_i=z_{\gamma_i}$ form a system of local coordinates on $M$. Such a basis is called a \emph{frame}. The vector fields $\del/\del z_i$ are the flat sections of a flat torsion-free connection $\nabla$ on $T_M$, and $Z=\sum_iz_i\,\del/\del z_i$ is a vector field on $M$, the Euler vector field, which does not depend on the frame.
@@ -132,10 +153,104 @@ Consequently, if\/ $Y=\cP\times_{\Xb}X^\#$, with $\Theta\colon Y\to X^\#$ the pr
 
 For $m=\emptyset$ and $g\ge2$ the form is non-degenerate and the base is the space of holomorphic quadratic differentials with simple zeros considered in \cite{BJQ}; part (ii) contains in particular the statement that the isomonodromic flows have the form $h+\e^{-1}v$ in that case.
 
-We do not determine the image of\/ $\Thb$, and we do not study the behaviour of $h$ along the loci which are excluded in the definition of\/ $\cP$, where apparent singularities collide, meet a zero or a pole of $Q_0$, or lie on the divisor \eqref{e:thetadiv}.
+Theorem \ref{t:main} is the statement which is proved in Sections \ref{s:quad}--\ref{s:sym}. It is not in its final form: the quotient $\Xb$ is smaller than necessary, and nothing is said about the fibres and the image of the period map. Sections \ref{ss:precise}--\ref{ss:not} complete the picture. Theorem \ref{t:final} is proved in Sections \ref{S:s:statements}--\ref{S:s:sheets}, and Propositions \ref{p:poles} and \ref{p:image} in Section \ref{s:compl}.
+
+\subsection{The lattice of translations and the fibres of the period map}\label{ss:precise}
+Let $b\in M$. Put $H=H_1(\Sigma_b,\bZ)$, with its intersection form, which is unimodular, and let $H^\pm\subset H$ be the sublattices on which $\sigma_*=\pm1$. The inclusion $\Sigma_b^\circ\subset\Sigma_b$ induces a homomorphism $j\colon\Gamma_b\to H^-$ whose kernel is the kernel $K$ of the form on $\Gamma_b$ and whose image $\Gb_b$ has finite index (Lemma \ref{l:lattice}). For $\beta\in H$ let $t_\beta$ be the translation of\/ $X_b=\Hom(\Gamma_b,\bC)$ by the homomorphism $\gamma\mapsto\pii\,\langle\beta,j(\gamma)\rangle$, and put
+\begin{equation}\label{e:Lambda}
+\Lambda=\{t_\beta:\beta\in H\}.
+\end{equation}
+For $\beta=j(\gamma)$ this is the translation $t_\gamma$ of Section \ref{ss:pjs}, and $\Lambda\subset\pii\,\Gamma^\vee$. So there are covering maps $X^\#\to X/\Lambda\to\Xb$, and the objects $v_u$, $u^H$, $E$, the bracket and $\iota$ descend to $X/\Lambda$. By Proposition \ref{S:p:lattice}, $t_\beta$ is trivial if and only if\/ $\beta\in H^+$; the group $\Lambda$ consists of the elements of\/ $\pii\,\Gamma^\vee$ which vanish on $K$ and extend to integral homomorphisms on $H^-$; and it contains the group $\{t_\gamma\}$ of axiom \textup{(J2)} with index $2^{2g+\max(s-1,0)}$, where $s$ is the number of poles of odd order. In particular the translations in $\Lambda$ preserve the Casimir functions $\theta_{\delta_j}$ on the fibres of\/ $X$, and they form a lattice of rank $2d$ in the directions of the symplectic leaves.
+
+\begin{theorem}\label{t:final}
+Let $(g,m)$ and $M$ be as in Theorem \ref{t:main}. Assume that $M$ is connected and that the family of spectral curves over $M$ is differentiably trivial, compatibly with the involutions and with the points over the poles; this holds over every contractible open subset of a manifold as in Assumption \ref{a:M}.
+\begin{itemize}[leftmargin=2.4em]
+\item[(i)] $\cP$ is connected, and so are the fibres of\/ $\pr\colon\cP\to M$.
+\item[(ii)] The map $\Thb$ lifts to a holomorphic map $\Theta\colon\cP\to X/\Lambda$ with $\Theta\circ\iota_\cP=\iota\circ\Theta$, which is a local biholomorphism commuting with the projections to $M$, and Theorem \ref{t:main} holds with $\Xb$ and $\Thb$ replaced by $X/\Lambda$ and $\Theta$, with the same connection $h$. The map $\Thb$ does not lift to the quotient of\/ $X$ by a proper subgroup of\/ $\Lambda$: analytic continuation of the periods of\/ $\vth$ around the loops in a single fibre of\/ $\pr$ realises every element of\/ $\Lambda$.
+\item[(iii)] Let $w,w'$ be pencils over $b\in M$ with apparent singularities $q_I$ and $q'_I$, and let $D=\sum_Iq_I^+$ and $D'=\sum_Iq'^+_I$ be the corresponding effective divisors of degree $d$ on $\Sigma_b$. If\/ $\Theta(w)=\Theta(w')$, then $w$ and $w'$ have the same angles and the line bundle $\cO(D'-D)$ is the pull-back of a line bundle of degree $0$ on $C_b$. Conversely, if\/ $D'$ is the divisor of some pencil over $b$ and $\cO(D'-D)$ is such a pull-back, there is exactly one pencil $w'$ with divisor $D'$ for which $\Theta(w')=\Theta(w)$.
+\item[(iv)] Every fibre of\/ $\Theta$ has at most $2^g$ points, and for every $b\in M$ the fibre of\/ $\Theta$ through $w$ has exactly $2^g$ points for all $w$ in a dense open subset of\/ $\pr^{-1}(b)$. If\/ $g=0$ then $\Theta$ is an open embedding.
+\item[(v)] Let $g\ge1$, and suppose that $(g,m)$ is neither $(1,(2))$ nor $(2,\emptyset)$; if\/ $(g,m)$ is $(1,(4))$ or $(1,(2,2))$ suppose in addition that $M$ contains a differential which is not invariant under the involution of its curve defined by the pencil $|\sum_in_iP_i|$. Then $h$ is not the pull-back by $\Theta$ of a connection on the open set $\Theta(\cP)$: there are distinct points in a fibre of\/ $\Theta$ at which $h$ takes different values. For the type $(1,(2))$ the connection $h$ is such a pull-back.
+\end{itemize}
+\end{theorem}
+
+Parts (i) and (ii) are Theorem \ref{S:t:mono} and Corollary \ref{S:c:main}; (iii) is Theorem \ref{S:t:fibre}; (iv) is Theorem \ref{S:t:count}; and (v) is Theorem \ref{S:t:sheets} together with Propositions \ref{S:p:E} and \ref{S:p:exc}. The statements of Section \ref{S:s:statements} are more precise. For the type $(2,\emptyset)$ it is not known whether $h$ is a pull-back. Apart from this type and the type $(1,(2))$, the connection of the structure is therefore a single-valued object on the quotient $X/\Lambda$ exactly when $g=0$, and in general it has $2^g$ values. The source of the number $2^g$ is visible in (iii): the divisors $D'$ which occur there are the divisors of the sections of the line bundles $\cO(D)\otimes\rho^*L$, $L\in\Pic^0(C_b)$, and so correspond to the invertible subsheaves of degree $0$ of the bundle $\rho_*\cO(D)$ on $C_b$, a bundle of rank two and degree $g-1$; a general bundle of rank two and degree $g-1$ on a curve of genus $g$ has exactly $2^g$ of them \cite{LN}; here the number is computed in Lemma \ref{S:l:Psi}. A pencil of opers is more than a pencil of flat bundles: it includes the choice of a sub-bundle, and the period map does not see this choice.
+
+If\/ $g=0$ and there is at most one pole of odd order then $\Lambda$ is the group of the translations $t_\gamma$, and Theorem \ref{t:final} adds nothing to axiom \textup{(J2)}. In all other cases $\Lambda$ is strictly larger, and the form on the lattice $j(\Gamma_b)$ is not unimodular; it is unimodular on $H^-$ if and only if\/ $g=0$, in which case $H^-=H$.
+
+\subsection{The hypotheses, and the conditions at the poles}\label{ss:hyp}
+The hypotheses on the type are that all $m_i\ge2$ and that \eqref{e:stable} holds. Nothing is assumed about the parity of the $m_i$, and the residues of\/ $\la$ at the poles of even order are arbitrary: they are the Casimir functions of the Poisson structure of\/ $M$. Among the types with all $m_i\ge2$ for which differentials exist, condition \eqref{e:stable} excludes exactly those whose differentials have no zeros, namely $(4)$ and $(2,2)$ in genus $0$ and $m=\emptyset$ in genus $1$. Differentials with simple poles are not considered in this paper.
+
+The definition of a pencil of opers (Definition \ref{d:pencil}) involves three choices: the number of apparent singularities, the bounds on the orders of the poles of\/ $Q_1$ and $Q_2$ at the points $P_i$, and the leading coefficient of\/ $Q_2$ at a pole of order two. The following remarks, which are not used in the proofs, explain them.
+
+The number $d$ of apparent singularities is the one for which, on a fixed curve and for a fixed value of\/ $\e$, the equations $y''=Q(\e)\,y$ of the pencils with given angles depend on $2d$ parameters, namely the positions $q_I$ and the numbers $\nu_I(\e)$ of \eqref{e:nu} (Proposition \ref{p:charts}); this is the number of parameters of the monodromy data of such equations when the formal type at the poles is fixed. Thus the pencils are, for each $\e$, local coordinates on the space on which the isomonodromic deformations act. The conditions at the poles say that the irregular type of the equation $y''=Q(\e)\,y$ at $P_i$ is that of\/ $\e^{-1}\la$, and that its exponent of formal monodromy is an affine function of\/ $\e^{-1}$:
+
+\begin{proposition}\label{p:poles}
+Let $(C,P,Q_0)$ be a differential of type $(g,m)$, let $x$ be a normal-form coordinate at $P_i$, and let $Q_1$ be a meromorphic quadratic differential and $Q_2$ a meromorphic projective connection on a neighbourhood of\/ $P_i$, both holomorphic away from $P_i$. For $\e\in\bC^*$ let $Q(\e)_x$ be the coefficient of\/ $Q(\e)=\e^{-2}Q_0+\e^{-1}Q_1+Q_2$ in the coordinate $x$.
+\begin{itemize}[leftmargin=2.4em]
+\item[(i)] Let $m_i=2k\ge4$. Condition \textup{(O2)} holds at $P_i$ if and only if there is a number $\ka\in\bC$ such that for every $\e\in\bC^*$ the function $Q(\e)_x$ has, near $x=0$, a square root of the form
+\begin{equation}\label{e:wkbpole}
+\e^{-1}\big(x^{-k}+\mu\,x^{-1}\big)-\ka\,x^{-1}+G_\e(x),\qquad G_\e\ \text{holomorphic at }x=0 .
+\end{equation}
+\item[(ii)] Let $m_i=2k-1\ge3$, and let $t$ be a square root of\/ $x$. Condition \textup{(O2)} holds at $P_i$ if and only if for every $\e\in\bC^*$ the function $Q(\e)_x$ has, near $t=0$, a square root of the form $\e^{-1}t^{-m_i}+t^{-1}G_\e(t)$ with $G_\e$ holomorphic at $t=0$.
+\item[(iii)] Let $m_i=2$. Conditions \textup{(O2)} and \textup{(O3)} hold at $P_i$ if and only if there is a number $\ka\in\bC$ such that for every $\e\in\bC^*$ the equation $y''=Q(\e)\,y$ has a regular singular point at $P_i$ with the exponents $\frac12\pm(\e^{-1}\mu-\ka)$.
+\end{itemize}
+In \textup{(i)} and \textup{(iii)} the number $\ka$ is the residue of\/ $-Q_1/2\la$ at the point $P_i^+$, that is, the angle \eqref{e:angle}.
+\end{proposition}
+
+In terms of the one-form $\sqrt{Q(\e)_x}\,\dd x$ on the spectral curve, (i) and (ii) say that
+\[
+\sqrt{Q(\e)_x}\,\dd x=\pm\Big(\e^{-1}\la-\ka\,\frac{\dd x}{x}+\textup{holomorphic}\Big)
+\]
+at the points over $P_i$, with $\ka=0$ if\/ $m_i$ is odd. In all three cases the condition on $Q_1$ can be read off from the differential $\vth=-Q_1/2\la$: it says that $\vth$ is holomorphic at the points over the poles of odd order and has at most simple poles at the points over the poles of even order (Lemma \ref{l:vth}). These are exactly the singularities at the poles of the derivatives of the tautological form $\la$ along $M$ (Lemma \ref{l:pole}(i)), as they must be if the periods of\/ $\vth$ are to be the fibre coordinates of a tangent vector to $M$. The exponent $c_j(\e)=\e^{-1}\mu_j-\ka_j$ of \eqref{e:angle} is, up to the factor $4\pi i$, the function $\e^{-1}z_{\delta_j}-\theta_{\delta_j}$, and it is constant along the isomonodromic flows for the given value of\/ $\e$.
+
+\subsection{Genus zero: the image of the period map}\label{ss:genus0}
+Let $g=0$. Then $H^+=0$ and the form on $H=H^-$ is unimodular. By Theorem \ref{t:final}(iv) the map $\Theta$ identifies $\cP$ with an open subset of\/ $X/\Lambda$, so that the oper structure is a Poisson Joyce structure on $M$ in the sense of Definition \ref{d:pjs}: its connection is holomorphic on the preimage of\/ $\Theta(\cP)$ in $X$, and it is invariant under the translations defined by the unimodular lattice $H_1(\Sigma_b,\bZ)$, which contains the lattice $j(\Gamma_b)$ of axiom \textup{(J2)} with index $2^{\max(s-1,0)}$. The image of\/ $\Theta$ can be described completely.
+
+Fix $b\in M$ and $\ka=(\ka_j)\in\bC^e$. Let $\cP_{b,\ka}$ be the set of the pencils over $b$ with the angles $\ka_j$, and
+\[
+X_{b,\ka}=\{\theta\in X_b:\theta(\delta_j)=4\pi i\,\ka_j\ \text{for all }j\},
+\]
+an affine space over $\Hom(H,\bC)=H^1(\Sigma_b,\bC)$ on which $\Lambda$ acts by the translations of the lattice $\pii\,H^1(\Sigma_b,\bZ)$; by \eqref{e:thetadelta}, $\Theta$ maps $\cP_{b,\ka}$ to $X_{b,\ka}/\Lambda$. Let $A_{b,\ka}$ be the quotient of\/ $X_{b,\ka}/\Lambda$ by the translations by the classes of the holomorphic differentials of\/ $\Sigma_b$. It is a torsor under a complex torus isomorphic to the Jacobian of\/ $\Sigma_b$, which has dimension $d$, and the quotient map
+\[
+k\colon X_{b,\ka}/\Lambda\longrightarrow A_{b,\ka}
+\]
+is a bundle of affine spaces of dimension $d$. Finally let $\cZ_b\subset\Sym^d(\Sigma_b)$ be the closed analytic subset of the effective divisors of degree $d$ on $\Sigma_b$ which contain a point over a zero or a pole of\/ $Q_0$, or two points, possibly equal, with the same image in $C_b$.
+
+\begin{proposition}\label{p:image}
+Let $g=0$ and $d\ge1$, and let $b\in M$ and $\ka\in\bC^e$.
+\begin{itemize}[leftmargin=2.4em]
+\item[(i)] The second condition in \eqref{e:generic} holds for all configurations of points. The map $w\mapsto D_w=\sum_Iq_I^+$ sends $\cP_{b,\ka}$ onto $\Sym^d(\Sigma_b)\setminus\cZ_b$, and its fibres are affine spaces of dimension $d$.
+\item[(ii)] There is an isomorphism of complex manifolds $\psi\colon\Pic^d(\Sigma_b)\to A_{b,\ka}$ such that the map $u\colon\Sym^d(\Sigma_b)\to A_{b,\ka}$, $u(D)=\psi(\cO(D))$, satisfies $k\circ\Theta=u\circ D$ on $\cP_{b,\ka}$, and
+\begin{equation}\label{e:image}
+\Theta(\cP_{b,\ka})=\big(X_{b,\ka}/\Lambda\big)\setminus k^{-1}\big(u(\cZ_b)\big).
+\end{equation}
+\item[(iii)] $u(\cZ_b)$ is a closed analytic subset of\/ $A_{b,\ka}$ of pure codimension one. It is the union of the sets $u(s+\Sym^{d-1}(\Sigma_b))$, where $s$ runs through the points of\/ $\Sigma_b$ over the zeros and the poles of\/ $Q_0$, which are translates of the theta divisor of\/ $\Sigma_b$, and, if\/ $d\ge2$, of the set of the points $u(2s+D'')$ with $s\in\Sigma_b$ and $D''\in\Sym^{d-2}(\Sigma_b)$.
+\end{itemize}
+Consequently the complement of\/ $\Theta(\cP)$ in $X/\Lambda$ is a closed analytic subset of pure codimension one, which is invariant under $\iota$ and under the local flow of\/ $E$.
+\end{proposition}
+
+Thus in genus $0$ the connection $h$ of the oper structure is holomorphic on the complement of an analytic hypersurface of\/ $X$ which is invariant under $\Lambda$. The fixed points of\/ $\iota$ on $X/\Lambda$ lie on this hypersurface (Proposition \ref{S:p:sym}); in particular the zero section of\/ $X$ does. We do not study the behaviour of\/ $h$ along the hypersurface. For the ten types of genus $0$ with $d=1$ the behaviour near the fixed points of\/ $\iota$ is determined in \cite[Chapter~VI, Proposition 2.19]{B}: the Pleba\'nski function has a simple pole along the component through a fixed point which lies over a zero of\/ $Q_0$, and it is holomorphic near the fixed point which lies over a pole of odd order.
+
+\subsection{Complements}\label{ss:not}
+We collect what is known about the structure beyond the statements above, and what it lacks.
+
+\smallskip\noindent\emph{The directions of the angles.} The translations in $\Lambda$, like the Hamiltonian translations of axiom \textup{(J2)}, act within the leaf-fibres $X_{b,\ka}$. No periodicity in the angles $\ka_j$ is part of the definition of a Poisson Joyce structure \cite[Chapter~I, \S2]{B}, and none holds for the structures constructed here: in the examples of \cite[Chapter~VI]{B} the translations of the angles are not symmetries of the Pleba\'nski functions.
+
+\smallskip\noindent\emph{Poles of odd order.} If there are $s\ge2$ poles of odd order then $j(\Gamma_b)$ has index $2^{s-1}$ in $H^-$, and $\Lambda$ has the same index in the group of the translations by the elements of\/ $\pii\,\Gamma^\vee$ which vanish on $K$ (Proposition \ref{S:p:lattice}). The structure is not known to be invariant under the translations of this larger group; for the type $(3,3)$ it is, by a special symmetry of that type \cite[Chapter~VI, Remark 2.16]{B}.
+
+\smallskip\noindent\emph{The involution.} If\/ $d\ge1$ the involution $\iota_\cP$ has no fixed points, since it exchanges the points $q_I^+$ and $q_I^-$ (Proposition \ref{S:p:sym}). In genus $0$ the fixed points of\/ $\iota$ on $X/\Lambda$ are therefore not in the image of\/ $\Theta$, as was said above; so there is no section of\/ $\cP\to M$ which could play the role of the zero section of\/ $X$.
+
+\smallskip\noindent\emph{The boundary of the space of differentials.} The differentials with simple zeros form the complement, in the space of all differentials with poles of orders exactly $m_i$, of the discriminant, on which zeros collide; this space has a further boundary, on which a zero moves into a pole. For the types whose differentials have at least three zeros it is shown in \cite{Disc} that the general points of the discriminant are conifold points in the sense of \cite[Chapter~V]{B}, and that the pencil $h+\e^{-1}v$ extends holomorphically across the discriminant in the regular coordinates of that chapter: in the coordinates $(q_I,r_I,\ka_j)$ of\/ $\cP$ nothing happens there, and the whole singularity is that of the period map. The behaviour where a zero meets the pole $P_i$ is determined in \cite{ZP}. If\/ $m_i=2$ the structure extends holomorphically. If\/ $m_i\ge4$ is even, it tends to the product of the structure of the type in which $m_i$ is replaced by $m_i-1$ with a trivial factor. If\/ $m_i$ is odd, one apparent singularity is lost at $P_i$ and the pencils degenerate to those of the type in which $m_i$ is replaced by $m_i-1$.
+
+\smallskip\noindent\emph{The construction by connections.} A second construction, which generalises that of \cite{BJQ} for holomorphic differentials, uses pencils of connections $\nabla-\e^{-1}\Phi$ on a fixed bundle on $C$ in place of pencils of opers \cite{Conn}. It applies to the differentials with poles of orders at least three and vanishing residues, and it is single-valued in every genus and invariant under all the translations in $\pii\,\Gamma^\vee$ which vanish on $K$. The two constructions give different structures in general. For $m=\emptyset$ and $g\ge3$, in particular, the structure constructed here is not the pull-back of a single-valued structure on the quotient of\/ $T_M$ by $\pii\,\Gamma^\vee$, by Theorem \ref{t:final}(v), whereas that of \cite{BJQ} is single-valued. We have not compared the two constructions directly.
+
+\smallskip\noindent\emph{Open questions.} For $g\ge1$ the image of\/ $\Theta$ is not determined. For the type $(2,\emptyset)$ we do not know whether the connection agrees on the four sheets: the criterion of Theorem \ref{S:t:sheets}, which compares only the parts of the connection which are quadratic along the slices of Section \ref{S:ss:slices}, does not distinguish them. The same applies to the types $(1,(4))$ and $(1,(2,2))$ over a family of differentials all of which are invariant under the involution $\iota_N$ of Proposition \ref{S:p:E}. When there are $s\ge2$ poles of odd order we have not studied the behaviour of the structure under the translations which vanish on $K$ and do not lie in $\Lambda$. Finally, the behaviour of\/ $h$ along the complement of the image of\/ $\Theta$ is not studied here.
 
 \subsection{Outline}
-Section \ref{s:quad} contains the facts about quadratic differentials which are used: the lattices, charts in which $Q_0$ has a normal form at its poles, and the derivatives of periods. Pencils of opers and the manifold $\cP$ are introduced in Section \ref{s:pencils}. Part (ii) of Theorem \ref{t:main} is proved in Section \ref{s:iso}: the existence and uniqueness of the isomonodromic lifts and their dependence on $\e$ (Theorem \ref{t:flows}) follow from the vanishing of the cohomology of a line bundle of degree $g-1$ on $C$, which is the condition of general position, and the involutivity (Proposition \ref{p:inv}) from a computation with Lie brackets of lifts. The map $\Thb$ is studied in Section \ref{s:theta}. Axiom (J1) is proved in Section \ref{s:ham}, using the closed two-form defined by the intersection pairing on the spectral curve of $Q(\e)$, an idea due to Moy \cite{Moy}: the contraction of this form with an isomonodromic vector vanishes on the vertical vectors, and its restriction to the fibres of\/ $\pr$ has constant coefficients in the coordinates given by $\Thb$. The symmetries are treated in Section \ref{s:sym}, where the proof of Theorem \ref{t:main} is completed.
+Section \ref{s:quad} contains the facts about quadratic differentials which are used: the lattices, charts in which $Q_0$ has a normal form at its poles, and the derivatives of periods. Pencils of opers and the manifold $\cP$ are introduced in Section \ref{s:pencils}. Part (ii) of Theorem \ref{t:main} is proved in Section \ref{s:iso}: the existence and uniqueness of the isomonodromic lifts and their dependence on $\e$ (Theorem \ref{t:flows}) follow from the vanishing of the cohomology of a line bundle of degree $g-1$ on $C$, which is the condition of general position, and the involutivity (Proposition \ref{p:inv}) from a computation with Lie brackets of lifts. The map $\Thb$ is studied in Section \ref{s:theta}. Axiom (J1) is proved in Section \ref{s:ham}, using the closed two-form defined by the intersection pairing on the spectral curve of $Q(\e)$, an idea due to Moy \cite{Moy}: the contraction of this form with an isomonodromic vector vanishes on the vertical vectors, and its restriction to the fibres of\/ $\pr$ has constant coefficients in the coordinates given by $\Thb$. The symmetries are treated in Section \ref{s:sym}, where the proof of Theorem \ref{t:main} is completed. The second part of the paper is concerned with periodicity and with the fibres of the period map. The statements are collected in Section \ref{S:s:statements}. The lattice $\Lambda$ is studied in Section \ref{S:s:lattices}; the continuation of the periods along paths in $\cP$, which gives the monodromy of the period map, in Section \ref{S:s:cont}; the fibres of\/ $\Theta$, by means of Abel's theorem, in Sections \ref{S:s:fibres} and \ref{S:s:count}; the symmetries in Section \ref{S:s:symproof}; and the comparison of the connection on different sheets in Section \ref{S:s:sheets}. That section uses the expression of the connection in terms of the first correction to the WKB periods, which is proved for all types in \cite[Theorem 1.5(i)]{Disc}; this is the only place where the present paper depends on a result of one of its supplements. Section \ref{s:compl} contains the proofs of Propositions \ref{p:poles} and \ref{p:image}.
+
+This version differs from that of 1 December 2026 as follows. The abstract is new, and Section \ref{s:intro} has been rewritten from Section \ref{ss:precise} on. Sections \ref{S:s:statements}--\ref{S:s:sheets} are the former supplement \emph{The oper Joyce structures: periodicity and the fibres of the period map} of 2 December 2026, with its statements renumbered $8.1$--$8.10$ in place of $1.1$--$1.10$, and with three changes of notation to avoid clashes with Sections \ref{s:quad}--\ref{s:sym}: the evaluation map of Section \ref{S:ss:sheets} is denoted by $\evm$, the map of Section \ref{S:s:count} by $\mAJ$, and the linear map of Lemma \ref{S:l:slice} by $L_w$. Section \ref{s:compl} is new. Sections \ref{s:quad}--\ref{s:sym} are unchanged, except that the auxiliary submanifold of Section \ref{ss:Omega}, which was called $\Lambda$, is now called $\cE$; the numbers of all statements and equations of the first version are unchanged, so that the references to them in the supplements \cite{Disc,ZP} remain valid.
+
 \section{Quadratic differentials}\label{s:quad}
 
 \subsection{Differentials and spectral curves}\label{ss:spectral}
@@ -755,14 +870,14 @@ In \textup{(b)} and \textup{(c)}, $G$ denotes a function which is holomorphic in
 
 Fix $\e$ with $0<|\e|<\e_0$, and let
 \[
-\Lambda=\{w\in W_0:c_j(\e)(w)=c_j(\e)(w_0)\text{ for every pole }P_j\text{ of even order}\}.
+\cE=\{w\in W_0:c_j(\e)(w)=c_j(\e)(w_0)\text{ for every pole }P_j\text{ of even order}\}.
 \]
-This is a closed submanifold of\/ $W_0$ of codimension $e$, since $c_j(\e)=\e^{-1}\mu_j-\ka_j$ and the $\ka_j$ are part of a coordinate system. By Definition \ref{d:iso} the vector fields $\xi_u(\e)$ are tangent to $\Lambda$. The vertical tangent vectors of\/ $\Lambda$ are the vertical vectors $V$ with $V(\ka_j)=0$ for all $j$, that is, those tangent to the leaf-fibres.
+This is a closed submanifold of\/ $W_0$ of codimension $e$, since $c_j(\e)=\e^{-1}\mu_j-\ka_j$ and the $\ka_j$ are part of a coordinate system. By Definition \ref{d:iso} the vector fields $\xi_u(\e)$ are tangent to $\cE$. The vertical tangent vectors of\/ $\cE$ are the vertical vectors $V$ with $V(\ka_j)=0$ for all $j$, that is, those tangent to the leaf-fibres.
 
 \begin{lemma}\label{l:secondkind}
-Let $w\in\Lambda$.
+Let $w\in\cE$.
 \begin{itemize}[leftmargin=2.4em]
-\item[(i)] If\/ $V\in T_w\Lambda$ is vertical, then the derivative $V(\Psi)=V(\vp(\e))/2\Psi$ of\/ $\Psi$ at fixed points of\/ $C_w$ is a meromorphic differential of the second kind on $\Sigma_w(\e)$, holomorphic away from the points $q_I^\pm$.
+\item[(i)] If\/ $V\in T_w\cE$ is vertical, then the derivative $V(\Psi)=V(\vp(\e))/2\Psi$ of\/ $\Psi$ at fixed points of\/ $C_w$ is a meromorphic differential of the second kind on $\Sigma_w(\e)$, holomorphic away from the points $q_I^\pm$.
 \item[(ii)] If\/ $\xi=\xi_u(\e)$ at $w$, with admissible lift $\Xi=(\xi_\alpha-A_\alpha)$, then
 \begin{equation}\label{e:Ru}
 \Lie_\Xi\Psi=\frac{R_u}{2\Psi},\qquad R_u:=\Lie_{A_\alpha}S_0-u_\alpha(S_0),
@@ -771,7 +886,7 @@ where $R_u$ is a meromorphic quadratic differential on $C_w$ which is holomorphi
 \end{itemize}
 \end{lemma}
 \begin{proof}
-(i) At a zero of\/ $\vp(\e)$ the function $\eta$ is a local coordinate on $\Sigma_w(\e)$ and $\dd x/\eta$ is holomorphic. At the points over $P_i$, Lemma \ref{l:Psi}(b),(c) shows that $\Psi$ is the sum of a term which is constant along the vertical vectors of\/ $\Lambda$, since these annihilate $\mu_j$ and $c_j(\e)$, and of a holomorphic term; so $V(\Psi)$ is holomorphic there. At $q_I^\pm$ the statement follows from Lemma \ref{l:Psi}(a) and Lemma \ref{l:residue}.
+(i) At a zero of\/ $\vp(\e)$ the function $\eta$ is a local coordinate on $\Sigma_w(\e)$ and $\dd x/\eta$ is holomorphic. At the points over $P_i$, Lemma \ref{l:Psi}(b),(c) shows that $\Psi$ is the sum of a term which is constant along the vertical vectors of\/ $\cE$, since these annihilate $\mu_j$ and $c_j(\e)$, and of a holomorphic term; so $V(\Psi)$ is holomorphic there. At $q_I^\pm$ the statement follows from Lemma \ref{l:Psi}(a) and Lemma \ref{l:residue}.
 
 (ii) Since $\Lie_\Xi Q(\e)=0$, we have $\Lie_\Xi\vp(\e)=-\Lie_\Xi S_0=\Lie_{A_\alpha}S_0-\xi_\alpha(S_0)$ by \eqref{e:LieXiQ}, and $\xi_\alpha(S_0)=u_\alpha(S_0)$ because $S_0$ is defined on $\cC$. This gives \eqref{e:Ru}, by \eqref{e:LiePsi}. The cochain $A$ is holomorphic away from the $q_I$ and $S_0$ is holomorphic, so $R_u$ is holomorphic away from the $q_I$, and $R_u/2\Psi$ is holomorphic at the zeros of\/ $\vp(\e)$ and at the points over the $P_i$, where $\Psi$ has poles. In an $S_0$-projective coordinate near $q_I$ we have $R_u=-\half A'''\,\dd x^2$ by \eqref{e:Lieproj}, and $A'''=-6f_Ih^{-4}+O(1)$. By Lemma \ref{l:Psi}(a),
 \begin{equation}\label{e:Rueta}
@@ -780,7 +895,7 @@ where $R_u$ is a meromorphic quadratic differential on $C_w$ which is holomorphi
 at $q_I^\pm$, and the coefficient of $h^{-1}$ vanishes because $c_1=c_0^2/s$.
 \end{proof}
 
-Now let $W\subset\Lambda$ be a contractible open neighbourhood of\/ $w_0$. Choose a symplectic basis $(A_i,B_i)$ of $H_1(\Sigma_{w_0}(\e),\bZ)$ represented by closed curves which avoid the zeros and poles of\/ $\vp(\e)$, and transport these curves to the surfaces $\Sigma_w(\e)$, $w\in W$, by continuity. The periods $\Pi_{A_i}=\oint_{A_i}\Psi$ and $\Pi_{B_i}=\oint_{B_i}\Psi$ are holomorphic functions on $W$, and
+Now let $W\subset\cE$ be a contractible open neighbourhood of\/ $w_0$. Choose a symplectic basis $(A_i,B_i)$ of $H_1(\Sigma_{w_0}(\e),\bZ)$ represented by closed curves which avoid the zeros and poles of\/ $\vp(\e)$, and transport these curves to the surfaces $\Sigma_w(\e)$, $w\in W$, by continuity. The periods $\Pi_{A_i}=\oint_{A_i}\Psi$ and $\Pi_{B_i}=\oint_{B_i}\Psi$ are holomorphic functions on $W$, and
 \begin{equation}\label{e:Omega}
 \Omega=\sum_i\dd\Pi_{A_i}\wedge\dd\Pi_{B_i}
 \end{equation}
@@ -789,11 +904,11 @@ is a closed holomorphic two-form on $W$.
 \begin{lemma}\label{l:Omega}
 Let $w\in W$.
 \begin{itemize}[leftmargin=2.4em]
-\item[(a)] For vertical vectors $V,V'\in T_w\Lambda$,
+\item[(a)] For vertical vectors $V,V'\in T_w\cE$,
 \[
 \Omega(V,V')=\pii\sum_{I=1}^d\big(V(q_I)\,V'(r_I)-V'(q_I)\,V(r_I)\big).
 \]
-\item[(b)] For a vertical vector $V\in T_w\Lambda$ and $\xi=\xi_u(\e)$ at $w$, $u\in T_{\pr(w)}M$, we have $\Omega(V,\xi)=0$.
+\item[(b)] For a vertical vector $V\in T_w\cE$ and $\xi=\xi_u(\e)$ at $w$, $u\in T_{\pr(w)}M$, we have $\Omega(V,\xi)=0$.
 \end{itemize}
 \end{lemma}
 \begin{proof}
@@ -820,7 +935,7 @@ because $c_1=c_0^2/s$ identically on $\cP$ by Lemma \ref{l:Psi}(a). The residue 
 \end{proof}
 
 \subsection{Proof of Proposition \ref{p:J1}}
-Let $u$ be a holomorphic vector field near $b_0$. By Lemma \ref{l:reform} it suffices to prove \eqref{e:closed} at $w_0$. Choose $\e$, $\Lambda$, $W$ and $\Omega$ as in Section \ref{ss:Omega}. Since $z_{\delta_j}=4\pi i\,\mu_j$ and $\theta_{\delta_j}=4\pi i\,\ka_j$, and each $\gamma^0_\mu$ is a rational combination of the $\delta_j$, the submanifold $\Lambda$ is given in the coordinates of Section \ref{ss:reform} by the equations $\theta^0_\mu-\e^{-1}z^0_\mu=\text{const}$. Hence $(z_i,z^0_\mu,\theta_i)$ are coordinates on $W$, the coordinate vector fields $\del_i=\del/\del\theta_i$ are vertical and tangent to $\Lambda$, and by \eqref{e:vcoord}, \eqref{e:uH}, \eqref{e:N} and Lemma \ref{l:reform}(i) the vector field $\xi=\xi_u(\e)$ on $W$ is
+Let $u$ be a holomorphic vector field near $b_0$. By Lemma \ref{l:reform} it suffices to prove \eqref{e:closed} at $w_0$. Choose $\e$, $\cE$, $W$ and $\Omega$ as in Section \ref{ss:Omega}. Since $z_{\delta_j}=4\pi i\,\mu_j$ and $\theta_{\delta_j}=4\pi i\,\ka_j$, and each $\gamma^0_\mu$ is a rational combination of the $\delta_j$, the submanifold $\cE$ is given in the coordinates of Section \ref{ss:reform} by the equations $\theta^0_\mu-\e^{-1}z^0_\mu=\text{const}$. Hence $(z_i,z^0_\mu,\theta_i)$ are coordinates on $W$, the coordinate vector fields $\del_i=\del/\del\theta_i$ are vertical and tangent to $\cE$, and by \eqref{e:vcoord}, \eqref{e:uH}, \eqref{e:N} and Lemma \ref{l:reform}(i) the vector field $\xi=\xi_u(\e)$ on $W$ is
 \[
 \xi=\sum_iu(z_i)\,\frac{\del}{\del z_i}+\sum_\mu u(z^0_\mu)\,\frac{\del}{\del z^0_\mu}+\sum_k\big(N_u^k+\e^{-1}u(z_k)\big)\frac{\del}{\del\theta_k}
 \]
@@ -901,10 +1016,500 @@ By \eqref{e:tauQ0}, \eqref{e:scaling} and the second relation, Lemma \ref{l:natu
 so that $(\hat m_s)_*h_u=h_{(m_s)_*u}$. Differentiating at $s=0$ gives $[E,h_u]=h_{[Z,u]}$.
 \end{proof}
 
-\subsection{Proof of Theorem \ref{t:main}}
+\subsection{Proof of Theorem \ref{t:main}}\label{ss:proofmain}
 (i) is Corollary \ref{c:etale} together with Lemma \ref{l:iota}; that $\Thb$ commutes with the projections is clear from its definition. (ii) is Theorem \ref{t:flows}, Proposition \ref{p:inv} and Corollary \ref{c:etale}. In (iii), axiom (J1) is Proposition \ref{p:J1}, (J3) is Lemma \ref{l:E}, and (J4) is Lemma \ref{l:iota}.
 
 For the last statement, recall that $X^\#$ and $\Xb$ are the quotients of\/ $X$ by the local systems of groups $\pii\,\flat(\Gamma)\subset\pi i\,\Gamma^\vee$ of translations of the fibres, where $\flat(\gamma)=\langle\gamma,-\rangle$. Hence the natural map $X^\#\to\Xb$ is a covering map; it commutes with $\iota$, and the vector fields $v_u$, $u^H$, $E$ and the Poisson brackets on the two spaces correspond under it. Therefore the projection $Y=\cP\times_{\Xb}X^\#\to\cP$ is a covering map, $Y$ is a complex manifold, the projection $\Theta\colon Y\to X^\#$ is a local biholomorphism because $\Thb$ is, and $\iota_Y=\iota_\cP\times\iota$ is a well-defined involution of\/ $Y$ with $\Theta\circ\iota_Y=\iota\circ\Theta$. The pull-backs to $Y$ by $\Theta$ of the objects $v_u$, $u^H$, $E$ and of the bracket are the pull-backs along $Y\to\cP$ of the corresponding objects on $\cP$. The axioms (J0), (J1) and (J3) are local, and (J4) is compatible with the covering map since $\iota_Y$ covers $\iota_\cP$; so they hold for the pull-back $h_Y$ of\/ $h$, by (ii) and (iii). \qed
+
+\section{The lattice of translations and the fibres of the period map: statements}\label{S:s:statements}
+
+\subsection{Setting and notation}\label{S:ss:setting}
+In Sections \ref{S:s:statements}--\ref{S:s:sheets} we determine the group of translations modulo which the period map of Section \ref{s:theta} is single-valued, and the fibres of the resulting map; this proves Theorem \ref{t:final}. The statements are collected in this section and proved in the following ones. We keep the notation of Sections \ref{s:quad}--\ref{s:sym}. Thus $(g,m)$ satisfies \eqref{e:stable}, $M$ is a manifold as in Assumption \ref{a:M}, $\rho\colon\Sigma_b\to C_b$ is the spectral curve of the differential $b=(C_b,P,Q_0)$, with involution $\sigma$ and tautological form $\la$, and $\Gamma_b=H_1(\Sigma_b^\circ,\bZ)^-$. We write $X=T_M$, so that $X_b=\Hom(\Gamma_b,\bC)$, and $\pr\colon\cP\to M$ for the manifold of pencils of opers (Definition \ref{d:P}); $\cP_b=\pr^{-1}(b)$. For a pencil $w=(Q_1,Q_2)$ over $b$, with apparent singularities $q_1,\dots,q_d$, we have the differential $\vth=\vth_w=-Q_1/2\la$ on $\Sigma_b$ (Lemma \ref{l:vth}), the points $q_I^\pm$ over $q_I$, at which $\vth$ has the residues $\pm\half$, and the angles $\ka_j=\Res_{P_j^+}\vth$. We put
+\[
+D_w=\sum_{I=1}^dq_I^+,
+\]
+an effective divisor of degree $d$ on $\Sigma_b$, and write $\ka(w)=(\ka_j)$.
+
+All the constructions of Sections \ref{s:quad}--\ref{s:sym} are local on $M$. In Sections \ref{S:s:statements}--\ref{S:s:sheets} we assume in addition that $M$ is connected and that the family of spectral curves is differentiably trivial, compatibly with the involutions and with the points over the poles; this holds on every contractible open subset of a manifold as in Assumption \ref{a:M}. Thus the surfaces $\Sigma_b$ are identified with one another, up to isotopy, and the local systems $\Gamma$ and $H_1(\Sigma_b,\bZ)$ are constant.
+
+For $b\in M$ put $H=H_1(\Sigma_b,\bZ)$, a unimodular lattice of rank $2(g+d)$ under the intersection form, and let $H^\pm$ be the sublattices on which $\sigma_*=\pm1$. Let $j\colon\Gamma\to H^-$ be the map induced by the inclusion $\Sigma_b^\circ\subset\Sigma_b$; by Lemma \ref{l:lattice} its kernel is the kernel $K$ of the form on $\Gamma$, the form on $\Gamma$ is the pull-back of that of\/ $H$, and the image $\Gb=j(\Gamma)$ has finite index in $H^-$. The intersection form is normalised as follows: $\langle c,c'\rangle=1$ if the oriented curves $c,c'$ meet once, transversally, and their tangent vectors, in this order, form a positively oriented basis. Let $J_C=\Pic^0(C_b)$, and let $\JC\subset\Pic^0(\Sigma_b)$ be its image under pull-back. Finally
+\[
+\cV=\cV_b=H^0\big(C_b,K_{C_b}^2(\textstyle\sum_in_iP_i)\big),
+\]
+a vector space of dimension $d$, by \eqref{e:rr}. By \eqref{e:stable} we have $d=3g-3+\sum_in_i\ge g$. If\/ $d=0$ then $g=0$, $H=0$, there are no apparent singularities, and all the statements below are trivial; the reader may assume $d\ge1$.
+
+\subsection{The lattice of translations}\label{S:ss:lattice}
+For $\beta\in H$ let $t_\beta$ be the translation of the fibre $X_b$ by the homomorphism
+\[
+\gamma\longmapsto\pii\,\langle\beta,j(\gamma)\rangle\qquad(\gamma\in\Gamma_b).
+\]
+For $\beta=j(\gamma')$ this is the translation $t_{\gamma'}$ of Section \ref{ss:pjs}. We put
+\[
+\Lambda=\{t_\beta:\beta\in H\}\ \supset\ \Ham=\{t_{\gamma}:\gamma\in\Gamma\},
+\]
+so that $X^\#=X/\Ham$ in the notation of Section \ref{ss:pjs}, and $\Ham\subset\Lambda\subset\pii\,\Gamma^\vee\subset\pi i\,\Gamma^\vee$, where $\Gamma^\vee=\Hom(\Gamma,\bZ)$. Let $s$ be the number of poles of odd order.
+
+\begin{proposition}\label{S:p:lattice}
+\textup{(i)} $t_\beta=0$ if and only if\/ $\beta\in H^+$, and
+\[
+\Lambda=\big\{\pii\,\tau\circ j:\tau\in\Hom(H^-,\bZ)\big\};
+\]
+that is, $\Lambda$ consists of the elements of\/ $\pii\,\Gamma^\vee$ which vanish on $K$ and extend to integral homomorphisms on $H^-$. If\/ $m=\emptyset$ then $\Lambda=\pii\,\Gamma^\vee$.
+
+\textup{(ii)} $\Lambda/\Ham\cong H/(H^+\oplus\Gb)$, and there is an exact sequence
+\[
+0\longrightarrow H^-/\Gb\longrightarrow\Lambda/\Ham\longrightarrow H_1(C_b,\bZ/2)\longrightarrow0,
+\]
+in which the second map sends the class of\/ $t_\beta$ to the reduction of\/ $\rho_*\beta$ modulo $2$.
+
+\textup{(iii)} $H^-/\Gb\cong(\bZ/2)^{s-1}$ if\/ $s\ge1$, and $\Gb=H^-$ if\/ $s=0$. Hence $\Lambda/\Ham$ is a finite group of order $2^{2g+\max(s-1,0)}$.
+\end{proposition}
+
+The vector fields $v_u$, $u^H$ and $E$ on $X$ and the Poisson bracket on its fibres are invariant under all translations by flat sections (Section \ref{ss:multi}), and $\iota$ normalises $\Lambda$; so all of them descend to $X/\Lambda$, and the maps $X^\#\to X/\Lambda\to\Xb=X/\pi i\,\Gamma^\vee$ are covering maps under which these objects correspond.
+
+\subsection{The period map}\label{S:ss:period}
+Recall from Section \ref{s:theta} that near any point of\/ $\cP$ there are holomorphic functions $\theta_\gamma$, $\gamma\in\Gamma$, given by $\theta_\gamma(w)=\oint_{\gt}\vth_w$ for closed curves $\gt$ representing $\gamma$ in the complement of the points $q_I^\pm$, chosen continuously in $w$ and additively in $\gamma$. Such a collection $\theta=(\theta_\gamma)$ is a holomorphic map from an open subset of\/ $\cP$ to $X$ which lifts $\Thb$; we call it a \emph{branch} of\/ $\theta$. Two branches on a connected open set differ by a constant in $\pi i\,\Gamma^\vee$.
+
+\begin{theorem}\label{S:t:mono}
+\textup{(i)} $\cP$ and its fibres $\cP_b$ are connected.
+
+\textup{(ii)} Let $\ell$ be a loop in $\cP$ based at $w$, and let $c(\ell)\in H$ be the class of the closed $1$-chain on $\Sigma$ traced by the divisor $D$ along $\ell$. Analytic continuation along $\ell$ takes every branch $\theta$ at $w$ to $\theta+t_{c(\ell)}$.
+
+\textup{(iii)} Every class in $H$ is of the form $c(\ell)$ for a loop $\ell$ in the fibre $\cP_b$ through $w$. Hence the monodromy group of the branches of\/ $\theta$ on $\cP$, and on each fibre $\cP_b$, is $\Lambda$.
+
+\textup{(iv)} Consequently $\Thb$ lifts to a holomorphic map
+\[
+\Theta\colon\cP\longrightarrow X/\Lambda,
+\]
+which is a local biholomorphism commuting with the projections to $M$, and it does not lift to $X/\Lambda'$ for any proper subgroup $\Lambda'$ of\/ $\Lambda$. The lift is unique up to the translations by constants in $\pi i\,\Gamma^\vee/\Lambda$, and it can be chosen so that $\Theta\circ\iota_\cP=\iota\circ\Theta$; with this condition it is unique up to the translations by the elements of order two of\/ $\pi i\,\Gamma^\vee/\Lambda$.
+\end{theorem}
+
+We fix a lift $\Theta$ with $\Theta\circ\iota_\cP=\iota\circ\Theta$. Statements such as $\Theta(w)=\Theta(w')$ do not depend on the choice.
+
+\begin{corollary}\label{S:c:main}
+Theorem \ref{t:main} holds with $\Xb$ replaced by $X/\Lambda$ and $\Thb$ by $\Theta$, with the same connection $h$. Let
+\[
+\widetilde Y=\cP\times_{X/\Lambda}X^\#,
+\]
+with the projection $\widetilde\Theta\colon\widetilde Y\to X^\#$, the involution $\iota_\cP\times\iota$ and the pull-back $\tilde h$ of\/ $h$. Then $\widetilde Y\to\cP$ is a finite covering with group $\Lambda/\Ham$, $(\widetilde Y,\widetilde\Theta,\iota_\cP\times\iota,\tilde h)$ is a multivalued Poisson Joyce structure on $M$ in the sense of Definition \ref{d:multi}, and the group $\Lambda/\Ham$ acts on $\widetilde Y$ by deck transformations which preserve $\tilde h$ and cover the translations of\/ $X^\#$ by the elements of\/ $\Lambda/\Ham$.
+\end{corollary}
+
+In particular, wherever $\Theta$ is injective the connection is invariant under the translations by $\Lambda$, and not only under those by $\Ham$ as axiom (J2) requires. By Proposition \ref{S:p:lattice} this is the analogue of the action of\/ $H_1(C,\bZ/2)$ in \cite{BJQ}, enlarged by the group $(\bZ/2)^{s-1}$ when there are $s\ge2$ poles of odd order; for $m=\emptyset$ the space $X/\Lambda$ is the quotient of\/ $T_M$ by $\pii$ times the full dual lattice.
+
+The map $\Thb$ only records the periods of\/ $\vth$ modulo $\pi i$. When there are poles this ambiguity can also be removed in the following way, which we record for completeness.
+
+\begin{proposition}\label{S:p:can}
+Assume $l\ge1$, and let $w\in\cP_b$. Every $\gamma\in\Gamma_b$ is the image of a class $\gt\in H_1(\Sigma_b^\circ\setminus\{q_I^\pm\},\bZ)$ with $\sigma_*\gt=-\gt$, and $\oint_{\gt}\vth_w$ is determined by $\gamma$ modulo $\pii$. This defines a homomorphism $\Gamma_b\to\bC/\pii\,\bZ$, and so a holomorphic map $\Theta^{\mathrm{can}}\colon\cP\to X/\pii\,\Gamma^\vee$ which lifts $\Thb$ and satisfies $\Theta^{\mathrm{can}}\circ\iota_\cP=\iota\circ\Theta^{\mathrm{can}}$.
+\end{proposition}
+
+\subsection{The fibres of the period map}\label{S:ss:fibres}
+Let $U_b\subset\Sym^d(\Sigma_b)$ be the set of the divisors $D_w$, $w\in\cP_b$: the effective divisors $\sum_Iq_I^+$ whose points lie in $\Sigma_b^\circ$, are not zeros of\/ $\la$, have distinct images $q_I=\rho(q_I^+)$ in $C_b$, and satisfy the second condition of \eqref{e:generic}. It is the complement of a proper closed analytic subset. Two effective divisors $D,D'$ of degree $d$ on $\Sigma_b$ will be called \emph{equivalent modulo $C$} if\/ $\cO(D'-D)\in\JC$; we write $\cA(D)$ for the set of the divisors equivalent to $D$ modulo $C$.
+
+\begin{theorem}\label{S:t:fibre}
+Let $w,w'\in\cP_b$, with divisors $D,D'$ and differentials $\vth,\vth'$. The following are equivalent.
+\begin{itemize}[leftmargin=2.4em]
+\item[\textup{(a)}] $\Theta(w)=\Theta(w')$.
+\item[\textup{(b)}] $\ka(w)=\ka(w')$; there are a divisor $J$ of degree $0$ on $C_b$ and a meromorphic function $f$ on $\Sigma_b$ with
+\[
+\Div f=D'-D-\rho^*J;\qquad\text{and}\qquad\vth'=\vth+\half\,\dlog\frac{f}{\sigma^*f}.
+\]
+\end{itemize}
+Moreover, for every $w\in\cP_b$ and every $D'\in\cA(D_w)\cap U_b$ there is exactly one $w'\in\cP_b$ with $D_{w'}=D'$ which satisfies \textup{(b)}. Thus $w'\mapsto D_{w'}$ is a bijection from $\cP_b\cap\Theta^{-1}(\Theta(w))$ onto $\cA(D_w)\cap U_b$.
+\end{theorem}
+
+The function $f/\sigma^*f$ in (b) has the divisor $D'-\sigma D'-D+\sigma D$, so it is determined by $D$ and $D'$ up to a constant factor.
+
+\begin{theorem}\label{S:t:count}
+\textup{(i)} Every fibre of\/ $\Theta$ has at most $2^g$ points.
+
+\textup{(ii)} For every $b\in M$ there is a dense open subset $U_b^0$ of\/ $U_b$, which is a union of equivalence classes modulo $C$, such that the fibre of\/ $\Theta$ through $w$ has exactly $2^g$ points whenever $D_w\in U_b^0$.
+
+\textup{(iii)} If\/ $g=0$ then $\Theta$ is injective, hence an open embedding $\cP\to X/\Lambda$.
+\end{theorem}
+
+Thus in genus $0$ the oper structure is a Poisson Joyce structure on $M$ in the sense of Definition \ref{d:pjs}, with a connection which is holomorphic on the open subset $\Theta(\cP)$ of\/ $X/\Lambda$; equivalently, a holomorphic connection on the preimage of this set in $X$ which satisfies (J0)--(J4) and is invariant under $\Lambda$.
+
+\subsection{The involution and the Euler vector field}\label{S:ss:sym}
+The involution $\iota_\cP$, which sends $(Q_1,Q_2)$ to $(-Q_1,Q_2)$, and the vector field $E$ are defined on $\cP$ itself, and by Lemmas \ref{l:iota} and \ref{l:E} the axioms (J3) and (J4) hold for them. The flow of\/ $E$ is the local flow $\hat m_s$ constructed in the proof of Lemma \ref{l:E}: up to isomorphisms $\tau_s$ of the curves, it multiplies $Q_0$ by $e^{2s}$ and $Q_1$ by $e^s$, and fixes $Q_2$.
+
+\begin{proposition}\label{S:p:sym}
+\textup{(i)} The flow $\hat m_s$ of\/ $E$ on $\cP$ covers the flow of the Euler vector field of\/ $X/\Lambda$, and maps the fibres of\/ $\Theta$ bijectively onto fibres of\/ $\Theta$; the isomorphisms $\tau_s$ of the spectral curves which it induces take $D_w$ to $D_{\hat m_s(w)}$.
+
+\textup{(ii)} $D_{\iota_\cP(w)}=\sigma(D_w)$, and $\iota_\cP$ maps the fibre of\/ $\Theta$ over $x\in X/\Lambda$ bijectively onto the fibre over $\iota(x)$. If\/ $d\ge1$, the involution $\iota_\cP$ has no fixed points. Hence it then acts freely on the fibre of\/ $\Theta$ over every point $x$ with $\iota(x)=x$; and if\/ $g=0$ and $d\ge1$ the image of\/ $\Theta$ contains no such point, that is, no point of\/ $X_b/\Lambda$ represented by an element of\/ $\half\Lambda$.
+\end{proposition}
+
+\subsection{The connection on different sheets}\label{S:ss:sheets}
+Let $w\ne w'$ be pencils over $b$ with $\Theta(w)=\Theta(w')$. Since $\Theta$ is a local biholomorphism there are neighbourhoods $\cN$ of\/ $w$ and $\cN'$ of\/ $w'$ in $\cP$ and a unique biholomorphic map $\Phi\colon\cN\to\cN'$ with $\Phi(w)=w'$ and $\Theta\circ\Phi=\Theta$. We say that the connection \emph{agrees on the two sheets} if\/ $\Phi_*h_u=h_u$ on $\cN'$ for all vector fields $u$ on $M$, for some choice of\/ $\cN$. If this holds for all such pairs, $h$ is the pull-back by $\Theta$ of a connection on the open set $\Theta(\cP)$, and we say that $h$ \emph{descends}.
+
+Let $C_b^\circ$ be the complement in $C_b$ of the zeros and poles of\/ $Q_0$, and define
+\[
+\evm=\evm_b\colon C_b^\circ\longrightarrow\cV^*,\qquad \evm(q)(\vp)=\frac{\vp}{Q_0}(q),
+\]
+the value at $q$ of the meromorphic function $\vp/Q_0$. Consider the condition
+\begin{itemize}[leftmargin=2.4em]
+\item[(E)] the set $F_b$ of the points $q\in C_b^\circ$ for which there is a point $q''\ne q$ of\/ $C_b^\circ$ with $\evm(q'')=\evm(q)$ is finite.
+\end{itemize}
+
+\begin{theorem}\label{S:t:sheets}
+Let $w\ne w'$ be pencils over $b$ with $\Theta(w)=\Theta(w')$, with apparent singularities $q_I$ and $q'_J$, and suppose that the connection agrees on the two sheets. Then
+\begin{equation}\label{S:e:char}
+\{\evm(q_1),\dots,\evm(q_d)\}=\{\evm(q'_1),\dots,\evm(q'_d)\}\qquad\text{as subsets of }\cV^* .
+\end{equation}
+If\/ \textup{(E)} holds at $b$, there is a dense open subset of\/ $U_b$ such that \eqref{S:e:char} fails for all such pairs with $D_w$ in it. Consequently, if\/ $g\ge1$ and \textup{(E)} holds at some point of\/ $M$, the connection $h$ does not descend.
+\end{theorem}
+
+\begin{proposition}\label{S:p:E}
+\textup{(i)} If the line bundle $K_C^2(\sum_in_iP_i)$ is very ample then \textup{(E)} holds, with $F_b=\emptyset$. This is the case if\/ $g\ge3$; if\/ $g=2$ and $m\ne\emptyset$; if\/ $g=1$ and $d\ge3$; and if\/ $g=0$ and $d\ge2$.
+
+\textup{(ii)} Let $g=1$ and $d=2$, so that $(g,m)$ is $(1,(3))$, $(1,(4))$ or $(1,(2,2))$, and let $\iota_N$ be the involution of\/ $C_b$ whose quotient map is defined by the pencil $|\sum_in_iP_i|$. Then \textup{(E)} holds at $b$ if and only if\/ $\iota_N^*Q_0\ne Q_0$. This is always the case for the type $(1,(3))$.
+
+\textup{(iii)} Condition \textup{(E)} fails for the types $(1,(2))$ and $(2,\emptyset)$.
+\end{proposition}
+
+The types with $g\ge1$ are thus all covered by Theorem \ref{S:t:sheets}, with the exception of\/ $(1,(2))$ and $(2,\emptyset)$, and with the proviso in (ii) for $(1,(4))$ and $(1,(2,2))$, where the theorem applies as soon as $M$ contains a differential which is not invariant under $\iota_N$. For the two exceptional types we have the following.
+
+\begin{proposition}\label{S:p:exc}
+\textup{(i)} Let $(g,m)=(1,(2))$, so that $d=1$. Let $\jmath$ be the involution of\/ $C_b$ which fixes the pole, and $\tau$ its lift to $\Sigma_b$ with $\tau^*\la=\la$. Then $\jmath^*Q_0=Q_0$, the fibre of\/ $\Theta$ through a pencil $w$ with $D_w=q^+$ consists of the two pencils $w$ and $\jmath^*w=(\jmath^*Q_1,\jmath^*Q_2)$, the latter with divisor $\tau(q^+)\ne q^+$, and $w\mapsto\jmath^*w$ preserves the connection. Hence $h$ descends: the oper structure is a Poisson Joyce structure with connection holomorphic on $\Theta(\cP)\subset X/\Lambda$.
+
+\textup{(ii)} Let $(g,m)=(2,\emptyset)$, so that $d=3$. Let $\jmath$ be the hyperelliptic involution of\/ $C_b$ and $\tilde\jmath$ its lift to $\Sigma_b$ with $\tilde\jmath^*\la=\la$. For $D=q_1^++q_2^++q_3^+$ and $I\ne J$ let $D_{IJ}$ be the divisor obtained from $D$ by replacing $q_I^+$ and $q_J^+$ by $\tilde\jmath(q_I^+)$ and $\tilde\jmath(q_J^+)$. Then
+\[
+\cA(D)\supset\{D,\,D_{12},\,D_{13},\,D_{23}\},
+\]
+with equality for $D\in U_b^0$, whereas the divisors obtained by applying $\tilde\jmath$ to one or to all three of the points are not equivalent to $D$ modulo $C$. The relation \eqref{S:e:char} holds for every pair of pencils with divisors $D$ and $D_{IJ}$, hence for all pairs of pencils in the same fibre of\/ $\Theta$ with divisors in $U_b^0$.
+\end{proposition}
+
+\section{The lattices}\label{S:s:lattices}
+
+We prove Proposition \ref{S:p:lattice}. Write $H_C=H_1(C,\bZ)$, let $\rho_*\colon H\to H_C$ be the push-forward, and let $\tr\colon H_C\to H$ be the transfer, which sends the class of a cycle to the class of its preimage. Then
+\begin{equation}\label{S:e:transfer}
+\rho_*\circ\tr=2,\qquad\tr\circ\rho_*=1+\sigma_*,\qquad\langle\tr(a),y\rangle_\Sigma=\langle a,\rho_*y\rangle_C
+\end{equation}
+for $a\in H_C$ and $y\in H$. The differential $Q_0$ has $4g-4+\sum_im_i>0$ zeros, so $\rho$ is branched.
+
+\begin{lemma}\label{S:l:push}
+\textup{(i)} $\rho_*$ is surjective, with kernel $H^-$.
+
+\textup{(ii)} $\rho_*(H^+)=2H_1(C,\bZ)$, and $\rho_*$ induces an isomorphism $H/(H^+\oplus H^-)\to H_1(C,\bZ/2)$.
+
+\textup{(iii)} The orthogonal complement of\/ $H^-$ in $H$ is $H^+$, and every homomorphism $H^-\to\bZ$ is of the form $\langle\beta,-\rangle$ for some $\beta\in H$.
+\end{lemma}
+\begin{proof}
+(i) A closed curve in $C$ which avoids the branch points either lifts to a closed curve in $\Sigma$, or does so after it has been composed with a small loop around a branch point, joined to it by an arc; this does not change its class in $H_1(C,\bZ)$. So $\rho_*$ is surjective. If $\rho_*x=0$ then $x+\sigma_*x=\tr\rho_*x=0$; conversely $\rho_*x=\rho_*\sigma_*x=-\rho_*x$ for $x\in H^-$, and $H_1(C,\bZ)$ is torsion-free.
+
+(ii) Since $\rho_*(x+\sigma_*x)=2\rho_*x$, (i) gives $2H_1(C,\bZ)\subset\rho_*(H^+)$. Conversely let $x\in H^+$. For $y\in H$, \eqref{S:e:transfer} gives $\langle\rho_*x,\rho_*y\rangle_C=\langle\tr\rho_*x,y\rangle_\Sigma=2\langle x,y\rangle_\Sigma$. By (i) the functional $\langle\rho_*x,-\rangle_C$ is therefore even on $H_1(C,\bZ)$, and $\rho_*x\in2H_1(C,\bZ)$ because the form of\/ $C$ is unimodular. Hence $\rho_*$ induces a surjection $H/(H^+\oplus H^-)\to H_1(C,\bZ/2)$. If $\rho_*x\in2H_1(C,\bZ)$ then $\rho_*x=\rho_*x^+$ for some $x^+\in H^+$, and $x-x^+\in H^-$ by (i); so this map is injective.
+
+(iii) For $x\in H^+$ and $y\in H^-$ we have $\langle x,y\rangle=\langle\sigma_*x,\sigma_*y\rangle=-\langle x,y\rangle$. Thus $H^+$ lies in the orthogonal complement of\/ $H^-$; both are saturated subgroups of\/ $H$ of rank $2g$, the form being non-degenerate on $H^-\otimes\bQ$ (Lemma \ref{l:lattice}), so they are equal. Since $H^-$ is saturated it is a direct summand of\/ $H$, so every homomorphism $H^-\to\bZ$ extends to $H$, and is of the form $\langle\beta,-\rangle$ because $H$ is unimodular.
+\end{proof}
+
+\begin{proof}[Proof of Proposition \ref{S:p:lattice}\textup{(i), (ii)}]
+The homomorphism $t_\beta$ vanishes if and only if\/ $\beta$ is orthogonal to $\Gb$, that is, to $H^-$, since $\Gb$ has finite index in $H^-$; by Lemma \ref{S:l:push}(iii) this means $\beta\in H^+$. The description of\/ $\Lambda$ also follows from Lemma \ref{S:l:push}(iii). If\/ $m=\emptyset$ then $\Sigma^\circ=\Sigma$, $\Gamma=H^-$ and $j$ is the identity, so $\Lambda=\pii\,\Gamma^\vee$. This proves (i). By (i) the map $\beta\mapsto t_\beta$ induces an isomorphism $H/H^+\to\Lambda$ which takes $(H^+\oplus\Gb)/H^+$ onto $\Ham$; hence $\Lambda/\Ham\cong H/(H^+\oplus\Gb)$, and (ii) follows from Lemma \ref{S:l:push}(ii).
+\end{proof}
+
+\begin{proof}[Proof of Proposition \ref{S:p:lattice}\textup{(iii)}]
+If\/ $l=0$ then $\Gb=H^-$. Let $l\ge1$, put $S=\rho^{-1}(P)$, and let $S_{\mathrm{odd}}\subset S$ be the set of the $s$ points over the poles of odd order, which are the points of\/ $S$ fixed by $\sigma$. The kernel $K_0$ of\/ $H_1(\Sigma^\circ,\bZ)\to H$ is generated by the classes $\alpha_p$, $p\in S$, of small loops, with the single relation $\sum_p\alpha_p=0$.
+
+Let $\bar\gamma\in H^-$, and let $c\in H_1(\Sigma^\circ,\bZ)$ be a class with image $\bar\gamma$. Then $c+\sigma_*c\in K_0$ is invariant under $\sigma_*$. Write $c+\sigma_*c=\sum_pa_p\alpha_p$. The invariance says that $a_{\sigma(p)}-a_p$ is an integer $t$ independent of\/ $p$; replacing $p$ by $\sigma(p)$ gives $t=-t$, so $a_{\sigma(p)}=a_p$ for all $p$. The integers $a_p$ are determined up to the addition of a common integer, and if\/ $c$ is replaced by $c+\sum_pk_p\alpha_p$ they change by $k_p+k_{\sigma(p)}$. Hence
+\[
+o(\bar\gamma)=\big(a_p\bmod2\big)_{p\in S_{\mathrm{odd}}}\in(\bZ/2)^{S_{\mathrm{odd}}}\big/\langle(1,\dots,1)\rangle
+\]
+depends only on $\bar\gamma$, and $o$ is a homomorphism on $H^-$. If\/ $o(\bar\gamma)=0$ we may arrange that $a_p$ is even for all $p\in S_{\mathrm{odd}}$; then there are integers $k_p$ with $k_p+k_{\sigma(p)}=-a_p$ for all $p\in S$, and $c+\sum_pk_p\alpha_p$ is an element of\/ $\Gamma$ with image $\bar\gamma$. Conversely $o$ vanishes on $\Gb$. So $H^-/\Gb$ is isomorphic to the image of\/ $o$. If\/ $s=0$ the target of\/ $o$ is trivial. If\/ $s\ge1$, let $p\in S_{\mathrm{odd}}$, and let $c$ be the class in $H_1(\Sigma^\circ,\bZ)$ of a lift of a simple closed curve in $C$ which bounds a disc containing $\rho(p)$, one zero of\/ $Q_0$, and no other zero or pole; the curve lifts to a closed curve because the covering has two branch points in the disc. The preimage of the disc is an annulus bounded by the two lifts, which contains $p$ and one ramification point of\/ $\rho$, so with a suitable orientation $c+\sigma_*c=\alpha_p$. Hence the image $\bar\gamma$ of\/ $c$ lies in $H^-$, and $o(\bar\gamma)$ is the class of the basis vector indexed by $p$. So $o$ is surjective, and its target has order $2^{s-1}$. The last statement of (iii) follows from (ii).
+\end{proof}
+\section{Continuation of the periods}\label{S:s:cont}
+
+\subsection{Pencils and differentials of the third kind}
+\begin{lemma}\label{S:l:third}
+\textup{(i)} The map $\vp\mapsto\vp/\la$ is an isomorphism from $\cV_b$ onto the space $H^0(\Sigma_b,K_{\Sigma_b})^-$ of holomorphic differentials $\omega$ on $\Sigma_b$ with $\sigma^*\omega=-\omega$. Such a differential vanishes at a point $q^+\in\Sigma_b^\circ$ which is not a zero of\/ $\la$ if and only if\/ $\vp$ vanishes at $\rho(q^+)$.
+
+\textup{(ii)} Let $D\in U_b$ and let $\ka=(\ka_j)$ be complex numbers, one for each pole of even order. The map $w\mapsto\vth_w$ is a bijection from the set $\cP_b(D,\ka)$ of the pencils over $b$ with $D_w=D$ and $\ka(w)=\ka$ onto the set of the meromorphic differentials $\vth$ on $\Sigma_b$ such that $\sigma^*\vth=-\vth$ and $\vth$ is holomorphic except for simple poles, with residues given by the divisor
+\begin{equation}\label{S:e:resdiv}
+\half(D-\sigma D)+\sum_j\ka_j\,(P_j^+-P_j^-).
+\end{equation}
+Both sets are affine spaces over $\cV_b$, the pencil with first coefficient $Q_1+\vp$ corresponding to $\vth-\vp/2\la$.
+
+\textup{(iii)} The map $w\mapsto(D_w,\ka(w))$ makes $\cP_b$ into a bundle of affine spaces over $U_b\times\bC^e$. In particular $\cP_b$ is connected, and so is $\cP$.
+\end{lemma}
+\begin{proof}
+(i) Let $\omega$ be holomorphic and anti-invariant. Then $\la\omega$ is invariant, so it is the pull-back of a meromorphic quadratic differential $\vp$ on $C_b$. At a point where $\rho$ is unramified and $\la$ has neither a zero nor a pole, $\vp$ is holomorphic, and it vanishes if and only if\/ $\omega$ does. At a zero of\/ $Q_0$, in a coordinate $x$ on $C_b$ with $Q_0=x\,\dd x^2$, the function $y=\sqrt x$ is a coordinate on $\Sigma_b$, $\la=2y^2\,\dd y$ and $\omega=g(y)\,\dd y$ with $g$ even; so $\la\omega=2y^2g\,\dd y^2=\half g\,\dd x^2$ is holomorphic. At a pole of odd order $m_i=2k-1$, in a normal-form coordinate $x=t^2$, we have $\la=2t^{2-2k}\dd t$ and $\omega=g(t)\,\dd t$ with $g$ even, so $\la\omega=\half x^{-k}g\,\dd x^2$ has a pole of order at most $k=n_i$. At a pole of even order $\la$ has poles of order $n_i$ at the two points over it. Hence $\vp\in\cV_b$. The map $\omega\mapsto\la\omega$ is injective, and both spaces have dimension $d$, since the genus of\/ $\Sigma_b$ is $g+d$ and the invariant differentials are the pull-backs of those of\/ $C_b$.
+
+(ii) By Lemma \ref{l:vth} the differential $\vth_w$ has the stated properties. By Proposition \ref{p:charts}(i) and its proof, the first coefficients $Q_1$ of the pencils in $\cP_b(D,\ka)$ form an affine space over $\cV_b$, and for each of them there is exactly one $Q_2$. The differentials with the stated properties form an affine space over $H^0(\Sigma_b,K_{\Sigma_b})^-$. So the statement follows from (i).
+
+(iii) By Proposition \ref{p:charts}(ii) the map is a holomorphic submersion onto $U_b\times\bC^e$, and by (ii) its fibres are affine spaces, the affine structure being that of the coordinates $r_I$ by \eqref{e:O1}. The set $U_b$ is the complement of a proper analytic subset in the connected manifold $\Sym^d(\Sigma_b)$, hence connected. Finally $\pr\colon\cP\to M$ is a surjective submersion with connected fibres onto a connected manifold.
+\end{proof}
+
+\subsection{The variation formula}
+Let $w,w'\in\cP_b$, with divisors $D,D'$ and differentials $\vth,\vth'$, and let $c$ be a $1$-chain on $\Sigma_b$ with $\del c=D'-D$. Let $R\subset\Sigma_b$ be the finite set consisting of the points of\/ $\rho^{-1}(P)$ and of the supports of\/ $D$, $\sigma D$, $D'$ and $\sigma D'$. For a cycle $\gt$ in $\Sigma_b\setminus R$ put
+\begin{equation}\label{S:e:delta}
+\delta_c(\gt)=\oint_{\gt}(\vth'-\vth)+\pi i\,\langle c-\sigma c,\gt\rangle .
+\end{equation}
+Here the intersection number of the chain $c-\sigma c$ with $\gt$ is defined because the boundary of the chain lies in $R$; it depends only on the class of\/ $\gt$ in $H_1(\Sigma_b\setminus R,\bZ)$.
+
+\begin{lemma}\label{S:l:delta}
+\textup{(i)} $\delta_c$ vanishes on the classes of small loops around the points of the supports of\/ $D,\sigma D,D',\sigma D'$. Hence it induces a homomorphism $H_1(\Sigma_b^\circ,\bZ)\to\bC$, and by restriction an element of\/ $X_b=\Hom(\Gamma_b,\bC)$, again denoted by $\delta_c$.
+
+\textup{(ii)} If\/ $z$ is a cycle on $\Sigma_b$ then $\delta_{c+z}=\delta_c+t_z$ on $\Gamma_b$. Hence the class of\/ $\delta_c$ in $X_b/\Lambda$ depends only on $w$ and $w'$.
+\end{lemma}
+\begin{proof}
+(i) Let $\alpha$ be a small positively oriented loop around a point $p$, and let $a$ be an arc which starts at $p$ and crosses $\alpha$ once. The arc crosses from the left of\/ $\alpha$ to its right, so $\langle\alpha,a\rangle=-1$ and $\langle a,\alpha\rangle=1$. Hence, if the point $p$ has the coefficient $n_p$ in a divisor $\del c'$, then $\langle c',\alpha\rangle=-n_p$. The chain $c-\sigma c$ has the boundary $D'-\sigma D'-D+\sigma D$, and by \eqref{S:e:resdiv} the differential $\vth'-\vth$ has the residue $\half n_p$ at a point $p$ which has the coefficient $n_p$ in this divisor. So $\delta_c(\alpha)=\pi i\,n_p-\pi i\,n_p=0$. The kernel of\/ $H_1(\Sigma_b\setminus R,\bZ)\to H_1(\Sigma_b^\circ,\bZ)$ is generated by these loops.
+
+(ii) For $\gamma\in\Gamma_b$, represented by $\gt$, we have $\langle z-\sigma z,\gt\rangle=\langle z,\gamma\rangle-\langle z,\sigma_*\gamma\rangle=2\langle z,j(\gamma)\rangle$.
+\end{proof}
+
+By means of the trivialisation of Section \ref{S:ss:setting} we regard the spectral curves of all points of\/ $M$ as one differentiable surface $\Sigma$ with an involution, on which $\vth_w$ is, for every $w\in\cP$, a closed $1$-form away from its poles, depending continuously on $w$; the integral of\/ $\vth_w$ around the point $q_I^\pm(w)$ is $\pm\pi i$.
+
+\begin{lemma}\label{S:l:var}
+Let $w_t$, $0\le t\le1$, be a path in $\cP$, and let $c$ be the $1$-chain on $\Sigma$ traced by the divisor $D_{w_t}$, so that $\del c=D_{w_1}-D_{w_0}$. Let $\gamma\in\Gamma$ be represented by a cycle $\gt$ in $\Sigma^\circ$ which avoids the points $q_I^\pm(w_0)$ and $q_I^\pm(w_1)$, and let $\theta_\gamma$ be the branch at $w_0$ defined by $\gt$. Then its continuation along the path has at $w_1$ the value
+\[
+\oint_{\gt}\vth_{w_1}+\pi i\,\langle c-\sigma c,\gt\rangle .
+\]
+In particular, if the path lies in a fibre $\cP_b$, the continuation of a branch $\theta$ along it satisfies $\theta(w_1)-\theta(w_0)=\delta_c$, with $\delta_c$ as in Lemma \ref{S:l:delta} for $w=w_0$ and $w'=w_1$.
+\end{lemma}
+\begin{proof}
+We may deform the path, with fixed end points, so that the paths $q_I^\pm(w_t)$ are transverse to $\gt$ and meet it at finitely many times $t_1<\dots<t_N$, one point crossing at each. On each interval between these times the function $f(t)=\oint_{\gt}\vth_{w_t}$ is a continuation of the branch defined by $\gt$, by the definition of the branches in Section \ref{s:theta}. Near a time $t_k$, at which a point $q$ with $\oint_{\alpha_q}\vth=2\pi i\,r$, $r=\pm\half$, crosses $\gt$, let $\gt'$ be the cycle obtained from $\gt$ by pushing it locally across the path of\/ $q$, so that $q$ does not cross $\gt'$. Then $\oint_{\gt'}\vth_{w_t}$ is continuous near $t_k$, hence a continuation of a branch; it equals $f(t)$ before $t_k$, and after $t_k$ the point $q$ lies between the two cycles. If\/ $q$ crosses $\gt$ from its left to its right, $\gt'-\gt$ is then homologous to $\alpha_q$ in the complement of the poles, and the continuation exceeds $f$ by $2\pi i\,r$ after $t_k$; for a crossing from right to left the sign is opposite. A path which crosses $\gt$ from left to right has intersection number $+1$ with $\gt$ in the order $\langle\text{path},\gt\rangle$. The points with $r=\half$ trace the chain $c$ and those with $r=-\half$ the chain $\sigma c$, so the total correction is $\pi i\,\langle c,\gt\rangle-\pi i\,\langle\sigma c,\gt\rangle$. The last statement follows by \eqref{S:e:delta}, since the branch at $w_0$ has the value $\oint_{\gt}\vth_{w_0}$ there.
+\end{proof}
+
+\subsection{Proof of Theorem \ref{S:t:mono}}
+(i) is Lemma \ref{S:l:third}(iii).
+
+(ii) Since two branches differ by a constant, it suffices to consider the branch defined by cycles $\gt$ as in Lemma \ref{S:l:var}, applied to the loop $\ell$. Then $w_1=w_0$, the chain $c$ is a cycle of class $c(\ell)$, and the continued branch differs from the original one by $\pi i\,\langle c-\sigma c,\gt\rangle=\pii\,\langle c(\ell),j(\gamma)\rangle$, as in the proof of Lemma \ref{S:l:delta}(ii).
+
+(iii) By Lemma \ref{S:l:third}(iii) the fibre $\cP_b$ is a bundle of affine spaces over $U_b\times\bC^e$, so every loop in $U_b$ based at $D_w$ is the image of a loop in $\cP_b$ based at $w$. Since $U_b$ is the complement of a proper closed analytic subset of the connected complex manifold $\Sym^d(\Sigma_b)$, the map $\pi_1(U_b)\to\pi_1(\Sym^d(\Sigma_b))$ is surjective. Finally every class in $H$ is traced by a loop in $\Sym^d(\Sigma_b)$ along which one point of the divisor moves around a closed curve and the others are fixed. By (ii) the monodromy group is $\{t_c:c\in H\}=\Lambda$.
+
+(iv) By (ii) the branches of\/ $\theta$, composed with the projection $X\to X/\Lambda$, are single-valued; since $\cP$ is connected they define a holomorphic map $\Theta\colon\cP\to X/\Lambda$ lifting $\Thb$, determined up to a constant in $\pi i\,\Gamma^\vee/\Lambda$, and every lift of\/ $\Thb$ arises in this way. It is a local biholomorphism because $\Thb$ is (Corollary \ref{c:etale}) and $X/\Lambda\to\Xb$ is a covering map. If\/ $\Thb$ lifted to $X/\Lambda'$ with $\Lambda'\subset\Lambda$, the monodromy group of the branches would be contained in $\Lambda'$, so $\Lambda'=\Lambda$ by (iii).
+
+It remains to consider $\iota_\cP$. Since $\iota\circ\Thb\circ\iota_\cP=\Thb$ (Lemma \ref{l:iota}), the map $\iota\circ\Theta\circ\iota_\cP$ is another lift, so $\Theta\circ\iota_\cP=\iota\circ\Theta+c_0$ for a constant $c_0\in\pi i\,\Gamma^\vee/\Lambda$. To compute it let $w\in\cP_b$, and choose a path in $\cP_b$ from $w$ to $\iota_\cP(w)$. The pencil $\iota_\cP(w)$ has the differential $-\vth_w$, hence the divisor $\sigma D_w$. Let $a_I$ be an arc in $\Sigma_b$ from $q_I^+$ to a ramification point of\/ $\rho$, and $c'=\sum_I(a_I-\sigma a_I)$; then $\del c'=\sigma D_w-D_w$ and $\sigma c'=-c'$. The chain $c$ traced by the divisor along the path differs from $c'$ by a cycle. By Lemma \ref{S:l:var} and Lemma \ref{S:l:delta}(ii), for the branch $\theta$ at $w$ defined by cycles $\gt$,
+\[
+\theta_\gamma\big(\iota_\cP(w)\big)\equiv-\oint_{\gt}\vth_w+\pi i\,\langle c'-\sigma c',\gt\rangle=-\theta_\gamma(w)+\pii\,\langle c',\gt\rangle
+\]
+modulo $\Lambda$. Hence $c_0$ is the class of the element $\gamma\mapsto\pii\,\langle c',\gt\rangle$ of\/ $\pii\,\Gamma^\vee$, where $\gamma$ runs through a basis of\/ $\Gamma$. So $c_0=2k$ for some $k\in\pi i\,\Gamma^\vee/\Lambda$, and the lift $\Theta-k$ commutes with the involutions. A lift $\Theta+k'$ of this kind commutes with the involutions if and only if\/ $2k'=0$. \qed
+
+\subsection{Proof of Corollary \ref{S:c:main}}
+The objects $v_u$, $u^H$, $E$ and the bracket on $X/\Lambda$ and on $\Xb$ correspond under the covering map $X/\Lambda\to\Xb$, so their pull-backs to $\cP$ by $\Theta$ and by $\Thb$ are the same, and $\Theta\circ\iota_\cP=\iota\circ\Theta$ by the choice of\/ $\Theta$. Hence the three parts of Theorem \ref{t:main} hold for $\Theta$, part (i) by Theorem \ref{S:t:mono}(iv). The map $X^\#=X/\Ham\to X/\Lambda$ is a covering with group $\Lambda/\Ham$, which is finite by Proposition \ref{S:p:lattice}; so $\widetilde Y\to\cP$ is a covering with this group, and the rest follows as in the last part of the proof of Theorem \ref{t:main} in Section \ref{ss:proofmain}. The deck transformations are the maps $(w,x)\mapsto(w,x+a)$, $a\in\Lambda/\Ham$; they cover the identity of\/ $\cP$, so they preserve the pull-back $\tilde h$ of\/ $h$. \qed
+
+\subsection{Proof of Proposition \ref{S:p:can}}
+Let $S'$ be the set of the $2d$ points $q_I^\pm$. Since $l\ge1$ the surface $\Sigma_b^\circ$ is not compact, and the kernel of\/ $H_1(\Sigma_b^\circ\setminus S',\bZ)\to H_1(\Sigma_b^\circ,\bZ)$ is freely generated by the classes $\alpha_p$, $p\in S'$, which $\sigma_*$ permutes freely. Let $\gamma\in\Gamma_b$ and let $\gt_0$ be a class mapping to $\gamma$. Then $\gt_0+\sigma_*\gt_0=\sum_pa_p\alpha_p$ with $a_{\sigma(p)}=a_p$, and $\gt=\gt_0-\sum_Ia_{q_I^+}\alpha_{q_I^+}$ satisfies $\sigma_*\gt=-\gt$. Two such classes differ by an element $\sum_In_I(\alpha_{q_I^+}-\alpha_{q_I^-})$, on which the integral of\/ $\vth_w$ is $\pii\sum_In_I$. So $\oint_{\gt}\vth_w$ is well defined modulo $\pii$, and it is additive in $\gamma$ because sums of anti-invariant classes are anti-invariant. Locally on $\cP$ the classes $\gt$ can be chosen continuously, so the resulting map is given by branches of\/ $\theta$ and is holomorphic. The differential of\/ $\iota_\cP(w)$ is $-\vth_w$, with the same set $S'$, which gives the last statement. \qed
+\section{The fibres of the period map}\label{S:s:fibres}
+
+\subsection{Abel's theorem}
+We use Abel's theorem in the following form. Let $\Sigma$ be a compact Riemann surface.
+
+\begin{lemma}\label{S:l:abel}
+Let $F$ be a non-constant meromorphic function on $\Sigma$. There is a $1$-chain $c_F$ on $\Sigma$ with $\del c_F=\Div F$ such that
+\begin{equation}\label{S:e:abel}
+\frac1{\pii}\oint_{\gt}\dlog F=\langle\gt,c_F\rangle\qquad\text{and}\qquad\int_{c_F}\omega=0
+\end{equation}
+for every cycle $\gt$ in the complement of the support of\/ $\Div F$ and every holomorphic differential $\omega$ on $\Sigma$. If\/ $c$ is any $1$-chain with $\del c=\Div F$ for which the first relation of \eqref{S:e:abel} holds, then $c-c_F$ is a boundary, and $\int_c\omega=0$ for every holomorphic differential $\omega$.
+\end{lemma}
+\begin{proof}
+After multiplying $F$ by a constant of modulus one, which changes neither $\Div F$ nor $\dlog F$, we may assume that the positive real axis contains no critical value of\/ $F$ other than $0$ and $\infty$. Let $c_F$ be the preimage under $F$ of the positive real axis, oriented from $\infty$ to $0$, a union of arcs. Then $\del c_F=F^{-1}(0)-F^{-1}(\infty)=\Div F$, with multiplicities. For a holomorphic differential $\omega$, the integral of\/ $\omega$ over $c_F$ is the integral over the axis of the trace of\/ $\omega$ under $F$, a holomorphic differential on $\bP^1$, which is zero. The left-hand side of the first relation is the winding number of the closed curve $F\circ\gt$ around $0$, which is the number of its crossings of the positive real axis in the counter-clockwise direction minus the number of those in the clockwise direction. At a counter-clockwise crossing the axis, oriented towards $0$, crosses the curve from its right to its left, so the crossing contributes $+1$ to $\langle F\circ\gt,\text{axis}\rangle$; and $F$ preserves the orientation. This proves \eqref{S:e:abel}. If\/ $c$ is as in the last statement, then $c-c_F$ is a cycle which has intersection number zero with all cycles in the complement of a finite set. These represent all classes in $H_1(\Sigma,\bZ)$, so $c-c_F$ is a boundary, and $\int_c\omega=\int_{c_F}\omega=0$.
+\end{proof}
+
+\begin{lemma}\label{S:l:JC}
+Let $D,D'$ be effective divisors of degree $d$ on $\Sigma_b$ and $c$ a $1$-chain with $\del c=D'-D$. If\/ $\int_c\omega=0$ for every $\omega\in H^0(\Sigma_b,K_{\Sigma_b})^-$, then $\cO(D'-D)\in\JC$.
+\end{lemma}
+\begin{proof}
+Under the Abel--Jacobi isomorphism $\Pic^0(\Sigma_b)=H^0(\Sigma_b,K_{\Sigma_b})^*/H$ the class of\/ $D'-D$ is that of the functional $\ell=\int_c$, and for a divisor $J=\del k$ of degree $0$ on $C_b$ the class of\/ $\rho^*J$ is that of\/ $\omega\mapsto\int_{\rho^{-1}(k)}\omega=\int_k\Tr\omega$, where $\Tr$ is the trace, which vanishes on the anti-invariant differentials and satisfies $\Tr\rho^*\nu=2\nu$. A functional $\ell'$ which vanishes on $H^0(\Sigma_b,K_{\Sigma_b})^-$ is of the form $\omega\mapsto m(\Tr\omega)$, with $m(\nu)=\half\ell'(\rho^*\nu)$, and every functional $m$ on $H^0(C_b,K_{C_b})$ is of the form $\int_k$. Hence $\JC$ is the set of the classes of the functionals which vanish on $H^0(\Sigma_b,K_{\Sigma_b})^-$, and $\ell$ is such a functional.
+\end{proof}
+
+\subsection{Proof of Theorem \ref{S:t:fibre}}
+Let $w,w'\in\cP_b$. By Lemma \ref{S:l:third}(iii) there is a path from $w$ to $w'$ in $\cP_b$, and by Lemma \ref{S:l:var} and Lemma \ref{S:l:delta}(ii), $\Theta(w')-\Theta(w)$ is the class of\/ $\delta_c$ in $X_b/\Lambda$ for any $1$-chain $c$ with $\del c=D'-D$. So, by Lemma \ref{S:l:delta}(ii) again,
+\begin{equation}\label{S:e:crit}
+\Theta(w)=\Theta(w')\iff\text{there is a $1$-chain $c$ with $\del c=D'-D$ and $\delta_c=0$ on $\Gamma_b$.}
+\end{equation}
+
+(a) $\Rightarrow$ (b). Let $c$ be as in \eqref{S:e:crit}, and put $\eta=\vth'-\vth$. For a pole $P_j$ of even order, the class $\delta_j\in\Gamma_b$ is represented by the difference of small loops around $P_j^+$ and $P_j^-$, which do not meet $c$ or $\sigma c$; so $0=\delta_c(\delta_j)=4\pi i\,(\ka'_j-\ka_j)$, and $\ka(w')=\ka(w)$. Hence $\eta$ is holomorphic at the points over the poles of\/ $Q_0$, and by Lemma \ref{S:l:delta}(i) the formula \eqref{S:e:delta} defines a homomorphism $\delta_c\colon H=H_1(\Sigma_b,\bZ)\to\bC$. Since $\sigma^*\eta=-\eta$ and $\langle c-\sigma c,\sigma_*\gt\rangle=-\langle c-\sigma c,\gt\rangle$, we have $\delta_c\circ\sigma_*=-\delta_c$, so $\delta_c$ vanishes on $H^+$. It vanishes on $\Gb$ by assumption. As $H^+\oplus\Gb$ has finite index in $H$, it vanishes identically:
+\begin{equation}\label{S:e:etaper}
+\oint_{\gt}\eta=\pi i\,\langle\gt,c-\sigma c\rangle\qquad\text{for all cycles $\gt$ on $\Sigma_b$ which avoid the poles of\/ $\eta$.}
+\end{equation}
+In particular the periods of\/ $2\eta$ lie in $\pii\,\bZ$, so $2\eta=\dlog F$ for a meromorphic function $F$ on $\Sigma_b$, and $\Div F$ is the divisor of the residues of\/ $2\eta$, which is $D'-\sigma D'-D+\sigma D=\del(c-\sigma c)$ by \eqref{S:e:resdiv}. By \eqref{S:e:etaper} the chain $c-\sigma c$ satisfies the first relation of \eqref{S:e:abel}. If\/ $F$ is constant then $\eta=0$ and $w'=w$ by Lemma \ref{S:l:third}(ii), and (b) holds with $J=0$ and $f=1$. Otherwise Lemma \ref{S:l:abel} gives $\int_{c-\sigma c}\omega=0$ for all holomorphic $\omega$. For $\omega$ anti-invariant, $\int_{\sigma c}\omega=-\int_c\omega$, so $\int_c\omega=0$, and $\cO(D'-D)\in\JC$ by Lemma \ref{S:l:JC}. So there are a divisor $J$ of degree $0$ on $C_b$ and a meromorphic function $f$ on $\Sigma_b$ with $\Div f=D'-D-\rho^*J$. The function $f/\sigma^*f$ has the same divisor as $F$, so $\dlog F=\dlog(f/\sigma^*f)$ and $\vth'=\vth+\half\dlog(f/\sigma^*f)$.
+
+(b) $\Rightarrow$ (a). Let $J$ and $f$ be as in (b); if\/ $f$ is constant then $w'=w$, so let $f$ be non-constant, and let $c_f$ be the chain of Lemma \ref{S:l:abel}. Choose a $1$-chain $k$ on $C_b$ with $\del k=J$, and put $c=c_f+\rho^{-1}(k)$, where $\rho^{-1}(k)$ is the preimage chain; then $\del c=D'-D$, and $c-\sigma c=c_f-\sigma c_f$ because $\rho^{-1}(k)$ is invariant under $\sigma$. For a cycle $\gt$ which avoids the support of\/ $\Div f$ and its image under $\sigma$, \eqref{S:e:abel} gives
+\[
+\oint_{\gt}\half\,\dlog\frac{f}{\sigma^*f}=\pi i\,\langle\gt,c_f\rangle-\pi i\,\langle\sigma_*\gt,c_f\rangle=\pi i\,\langle\gt,c-\sigma c\rangle,
+\]
+that is, $\delta_c(\gt)=0$ by \eqref{S:e:delta}. Every element of\/ $\Gamma_b$ is represented by such a cycle in $\Sigma_b^\circ$, so $\delta_c=0$ on $\Gamma_b$, and $\Theta(w)=\Theta(w')$ by \eqref{S:e:crit}.
+
+For the last statement let $w\in\cP_b$ and $D'\in\cA(D_w)\cap U_b$, and choose $J$ and $f$ with $\Div f=D'-D_w-\rho^*J$. The differential $\vth'=\vth_w+\half\dlog(f/\sigma^*f)$ is anti-invariant, and it has simple poles with residues given by the divisor $\half(D_w-\sigma D_w)+\sum_j\ka_j(P_j^+-P_j^-)+\half(D'-\sigma D'-D_w+\sigma D_w)$, which is \eqref{S:e:resdiv} for $D'$ and $\ka=\ka(w)$. By Lemma \ref{S:l:third}(ii) there is exactly one pencil $w'\in\cP_b$ with $D_{w'}=D'$, $\ka(w')=\ka(w)$ and $\vth_{w'}=\vth'$. Since $f/\sigma^*f$ is determined by $D_w$ and $D'$ up to a constant, this is the only pencil with divisor $D'$ which satisfies (b). \qed
+\section{The number of sheets}\label{S:s:count}
+
+Fix $b\in M$, write $\Sigma=\Sigma_b$, $C=C_b$, and consider the holomorphic map
+\[
+\mAJ\colon\Sym^d(\Sigma)\times J_C\longrightarrow\Pic^d(\Sigma),\qquad(D',N)\longmapsto\cO(D')\otimes\rho^*N^{-1},
+\]
+between compact connected complex manifolds of dimension $d+g$. By definition $\cA(D)$ is the image of the fibre $\mAJ^{-1}(\cO(D))$ under the first projection. The pull-back $\rho^*\colon J_C\to\Pic^0(\Sigma)$ is injective because $\rho$ is branched \cite[Proposition 11.4.3]{BL}; so the projection $\mAJ^{-1}(\cO(D))\to\cA(D)$ is bijective. The group $J_C$ acts on the source of\/ $\mAJ$ by translations of the second factor and on the target through $\rho^*$, and $\mAJ$ is equivariant.
+
+\begin{lemma}\label{S:l:Psi}
+\textup{(i)} The map $\mAJ$ is surjective, of degree $2^g$.
+
+\textup{(ii)} Let $D'\in\Sym^d(\Sigma)$ be a divisor whose points lie in $\Sigma^\circ$, are not zeros of\/ $\la$, and have distinct images in $C$. Then $\mAJ$ is a local biholomorphism at the points $(D',N)$, $N\in J_C$, if and only if\/ $D'$ satisfies the second condition of \eqref{e:generic}, that is, $D'\in U_b$.
+\end{lemma}
+\begin{proof}
+(i) The degree of\/ $\mAJ$ is the intersection number in $\Pic^d(\Sigma)$ of the image $W_d$ of\/ $\Sym^d(\Sigma)$, onto which $\Sym^d(\Sigma)$ maps birationally since $d$ does not exceed the genus $g+d$ of\/ $\Sigma$, with a translate of the abelian subvariety $\JC$. By Poincar\'e's formula \cite[\S11.2]{BL} the class of\/ $W_d$ is $\vartheta^g/g!$, where $\vartheta$ is the class of the principal polarisation of the Jacobian of\/ $\Sigma$, given by the intersection form on $H$. The lattice of\/ $\JC$ is $\tr(H_1(C,\bZ))$, and by \eqref{S:e:transfer} $\langle\tr a,\tr a'\rangle_\Sigma=2\langle a,a'\rangle_C$; so $\vartheta$ restricts to twice the principal polarisation of\/ $J_C$, and the intersection number is $2^g$. In particular it is not zero, so $\mAJ$ is surjective.
+
+(ii) By equivariance it suffices to consider $N=\cO$. The differential of\/ $\Sym^d(\Sigma)\to\Pic^d(\Sigma)$ at $D'$ is the connecting map $H^0(\cO_{D'}(D'))\to H^1(\Sigma,\cO)$, with cokernel $H^1(\Sigma,\cO(D'))$, and the differential of\/ $\rho^*$ is $\rho^*\colon H^1(C,\cO)\to H^1(\Sigma,\cO)$. So the differential of\/ $\mAJ$ at $(D',\cO)$ is surjective if and only if the composite $H^1(C,\cO)\to H^1(\Sigma,\cO(D'))$ is. By Serre duality this map is dual to the trace $H^0(\Sigma,K_\Sigma(-D'))\to H^0(C,K_C)$, whose kernel consists of the anti-invariant holomorphic differentials which vanish on $D'$. By Lemma \ref{S:l:third}(i) these correspond to the elements of\/ $\cV_b$ which vanish at the points of\/ $\rho(D')$, that is, to $H^0(C,K_C^2(\sum_in_iP_i-\sum_Iq'_I))$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{S:t:count}]
+(i) Let $w\in\cP_b$ and $D=D_w$. By Theorem \ref{S:t:fibre} the fibre of\/ $\Theta$ through $w$ is in bijection with $\cA(D)\cap U_b$, hence with the set of the points $(D',N)$ of\/ $\mAJ^{-1}(\cO(D))$ with $D'\in U_b$. By Lemma \ref{S:l:Psi}(ii) these are isolated points of the fibre of\/ $\mAJ$, and the number of isolated points in a fibre of a proper surjective holomorphic map between connected complex manifolds of the same dimension is at most its degree.
+
+(ii) Let $B\subset\Pic^d(\Sigma)$ be the image under $\mAJ$ of the set of the points at which $\mAJ$ is not a local biholomorphism. It is a proper closed analytic subset, invariant under $\JC$, and over its complement $\mAJ$ is a finite unramified covering of degree $2^g$. Let $Z_0\subset\Sym^d(\Sigma)$ be the set of the divisors $D$ with $\cO(D)\in B$. It is a closed analytic subset, a union of equivalence classes modulo $C$ because $B$ is invariant under $\JC$, and it is proper: otherwise $B$ would contain $W_d$, hence $W_d+\JC$, which is all of\/ $\Pic^d(\Sigma)$ by Lemma \ref{S:l:Psi}(i). For $D\notin Z_0$ the set $\cA(D)$ has exactly $2^g$ elements. Put $V=\Sym^d(\Sigma)\setminus Z_0$ and
+\[
+\cA_V=\{(D,D')\in V\times V:D'\in\cA(D)\}.
+\]
+Near a point $(D,D')$ of\/ $\cA_V$, with $\cO(D')=\cO(D)\otimes\rho^*N$, the relation $\mAJ(D'_1,N_1)=\cO(D_1)$ has a unique solution $(D'_1,N_1)$ near $(D',N)$ for $D_1$ near $D$, depending holomorphically on $D_1$. So $\cA_V$ is a closed submanifold of\/ $V\times V$, and its first projection is a finite unramified covering of degree $2^g$; by symmetry so is the second. The set $V\setminus U_b$ is a nowhere dense closed analytic subset of\/ $V$; hence so is its preimage in $\cA_V$ under the second projection, and so is the image $Z_1\subset V$ of this preimage under the first projection, which is finite. The set $U_b^0=V\setminus Z_1$ consists of the divisors $D\notin Z_0$ with $\cA(D)\subset U_b$; it is contained in $U_b$, it is a union of equivalence classes, and for $D_w\in U_b^0$ the fibre of\/ $\Theta$ through $w$ has $2^g$ elements by Theorem \ref{S:t:fibre}.
+
+(iii) If\/ $g=0$ then $J_C$ is trivial and $\mAJ$ is the map $\Sym^d(\Sigma)\to\Pic^d(\Sigma)$. For $D\in U_b$ the point $D$ is isolated in its fibre $|D|$ by Lemma \ref{S:l:Psi}(ii); since $|D|$ is a projective space, $\cA(D)=|D|=\{D\}$. By Theorem \ref{S:t:fibre}, $\Theta$ is injective on $\cP_b$, hence on $\cP$, and an injective local biholomorphism is an open embedding.
+\end{proof}
+\section{The involution and the Euler vector field}\label{S:s:symproof}
+
+\begin{proof}[Proof of Proposition \ref{S:p:sym}]
+(i) By Lemma \ref{l:E} and its proof, $E$ is the pull-back by $\Thb$, hence by $\Theta$, of the Euler vector field, and it generates the local flow $\hat m_s$ on $\cP$, which covers the flow $m_s$ of\/ $Z$ on $M$; the differential of\/ $\hat m_s(w)$ is $(\tau_s)_*\vth_w$, where $\tau_s\colon\Sigma_b\to\Sigma_{m_s(b)}$ is the induced isomorphism of the spectral curves. So $D_{\hat m_s(w)}=\tau_s(D_w)$. Since $E$ is the pull-back of a vector field on $X/\Lambda$, its flow maps fibres of\/ $\Theta$ into fibres, and the same holds for the inverse flow.
+
+(ii) The pencil $\iota_\cP(w)=(-Q_1,Q_2)$ has the same apparent singularities as $w$ and the differential $-\vth_w$, whose residue is $\half$ at the points $q_I^-$; so $D_{\iota_\cP(w)}=\sigma(D_w)$. Since $\Theta\circ\iota_\cP=\iota\circ\Theta$ and $\iota_\cP$ is an involution, it maps the fibre over $x$ bijectively onto the fibre over $\iota(x)$. A pencil fixed by $\iota_\cP$ would have $Q_1=0$; but $Q_1$ has the residue $-p_I\ne0$ at $q_I$ by \eqref{e:O1}, and $d\ge1$ by assumption. So $\iota_\cP$ has no fixed points. If\/ $g=0$ the fibres of\/ $\Theta$ have at most one point by Theorem \ref{S:t:count}, so the fibre over a point fixed by $\iota$ is empty. A point of\/ $X_b/\Lambda$, represented by $\theta\in X_b$, is fixed by $\iota$ if and only if\/ $2\theta\in\Lambda$.
+\end{proof}
+
+\section{The connection on different sheets}\label{S:s:sheets}
+
+\subsection{Slices}\label{S:ss:slices}
+Let $w=(Q_1,Q_2)\in\cP_b$, with $D=D_w$ and $\ka=\ka(w)$. By Lemma \ref{S:l:third}(ii) the pencils over $b$ with the same divisor and the same angles are the pencils $w_\vp$, $\vp\in\cV_b$, with first coefficient $Q_1+\vp$; we call this set the \emph{slice} through $w$. For a meromorphic quadratic differential $\psi$ on $C_b$ which is holomorphic at the points $q_I$ let $\Int_D(\psi)$ be the unique element of\/ $\cV_b$ which has the same values as $\psi$ at $q_1,\dots,q_d$; it exists by \eqref{e:generic} and \eqref{e:rr}.
+
+\begin{lemma}\label{S:l:slice}
+The second coefficient of\/ $w_\vp$ is
+\[
+Q_2+L_w(\vp)+\Int_D\Big(\frac{\vp^2}{4Q_0}\Big),
+\]
+where $L_w$ is a linear map from $\cV_b$ to the space of meromorphic quadratic differentials on $C_b$. Hence the differential $\omega_1$ of the pencil $w_\vp$, defined in \textup{\cite[(1.5)]{Disc}}, is
+\begin{equation}\label{S:e:om1slice}
+\omega_1(w_\vp)=\omega_1(w)+\ell(\vp)+\frac1{2\la}\Big(\Int_D\Big(\frac{\vp^2}{4Q_0}\Big)-\frac{\vp^2}{4Q_0}\Big),
+\end{equation}
+with $\ell$ linear in $\vp$.
+\end{lemma}
+\begin{proof}
+Fix coordinates $h_I$ centred at the $q_I$, and write $\vp(q_I)$ for the value of the coefficient of\/ $\vp$ at $q_I$. By \eqref{e:O1} the pencil $w_\vp$ has the same numbers $p_I$ as $w$, and its numbers $r_I$ are $r_I+\varrho_I$ with $\varrho_I=\vp(q_I)/2p_I$. By the proof of Proposition \ref{p:charts}(i), the projective connections which satisfy the conditions imposed on $Q_2$ at the poles of\/ $Q_0$, for the given angles, and have double poles with leading coefficient $\frac34$ at the $q_I$, form an affine space over $H^0(C_b,K^2(\sum_in_iP_i+\sum_Iq_I))$, and the map $T$ which assigns to such a connection the coefficients of\/ $h_I^{-1}$ and $h_I^0$ at the points $q_I$ is an affine isomorphism onto $\bC^{2d}$; the second coefficient of a pencil is the preimage of\/ $(-r_I,r_I^2)_I$. Let $T_0$ be the linear part of\/ $T$. Since $(r_I+\varrho_I)^2=r_I^2+2r_I\varrho_I+\varrho_I^2$, the second coefficient of\/ $w_\vp$ is $Q_2+T_0^{-1}\big((-\varrho_I,2r_I\varrho_I)_I\big)+T_0^{-1}\big((0,\varrho_I^2)_I\big)$. The last term is a quadratic differential with poles of order at most $n_i$ at the $P_i$ which is holomorphic at the $q_I$, where it has the values $\varrho_I^2=\vp(q_I)^2/4Q_0(q_I)$; that is, it is $\Int_D(\vp^2/4Q_0)$. Now \eqref{S:e:om1slice} follows from the definition $\omega_1=(Q_2-\mathcal S_\la)/2\la-Q_1^2/8\la^3$, in which $\mathcal S_\la$ depends only on $b$: the terms of\/ $(Q_1+\vp)^2$ are $Q_1^2$, $2Q_1\vp$ and $\vp^2$, and $\vp^2/8\la^3=(\vp^2/4Q_0)/2\la$.
+\end{proof}
+
+For $D\in U_b$ the map $\vp\mapsto(\evm(q_I)(\vp))_I$ is an isomorphism $\cV_b\to\bC^d$, by \eqref{e:generic}. Define a product on $\cV_b$ by
+\[
+\vp_1*_D\vp_2=\Int_D\Big(\frac{\vp_1\vp_2}{Q_0}\Big).
+\]
+Since $\evm(q_I)(\vp_1*_D\vp_2)=\evm(q_I)(\vp_1)\,\evm(q_I)(\vp_2)$, the isomorphism takes this product to the componentwise product on $\bC^d$. Hence $(\cV_b,*_D)$ is a commutative algebra isomorphic to $\bC^d$, and its characters, the non-zero linear functionals which are multiplicative, are exactly $\evm(q_1),\dots,\evm(q_d)$.
+
+\subsection{Proof of Theorem \ref{S:t:sheets}}
+Let $w\ne w'$ be pencils over $b$ with $\Theta(w)=\Theta(w')$, let $\Phi\colon\cN\to\cN'$ be as in Section \ref{S:ss:sheets}, with $\cN$ connected, and write $D=D_w$, $D'=D_{w'}$. By Theorem \ref{S:t:fibre} we have $D'\ne D$, $\ka(w')=\ka(w)$ and $\vth_{w'}=\vth_w+\half\dlog F$, where $F$ is a meromorphic function determined up to a constant by $D$ and $D'$.
+
+Consider the pencils $w_\vp$ of the slice through $w$, for $\vp$ in a small ball around $0$ in $\cV_b$, and the pencils $w'_\vp$ of the slice through $w'$. Then
+\begin{equation}\label{S:e:Phislice}
+\Phi(w_\vp)=w'_\vp .
+\end{equation}
+Indeed $\Phi(w_\vp)$ lies in the fibre of\/ $\Theta$ through $w_\vp$, so by Theorem \ref{S:t:fibre} its angles are $\ka(w)$ and its divisor lies in $\cA(D)\cap U_b$, which is a discrete set by Lemma \ref{S:l:Psi}(ii); by continuity the divisor is $D'$. By Theorem \ref{S:t:fibre} again its differential is $\vth_{w_\vp}+\half\dlog F=\vth_{w'}-\vp/2\la$, which is the differential of\/ $w'_\vp$, and \eqref{S:e:Phislice} follows from Lemma \ref{S:l:third}(ii).
+
+Suppose that the connection agrees on the two sheets. Since $\Theta\circ\Phi=\Theta$, the map $\Phi$ commutes with $\pr$, satisfies $\Phi_*v_u=v_u$, and for a branch $\theta_\beta$ on $\cN'$ the function $\theta_\beta\circ\Phi$ is a branch on $\cN$. So $\Phi_*h_u=h_u$ gives $h_u(\theta_\beta)\circ\Phi=h_u(\theta_\beta\circ\Phi)$, the first function being computed with a branch on $\cN'$ and the second with a branch on $\cN$. By \cite[(1.6)]{Disc}, $h_u(\theta_\beta)=-v_u(x^{(1)}_\beta)$ on $\cP$, where $x^{(1)}_\beta=-\oint_\beta\omega_1$ is a single-valued holomorphic function on $\cP$ for each $\beta\in\Gamma$. Hence
+\[
+v_u\big(x^{(1)}_\beta\circ\Phi-x^{(1)}_\beta\big)=0\quad\text{on }\cN,\ \text{ for all }u\text{ and all }\beta\in\Gamma .
+\]
+The vector fields $v_u$ span the tangent spaces of the fibres of\/ $\pr$, so $x^{(1)}_\beta\circ\Phi-x^{(1)}_\beta$ is locally constant on $\cN\cap\cP_b$. By \eqref{S:e:Phislice} the function
+\[
+\vp\longmapsto\oint_\beta\big(\omega_1(w'_\vp)-\omega_1(w_\vp)\big)
+\]
+is therefore constant near $\vp=0$. By \eqref{S:e:om1slice}, applied to $w$ and to $w'$, it is a polynomial of degree at most two in $\vp$, with the homogeneous part of degree two
+\[
+\oint_\beta\frac1{2\la}\Big(\Int_{D'}\Big(\frac{\vp^2}{4Q_0}\Big)-\Int_D\Big(\frac{\vp^2}{4Q_0}\Big)\Big),
+\]
+which must vanish, for all $\beta\in\Gamma$. The integrand is the quotient by $2\la$ of an element of\/ $\cV_b$, hence an anti-invariant holomorphic differential on $\Sigma_b$, by Lemma \ref{S:l:third}(i). Its periods along the elements of\/ $\Gb$ vanish, hence those along $H^-$, since $\Gb$ has finite index; those along $H^+$ vanish because it is anti-invariant. So it is zero: $\vp*_D\vp=\vp*_{D'}\vp$ for all $\vp$ in a ball, hence for all $\vp\in\cV_b$, and by polarisation the products $*_D$ and $*_{D'}$ coincide. Then the two algebras have the same characters, which is \eqref{S:e:char}.
+
+Now assume (E), and let $G_b\subset U_b$ be the set of the divisors $D=\sum_Iq_I^+$ such that no $q_I$ lies in $F_b$ and, for every non-empty set $S$ of indices, the square of the line bundle $\cO\big(\sum_{I\in S}(q_I^+-q_I^-)\big)$ is not trivial. Suppose that \eqref{S:e:char} holds for a pair as above with $D\in G_b$. For every $I$ there is $J$ with $\evm(q'_J)=\evm(q_I)$, and then $q'_J=q_I$ because $q_I\notin F_b$. So $D'$ has the same image in $C_b$ as $D$, and since $D'\ne D$ it is obtained from $D$ by replacing $q_I^+$ by $q_I^-$ for the indices in a non-empty set $S$. By Theorem \ref{S:t:fibre} the line bundle $N=\cO(D'-D)=\cO\big(\sum_{I\in S}(q_I^--q_I^+)\big)$ lies in $\JC$, so $\sigma^*N\cong N$; but $\sigma^*N=N^{-1}$. Thus $N^2$ is trivial, which contradicts $D\in G_b$. So \eqref{S:e:char} fails for all pairs with $D_w\in G_b$.
+
+The set $G_b$ is open and dense in $U_b$. Indeed $F_b$ is finite; and for $k\ge1$ the holomorphic map $\Sigma_b^k\to\Pic^0(\Sigma_b)$, $(p_1,\dots,p_k)\mapsto\cO\big(\sum_i(p_i-\sigma p_i)\big)^2$, is not constant, since its derivative with respect to $p_1$ is the functional $\omega\mapsto2(\omega-\sigma^*\omega)(p_1)$ on the holomorphic differentials, which is not zero when some anti-invariant differential does not vanish at $p_1$, and $H^0(\Sigma_b,K_{\Sigma_b})^-\ne0$ because $d\ge1$. So the preimage of the trivial bundle is a nowhere dense closed analytic subset of\/ $\Sigma_b^k$.
+
+Finally let $g\ge1$ and let (E) hold at $b$. The dense open sets $G_b$ and $U_b^0$ of Theorem \ref{S:t:count} meet; let $w$ be a pencil with $D_w$ in both. Its fibre under $\Theta$ has $2^g\ge2$ points, so there is $w'\ne w$ with $\Theta(w')=\Theta(w)$, and the connection does not agree on the two sheets. So $h$ does not descend. \qed
+
+\subsection{Proof of Proposition \ref{S:p:E}}
+(i) If\/ $\evm(q)=\evm(q'')$ then the evaluations of the sections of\/ $K_C^2(\sum_in_iP_i)$ at $q$ and $q''$ are proportional, so $q$ and $q''$ have the same image under the map defined by this line bundle; if it is very ample, $q=q''$. The bundle has degree $4g-4+\sum_in_i=d+g-1$, and it is very ample if this is at least $2g+1$, that is, if\/ $d\ge g+2$. Since $d=3g-3+\sum_in_i$, this holds if\/ $g\ge3$; if\/ $g=2$ and $\sum_in_i\ge1$; if\/ $g=1$ and $d\ge3$; and if\/ $g=0$ and $d\ge2$.
+
+(ii) Let $z$ be a coordinate on the universal cover of the elliptic curve $C=C_b$, so that $\dd z$ trivialises $K_C$. Then $\cV_b=\{f\,\dd z^2:f\in L(N_0)\}$, where $N_0=\sum_in_iP_i$ has degree $2$ and $L(N_0)$ is spanned by $1$ and a function $x$ of degree $2$, with $x\circ\iota_N=x$. Since $\iota_N$ has fixed points, $\iota_N^*\dd z=-\dd z$. Write $Q_0=G\,\dd z^2$ with a meromorphic function $G$; then $\evm(q)(f\,\dd z^2)=f(q)/G(q)$, and $\iota_N^*Q_0=(G\circ\iota_N)\,\dd z^2$. If\/ $\evm(q'')=\evm(q)$ with $q''\ne q$, then $G(q'')=G(q)$ (take $f=1$) and $x(q'')=x(q)$ (take $f=x$), so $q''=\iota_N(q)$ and $G(\iota_N(q))=G(q)$; and conversely. Hence $F_b$ is the set of the points of\/ $C^\circ\cap\iota_N(C^\circ)$, not fixed by $\iota_N$, at which $G\circ\iota_N-G$ vanishes. It is finite if and only if\/ $G\circ\iota_N\ne G$. For the type $(1,(3))$ we have $N_0=2P$, so $\iota_N$ fixes $P$ and acts by $-1$ on a local coordinate centred at $P$; since $G$ has a pole of order $3$ there, $G\circ\iota_N\ne G$.
+
+(iii) For the type $(1,(2))$ the space $\cV_b$ is spanned by $\dd z^2$ and $Q_0=G\,\dd z^2$ with $G\in L(2P)$, which is invariant under the involution $\jmath$ fixing $P$; so $\evm(\jmath(q))=\evm(q)$ for all $q$. For the type $(2,\emptyset)$ the hyperelliptic involution $\jmath$ acts by $-1$ on $H^0(C,K_C)$, hence trivially on $H^0(C,K_C^2)$, which is spanned by products of pairs of holomorphic differentials. So $\jmath^*\vp=\vp$ for $\vp\in\cV_b$ and $\jmath^*Q_0=Q_0$, and again $\evm(\jmath(q))=\evm(q)$ for all $q$. \qed
+
+\subsection{Proof of Proposition \ref{S:p:exc}}
+In both cases $\jmath$ is an automorphism of\/ $C_b$ with $\jmath^*Q_0=Q_0$, for every $b\in M$, as was shown in the proof of Proposition \ref{S:p:E}(iii). It has two lifts to $\Sigma_b$, which differ by $\sigma$ and under which $\la$ is pulled back to $\pm\la$; let $\tau$ be the lift with $\tau^*\la=\la$. Then $\tau^2=1$, $\tau$ commutes with $\sigma$, and for a local section $\gamma$ of\/ $\Gamma$ we have $z_{\tau_*\gamma}=\oint_\gamma\tau^*\la=z_\gamma$ on $M$. Since the periods of a basis of\/ $\Gamma$ are coordinates on $M$, this gives
+\begin{equation}\label{S:e:tautriv}
+\tau_*\gamma=\gamma\ \text{ for all }\gamma\in\Gamma,\qquad\text{hence}\qquad\tau^*\omega=\omega\ \text{ for all }\omega\in H^0(\Sigma_b,K_{\Sigma_b})^-,
+\end{equation}
+because an anti-invariant holomorphic differential is determined by its periods along $\Gb$.
+
+(i) Let $(g,m)=(1,(2))$. Then $\tau$ fixes the points $P^\pm$, since it preserves the residues $\pm\mu\ne0$ of\/ $\la$. For a pencil $w$ over $b$ the pair $\jmath^*w=(\jmath^*Q_1,\jmath^*Q_2)$ is a pencil over $b$, with apparent singularity $\jmath(q)$, differential $\tau^*\vth_w$, the same angle, and divisor $\tau(q^+)$; here $\tau(q^+)\ne q^+$, by the following observation. Let $p$ be a fixed point of\/ $\tau$ which does not lie over a pole of\/ $Q_0$, and let $z$ be a coordinate centred at the fixed point $\rho(p)$ of\/ $\jmath$ with $\jmath^*z=-z$; write $Q_0=G(z)\,\dd z^2$, with $G$ even. If\/ $\rho$ is unramified at $p$, then near $p$ we have $\la=y(z)\,\dd z$, and $\tau^*\la=\la$ gives $y(-z)=-y(z)$, so $G(0)=y(0)^2=0$ and $\rho$ is ramified at $p$ after all. If\/ $\rho$ is ramified at $p$, then $G$ has a simple zero at $0$, which is impossible for an even function. So $\tau$ has no such fixed point. We show that $\Theta(\jmath^*w)=\Theta(w)$ by means of \eqref{S:e:crit}. Let $a$ be an arc from $q^+$ to $P^+$ and $c=a-\tau a$, so that $\del c=\tau(q^+)-q^+$. Let $\gamma\in\Gamma_b$ be represented by a cycle $\gt$ in $\Sigma_b^\circ$ in general position. By \eqref{S:e:tautriv} there is a compact $2$-chain $S$ in $\Sigma_b^\circ$ with $\del S=\tau\gt-\gt$, and
+\[
+\oint_{\gt}(\tau^*\vth_w-\vth_w)=\oint_{\del S}\vth_w=\pi i\,(n_+-n_-),
+\]
+where $n_\pm$ is the multiplicity of\/ $S$ at $q^\pm$. Since $S$ is compact in $\Sigma_b^\circ$, the arc $a$ ends outside its support, so $n_+=-\langle\del S,a\rangle=\langle a,\tau\gt\rangle-\langle a,\gt\rangle=\langle\tau a-a,\gt\rangle=-\langle c,\gt\rangle$; in the same way, with the arc $\sigma a$ from $q^-$ to $P^-$, $n_-=-\langle\sigma c,\gt\rangle$. Hence $\delta_c(\gt)=-\pi i\,\langle c-\sigma c,\gt\rangle+\pi i\,\langle c-\sigma c,\gt\rangle=0$, and $\Theta(\jmath^*w)=\Theta(w)$. By Theorem \ref{S:t:count}(i) the fibre of\/ $\Theta$ through $w$ is $\{w,\jmath^*w\}$. The map $\Phi\colon w\mapsto\jmath^*w$ is an involution of\/ $\cP$ covering the identity of\/ $M$, and Lemma \ref{l:natural} applies to it, with $\hat\Phi=\jmath$ on the curves, $\e'=\e$ and $c=1$. Hence $\Phi_*$ preserves the distributions $L(\e)$, and $\Phi_*h_u=h_u$ by Theorem \ref{t:flows}. So the connection agrees on the two sheets of every fibre.
+
+(ii) Let $(g,m)=(2,\emptyset)$, and write $\tilde\jmath=\tau$. By the observation made in the proof of (i), $\tau$ has no fixed points, since $Q_0$ has no poles. So $\pi'\colon\Sigma_b\to\Sigma'=\Sigma_b/\tau$ is an unramified double covering of a curve of genus $3$, classified by a surjective character $\chi\colon H_1(\Sigma',\bZ)\to\bZ/2$ whose kernel is $\pi'_*H$. The differentials $\pi'^*\omega'$, $\omega'\in H^0(\Sigma',K_{\Sigma'})$, form the space of the $\tau$-invariant holomorphic differentials on $\Sigma_b$, of dimension $3$; by \eqref{S:e:tautriv} it contains $H^0(\Sigma_b,K_{\Sigma_b})^-$, which has dimension $d=3$, so the two spaces coincide.
+
+Let $p_1,\dots,p_k$ be points of\/ $\Sigma_b$, let $a_i$ be an arc from $p_i$ to $\tau(p_i)$, and $c=\sum_ia_i$. Then $\pi'(c)$ is a cycle on $\Sigma'$ with $\chi(\pi'(c))=k\bmod2$. If\/ $k$ is even there is a cycle $z$ on $\Sigma_b$ with $\pi'_*z=[\pi'(c)]$, and then $\int_{c-z}\pi'^*\omega'=0$ for all $\omega'$; by Lemma \ref{S:l:JC}, $\cO\big(\sum_i(\tau p_i-p_i)\big)\in\JC$. If\/ $k$ is odd and this line bundle lies in $\JC$, then by the description of\/ $\JC$ in the proof of Lemma \ref{S:l:JC} there is a cycle $z$ on $\Sigma_b$ such that $\int_{c-z}$ vanishes on $H^0(\Sigma_b,K_{\Sigma_b})^-$; so all holomorphic differentials of\/ $\Sigma'$ have period zero along the cycle $\pi'(c)-\pi'_*z$, whose class is therefore zero, and $\chi(\pi'(c))=0$, a contradiction. This proves the statements about $\cA(D)$, the equality for $D\in U_b^0$ holding because $\cA(D)$ then has $2^g=4$ elements and the four divisors are distinct. If\/ $w,w'$ are pencils with divisors $D$ and $D_{IJ}$, the apparent singularities of\/ $w'$ are $\jmath(q_I)$, $\jmath(q_J)$ and the third point of\/ $w$, and \eqref{S:e:char} holds because $\evm\circ\jmath=\evm$. \qed
+
+\section{Complements: the conditions at the poles, and the image in genus zero}\label{s:compl}
+
+This section contains the proofs of Propositions \ref{p:poles} and \ref{p:image}. The first is a local computation. The second uses Lemma \ref{S:l:third}, the proof of Lemma \ref{l:fibre}, and Theorems \ref{S:t:mono} and \ref{S:t:count}.
+
+\subsection{Proof of Proposition \ref{p:poles}}
+Let $Q_{0,x}$, $Q_{1,x}$, $Q_{2,x}$ be the coefficients of\/ $Q_0$, $Q_1$, $Q_2$ in the coordinate $x$, so that $Q(\e)_x=\e^{-2}Q_{0,x}+\e^{-1}Q_{1,x}+Q_{2,x}$, and put $g_1=Q_{1,x}/Q_{0,x}$ and $g_2=Q_{2,x}/Q_{0,x}$.
+
+(i) Here $Q_{0,x}=y^2$ with $y=x^{-k}+\mu\,x^{-1}$, and $b_i=k+1$, $n_i=k$. Suppose that (O2) holds, and write $Q_{1,x}=a_1x^{-k-1}+O(x^{-k})$. Then $g_1$ and $g_2$ are holomorphic at $x=0$ and vanish there to orders at least $k-1\ge1$ and $k$. Hence, for each $\e$, the function $(1+\e g_1+\e^2g_2)^{1/2}$ is holomorphic near $x=0$ and equal to $1+\half\e g_1+O(x^k)$, because $g_1^2=O(x^{2k-2})$ and $2k-2\ge k$. Since $y$ has a pole of order $k$ and $1/y=x^k+O(x^{2k-1})$,
+\[
+\e^{-1}y\,\big(1+\e g_1+\e^2g_2\big)^{1/2}=\e^{-1}y+\frac{Q_{1,x}}{2y}+O(1)=\e^{-1}y+\frac{a_1}{2}\,x^{-1}+O(1),
+\]
+which is a square root of\/ $Q(\e)_x$ of the form \eqref{e:wkbpole}, with $\ka=-a_1/2$; this is the residue of\/ $-Q_1/2\la$ at $P_i^+$. Conversely, suppose that there is a number $\ka$ such that for every $\e$ the function $Q(\e)_x$ is the square of a function of the form \eqref{e:wkbpole}. Then
+\[
+\e^{-1}Q_{1,x}+Q_{2,x}=2\e^{-1}y\,\big(G_\e-\ka\,x^{-1}\big)+\big(G_\e-\ka\,x^{-1}\big)^2
+\]
+has a pole of order at most $k+1$ at $x=0$, and since $k+1\ge3$ its coefficient of\/ $x^{-k-1}$ is $-2\e^{-1}\ka$. Applying this to two values of\/ $\e$ we see that $Q_{1,x}$ and $Q_{2,x}$ have poles of order at most $k+1$, and that their coefficients $a_1,a_2$ of\/ $x^{-k-1}$ satisfy $\e^{-1}a_1+a_2=-2\e^{-1}\ka$ for all $\e$. Hence $a_2=0$, and (O2) holds.
+
+(ii) Here $Q_{0,x}=x^{-m_i}=t^{-2m_i}$, $b_i=n_i=k$ and $m_i+1=2k$. If (O2) holds then $g_1$ and $g_2$ are holomorphic functions of\/ $x$ which vanish at $x=0$ to order at least $m_i-k=k-1\ge1$. So for each $\e$ we have $(1+\e g_1+\e^2g_2)^{1/2}=1+x^{k-1}f_\e(x)$ with $f_\e$ holomorphic near $x=0$, and, since $t^{-m_i}x^{k-1}=t^{-1}$,
+\[
+\e^{-1}t^{-m_i}\big(1+\e g_1+\e^2g_2\big)^{1/2}=\e^{-1}t^{-m_i}+t^{-1}\,\e^{-1}f_\e(t^2)
+\]
+is a square root of the required form. Conversely, if\/ $Q(\e)_x=(\e^{-1}t^{-m_i}+t^{-1}G_\e)^2$ for every $\e$, then $\e^{-1}Q_{1,x}+Q_{2,x}=2\e^{-1}t^{-2k}G_\e+t^{-2}G_\e^2$ has a pole of order at most $2k$ in $t$, because $2k\ge4$; being a meromorphic function of\/ $x=t^2$, it has a pole of order at most $k$ in $x$. Applying this to two values of\/ $\e$ gives (O2).
+
+(iii) The equation $y''=Q(\e)_x\,y$ has a regular singular point at $x=0$ if and only if\/ $Q(\e)_x$ has a pole of order at most two there. Its exponents are then the roots $\alpha$ of\/ $\alpha(\alpha-1)=a$, where $a$ is the coefficient of\/ $x^{-2}$, and they are $\frac12\pm c$ if and only if\/ $a=c^2-\frac14$. So the condition in (iii) holds if and only if\/ $Q_{1,x}$ and $Q_{2,x}$ have poles of order at most two, which is (O2), and their coefficients $a_1,a_2$ of\/ $x^{-2}$ satisfy $\e^{-2}\mu^2+\e^{-1}a_1+a_2=(\e^{-1}\mu-\ka)^2-\frac14$ for all $\e$; that is, $a_1=-2\mu\ka$ and $a_2=\ka^2-\frac14$. Since $\la=\mu\,x^{-1}\dd x$ at $P_i^+$ and $\mu\ne0$, the first of these equations says that $\ka=\Res_{P_i^+}(-Q_1/2\la)$, and the second is then (O3). \qed
+
+\subsection{Proof of Proposition \ref{p:image}}
+Let $g=0$ and $d\ge1$, fix $b\in M$ and $\ka\in\bC^e$, and write $C=C_b$, $\Sigma=\Sigma_b$, $H=H_1(\Sigma,\bZ)$ and $\cV=H^0(C,K_C^2(\sum_in_iP_i))$, a vector space of dimension $d$ by \eqref{e:rr}. Let $\Pi(a,a')$ denote the left-hand side of \eqref{e:RBR} for $S=\Sigma$; it depends only on the period homomorphisms $H\to\bC$ of\/ $a$ and $a'$, and extends to a non-degenerate skew bilinear form on $\Hom(H,\bC)$.
+
+\begin{lemma}\label{l:g0}
+\begin{itemize}[leftmargin=2.4em]
+\item[\textup{(a)}] $H^+=0$ and $H^-=H$. The homomorphism $j\colon\Gamma_b\to H$ has kernel $K$ and image of finite index, $X_{b,\ka}$ is an affine space over $\Hom(H,\bC)$, and $\Lambda$ acts on it by the translations of the lattice $\pii\,\Hom(H,\bZ)$.
+\item[\textup{(b)}] The map $\vp\mapsto\vp/2\la$ is an isomorphism from $\cV$ onto the space $H^0(\Sigma,K_\Sigma)$ of all holomorphic differentials of\/ $\Sigma$, and the genus of\/ $\Sigma$ is $d$.
+\item[\textup{(c)}] Let $H^{1,0}\subset\Hom(H,\bC)$ be the space of the period homomorphisms of the holomorphic differentials of\/ $\Sigma$. Then $H^{1,0}$ has dimension $d$, $\Pi$ vanishes on $H^{1,0}\times H^{1,0}$, and $H^{1,0}\cap\pii\,\Hom(H,\bZ)=0$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+(a) For $\beta\in H$ the class $\beta+\sigma_*\beta$ is the transfer of\/ $\rho_*\beta\in H_1(C,\bZ)=0$, so $\sigma_*\beta=-\beta$. By Lemma \ref{l:lattice} the kernel of\/ $j\otimes\bQ$ is $K\otimes\bQ$ and $j\otimes\bQ$ is surjective; since $K$ and the kernel of\/ $j$ are saturated subgroups of\/ $\Gamma_b$, they coincide. As the classes $\delta_j$ form a basis of\/ $K\otimes\bQ$, the set $X_{b,\ka}$ is a coset of\/ $\Hom(\Gamma_b/K,\bC)=\Hom(H,\bC)$, and the last statement holds because the form on $H$ is unimodular. (b) By Lemma \ref{S:l:third}(i) the map is an isomorphism onto the space of the anti-invariant holomorphic differentials. The invariant ones are the pull-backs of the holomorphic differentials of\/ $C$, which are zero, and the genus of\/ $\Sigma$ is $g+d=d$ (Section \ref{ss:spectral}). (c) The first two statements are standard, and the second also follows from \eqref{e:RBR}. If all the periods of a holomorphic differential $\omega$ lie in $\pii\,\bZ$, they are purely imaginary, and then $\int_\Sigma\omega\wedge\bar\omega=0$ by the bilinear relations \cite[\S III.3]{FK}, so $\omega=0$.
+\end{proof}
+
+By (a) and (c), $A_{b,\ka}$ is a torsor under the complex torus
+\[
+T=\Hom(H,\bC)\big/\big(H^{1,0}+\pii\,\Hom(H,\bZ)\big)
+\]
+of dimension $d$, and the fibres of\/ $k$ are the images of the cosets of\/ $H^{1,0}$ in $X_{b,\ka}$, each of which maps injectively to $X_{b,\ka}/\Lambda$.
+
+\smallskip\noindent\emph{Proof of} (i). Recall from Section \ref{S:ss:fibres} that $U_b$ is the set of the divisors $\sum_Iq_I^+$ whose points lie in $\Sigma^\circ$, are not zeros of\/ $\la$, have distinct images in $C$, and satisfy the second condition of \eqref{e:generic}. The line bundle $N$ of Section \ref{ss:space} has degree $g-1=-1$, so $H^0(C,N)=0$ for every configuration, and therefore $U_b=\Sym^d(\Sigma)\setminus\cZ_b$. So (i) is Lemma \ref{S:l:third}(iii). For $D\in U_b$ we write $F_D$ for the set of the pencils $w$ over $b$ with $D_w=D$ and the angles $\ka$; by Lemma \ref{S:l:third}(ii) and Lemma \ref{l:g0}(b) the differentials $\vth_w$, $w\in F_D$, form an affine space over $H^0(\Sigma,K_\Sigma)$, the pencil with first coefficient $Q_1+\vp$ having the differential $\vth_w-\vp/2\la$.
+
+\smallskip\noindent\emph{Proof of} (ii). Let $D\in U_b$. The differentials $\vth_w$, $w\in F_D$, have the same poles and the same residues. Since $F_D$ is simply connected there is a holomorphic map $\theta\colon F_D\to X_{b,\ka}$ which lifts $\Theta$, and it is given by the periods of\/ $\vth_w$ along fixed closed curves, up to an additive constant (Section \ref{S:ss:period}). So $\theta$ is an affine map, whose linear part sends $\vp\in\cV$ to the period homomorphism of\/ $-\vp/2\la$; it is therefore injective, and its image is a coset of\/ $H^{1,0}$. Hence $\Theta$ maps $F_D$ bijectively onto a fibre of\/ $k$. This defines a map
+\[
+\ub\colon\Sym^d(\Sigma)\setminus\cZ_b\longrightarrow A_{b,\ka}\qquad\text{with}\quad k\circ\Theta=\ub\circ D\quad\text{and}\quad\Theta(\cP_{b,\ka})=k^{-1}(\operatorname{im}\ub),
+\]
+and $\ub$ is holomorphic because $w\mapsto D_w$ is a holomorphic submersion from $\cP_{b,\ka}$ onto $\Sym^d(\Sigma)\setminus\cZ_b$, given by the coordinates $q_I$.
+
+We compute the derivative of\/ $\ub$. Let $V$ be a tangent vector of\/ $\cP_{b,\ka}$ at $w$. By the proof of Lemma \ref{l:fibre}, $V(\vth)$ is a differential of the second kind on $\Sigma$ which is holomorphic away from the points $q_I^\pm$, and by \eqref{e:vthexp} and \eqref{e:primitive} it has a primitive of the form $\mp V(q_I)/2h_I+O(1)$ near $q_I^\pm$, where $h_I=x-q_I$. Let $\omega$ be a holomorphic differential on $\Sigma$. Since $g=0$ we have $\sigma^*\omega=-\omega$; so if\/ $\omega=f_I(h_I)\,\dd h_I$ near $q_I^+$ then $\omega=-f_I(h_I)\,\dd h_I$ near $q_I^-$, and \eqref{e:RBR} gives
+\begin{equation}\label{e:dAJ}
+-\frac{1}{\pii}\,\Pi\big(V(\vth),\omega\big)=\sum_{I=1}^dV(q_I)\,f_I(0).
+\end{equation}
+The right-hand side is the derivative along $V$ of the function $w\mapsto\sum_I\int^{q_I^+}\omega$, that is, of the Abel--Jacobi map of\/ $\Sigma$ applied to $D_w$. On the other hand, by Lemma \ref{l:g0}(c) the map $a\mapsto-(\pii)^{-1}\Pi(a,-)$ induces an isomorphism from $\Hom(H,\bC)/H^{1,0}$ onto the dual of\/ $H^0(\Sigma,K_\Sigma)$. A computation in a symplectic basis shows that $\Pi(\langle\beta,-\rangle,\omega)=-\oint_\beta\omega$ for $\beta\in H$ (when the basis is normalised by $\langle A_i,B_i\rangle=1$; the sign plays no role), so this isomorphism maps the lattice $\pii\,\Hom(H,\bZ)$ onto the lattice of the functionals $\omega\mapsto\oint_\beta\omega$, $\beta\in H$. It therefore induces an isomorphism from $T$ onto the Jacobian of\/ $\Sigma$, and \eqref{e:dAJ} says that under this isomorphism the derivative of\/ $\ub$ is the derivative of the Abel--Jacobi map $D\mapsto\cO(D)$. Since $\Sym^d(\Sigma)\setminus\cZ_b$ is connected, there is an isomorphism of complex manifolds $\psi\colon\Pic^d(\Sigma)\to A_{b,\ka}$ such that $\ub$ is the restriction of the map $u(D)=\psi(\cO(D))$.
+
+By Lemma \ref{l:g0}(b) and Jacobi's inversion theorem, $u$ is surjective. Let $D\in\Sym^d(\Sigma)\setminus\cZ_b$, and let $D'$ be an effective divisor with $u(D')=u(D)$, that is, linearly equivalent to $D$. By Lemma \ref{S:l:third}(i) a holomorphic differential on $\Sigma$ which vanishes on $D$ is of the form $\vp/2\la$ with $\vp\in\cV$ vanishing at all the points $q_I$; so it is zero, since $H^0(C,N)=0$. By the Riemann--Roch theorem $\dim H^0(\Sigma,\cO(D))=1$, and so $D'=D$. Thus the sets $u(\Sym^d(\Sigma)\setminus\cZ_b)$ and $u(\cZ_b)$ are disjoint, their union is $A_{b,\ka}$, and \eqref{e:image} follows.
+
+\smallskip\noindent\emph{Proof of} (iii). The map $u$ is holomorphic and proper, so $u(\cZ_b)$ is a closed analytic subset by Remmert's proper mapping theorem. The set $\cZ_b$ is the union of the sets $s+\Sym^{d-1}(\Sigma)$, for the finitely many points $s$ over the zeros and poles of\/ $Q_0$, and, if\/ $d\ge2$, of the sets $\cZ'=\{2s+D''\}$ and $\cZ''=\{s+\sigma(s)+D''\}$, with $s\in\Sigma$ and $D''\in\Sym^{d-2}(\Sigma)$. The image of\/ $s+\Sym^{d-1}(\Sigma)$ under $D\mapsto\cO(D)$ is a translate of the theta divisor, which is irreducible of dimension $d-1$. The divisors $s+\sigma(s)$ are the fibres of\/ $\rho\colon\Sigma\to C=\bP^1$, hence linearly equivalent to $2s_0$ for a point $s_0$ over a zero of\/ $Q_0$; so $u(\cZ'')\subset u(s_0+\Sym^{d-1}(\Sigma))$. Finally $\cZ'$ is the image of the irreducible variety $\Sigma\times\Sym^{d-2}(\Sigma)$ of dimension $d-1$, and the differential of\/ $(s,D'')\mapsto\cO(2s+D'')$ is injective at a general point, because $d-1$ general points of\/ $\Sigma$ impose independent conditions on the holomorphic differentials; so $u(\cZ')$ is irreducible of dimension $d-1$.
+
+\smallskip\noindent\emph{The complement of\/ $\Theta(\cP)$.} This set is closed, because $\Theta$ is an open map, and it is invariant under $\iota$ and under the local flow of\/ $E$, because $\Theta(\cP)$ is, by Theorem \ref{S:t:mono}(iv) and Proposition \ref{S:p:sym}(i). To see that it is analytic we repeat the construction in a family. Replace $M$ by a small open subset. The spaces $H^{1,0}_b$ form a holomorphic sub-bundle of the bundle $\Hom(H,\bC)\otimes\cO_M$, which acts on $X/\Lambda$ by translations, and the quotient is a complex manifold $A$ with a holomorphic projection $k\colon X/\Lambda\to A$, whose fibres over $M$ are the unions over $\ka$ of the spaces $A_{b,\ka}$. Let $\Sym^d_M(\Sigma)\to M$ be the relative symmetric product of the family of spectral curves, and $\cZ$ its closed analytic subset with fibres $\cZ_b$. By what was proved, there is a map $u\colon\Sym^d_M(\Sigma)\times\bC^e\to A$ over $M$ with $k\circ\Theta=u\circ(D,\ka)$ on $\cP$, which is holomorphic on the complement of\/ $\cZ\times\bC^e$, and whose restrictions to the fibres are the maps of (ii); as these differ from the Abel--Jacobi maps by translations which depend holomorphically on $(b,\ka)$, the map $u$ is holomorphic. It is proper, so $u(\cZ\times\bC^e)$ is a closed analytic subset of\/ $A$, and by \eqref{e:image} the complement of\/ $\Theta(\cP)$ is its preimage under $k$. It has pure codimension one by (iii). \qed
 
 \begin{thebibliography}{99}
 \bibitem{B} T.~Bridgeland, \emph{Joyce structures and topological strings}, book manuscript, 2026.
@@ -918,6 +1523,11 @@ For the last statement, recall that $X^\#$ and $\Xb$ are the quotients of\/ $X$ 
 \bibitem{FK} H.~M.~Farkas, I.~Kra, \emph{Riemann surfaces}, 2nd ed., Graduate Texts in Mathematics 71, Springer, 1992.
 \bibitem{Moy} T.~Moy, \emph{Joyce structures from quadratic differentials on the sphere}, arXiv:2509.05275.
 \bibitem{St} K.~Strebel, \emph{Quadratic differentials}, Ergebnisse der Mathematik 5, Springer, 1984.
+\bibitem{Disc} \emph{The oper Joyce structures along the discriminant}, supplement to this paper, 1 December 2026 (file \texttt{discriminant.pdf}).
+\bibitem{ZP} \emph{The oper Joyce structures where a zero meets a pole}, supplement to this paper, 2 December 2026 (file \texttt{zero\_pole.pdf}).
+\bibitem{Conn} \emph{Joyce structures on spaces of meromorphic quadratic differentials: the connection construction}, manuscript, December 2026 (folder \texttt{connection\_joyce\_paper}).
+\bibitem{BL} C.~Birkenhake, H.~Lange, \emph{Complex abelian varieties}, 2nd ed., Grundlehren der mathematischen Wissenschaften 302, Springer, 2004.
+\bibitem{LN} H.~Lange, M.~S.~Narasimhan, \emph{Maximal subbundles of rank two vector bundles on curves}, Math. Ann. 266 (1983), 55--72.
 \end{thebibliography}
 
 \end{document}
