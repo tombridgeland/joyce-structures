@@ -13,18 +13,35 @@
 <main class="wrap">
 <h1>5. Local \(\mathbb{P}^2\) and other del Pezzos</h1>
 
-<p>There is a formula for the Plebański function \(W\) restricted to the good Lagrangian
-\(B\subset M\); similar formulae exist for all del Pezzo surfaces, though the focus for now
-is \(\mathbb{P}^2\).</p>
-<p>\(W\) extends formally off \(B\) using the heavenly equation; this extension exists and is
-unique, which is enough to define the free energies \(F_g\). Expanding near large volume
-gives the expected GW invariants, at least in genus 2.</p>
-<p>The analytic continuation of \(W\) off \(B\) is not understood. There is an analytic
-extension over an open neighbourhood of \(T_M|_B\) inside \(X\), but it does not give
-complete fibres over points of \(M\) near \(B\), and it seems impossible to extend so as to
-get a Poisson Joyce structure over a neighbourhood of \(B\): there is a folding issue.
-The Stokes constants are far off, because the approach to them uses escape paths that
-leave \(B\).</p>
+<p>Let \(X\) be the total space of the canonical bundle of a del Pezzo surface, a non-compact
+Calabi&ndash;Yau threefold. One expects the space of stability conditions of the associated CY3
+category to carry a Joyce structure built from its DT invariants, but no such structure has been
+constructed. In this section we instead try to guess the Joyce structure, starting from the mirror
+family, and focusing mainly on the simplest case of local \(\mathbb{P}^2\). The lattice of charges
+has rank three, and the form on it has rank two (the central charge of a point is a Casimir), so
+the result is a Poisson&ndash;Joyce structure in the sense of <a class="xref" href="basic-definitions.html#joyce-tau" title="Poisson Joyce structures">[Def1]</a>. Its base \(M\) is only
+needed as a germ along a Lagrangian cone \(B\subset M\) over the moduli space of mirror curves
+\(x+y+1/xy=\lambda\).</p>
+<p>The paper <a class="xref" href="del-Pezzo.html#localP2-joyce" title="The Joyce structure of local P2: a detailed study">[dP1]</a> gives the Plebański function \(W\) along \(B\) in closed form, as a
+rational function on the family of mirror curves which is cubic in a fibre coordinate, and
+characterises it. The heavenly equation then determines a unique formal extension of \(W\) off
+\(B\) (under a regularity condition), which converges on an explicit region of each fibre. In the
+large volume limit this series can be summed in closed form, and its convergence is stopped by a
+fold; numerical evidence suggests that the same happens in general, so that \(W\) is probably not
+meromorphic on the whole fibres off \(B\). The paper also relates the structure along \(B\) to a
+\(q\)-difference equation quantising the mirror curve, and gives the analogue of \(W\) along \(B\)
+for the other local del Pezzo surfaces.</p>
+<p>The paper <a class="xref" href="del-Pezzo.html#delPezzo-Fg" title="Local del Pezzo free energies">[dP2]</a> studies the resulting free energies \(F_g\). For local \(\mathbb{P}^2\) the
+holomorphic anomaly equation, the gap condition at the conifold points and boundedness at large
+volume characterise the Gromov&ndash;Witten potentials, and under hypotheses which are stated
+precisely the Joyce structure free energies are these potentials. For the other local del Pezzo
+surfaces there are relations expressing the free energies of genus two and three in terms of
+\(W\) along \(B\), and exact computations in which they reproduce the Gopakumar&ndash;Vafa
+invariants.</p>
+<p>Much less is understood away from \(B\). Because of the fold it seems impossible to extend the
+structure to a Poisson&ndash;Joyce structure over a neighbourhood of \(B\), and the Stokes
+constants, and hence the DT invariants, are far out of reach, since the approach to them uses
+escape paths which leave \(B\).</p>
 <h2>Documents</h2><article class="doc" id="localP2-joyce">
 <div class="doc-head"><h3><span class="label">dP1</span> The Joyce structure of local \(\mathbb{P}^2\): a detailed study</h3><span class="badge claude-draft">Claude draft</span></div>
 <div class="meta"><span class="kind">Notes</span><span>v1, 2026-12-09</span></div>
