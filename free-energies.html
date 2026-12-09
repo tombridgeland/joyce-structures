@@ -9,29 +9,49 @@
 </head><body>
 <header><div class="wrap">
 <a class="brand" href="index.html">Joyce structures</a>
-<nav><a href="index.html">Home</a><a href="basic-definitions.html">1 Definitions</a><a href="free-energies.html" class="on">2 Free energies</a><a href="resurgence.html">3 Resurgence</a><a href="class-S.html">4 Class S</a><a href="del-Pezzo.html">5 Del Pezzos</a><a href="open-problems.html">Open problems</a><a href="literature.html">Literature</a><a href="about.html">About</a></nav></div></header>
+<nav><a href="index.html">Home</a><a href="basic-definitions.html">1 Basics</a><a href="free-energies.html" class="on">2 Free energies</a><a href="resurgence.html">3 Resurgence</a><a href="class-S.html">4 Class S</a><a href="del-Pezzo.html">5 Del Pezzos</a><a href="literature.html">Literature</a><a href="about.html">About</a></nav></div></header>
 <main class="wrap">
 <h1>2. Free energies</h1>
 
-<p>The general definition and properties of the free energies \(F_g\) defined by a Joyce
-structure, their relation to the holomorphic anomaly, the Nekrasov&ndash;Shatashvili limit,
-and boundary (gap-type) conditions.</p>
-<p>A key hope is that the Joyce structure extends in a prescribed way over the
-discriminant locus where a zero collides with a zero or a pole; this should give
-gap-type boundary conditions for the \(F_g\) which, together with the holomorphic anomaly
-equation, specify them uniquely.</p>
-<p>[Sample sentence showing the cross-references; replace with your own preamble.]
-The main document here is <a class="xref" href="free-energies.html#genus-expansions" title="Joyce structures and genus expansions (with Iván Tulli)">[FE1]</a>, written with Iván Tulli; for background on
-\(\tau\)-functions see <span class="cite">[<a href="literature.html#ref-B-tau" title="T. Bridgeland, Tau functions from Joyce structures">6</a>]</span>, and for the twistor space <span class="cite">[<a href="literature.html#ref-BS" title="T. Bridgeland and I. A. B. Strachan, Complex hyperkähler structures defined by Donaldson-Thomas invariants">2</a>, <a href="literature.html#ref-B-twistor" title="T. Bridgeland, Joyce structures and their twistor spaces">7</a>]</span>.</p>
+<p>A Joyce structure on a complex manifold \(M\) defines a complex hyperk&auml;hler structure on
+the total space of its tangent bundle \(X=T_M\). This has an associated twistor space
+\(q\colon Z\to \mathbb{P}^1\) which carries a hyperholomorphic line bundle with connection
+\((L,\nabla)\). The Joyce structure tau function is a section of this bundle, and in examples
+can be viewed as a non-perturbative topological string partition function.</p>
+<p>In the papers in this section we construct a perturbative version of this tau function by
+restricting it to a formal neighbourhood of \(0\in \mathbb{P}^1\). We also restrict to a
+Lagrangian submanifold \(B\subset M\) with a certain very special property (theta-flatness).
+After applying the inverse Zak transform we obtain a sequence of functions \(F_g\) on \(B\) (or
+rather on a bundle of polarisations over \(B\)). These \(F_g\) automatically satisfy the
+holomorphic anomaly equation, and computations in examples (class S[A<sub>1</sub>], local del
+Pezzo surfaces) show that they reproduce the topological string free energies.</p>
 <h2>Documents</h2><article class="doc" id="genus-expansions">
 <div class="doc-head"><h3><span class="label">FE1</span> Joyce structures and genus expansions (with Iván Tulli)</h3><span class="badge claude-draft">Claude draft</span></div>
 <div class="meta"><span class="kind">Article draft</span><span>v1, 2026-12-04</span></div>
 <p class="summary">How the basic structures of topological string theory arise from a Joyce structure: the formal \(\tau\)-function, the Zak transform and the holomorphic anomaly equation.</p>
 <div class="links"><a class="btn" href="notes/genus-expansions/genus-expansions-latest.pdf">PDF (latest, v1)</a></div>
 <details><summary>All versions</summary><ul class="versions"><li><a href="notes/genus-expansions/v1/genus-expansions-v1.pdf">v1</a> &middot; 2026-12-04 &middot; First posted</li></ul></details>
-</article><h2>References</h2><ol class="lit refs"><li value="2"><a href="literature.html#ref-BS">[2]</a> T. Bridgeland and I. A. B. Strachan, <em>Complex hyperkähler structures defined by Donaldson-Thomas invariants</em></li><li value="6"><a href="literature.html#ref-B-tau">[6]</a> T. Bridgeland, <em>Tau functions from Joyce structures</em></li><li value="7"><a href="literature.html#ref-B-twistor">[7]</a> T. Bridgeland, <em>Joyce structures and their twistor spaces</em></li></ol>
+</article><article class="doc" id="zak-families">
+<div class="doc-head"><h3><span class="label">FE2</span> The Zak transform and the free energies: families and Poisson Joyce structures</h3><span class="badge claude-draft">Claude draft</span></div>
+<div class="meta"><span class="kind">Notes</span><span>v1, 2026-12-03</span></div>
+<p class="summary">This paper generalises the constructions of <a class="xref" href="free-energies.html#genus-expansions" title="Joyce structures and genus expansions (with Iván Tulli)">[FE1]</a> to the setting of Poisson&ndash;Joyce structures.</p>
+<div class="links"><a class="btn" href="notes/zak-families/zak-families-latest.pdf">PDF (latest, v1)</a> &middot; <a href="notes/zak-families/v1/zak-families-v1-source.zip">LaTeX source (zip)</a></div>
+<details><summary>All versions</summary><ul class="versions"><li><a href="notes/zak-families/v1/zak-families-v1.pdf">v1</a> &middot; 2026-12-03 &middot; First posted &middot; <a href="notes/zak-families/v1/zak-families-v1-source.zip">source</a></li></ul></details>
+</article><article class="doc" id="boundary-conditions">
+<div class="doc-head"><h3><span class="label">FE3</span> Boundary conditions for the free energies</h3><span class="badge claude-draft">Claude draft</span></div>
+<div class="meta"><span class="kind">Notes</span><span>v1, 2026-12-03</span></div>
+<p class="summary">This paper studies universal behaviours of Joyce structures at boundary divisors and how these are reflected in the properties of the associated Joyce structure free energies \(F_g\). In particular, we define the notion of a conifold boundary of a Joyce structure and prove that the associated free energies satisfy the usual conifold gap condition.</p>
+<div class="links"><a class="btn" href="notes/boundary-conditions/boundary-conditions-latest.pdf">PDF (latest, v1)</a> &middot; <a href="notes/boundary-conditions/v1/boundary-conditions-v1-source.zip">LaTeX source (zip)</a></div>
+<details><summary>All versions</summary><ul class="versions"><li><a href="notes/boundary-conditions/v1/boundary-conditions-v1.pdf">v1</a> &middot; 2026-12-03 &middot; First posted &middot; <a href="notes/boundary-conditions/v1/boundary-conditions-v1-source.zip">source</a></li></ul></details>
+</article><article class="doc" id="quantum-periods">
+<div class="doc-head"><h3><span class="label">FE4</span> Quantum periods and the Nekrasov&ndash;Shatashvili limit</h3><span class="badge claude-draft">Claude draft</span></div>
+<div class="meta"><span class="kind">Notes</span><span>v1, 2026-12-03</span></div>
+<p class="summary">There is another, simpler way to extract a generating function from a Joyce structure, at least under the assumption that it is regular along the zero section \(\theta_i=0\). In examples this reproduces the Nekrasov&ndash;Shatashvili free energies \(F_g^{\mathrm{NS}}\).</p>
+<div class="links"><a class="btn" href="notes/quantum-periods/quantum-periods-latest.pdf">PDF (latest, v1)</a> &middot; <a href="notes/quantum-periods/v1/quantum-periods-v1-source.zip">LaTeX source (zip)</a></div>
+<details><summary>All versions</summary><ul class="versions"><li><a href="notes/quantum-periods/v1/quantum-periods-v1.pdf">v1</a> &middot; 2026-12-03 &middot; First posted &middot; <a href="notes/quantum-periods/v1/quantum-periods-v1-source.zip">source</a></li></ul></details>
+</article><h2 id="open-problems">Open problems</h2><p class="todo">To be added.</p>
 </main>
 <footer><div class="wrap">Maintained by <a href="https://tom-bridgeland.staff.shef.ac.uk/">Tom Bridgeland</a>,
 University of Sheffield &middot; <a href="about.html">How this site works</a> &middot; <a href="conventions.html">Conventions</a>
-&middot; Last built 7 December 2026</div></footer>
+&middot; Last built 9 December 2026</div></footer>
 </body></html>

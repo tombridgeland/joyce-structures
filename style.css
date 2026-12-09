@@ -45,3 +45,4 @@ a.xref,.xref{white-space:nowrap}
 .cite{white-space:nowrap}
 ol.lit li:target{background:#fff6e0}
 ol.refs{font-size:.92rem}
+.todo{color:var(--muted);font-style:italic}
