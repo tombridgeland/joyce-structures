@@ -1,0 +1,421 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,enumitem,booktabs}
+\usepackage[colorlinks,linkcolor=blue,citecolor=blue]{hyperref}
+\newcommand{\e}{\epsilon}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\bC}{\mathbb{C}}
+\newcommand{\bR}{\mathbb{R}}
+\newcommand{\bZ}{\mathbb{Z}}
+\newcommand{\bH}{\mathbb{H}}
+\newcommand{\Quad}{\operatorname{Quad}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\gv}{\gamma^\vee}
+\newcommand{\pii}{2\pi i}
+\newcommand{\fl}{\mathfrak{l}}
+\newcommand{\fS}{\mathfrak{S}}
+\newcommand{\fD}{\mathfrak{D}}
+\newcommand{\fg}{\mathfrak{g}}
+\newcommand{\fz}{\mathfrak{z}}
+\newcommand{\st}[1]{\textsf{[#1]}}
+\newtheorem*{target}{Target theorem}
+\setlength{\parskip}{4pt}
+\title{Resurgence of the class $S[A_1]$ Joyce structures:\\ the target, a route, and the main open problems}
+\author{}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+
+\noindent\emph{Working note for the folder} \texttt{class\_S[A1]\_resurgence}, \emph{written by Claude.} \emph{It is a plan, not a result, and
+the notes it builds on are unrefereed. Status labels:} \st{written} \emph{(a proof exists in the folder,
+unchecked by anyone else),} \st{sketch} \emph{(an argument is indicated, here or in the source, but not written
+out),} \st{expected}, \st{idea}, \st{open}, \st{numerical}, \st{literature} \emph{(a published statement which I
+have not re-derived; hypotheses to be read off the source before use).}
+
+\tableofcontents
+
+\section{Standing assumptions}\label{s:scope}
+Fixed by Tom on 9 December 2026.
+\begin{enumerate}[leftmargin=2em]
+\item Assumption 9.3 of \cite{BT}, the existence of the formal Darboux co-ordinates, is \emph{assumed}; it is
+being dealt with elsewhere. (It is the hypothesis called (A) in \cite{V}; below, (A)--(D) without further
+comment are the results of \cite{R} listed in Section \ref{s:hand}.)
+\item Only the formal Darboux co-ordinates $x_\gamma$ are considered. The resurgence of the $\tau$-function,
+the free energies $F_g$ and the partition function is out of scope for now.
+\item The Stokes factor of a single class is to be found \emph{intrinsically}, from the behaviour of the Joyce
+structure along the discriminant, not from the linear problem (Section \ref{s:intrinsic}).
+\item For the passage from single Stokes factors to all Donaldson--Thomas invariants the literature is used.
+It applies unless $m=(2)$, a single pole of order two (Section \ref{ss:step4}); that case is excluded.
+\end{enumerate}
+
+\section{The target}
+
+Let $g\ge0$ and $m=(m_1,\dots,m_l)$ with $l\ge1$, all $m_i\ge2$ and $m\ne(2)$, and let $M=\Quad(g,m)$ be the
+space of quadratic differentials $Q_0$ with simple zeros and poles of orders $m_i$. The charge lattice is
+$\Gamma=H_1(\Sigma^\circ,\bZ)^-$, the central charge is $z_\gamma=\oint_\gamma\sqrt{Q_0}$, and $K\subset\Gamma$
+is the kernel of the intersection form, which is non-zero exactly when some $m_i$ is even. There are two Joyce
+structures on $M$: the oper structure \cite{OP} and the connection structure \cite{C4}, with formal Darboux
+co-ordinates $x_\gamma=-z_\gamma/\e+\theta_\gamma+\sum_{k\ge1}\e^kx^{(k)}_\gamma$.
+
+\begin{target}
+For either structure, at every point of the regular set over every $Q_0\in M$:
+\begin{itemize}[leftmargin=2em]
+\item[(R1)] the series $x_\gamma$ are Borel summable in every direction $d$ for which $e^{-2id}Q_0$ has no
+saddle connection, and these directions are open and dense in the circle;
+\item[(R2)] the Borel transforms continue endlessly, with singular points only at sums of central charges of
+classes of finite-length trajectories of $Q_0$;
+\item[(R3)] the Stokes automorphism of a ray $\ell$ is
+\[
+e^{x_\gamma}\longmapsto e^{x_\gamma}\prod_{z_\beta\in\ell}\big(1-\sigma(\beta)\,e^{x_\beta}\big)^{\Omega(\beta)\langle\beta,\gamma\rangle},
+\]
+where $\Omega(\beta)$ are the Donaldson--Thomas invariants of the Bridgeland--Smith category at $Q_0$
+($\Omega=1$ for a saddle connection joining distinct zeros, $\Omega=-2$ for a non-degenerate ring domain
+\cite{BS,KW}).
+\end{itemize}
+\end{target}
+
+\noindent The classes $\beta\in K$ do not appear in (R3), because $\langle\beta,\gamma\rangle=0$: their
+invariants cannot be seen in the $x_\gamma$ (Section \ref{ss:step4}, 4b). For $l=0$ the saddle directions are
+dense and nothing of this kind is expected.
+
+\section{What is in hand}\label{s:hand}
+
+\begin{center}\small
+\begin{tabular}{p{0.60\textwidth}p{0.32\textwidth}}
+\toprule
+statement & status\\
+\midrule
+(A) Gevrey bounds for $x_\gamma$, locally uniformly off the polar set \cite[\S3]{R} & \st{written}\\[3pt]
+(B) rigidity: $\dot\Delta_{z_\beta}x_\gamma=\kappa_\beta\,\eta(\beta,\gamma)\,e^{x_\beta}$ \cite[\S4]{R} & \st{written}\\[3pt]
+(C) a \emph{good} direction is a direction of Borel summability; the sum is the limit of the truncations along the transport over $z+i\,\e\,s\im(z/e^{id})$ \cite[\S6]{R} & \st{written}\\[3pt]
+(D) dense good directions $\Rightarrow$ continuation on all sheets; Stokes factors $\exp\{\sum a(\mu)e^{x_\mu},-\}$ are stability data with the support property, and $\kappa_\mu=a(\mu)$ \cite[\S7]{R} & \st{written}\\[3pt]
+dependence of the sum only on the chamber of the escape vector \cite[end of \S6.3]{R}; phase gap $\Rightarrow$ good \cite[\S6.4]{R} & \st{sketch}\\[3pt]
+\midrule
+on a regular conifold chart, with vanishing cycle $\gamma$: $x_i$ is regular for $i\ne\gv$, and $x_{\gv}-\fl(x_\gamma)$ is regular, $\fl(x)=\frac{x}{\pii}\log(-\e x)+\sum_ka_k(-x)^{-k}$ with constants $a_k$ \cite[Thm 2.4]{V} & \st{written}\\[3pt]
+the $a_k$ are the Stirling coefficients of $-\log\Gamma(\tfrac12-\tfrac{x}{\pii})$, and $\sigma(\gamma)=-1$ \cite[Thm 2.14]{V} & \st{written}, via the $\tau$-function, under further hypotheses (Section \ref{ss:gap})\\[3pt]
+oper structures: the pencil of connections extends holomorphically over the discriminant in the regular co-ordinates; the term of order $\e$ of $x_{\gv}$ has the predicted singular part \cite{Disc} & \st{written}, types with $\ge3$ zeros\\[3pt]
+\midrule
+saddle-free differentials with given strips form a cell $\bH^n$ \cite[Prop.\ 4.9]{BS}; they are open and meet every $S^1$-orbit if some $m_i>2$ \cite[Lemma 4.11]{BS}; saddle directions are closed, of finite Cantor--Bendixson rank, as soon as some $m_i\ge2$ \cite{Au} & \st{literature}\\[3pt]
+for generic $Q_0$: stable objects $\leftrightarrow$ non-closed saddle trajectories (points) and non-degenerate ring domains ($\mathbb P^1$) \cite[Thm 1.4]{BS}; the invariants by type of trajectory \cite{KW} & \st{literature}\\[3pt]
+stability scattering diagram; consistent diagrams $\leftrightarrow$ group elements; $\im Z$ has fibres of constant heart \cite[Thm 1.1, Prop.\ 3.4, Thm 1.2]{Sc} & \st{literature}\\[3pt]
+a consistent diagram is equivalent to its initial data at the attractor points, also for degenerate forms \cite[\S3.2]{AB}; flow tree formula \cite[Thm 1.1, 4.22]{AB} & \st{literature}\\[3pt]
+with a green-to-red sequence the stability scattering diagram is the cluster one \cite{Mou}, and the only attractor invariants are those of the vertices \cite[(1.6)]{AB}; quivers of surfaces have maximal green sequences unless the surface is closed with one puncture \cite{Mi} & \st{literature}\\[3pt]
+numerics: Painlev\'e I ($2\pi i\,m\,\kappa_{m\beta}=(-1)^{m+1}/m$), Painlev\'e III$_3$ \cite{N} & \st{numerical}\\[3pt]
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The identification of $M$ with a space of stability conditions has exceptions \cite[Thm 1.2, 1.3]{BS}:
+for closed surfaces (all $m_i=2$) it needs $g=0$, $l>5$ or $g>0$, $l>1$, and six small bordered cases are
+modified. Steps 1 and 2 below use only the flat geometry and are not affected; (R3) is.
+
+\section{The route}\label{s:route}
+
+\subsection{Step 1: saddle-free implies good \st{expected}}
+Rotate to $d=0$. If $Q_0$ is saddle-free its horizontal strip decomposition gives a cell of $M$ isomorphic to
+$\bH^n$, with co-ordinates the periods $z_i$ of the standard saddle classes \cite[Prop.\ 4.9]{BS}. The escape
+path $z_i(s)=\re z_i+i(1+s)\im z_i$ stays in the cell, and the rescaled limit, at which all $z_i\in i\bR_{>0}$,
+is a point of the cell. If the directions near $0$ are also saddle-free, the cone in the definition of a good
+direction \cite[\S6.4]{R} lies in the union of the rotated cells.
+
+\subsection{Step 2: density \st{expected}}
+The set $\Theta(Q_0)$ of saddle directions is closed \cite{Au} (and \cite[Lemma 4.11]{BS} if some $m_i>2$) and
+countable, so its complement is open and dense. With Step 1 and (C), (D) this gives (R1), (R2), and Stokes
+data $a(\mu)$ at every point of $M$. The finite Cantor--Bendixson rank of \cite{Au} organises the active rays
+in finitely many levels; this is the right induction for anything to be proved at accumulation rays.
+
+\subsection{Step 3: the Joyce scattering diagram \st{expected}}
+Fix a finite-length heart $\mathcal A$ (a WKB triangulation), with simples $S_i$, and let $N^+\subset\Gamma$ be
+the positive cone. The escape vector $\im(z/\e)$ is a point of $M_\bR=\operatorname{Hom}(\Gamma,\bR)$, where
+the scattering diagram of \cite{Sc} lives, and $\im Z$ is the map of \cite[Thm 1.2]{Sc}, whose fibres have
+constant heart. For $\theta\in M_\bR$ off the closure of the support the tilted heart $\mathcal A(\theta)$ has
+finite length \cite[Lemma 7.1]{Sc}. The stability condition with heart $\mathcal A(\theta)$ and central charge
+$i\,\e\,\theta$, in which all the simples of $\mathcal A(\theta)$ have the phase of $i\e$, is the rescaled limit
+of the escape paths with escape vector $\theta$; call it the \emph{aligned point} of the chamber. So there
+should be one system of honest Darboux co-ordinates $x^C$ for each chamber $C$ of the stability scattering
+diagram, with transition maps which are Poisson substitutions with constant coefficients supported on $N^+$:
+a consistent scattering diagram $\fD^J$ defined by the Joyce structure alone. By Step 2 the saddle-free
+differentials are dense, and they form an open set where \cite[Lemma 4.11]{BS} applies, so the support of
+$\fD^J$ should be closed with empty interior. What has to be written is listed in Section \ref{ss:step3}.
+
+\subsection{Step 4: identification with the stability scattering diagram}\label{ss:step4}
+Let $\fg=\prod_{n\in N^+}\bC\,e^{x_n}$ with $\{e^{x_a},e^{x_b}\}=\eta(a,b)\,e^{x_{a+b}}$.
+
+\paragraph{4a. Reconstruction \st{literature}.} A consistent diagram is the same as the element
+$\Phi(\theta_+,\theta_-)$ of $\exp\fg$ obtained by going from the positive to the negative chamber
+\cite[Prop.\ 3.4]{Sc}, \cite[Prop.\ 3.5]{AB}. It is also the same as its \emph{initial data}
+$(I_n)_{n\in N^+}$, $I_n\in\fg_n$, where $I_n$ is the degree $n$ part of the wall function at any wall which
+contains the attractor point $\langle n,-\rangle$ \cite[Prop.\ 3.6, 3.8, 3.9]{AB}. The only hypothesis is that
+$[\fg_a,\fg_b]=0$ when $\langle a,b\rangle=0$; the form may be degenerate. The flow tree formula
+\cite[Thm 4.22]{AB} gives every wall function explicitly in terms of the $I_n$. So Arg\"uz--Bousseau supplies,
+in the generality needed here, the statement that $\fD^J$ and $\fD^{\rm stab}$ agree if and only if their
+initial data agree, together with an algorithm (useful for numerical comparisons). It says nothing about how
+to compute a Stokes factor. With a green-to-red sequence (4c) only the first description is needed; the
+initial data become the relevant thing when there is no such sequence.
+
+\paragraph{4b. Casimir classes \st{elementary}.} Let $\fz=\prod_{n\in K\cap N^+}\fg_n$ and
+$\fg'=\prod_{n\in N^+\setminus K}\fg_n$. Then $\fz$ is central, $\fg'$ is a Lie subalgebra, and
+$\fg=\fg'\times\fz$: if $a\in K$ then $\langle a,b\rangle=0$ for all $b$, and if $a,b\notin K$ but $a+b\in K$
+then $\langle a,b\rangle=\langle a,a+b\rangle=0$, so $[\fg_a,\fg_b]=0$. Consequently:
+\begin{itemize}[leftmargin=2em]
+\item a consistent diagram in $\fg$ is a consistent diagram in $\fg'$ together with an arbitrary element of
+$\exp\fz$. For $n\in K$ the attractor point is the origin, which lies on every wall in $n^\perp$, so the wall
+function in degree $n$ is constant on $n^\perp$ and is itself the initial datum;
+\item the invariants of the classes in $K$ are constant, are not determined by any consistency condition, and
+have no influence on the other classes (in the flow tree formula every tree with at least two leaves vanishes
+if a leaf, or the total class, lies in $K$);
+\item the action of $\exp\fg$ on the functions $e^{x_\gamma}$ factors through $\exp\fg'$.
+\end{itemize}
+This is the precise sense of ``the incoming walls determine the diagram up to Casimir classes'': the part in
+$\fg'$ is determined by the walls through the attractor points $\langle n,-\rangle\ne0$, and the central part
+is free and has to be found separately. Two instances in the literature: for local del Pezzo surfaces the
+attractor invariants are conjectured to vanish except for the vertices and the class of a point
+\cite[\S1.1]{AB}, and the class of a point is in the kernel of the form (for local $\mathbb P^2$ it is
+$(1,1,1)$, which pairs to zero with every class), so its invariants are not constrained by wall-crossing and
+are an independent input; and for the quiver of the once-punctured torus the stability and cluster scattering
+diagrams differ by a central wall-crossing \cite{Mou}. Here it says that (R3) is a statement in $\exp\fg'$ on both sides, and that nothing is lost by
+this as far as the $x_\gamma$ are concerned. It also fits what is known about the classes in $K$: with a
+green-to-red sequence all their invariants vanish in the Bridgeland--Smith category \cite[(1.6)]{AB},
+consistently with \cite[Thm 1.4]{BS}, where closed saddle trajectories give no stable objects, whereas in the
+category of Christ, Haiden and Qiu degenerate ring domains have non-zero invariants \cite{KW}.
+
+\paragraph{4c. With a green-to-red sequence \st{expected}.} Such a sequence gives a path in $M_\bR$ from the
+positive to the negative chamber which crosses finitely many walls. Each wall separates two finite-length
+hearts related by a tilt at a simple object $S$, and the wall function of $\fD^{\rm stab}$ there is the
+dilogarithm of the class of $S$ \cite{Mou}. For $\fD^J$ the transition map at such a wall is the Stokes
+factor of the ray of $[S]$ at a point where that ray is isolated and the $S^{\oplus k}$ are the only
+semistable objects on it. If this Stokes factor is the cluster transformation, statement $(\ast)$ of Section
+\ref{s:intrinsic}, then $\Phi^J(\theta_+,\theta_-)=\Phi^{\rm stab}(\theta_+,\theta_-)$ in $\exp\fg'$ and the
+two diagrams coincide by 4a. No attractor point has to be analysed. By \cite{Mi} every quiver of a
+triangulated surface has a maximal green sequence unless the surface is closed with exactly one puncture,
+that is, unless $m=(2)$. This is Tom's remark that the literature works except for a single pole of order two.
+(For $m=(2)$ and $g\ge2$ the stability scattering diagram is still the cluster one \cite{CMQ}, but there is no
+finite path, and the initial data of $\fD^J$ at the attractor points would have to be found.)
+
+\paragraph{Conclusion.} For every type with $m\ne(2)$, (R3) for the classes outside $K$ follows from Steps
+1--3 and the single statement $(\ast)$.
+
+\section{The Stokes factor of a simple class, intrinsically}\label{s:intrinsic}
+
+\begin{quote}
+$(\ast)$ Let $\beta$ be the class of a stable object $S$ at a point $z\in M$ whose ray
+$\ell=\bR_{>0}z_\beta$ is isolated among the active rays, the only semistable objects on it being the
+$S^{\oplus k}$. Then $\fS_\ell\colon e^{x_\gamma}\mapsto e^{x_\gamma}\,(1+e^{x_\beta})^{\langle\beta,\gamma\rangle}$,
+that is, $\Omega(\beta)=1$, $\Omega(k\beta)=0$ for $k\ge2$, and $\sigma(\beta)=-1$.
+\end{quote}
+
+\noindent In short: $(\ast)$ is reduced below to the statement that the constants $a_k$ of \cite[Thm 2.4]{V}
+are the Stirling coefficients, which is \cite[Thm 2.14(ii)]{V}. So the equality of Stokes constants and
+Donaldson--Thomas invariants comes down to the conifold theorem of Chapter V.
+
+\subsection{Reduction to the discriminant \st{sketch}}\label{ss:reduce}
+Let $\varphi$ be the phase of $S$. Then $S$ is simple in the heart $\mathcal H=\mathcal P(\varphi-1,\varphi]$:
+a subobject of $S$ in $\mathcal H$ and the quotient have central charges of phase at most $\varphi$ adding up
+to $Z(S)$, so both have phase $\varphi$, and $S$ is simple in $\mathcal P(\varphi)$. Since the ray is isolated,
+$\mathcal H$ is the heart of a saddle-free rotation of $Q_0$; it has finite length, and its simples are
+spherical. Move $z$ by $Z_t(S)=t\,Z(S)$, $t\in(0,1]$, keeping the central charges of the other simples
+$S_i$ of $\mathcal H$ fixed. This stays in the cell of $\mathcal H$. The ray of $\beta$ stays isolated, with a
+gap which is uniform in $t$. Indeed, let $E\in\mathcal H$ be semistable for $Z_t$ of phase less than
+$\varphi$, with $a$ factors $S$ and $b$ other simple factors. Then $\operatorname{Hom}(S,E)=0$, and since
+$\operatorname{Ext}^1(S,S)=0$ an induction on $b$ (divide by a simple subobject, then by the copies of $S$ in
+the socle of the quotient) gives $a\le Cb$ with $C=\max_i\dim\operatorname{Ext}^1(S,S_i)$. So
+$Z_t(E)$ is the sum of a vector in the closed sector spanned by the $Z(S_i)$, of length at least $cb$, and of a
+positive multiple of $Z(S)$ of length at most $Cb\,|Z(S)|$, and its phase stays away from $\varphi$ and from
+$\varphi-1$ by an amount which does not depend on $t$. Hence $\fS_\ell$ is constant along the path
+\cite[\S7.1]{R}. As $t\to0$ the path tends to a point at which only $z_\beta$ vanishes; the saddle connection of
+$S$ joins two distinct zeros (compare \cite[Thm 1.4]{BS}), so this is a general point of the discriminant $D$,
+with vanishing cycle $\gamma=\beta$.
+So it is enough to prove $(\ast)$ at points near $D$.
+
+\subsection{What is already proved at a conifold divisor \st{written}}
+Let $(\gamma,\gv,\dots)$ be an adapted frame near $D$, with monodromy $\gv\mapsto\gv+\gamma$.
+\cite[Thm 2.4]{V} assumes standing assumption 1 and a \emph{conifold chart} on which the
+structure is regular: an open subset of the total space over a neighbourhood of a point of $D$, with
+connected fibres invariant under the translations which fix $\theta_\gamma$, on which the pencil extends
+holomorphically across $D$ in the regular co-ordinates
+$\check z_{\gv}=z_{\gv}-\frac{z_\gamma}{\pii}\log z_\gamma$,
+$\check\theta_{\gv}=\theta_{\gv}-\frac{\theta_\gamma}{\pii}(\log z_\gamma+1)$. The conclusion is that the $x_i$
+with $i\ne\gv$ are regular, and that there are unique constants $a_k$ such that
+\[
+\hat x_{\gv}=x_{\gv}-\fl(x_\gamma),\qquad \fl(x)=\frac{x}{\pii}\,\log(-\e x)+\sum_{k\ge1}a_k\,(-x)^{-k},
+\]
+is single-valued and regular. The $a_k$ are invariants of the structure along $D$. They are \emph{not}
+determined by the local analysis: for $k\ge2$ they are constants of integration, fixed by periodicity in the
+direction $\theta_\gamma$, and the translation $\theta_\gamma\mapsto\theta_\gamma+\pii$ does not extend across
+$D$, since it shifts $\check\theta_{\gv}$ by $-(\log z_\gamma+1)$ \cite[Remark 2.6]{V}.
+
+For the oper structures the holomorphic extension of the pencil is the theorem of \cite{Disc} (types with at
+least three zeros), near every point over $D$. The existence of conifold charts is not addressed there: it
+needs a lattice of periodicity which is unimodular modulo $K$, which is available in genus zero, and the
+injectivity of the regular co-ordinates on suitable open sets \cite[closing remarks]{Disc}. \cite[\S2]{V}
+treats the non-degenerate unimodular case and \cite[\S3]{V} the general one; a conifold divisor does not see
+the Casimir directions.
+
+\subsection{Uniform Gevrey bounds across the divisor \st{sketch, new}}\label{ss:max}
+\emph{Claim.} In the situation of \cite[Thm 2.4]{V}, $|a_k|\le CK^kk!$, and the regular series $\hat x_i$
+are Gevrey-$1$ locally uniformly on the conifold chart, including over $D$.
+
+\emph{Argument.} The Gevrey bounds (A) hold on compact subsets of the chart which do not meet
+the fibres over $D$, for instance over a circle $|z_\gamma|=r_0$. The coefficients of a regular series are
+holomorphic across $z_\gamma=0$, so the maximum principle on the discs $|z_\gamma|\le r_0$ gives the same
+bounds inside. This settles $x_i$, $i\ne\gv$. For $\gv$ one needs the $a_k$ first. Restrict to the section
+$\check\theta=\check\theta_0$ and use $\zeta=-\e x_\gamma=z_\gamma-\e\,\theta_\gamma-\dots$ as a co-ordinate on
+the disc, a formal change of variable with regular Gevrey coefficients. In this variable the coefficient of
+$\e^k$ in $x_{\gv}-\frac{x_\gamma}{\pii}\log(-\e x_\gamma)$ is $\hat x^{(k)}_{\gv}+a_k\,\zeta^{-k}$, an exact
+Laurent decomposition, so $a_k$ and $\hat x^{(k)}_{\gv}$ are Cauchy integrals over a circle on which the
+bounds hold.
+
+\subsection{Consequence: the Stokes constants are read off from the \texorpdfstring{$a_k$}{a\_k} \st{sketch}}\label{ss:ak}
+Let $\hat A(s)=\sum_{k\ge1}a_k\,s^{k-1}/(k-1)!$, which converges near $0$ by Section \ref{ss:max}, so that
+formally, with $\delta_\gamma=\sum_{k\ge1}\e^kx^{(k)}_\gamma$,
+\[
+\sum_{k\ge1}a_k\,(-x_\gamma)^{-k}=\int_0^\infty e^{-\xi/\e}\;\hat A\Big(\frac{\xi}{z_\gamma}\Big)\,e^{(\theta_\gamma+\delta_\gamma)\,\xi/z_\gamma}\,\frac{\dd\xi}{z_\gamma}.
+\]
+For $b$ near $D$ the Borel transforms of the $\hat x_i$ are holomorphic in a disc $|\xi|<\rho_0$ which does
+not depend on $b$. So in that disc the only singular points of the Borel transforms of the $x_\mu$ are the
+points $\xi=s_0z_\gamma$ with $s_0$ a singular point of $\hat A$, and as $z_\gamma\to0$ the whole $s$-plane is
+seen. Comparing with (B) and (D): $\hat A$ is meromorphic on $\bC$ with at most simple poles, at the non-zero
+integers, and $\Res_{s=n}\hat A=\pm\,n\,\kappa_{n\gamma}$, the sign depending on conventions which I have not
+fixed (here $\eta(\gamma,\gv)=\pm\pii$). Thus the constants $a_k$ determine the Stokes factors of
+$\ell_{\pm\gamma}$, and the Stokes factors determine the $a_k$ up to a possible entire part of $\hat A$.
+
+For the Stirling values $a_k=-(\pii)^kB_{k+1}(\tfrac12)/k(k+1)$ of \cite[Thm 2.14]{V} one finds
+\[
+a_k=\frac{i}{\pi}\,(k-1)!\sum_{n\ge1}\frac{(-1)^{n+1}}{n^{k+1}}\ \ (k\text{ odd}),\qquad a_k=0\ \ (k\text{ even}),\qquad
+\hat A(s)=\frac{i}{\pi}\sum_{n\ge1}\frac{(-1)^{n+1}}{n^2-s^2}
+\]
+(checked numerically). There is no entire part, $\pii\Res_{s=n}\hat A=(-1)^{n+1}/n$ for $n\ge1$, and the two
+lateral sums of $\sum a_k(-x)^{-k}$ differ by $\pm\log(1+e^{x})$ for $\re x<0$. So
+\[
+a_k=\text{Stirling coefficients for all }k\quad\Longrightarrow\quad(\ast),
+\]
+with $\sigma(\beta)=-1$, which is \cite[Thm 2.14(i)]{V} and also follows from the monodromy around $D$. The
+numbers $(-1)^{n+1}/n$ are exactly the values of $\pii\,n\,\kappa_{n\beta}$ found numerically for Painlev\'e I
+in \cite{N}.
+
+\subsection{The remaining gap: determining the \texorpdfstring{$a_k$}{a\_k}}\label{ss:gap}
+By Section \ref{ss:ak}, $(\ast)$ is the statement that $\hat A$ has the poles and residues of the Stirling
+values. A formal series in $1/x$ which is invariant under $x\mapsto x+\pii$ is constant, so the Stirling values
+are characterised by the functional equation
+\[
+\fl(x+\pii)-\fl(x)=\log\big(-\e\,(x+\pi i)\big)+1 ,
+\]
+that is: under $\theta_\gamma\mapsto\theta_\gamma+\pii$ the regular co-ordinate $\hat x_{\gv}$ changes by
+$-\log(-\e(x_\gamma+\pi i))-1$, up to a constant. This is the form in which periodicity in $\theta_\gamma$
+enters. There are three ways to get at it.
+\begin{enumerate}[leftmargin=2em]
+\item[(i)] \emph{The theorem of Chapter V} \st{written}. \cite[Thm 2.14(ii)]{V}, and \cite[Thm 3.7(ii)]{V} in
+the Poisson case, prove that the $a_k$ are the Stirling coefficients, under standing assumption 1 and the
+hypotheses called (R) and (K) there. (R) is the regularity of the reduced $\tau$-function along the polar
+locus, and (K) asks, besides a regular conifold chart, for a Lagrangian family transverse to $D$ and a theta
+potential which is holomorphic on part of the chart. The functional equation is forced by the two leading
+sectors of the Zak expansion of the $\tau$-function. This is the only complete argument available. It uses
+the $\tau$-function as a tool, but nothing about the resurgence of the $F_g$, so it is compatible with
+standing assumption 2. With Sections \ref{ss:reduce}--\ref{ss:ak} it gives $(\ast)$ wherever its hypotheses
+hold. For Painlev\'e I they are verified in the free-energy chapters ((R) in Chapter III, the regularity along
+$D$ in \cite{V}); the regularity is also proved there for Painlev\'e II. For the oper structures in general the
+list of what remains is in \cite[closing remarks]{Disc}: conifold charts, a perfect Pleba\'nski function, a
+theta potential, and (R).
+\item[(ii)] \emph{A formal computation for opers} \st{expected}. The $a_k$ are constants of a formal series,
+so any formal computation of the singular part of the WKB period of $\gv$ near a pair of merging turning
+points gives them. \cite{Disc} does this at first order (the term $-\theta_\gamma/24$ of the residue of $W$),
+and states the expectation that the reduction to the Weber equation gives all orders, the Voros coefficient
+of the Weber equation being the Stirling series. This uses the linear problem, but only formally: no
+summability and no connection formula. With Sections \ref{ss:max} and \ref{ss:ak} it would give $(\ast)$ for
+the oper structures, without the $\tau$-function.
+\item[(iii)] \emph{Consistency of the two Stokes factors with the Picard--Lefschetz monodromy} \st{idea}. Fix
+$\e$. By \cite{Disc} the oper pencil is a holomorphic foliation over a neighbourhood of $D$, so honest flat
+functions continue along leaves through the fibres over $D$. Let $x^1,x^2$ be the systems obtained by escape
+on the two sides of the wall $\im(z_\gamma/\e)=0$; they are the Borel sums over the two half-discs
+$\arg(z_\gamma/\e)\in(0,\pi)$ and $(\pi,2\pi)$, and $q=e^{x_\gamma}$ is the same for both. The function
+$R=\exp(x^1_{\gv}-x^2_{\gv})$ is flat and invariant under the translations, and it is a function of $q$ alone.
+Across $z_\gamma/\e<0$, where $\ell_{-\gamma}$ passes the direction of $\e$, it is $F_-(1/q)$; across
+$z_\gamma/\e>0$, where $\ell_\gamma$ passes it and the frame changes by $\gv\mapsto\gv+\gamma$, it is
+$F_+(q)/q$. Here $F_\pm$ are the exponentials of the generating functions of the two Stokes factors,
+$F_\pm(0)=1$. \emph{If $R$ is holomorphic on the annulus between the two regions}, then $F_+$ is entire and
+$F_+(q)=q\,F_-(1/q)$ near infinity, which forces $F_+=F_-=1+q$: exactly $(\ast)$, including the sign
+$\sigma=-1$, which comes from the absence of a constant in the monodromy. If $R$ is only meromorphic one gets
+rational solutions with $\sum_nn^2\,\Omega(n\gamma)=1$, for example $(1+q)^3/(1-q)^2$, which is not enough. So
+what has to be shown is that $R$ has no poles: one of the two systems extends holomorphically to the leaves on
+which the other degenerates (those with $q=-1$). In the model this is the fact that $1/\Gamma$ is entire.
+Signs and orientations here are unchecked, and the existence of both limits on a common region near $D$ (the
+region $|z_\gamma|\lesssim|\e|$, where the expansion in $\e$ is not asymptotic) is not addressed. This is the
+same functional equation as above, seen without the $\tau$-function; I do not know how to control the fibre
+direction $\check\theta_{\gv}\to\infty$, which is what the theta functions do in (i).
+\end{enumerate}
+For the connection structures the regularity along the discriminant is not written at all.
+
+\section{Other open problems}
+
+\subsection{Details of Step 3}\label{ss:step3}
+\begin{itemize}[leftmargin=2em]
+\item \emph{A common domain} \st{sketch}. For $z$ near the point at which the $Z(S_i)/\e$ are real and
+positive, the escape path $z+i\,\e\,s\im(z/\e)$ does not change the real parts of the $Z(S_i)/\e$. So it stays
+in the region of \cite[Thm 1.2]{Sc}, rotated by the phase of $\e$, and its rescaled limit is the aligned point
+of $\mathcal A(\theta)$, $\theta=\im(z/\e)$. Every chamber meets every neighbourhood of the origin of $M_\bR$,
+so all the systems $x^C$ are defined on one domain, their transition maps are substitutions with constant
+coefficients \cite[\S5.1]{R}, and letting $z$ vary shows that only classes in $N^+$ occur.
+\item \emph{Locality} \st{open}. The substitution between $x^{C_1}$ and $x^{C_2}$ should involve only classes
+$n$ whose hyperplane separates the two chambers. This is what makes $\fD^J$ a scattering diagram in the sense
+of \cite[\S2]{Sc}, and it is needed in 4c to identify the transition map at a wall with a Stokes factor.
+\item \emph{Chamber independence} of the escape limits is only sketched in \cite{R}.
+\end{itemize}
+
+\subsection{The class \texorpdfstring{$S[A_1]$}{S[A1]} structures and the hypotheses of the general theory}
+\cite{R} assumes a non-degenerate form, periodicity under a lattice of full rank, and fibres which are compact
+modulo translations off the polar set.
+\begin{itemize}[leftmargin=2em]
+\item \emph{Even poles.} The form has the kernel $K$, there is no periodicity in the Casimir angles, and the
+escape path moves the residues, so (C) fails as it stands; a leafwise version is needed. By 4b the target is
+then a statement in $\exp\fg'$. Whether Stokes automorphisms in the Poisson case can also contain
+translations along the leaves depending on the Casimir co-ordinates is not excluded by the rigidity argument
+and should be checked.
+\item \emph{Opers, $g\ge1$}: the structure lives on a $2^g$-sheeted cover of part of a torus bundle; the
+Fourier argument behind the transition maps has to be redone.
+\item \emph{Opers, $s\ge2$ poles of odd order}: the lattice of periodicity is larger than the charge lattice,
+and the extra possible Borel singularities have to be shown to be inactive.
+\item \emph{Connections}: fibres are torsors; nothing is known across the hypersurface $\Delta$.
+\end{itemize}
+
+\subsection{The general theory has not been checked}
+(A)--(D) were written in one pass and read by nobody else. The proofs that carry the weight are those of
+\cite[\S6]{R} (escape) and \cite[\S7]{R} (all sheets).
+
+\subsection{Accumulation rays}
+Not needed for the target. Open: convergence of a single ray factor at a limit of active rays
+\cite{KS3}, and the nature of the Borel transform along such a ray.
+
+\section{Suggested order of work}
+\begin{enumerate}[leftmargin=2em]
+\item Steps 1 and 2 for $g=0$ with poles of odd order: a complete proof of (R1), (R2) and of the form of (R3),
+modulo \cite{R}. First infinite example: type $(3,3)$.
+\item Section \ref{s:intrinsic}: write \ref{ss:reduce}--\ref{ss:ak}. Test \ref{ss:ak} on Painlev\'e I, where
+the exact coefficients to order $\e^{120}$ are available \cite{N}: extract the $a_k$ and compare with the
+Stirling values. For Painlev\'e I this would complete $(\ast)$, by \ref{ss:gap}(i).
+\item For the oper structures in genus zero: either check the hypotheses of \cite[Thm 2.14, 3.7]{V}, or carry
+out the Weber reduction, \ref{ss:gap}(ii).
+\item Step 3 (Section \ref{ss:step3}) and Step 4c.
+\item Then the Poisson and higher-genus cases, and the connection structures.
+\end{enumerate}
+
+\begin{thebibliography}{CMQ}\small\sloppy
+\bibitem[AB]{AB} H.~Arg\"uz, P.~Bousseau, \emph{The flow tree formula for Donaldson--Thomas invariants of quivers with potentials}, arXiv:2102.11200 (\path{website/references/arguz_bousseau.pdf}).
+\bibitem[Au]{Au} D.~Aulicino, \emph{The Cantor--Bendixson rank of certain Bridgeland--Smith stability conditions}, arXiv:1512.02336 (\path{website/references/aulicino.pdf}).
+\bibitem[BS]{BS} T.~Bridgeland, I.~Smith, \emph{Quadratic differentials as stability conditions}, arXiv:1302.7030 (extracted text in \path{scratch/}; consulted by searching for the statements quoted, not read through).
+\bibitem[BT]{BT} T.~Bridgeland, I.~Tulli, \emph{Joyce structures and genus expansions} (\path{free_energies/paper1}).
+\bibitem[C4]{C4} \emph{Connection Joyce structures} (\path{class_S[A1]_construction/connection_joyce_paper/v4_masses}).
+\bibitem[CMQ]{CMQ} Q.~Chen, T.~Mandel, F.~Qin, \emph{Stability scattering diagrams and quiver coverings}, arXiv:2306.04104 (abstract only).
+\bibitem[Disc]{Disc} \emph{The oper Joyce structure along the discriminant} (\path{class_S[A1]_construction/oper_joyce_structures/discriminant.tex}).
+\bibitem[KS3]{KS3} M.~Kontsevich, Y.~Soibelman, \emph{Analyticity and resurgence in wall-crossing formulas}, arXiv:2005.10651.
+\bibitem[KW]{KW} O.~Kidwai, N.~Williams, \emph{Donaldson--Thomas invariants for the Bridgeland--Smith correspondence}, arXiv:2401.10093 (abstract only).
+\bibitem[Mi]{Mi} M.~Mills, \emph{Maximal green sequences for quivers of finite mutation type}, arXiv:1606.03799 (abstract only).
+\bibitem[Mou]{Mou} L.~Mou, \emph{Scattering diagrams of quivers with potentials and mutations}, arXiv:1910.13714 (abstract, and as quoted in \cite{AB}).
+\bibitem[N]{N} \emph{Resurgence notes}, 30 November 2026 (\path{resurgence/joyce_resurgence_notes}).
+\bibitem[OP]{OP} \emph{Oper Joyce structures} (\path{class_S[A1]_construction/oper_joyce_structures/quad_joyce_v2}).
+\bibitem[R]{R} \emph{Resurgence of the formal Darboux co-ordinates of a Joyce structure}, 1 December 2026 (\path{resurgence/joyce_resurgence_v2}).
+\bibitem[Sc]{Sc} T.~Bridgeland, \emph{Scattering diagrams, Hall algebras and stability conditions}, arXiv:1603.00416 (\path{website/references/bridgeland_scattering_diagrams.pdf}).
+\bibitem[V]{V} \emph{Boundary conditions}, Chapter V (\path{free_energies/boundary_conditions/Chapter_V}).
+\end{thebibliography}
+\end{document}
