@@ -7,7 +7,8 @@
 %  theory (Zak transform, Poisson Joyce structures, NS limit, boundary conditions) is in ../../free_energies.
 %  Compile: pdflatex del_Pezzo_free_energies (three passes).
 % =====================================================================================================
-\documentclass[11pt]{amsart}
+\documentclass[12pt]{amsart}
+\openup .32em
 % Shared preamble for the standalone notes (reconstructed).
 \usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
 \usepackage[margin=1.1in]{geometry}
@@ -305,8 +306,10 @@ The conditions \textup{(a)}, \textup{(b)}, \textup{(c)} of Theorem \ref{B-thm:P2
 and
 \begin{equation}\label{B-eq:P2P3}
 \begin{aligned}
-\sP_3=\frac1{1088640\,\De^4}\Big[&2232052200\,\mathsf E^6-124002900\,\lambda^2\,\mathsf E^5+\big(2755620\,\lambda^4+1041624360\,\lambda\big)\,\mathsf E^4\\
-&-\big(25515\,\lambda^6+2755620\,\lambda^3-446410440\big)\,\mathsf E^3-\big(1653372\,\lambda^5-76881798\,\lambda^2\big)\,\mathsf E^2\\
+\sP_3=\frac1{1088640\,\De^4}\Big[&2232052200\,\mathsf E^6-124002900\,\lambda^2\,\mathsf E^5\\
+&+\big(2755620\,\lambda^4+1041624360\,\lambda\big)\,\mathsf E^4\\
+&-\big(25515\,\lambda^6+2755620\,\lambda^3-446410440\big)\,\mathsf E^3\\
+&-\big(1653372\,\lambda^5-76881798\,\lambda^2\big)\,\mathsf E^2\\
 &+\big(51030\,\lambda^7-1240029\,\lambda^4+14880348\,\lambda\big)\,\mathsf E\\
 &-2\,\lambda^{12}-324\,\lambda^9-1458\,\lambda^6+393660\,\lambda^3\Big].
 \end{aligned}
@@ -520,6 +523,7 @@ f_{03}=D\log q_A,\qquad f_{11}=D\big(-\tfrac12\log s-\tfrac1{12}\log\De\big),
 and then $a_3$, $a_5$, $F_2$ and $DF_3$ from the formulas of Section \ref{N-sec:kernel}. All quantities are Laurent series in $1/\la$ with coefficients in $\bQ[\text{masses}]$. In these units \eqref{N-eq:dPfinal} reads $F_g=(-1)^{g-1}\GW_g+\mathrm{const}$. The genus-zero invariants are read off from $\log q_A$, those of genus one from \eqref{N-eq:dPF1}.
 
 \begin{center}\small
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{llll}\toprule
 surface & masses & range of $c_1\cdot\beta$ & compared with\\\midrule
 $\bP^2$ & -- & $\le30$ (degree $10$) & Propositions \ref{B-prop:P2data}, \ref{B-prop:P2genus23}; \cite{CoatesIritani}\\
@@ -529,7 +533,7 @@ $dP_2$ & symbolic & $\le12$ & integrality and blow-down only ($108$ numbers)\\
 $dP_3$ & symbolic & $\le9$ & integrality and blow-down only ($135$ numbers)\\
 $dP_4$ & two symbolic; massless & $\le10$ & integrality and blow-down only ($253$ numbers)\\
 $dP_5$ & two symbolic; massless & $\le10$ & sums over classes: \cite{KKV} ($468$ numbers)\\\bottomrule
-\end{tabular}\end{center}
+\end{tabular}}\end{center}
 
 \noindent In every case all the numbers $n^g_\beta$, $g\le3$, in the range are integers, and they agree with the published values where a comparison was made; for instance, for $\bP^1\times\bP^1$ the invariants of genus $0,1,2,3$ are $-756,1016,-580,156$ in bidegree $(3,3)$ and $-27264,95313,-167936,184056$ in bidegree $(4,4)$. \stat{exact; \texttt{test\_p2.py}, \texttt{run\_toric.py}; the complete tables are in the logs} Note that older tables list numbers $\tilde n^1$ of genus one which are related to the Gopakumar--Vafa invariants by $n^1_d=\sum_{k|d}\tilde n^1_{d/k}$.
 
@@ -714,17 +718,17 @@ The folder \texttt{supporting\_files} next to this file contains the programs an
 \begin{center}\small
 \begin{tabular}{p{0.46\textwidth}p{0.48\textwidth}}\toprule
 file & statement\\\midrule
-\texttt{theory\_checks/lp2\_free\_energies.py}, \texttt{lp2\_ns.py}, \texttt{lp2\_genus0.py}, \texttt{lp2\_tex\_check.py}, \texttt{lp2\_compare\_companion.py} & Section \ref{N-sec:VIP2}: Propositions \ref{B-prop:P2data}, \ref{B-prop:P2genus23}, Theorems \ref{B-thm:P2unique}, \ref{B-thm:P2NS}\\
-\texttt{delPezzo\_leaf/test\_p2.py}, \texttt{run\_toric.py}, \texttt{leaf.py}, \texttt{toric.py}, \texttt{relations.json}, \texttt{logs/} & Section \ref{D-sec:results}; the logs contain all the tables of Gopakumar--Vafa invariants\\
-\texttt{delPezzo\_leaf/symbolic\_P2.py}, \texttt{check\_HAE\_P2.py} & the polynomial of genus two of a general leaf\\
-\texttt{delPezzo\_leaf/controls.py}, \texttt{kernel\_directions.py} & Section \ref{D-sec:see}\\
-\texttt{delPezzo\_leaf/conifold\_check.py} & Section \ref{D-sec:gap}\\
-\texttt{delPezzo\_leaf/run\_weak.py}; \texttt{logs/log\_dP4\_*}, \texttt{log\_dP5\_*} & Section \ref{D-sec:results} for $dP_4$, $dP_5$ (Remark \ref{N-rem:VInontoric})\\
-\texttt{delPezzo\_leaf/run\_En.py}, \texttt{control\_isogeny.py}; \texttt{logs/log\_En\_massless.txt} & Section \ref{N-sec:VIEn}\\
-\texttt{delPezzo\_scripts/engine.py}, \texttt{rel5.py}, \texttt{post5.py}, \texttt{frame\_cov.py}, \texttt{gap\_check.py}, \texttt{con\_gapgen.py}, \texttt{trig\_kernel.py}, \texttt{family.py} & Section \ref{N-sec:kernel}: derivation and properties of the relations\\
-\texttt{companion\_engines/engines/p3/lp2\_direct.py}, \texttt{p6/lp2\_jets.py}, \texttt{p6/lp2\_x4\_jets.py}, \texttt{p6/p2run/w4\_reconstruct.py}, \texttt{w5\_reconstruct.py} & Appendix \ref{app:tau}: the formal twistor coordinates of local $\bP^2$ to $\e^6$, $x_4$, $\widehat W_4$, $\widehat W_5$\\
-\texttt{companion\_engines/engines/p4/tau\_lp2\_F2.py}, \texttt{tau\_lp2\_F3.py} (drivers \texttt{lp2\_g3\_run*.sh}), \texttt{hae3\_lp2.py}, \texttt{gap3\_lp2.py}, \texttt{gv2\_lp2.py}, \texttt{gv3\_lp2.py}, \texttt{x4\_lp2\_g3\_check.py}, \texttt{lp2\_F0\_GW.py}, \texttt{lp2\_F1\_GW.py}, \texttt{ns\_localP2*.py}, \texttt{p6/lp2\_NS3.py} & Appendix \ref{app:tau}: genus two and three, the anomaly and gap checks, the Gopakumar--Vafa and log Gromov--Witten invariants\\
-\texttt{companion\_engines/data/p3}, \texttt{p4/localP2\_free\_energies.txt}, \texttt{p6} & the results of these computations in readable form\\\bottomrule
+\path{theory_checks/lp2_free_energies.py}, \texttt{lp2\_ns.py}, \texttt{lp2\_genus0.py}, \texttt{lp2\_tex\_check.py}, \texttt{lp2\_compare\_companion.py} & Section \ref{N-sec:VIP2}: Propositions \ref{B-prop:P2data}, \ref{B-prop:P2genus23}, Theorems \ref{B-thm:P2unique}, \ref{B-thm:P2NS}\\
+\path{delPezzo_leaf/test_p2.py}, \texttt{run\_toric.py}, \texttt{leaf.py}, \texttt{toric.py}, \texttt{relations.json}, \path{logs/} & Section \ref{D-sec:results}; the logs contain all the tables of Gopakumar--Vafa invariants\\
+\path{delPezzo_leaf/symbolic_P2.py}, \texttt{check\_HAE\_P2.py} & the polynomial of genus two of a general leaf\\
+\path{delPezzo_leaf/controls.py}, \texttt{kernel\_directions.py} & Section \ref{D-sec:see}\\
+\path{delPezzo_leaf/conifold_check.py} & Section \ref{D-sec:gap}\\
+\path{delPezzo_leaf/run_weak.py}; \path{logs/log_dP4_*}, \texttt{log\_dP5\_*} & Section \ref{D-sec:results} for $dP_4$, $dP_5$ (Remark \ref{N-rem:VInontoric})\\
+\path{delPezzo_leaf/run_En.py}, \texttt{control\_isogeny.py}; \path{logs/log_En_massless.txt} & Section \ref{N-sec:VIEn}\\
+\path{delPezzo_scripts/engine.py}, \texttt{rel5.py}, \texttt{post5.py}, \texttt{frame\_cov.py}, \texttt{gap\_check.py}, \texttt{con\_gapgen.py}, \texttt{trig\_kernel.py}, \texttt{family.py} & Section \ref{N-sec:kernel}: derivation and properties of the relations\\
+\path{companion_engines/engines/p3/lp2_direct.py}, \path{p6/lp2_jets.py}, \path{p6/lp2_x4_jets.py}, \path{p6/p2run/w4_reconstruct.py}, \texttt{w5\_reconstruct.py} & Appendix \ref{app:tau}: the formal twistor coordinates of local $\bP^2$ to $\e^6$, $x_4$, $\widehat W_4$, $\widehat W_5$\\
+\path{companion_engines/engines/p4/tau_lp2_F2.py}, \texttt{tau\_lp2\_F3.py} (drivers \texttt{lp2\_g3\_run*.sh}), \texttt{hae3\_lp2.py}, \texttt{gap3\_lp2.py}, \texttt{gv2\_lp2.py}, \texttt{gv3\_lp2.py}, \texttt{x4\_lp2\_g3\_check.py}, \texttt{lp2\_F0\_GW.py}, \texttt{lp2\_F1\_GW.py}, \texttt{ns\_localP2*.py}, \path{p6/lp2_NS3.py} & Appendix \ref{app:tau}: genus two and three, the anomaly and gap checks, the Gopakumar--Vafa and log Gromov--Witten invariants\\
+\path{companion_engines/data/p3}, \path{p4/localP2_free_energies.txt}, \texttt{p6} & the results of these computations in readable form\\\bottomrule
 \end{tabular}\end{center}
 The pickle files of the engines of Appendix~\ref{app:tau} (about $77$\,MB) were never in this folder; the computations take hours, and the scripts write and read the pickles by bare file name in their own directory, in the order described in the reproduction section of the README of the original repository (\texttt{Desktop/claude joyce structures files}).
 
@@ -856,7 +860,10 @@ F_1=-\frac12\log\tilde L_A-\frac1{12}\log\frac{1-27u}u=-\frac12\log\frac{\dd T}{
 
 This is the genus-one free energy of local $\bP^2$ in BCOV form \cite{HKR}, with the exponent $7$ of $u$ \emph{derived} (it is what remains of the coefficient of $\log u$ after the term $-\frac12\log\partial_\lambda z_A$ is rewritten in $u$). Its instanton expansion,
 \begin{equation}\label{eq:P2GV1}
-F_1=-\frac T{12}+\sum_d\Big(n^1_d+\frac{n^0_d}{12}\Big)\mathrm{Li}_1(Q^d),\qquad n^1_d=0,\,0,\,-10,\,231,\,-4452,\,80948,\,-1438086,\,25301295 ,
+\begin{gathered}
+F_1=-\frac T{12}+\sum_d\Big(n^1_d+\frac{n^0_d}{12}\Big)\mathrm{Li}_1(Q^d),\\
+n^1_d=0,\,0,\,-10,\,231,\,-4452,\,80948,\,-1438086,\,25301295 ,
+\end{gathered}
 \end{equation}
 reproduces the genus-one Gopakumar--Vafa invariants of local $\bP^2$. None of the numbers in \eqref{eq:P2F0}, \eqref{eq:P2GV1} or the table above is an input anywhere: the inputs were $\widehat W_0$ and the Joyce flows.
 
