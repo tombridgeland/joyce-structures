@@ -1,0 +1,781 @@
+% ---------------------------------------------------------------------------------------------
+% Towards resurgence in class S[A_1] -- VERSION 2 (24 December 2026). Written by Claude.
+%
+% Version 1 (classS_resurgence_challenges.tex, 9 December 2026) was a plan, with status labels.
+% Version 2 is a new text. What changed:
+%  * The statements which version 1 marked "expected" or "sketch" are now either proved, with
+%    explicit hypotheses, or stated as open; the status labels, the table of what is in hand,
+%    and the section "Suggested order of work" are gone.
+%  * Proved here: every direction in which the differential has no finite-length trajectory is
+%    good (Theorem 3.1, Corollary 3.2); the Stokes factor of an isolated stable object does not
+%    change when its central charge is shrunk (Theorem 4.3); the constants of a conifold divisor
+%    are Gevrey, and the regular co-ordinates are Gevrey across the divisor (Proposition 5.1);
+%    if the constants are the Stirling values, the Stokes factor of the vanishing cycle is the
+%    cluster transformation (Theorem 5.3), with all signs fixed; cells which contain a
+%    stability condition with finitely many stable objects (Theorem 6.2); cubic differentials
+%    (Section 7, Theorem 7.3).
+%  * The discussion of scattering diagrams, attractor points and Casimir classes (Section 4 of
+%    version 1) is reduced to the remarks of Section 8. Of the alternative approaches (ii), (iii) of
+%    Section 5.5 of version 1, the first is Remark 8.1(b) and the second is removed.
+%  * References to unpublished notes are removed; the documents of the website are cited by label.
+%  * (Later on 24 December) After the revision of [CS11]: the two hypotheses of Theorem 7.3 are
+%    proved there (Proposition 6.5 and Theorem 8.2 of [CS11], version 2), and the text now says so
+%    (abstract, introduction, Section 7, Remarks 7.4(b) and 8.1(b)).
+% ---------------------------------------------------------------------------------------------
+\documentclass[12pt]{amsart}
+\openup .32em
+\setlength{\emergencystretch}{3em}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Towards resurgence in class S[A1]}}
+\allowdisplaybreaks
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{remarks}[theorem]{Remarks}
+\numberwithin{equation}{section}
+
+\newcommand{\eps}{\epsilon}
+\newcommand{\bC}{\mathbb{C}}
+\newcommand{\bZ}{\mathbb{Z}}
+\newcommand{\bR}{\mathbb{R}}
+\newcommand{\bQ}{\mathbb{Q}}
+\newcommand{\bN}{\mathbb{N}}
+\newcommand{\bH}{\mathbb{H}}
+\newcommand{\bE}{\mathbb{E}}
+\newcommand{\bP}{\mathbb{P}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\fS}{\mathfrak{S}}
+\newcommand{\fl}{\mathfrak{l}}
+\newcommand{\sS}{\mathsf{S}}
+\newcommand{\sG}{\mathsf{G}}
+\newcommand{\sF}{\mathsf{F}}
+\newcommand{\sT}{\mathsf{T}}
+\newcommand{\hx}{\hat{x}}
+\newcommand{\gv}{\gamma^\vee}
+\newcommand{\pii}{2\pi i}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Quad}{\operatorname{Quad}}
+\DeclareMathOperator{\Li}{Li}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\add}{add}
+
+\begin{document}
+
+\title[Towards resurgence in class $S\lbrack A_1\rbrack$]{Towards resurgence in class $S[A_1]$}
+\date{Draft of 24 December 2026 (written by Claude at the request of T.~Bridgeland); not yet checked by anyone else.}
+
+\begin{abstract}
+We study the divergence of the formal Darboux co-ordinates of the Joyce structures on spaces of quadratic differentials, assuming that these co-ordinates exist, and using the general results of\/ \cite{Res1}. The expectation is that the series are resurgent, and that their Stokes data are the Donaldson--Thomas invariants of the categories of Bridgeland and Smith. For the structures to which the results of\/ \cite{Res1} apply, which are those on spaces of polynomial differentials of odd degree, we prove that a direction in which the differential has no finite-length trajectory is a direction of Borel summability, so that the series are summable in a dense open set of directions, and their Borel transforms can be continued endlessly. We then show that the Stokes factor of an isolated stable object is determined by the behaviour of the Joyce structure along the discriminant, and that it is the expected cluster transformation whenever the structure is regular along the discriminant and the singular parts of the co-ordinates there are the Stirling series, as they are when the gap theorem of\/ \cite{FE3} applies. For a stability condition with finitely many stable objects this determines all the Stokes data, at every stability condition with the same heart. The case of cubic differentials, which is the case of the first Painlev{\'e} equation, is treated in detail: there all the hypotheses hold, by the results of\/ \cite{CS11} and \cite{FE3}, and the Stokes data are determined at every point.
+\end{abstract}
+
+\maketitle
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+Let $g\ge0$ and let $m=(m_1,\cdots,m_l)$ be a collection of integers $m_i\ge2$. The space $\Quad(g,m)$ of meromorphic quadratic differentials $Q_0$ on compact Riemann surfaces of genus $g$, with simple zeros and with poles of the orders $m_i$, carries two families of structures of the kind introduced in \cite{FE1}: those defined by isomonodromic deformations of pencils of opers \cite{CS2}, and those defined by pencils of flat connections \cite{CS1}. In the simplest cases these are Joyce structures in the sense of\/ \cite{FE1}, in general Poisson Joyce structures \cite{Def1}. Their lattice is the hat-homology group $\Gamma$ of the spectral curve, and the central charge of a class $\gamma\in\Gamma$ is the period $z_\gamma=\oint_\gamma\sqrt{Q_0}$. We refer to them as the Joyce structures of class $S[A_1]$.
+
+A Joyce structure has \emph{formal Darboux co-ordinates} \cite[Section 9]{FE1}: formal series
+\[x_\gamma=-\frac{z_\gamma}{\eps}+\theta_\gamma+\sum_{k\ge1}\eps^k\,x^{(k)}_\gamma,\qquad\gamma\in\Gamma,\]
+which trivialise its pencil of flat connections, and from which the $\tau$-function and the free energies are built. They exist under an assumption \cite[Assumption 9.3]{FE1} which has to be verified in examples, and which is in force throughout this paper; for the structures defined by pencils of opers on the spaces of polynomial differentials of odd degree, to which our main results apply, it is proved in \cite[Proposition 6.5]{CS11}. The series diverge, and the nature of their divergence was studied in general in \cite{Res1}: they are Gevrey of order one; they are Borel summable in the \emph{good} directions, a notion which depends only on the base of the structure; and when the directions of summability are dense their Borel transforms can be continued endlessly, the Stokes automorphisms being products of factors
+\[\fS_\ell=\exp\Big\{\sum_{z_\mu\in\ell}a(\mu)\,e^{x_\mu},-\Big\}\]
+attached to the rays $\ell\subset\bC^*$. The numbers $a(\mu)$ form stability data in the sense of Kontsevich and Soibelman \cite{KS}, and are invariants of the Joyce structure at the point considered.
+
+For the structures of class $S[A_1]$ the base is, by the work of Bridgeland and Smith \cite{BS}, a space of stability conditions on a triangulated category $\cD$ with the Calabi--Yau property, and the natural expectation is the following. We write $\bE(\beta)$ for the substitution which acts on functions $y_\gamma$, additive in $\gamma$, by
+\begin{equation}\label{eq:Eintro}
+\bE(\beta)\colon\quad e^{y_\gamma}\longmapsto e^{y_\gamma}\cdot\big(1+e^{y_\beta}\big)^{\langle\beta,\gamma\rangle}.
+\end{equation}
+
+\begin{conjecture}\label{conj:main}
+Let $Q_0$ be a point of the base of a Joyce structure of class $S[A_1]$.
+\begin{itemize}
+\item[(i)] The formal Darboux co-ordinates are Borel summable in every direction $d$ such that $Q_0$ has no finite-length trajectory of phase $d$, and their Borel transforms can be continued endlessly, with singularities at sums of central charges of classes of finite-length trajectories.
+\item[(ii)] For every ray $\ell$ the Stokes factor is
+\[\fS_\ell\colon\quad e^{x_\gamma}\longmapsto e^{x_\gamma}\cdot\prod_{z_\beta\in\ell}\big(1-\sigma(\beta)\,e^{x_\beta}\big)^{\Omega(\beta)\,\langle\beta,\gamma\rangle},\]
+where $\Omega(\beta)$ are the Donaldson--Thomas invariants of the category $\cD$ for the stability condition defined by $Q_0$, and $\sigma$ is a quadratic refinement of the form $\langle-,-\rangle$. In particular, if\/ $\ell$ is the ray of a saddle connection of class $\beta$ which joins two distinct zeros of\/ $Q_0$, and there is no other finite-length trajectory of the same phase, then $\fS_\ell=\bE(\beta)$.
+\end{itemize}
+\end{conjecture}
+
+For a generic differential the invariant $\Omega(\beta)$ is $1$ for the class of a saddle connection with distinct ends and $-2$ for the class of a non-degenerate ring domain \cite[Section 1.6]{BS}, and the statement about $\bE(\beta)$ is the case $\Omega(\beta)=1$, $\sigma(\beta)=-1$. In this paper we prove part (i) of the conjecture, without the description of the singularities, for the structures to which the results of\/ \cite{Res1} apply, and we reduce part (ii), for the saddle connections which occur in chambers with finitely many of them, to a statement about the Joyce structure near the discriminant, which is known under further hypotheses. We work as far as possible with an abstract Joyce structure whose base is locally a space of stability conditions, since the arguments use nothing else.
+
+\subsection{Good directions}
+
+Let $M$ be a complex manifold with a Joyce structure, and suppose that there is a local isomorphism from an open subset\/ $\Stab^\circ$ of the space of stability conditions of a triangulated category $\cD$ to $M$, under which central charges correspond; the precise setting is described in Section \ref{sec:stab}. For a stability condition $\sigma=(Z,\cP)$ we call a direction $d$ \emph{finite} if the heart\/ $\cP((d/\pi,d/\pi+1])$ has finite length, and has simple objects whose classes form a basis of the lattice, none of whose central charges lies on the line $e^{id}\,\bR$.
+
+\begin{theorem}\label{thm:introA}
+Every finite direction at $\sigma$ is a good direction, and hence a direction of Borel summability of the formal Darboux co-ordinates. If the finite directions at $\sigma$ are dense, then the conclusions of\/ \cite[Theorem 1.3]{Res1} hold at $\sigma$: the Borel sums in different directions are related by convergent substitutions which factorise into ray factors $\fS_\ell$, the classes which occur satisfy the support property, the Borel transforms continue endlessly, and no ray of an active class has a finite direction.
+
+For a quadratic differential $Q_0$ every direction $d$ for which $e^{-2id}\,Q_0$ is saddle-free is finite, and these directions are dense.
+\end{theorem}
+
+The first statement is a reformulation of\/ \cite[Proposition 5.10]{Res1}, and the last is a consequence of the construction of\/ \cite{BS}, in which a saddle-free differential defines a stability condition whose heart is the category of modules over the Jacobi algebra of a quiver with potential. Together they give part (i) of Conjecture \ref{conj:main} for the Joyce structures of class $S[A_1]$ whose form is non-degenerate and unimodular, namely those of genus $0$ with a single pole, of odd order. These are the structures on spaces of polynomial differentials of odd degree. The statements are Theorem \ref{thm:good} and Corollary \ref{cor:quadgood}.
+
+\subsection{The Stokes factor of a stable object}
+
+Let $S$ be a stable object of\/ $\sigma$ with $\Ext^1(S,S)=0$, of class $\beta$, which is \emph{isolated}: no other stable object has its phase in a neighbourhood of the phase of\/ $S$. If the finite directions are dense, then $S$ is a simple object of a finite-length heart, and for $0<t\le1$ there is a stability condition $\sigma_t$ with the same heart, in which the central charge of\/ $S$ is multiplied by $t$, and those of the other simple objects are unchanged.
+
+\begin{theorem}\label{thm:introB}
+Suppose that the finite directions are dense at every point of\/ $\Stab^\circ$. Then the object $S$ is isolated for all the stability conditions $\sigma_t$, with a gap between its phase and the phases of the other stable objects which does not depend on $t$. The Stokes factor of the ray of\/ $S$ at $\sigma_t$ does not depend on $t$, and has the form
+\[\fS_\ell=\exp\Big\{\sum_{k\ge1}a(k\beta)\,e^{k\,x_\beta},-\Big\}.\]
+\end{theorem}
+
+This is Theorem \ref{thm:reduction}. As $t\to0$ the central charge of\/ $S$ tends to zero, and the point of\/ $M$ approaches the locus where $z_\beta$ vanishes. Thus the numbers $a(k\beta)$ are determined by the Joyce structure in an arbitrarily small neighbourhood of this locus. For quadratic differentials the locus is the discriminant, where two zeros collide.
+
+The behaviour of a Joyce structure near such a locus was studied in \cite{FE3}. Suppose that $M$ is the complement of a \emph{conifold divisor} $D$ in a larger manifold, with vanishing cycle $\gamma$, and that the structure is \emph{regular} on a conifold chart, which is a condition on the polar part of the Pleba{\'n}ski function along $D$. Then \cite[Theorem 3.5]{FE3} states that the formal Darboux co-ordinates of the classes orthogonal to $\gamma$ extend across $D$, and that there are constants $a_k$ such that for a class $\gv$ with $\langle\gamma,\gv\rangle=1$ the series
+\begin{equation}\label{eq:hatintro}
+\hx_{\gv}=x_{\gv}-\frac{x_\gamma}{\pii}\,\log(-\eps\,x_\gamma)-\sum_{k\ge1}a_k\cdot(-x_\gamma)^{-k}
+\end{equation}
+extends across $D$. The gap theorem \cite[Theorem 5.1]{FE3} shows, under hypotheses on the $\tau$-function of a family of Lagrangian submanifolds which is transverse to $D$, that the series $\sum_ka_k\,(-x)^{-k}$ is the Stirling series:
+\begin{equation}\label{eq:akintro}
+a_k=-\frac{(\pii)^k\cdot B_{k+1}(\frac12)}{k\,(k+1)},
+\end{equation}
+where $B_n(x)$ denotes the Bernoulli polynomial.
+
+\begin{theorem}\label{thm:introC}
+Let\/ $D$ be a conifold divisor with vanishing cycle $\gamma$, along which the structure is regular on a conifold chart.
+\begin{itemize}
+\item[(i)] The constants $a_k$ satisfy $|a_k|\le C\,K^k\,k!$, and the series \eqref{eq:hatintro} and the formal Darboux co-ordinates of the classes orthogonal to $\gamma$ are Gevrey of order one, locally uniformly on the conifold chart, including its points over $D$.
+\item[(ii)] Suppose that the constants $a_k$ are given by \eqref{eq:akintro}. Let $b_j$ be a sequence of points of\/ $M$ which converges to a point of\/ $D$, at which the ray $\ell_j$ of the class $\gamma$ is the only ray of an active class in a sector of fixed opening about it, with a Stokes factor $\exp\{\sum_ka(k\gamma)\,e^{k\,x_\gamma},-\}$ which does not depend on $j$. Then $\fS_{\ell_j}=\bE(\gamma)$: that is, $a(k\gamma)=(-1)^{k+1}/\pii\,k^2$ for all\/ $k\ge1$.
+\end{itemize}
+\end{theorem}
+
+These are Proposition \ref{prop:uniform} and Theorem \ref{thm:conifold}. The Borel transform of the Stirling series has simple poles at the non-zero integers, and its two lateral sums along the positive axis differ by $\log(1+e^x)$; the content of the theorem is that this is the only source of the jump of the co-ordinate $x_{\gv}$ across the ray of\/ $\gamma$. This follows from (i): the Borel transform of the regular series \eqref{eq:hatintro} is analytic in a disc whose radius does not depend on the distance to the divisor, whereas the singularities of the Borel transform of\/ $x_{\gv}$ on the ray, which lie at the multiples of the central charge $z_\gamma$, enter any such disc as the point approaches $D$. The signs in the statement are determined by the conventions of\/ \cite{FE3} and \cite{Res1}, and the conclusion is that the vanishing cycle has $\Omega(\gamma)=1$ and $\sigma(\gamma)=-1$, in agreement with \cite[Theorem 5.1(i)]{FE3}.
+
+Combining Theorems \ref{thm:introB} and \ref{thm:introC} gives the last statement of Conjecture \ref{conj:main}\textup{(ii)} for an isolated stable object $S$ whose path $\sigma_t$ ends on a conifold divisor at which the hypotheses hold (Corollary \ref{cor:star}).
+
+\subsection{Finite chambers}
+
+Let\/ $\cA$ be a finite-length heart, and consider the stability conditions for which $\cA$ is the heart\/ $\cP((d/\pi,d/\pi+1])$ and $d$ is a finite direction. They form a cell, in which the central charges of the simple objects of\/ $\cA$ move freely in a half-plane.
+
+\begin{theorem}\label{thm:introD}
+Suppose that the finite directions are dense at every point of\/ $\Stab^\circ$.
+\begin{itemize}
+\item[(i)] The product\/ $\Phi(\cA)$ of the Stokes factors of all the rays in the half-plane, taken in the order of their phases, is the same at all points of the cell of\/ $\cA$, and its Hamiltonian is supported on the classes of the objects of\/ $\cA$.
+\item[(ii)] Suppose that at some point of the cell the stable objects of\/ $\cA$ are finitely many objects $E_1,\cdots,E_N$, of classes $\beta_j$ and of increasing phases, and that the Stokes factor of the ray of\/ $E_j$ is $\bE(\beta_j)$ for each $j$. Then
+\[\Phi(\cA)=\bE(\beta_1)\circ\bE(\beta_2)\circ\cdots\circ\bE(\beta_N),\]
+and at every point of the cell the Stokes factors are the unique factors of this element with respect to the central charge of that point.
+\end{itemize}
+\end{theorem}
+
+This is Proposition \ref{prop:Phi} and Theorem \ref{thm:finite}. Part (i) is the wall-crossing formula of\/ \cite{KS} for the Stokes data, in the form in which it follows from \cite{Res1}. The element on the right of (ii) is the one which Donaldson--Thomas theory attaches to the heart\/ $\cA$, and for the categories of\/ \cite{BS} its factors are the automorphisms of Conjecture \ref{conj:main}(ii) (Remark \ref{rem:DT}). So for the points of such a cell the conjecture is reduced to the hypotheses of Theorem \ref{thm:introC} at the points of the discriminant where the paths of the objects $E_j$ end.
+
+\subsection{Cubic differentials}
+
+In Section \ref{sec:cubic} we consider the simplest example, in which all the steps can be carried out: the space $M$ of the differentials $Q_0\,dx^2$ with $Q_0=x^3+tx+H$ a polynomial with simple zeros, with the Joyce structure of\/ \cite{BM}, whose pencil of connections is governed by the first Painlev{\'e} equation \cite[Section 11]{FE1}. Here the lattice has rank two, the category $\cD$ is that of the quiver of type $A_2$, and a differential has two or three saddle connections. The discriminant is a conifold divisor, and by the results of\/ \cite{CS3} the structure is regular along it on a conifold chart (Proposition \ref{prop:cubicconifold}).
+
+\begin{theorem}\label{thm:introE}
+Suppose that the formal Darboux co-ordinates of this structure exist, and that the constants $a_k$ of its conifold divisor are given by \eqref{eq:akintro}. Let $Q_0$ be a point of\/ $M$, and let $\gamma_1,\gamma_2$ be the classes of the standard saddle connections of a saddle-free rotation $e^{-2id}\,Q_0$, labelled so that\/ $\langle\gamma_2,\gamma_1\rangle=1$, with central charges $z_1,z_2$ whose arguments lie in $(d,d+\pi)$. Then the formal Darboux co-ordinates are Borel summable in every direction which is not that of a saddle connection, and the Stokes factors of the rays in this half-plane are
+\[\bE(\gamma_1),\ \bE(\gamma_2)\quad\text{if }\arg z_1<\arg z_2,\qquad\qquad\bE(\gamma_2),\ \bE(\gamma_1+\gamma_2),\ \bE(\gamma_1)\quad\text{if }\arg z_2<\arg z_1,\]
+attached to the rays of the classes shown. No other class with central charge in the half-plane is active.
+\end{theorem}
+
+The two cases are related by the pentagon identity, and the active classes are the classes of the saddle connections of\/ $Q_0$, each with $\Omega=1$. The precise statement is Theorem \ref{thm:cubic}. Both hypotheses are satisfied. The formal Darboux co-ordinates exist, and are the all-orders WKB periods of the pencils of opers \cite[Proposition 6.5]{CS11}; and the coefficients of the reduced $\tau$-function of the family of Lagrangians $t=\mathrm{const}$ of\/ \cite[Section 11.2]{FE1} have no poles \cite[Theorem 8.2]{CS11}, which implies the second hypothesis by the gap theorem of\/ \cite{FE3} (Section \ref{sec:cubic}).
+
+\subsection{What is not proved}
+
+The results of\/ \cite{Res1} are proved for Joyce structures whose form is non-degenerate and unimodular, with fibres which are periodic in all directions. For differentials with poles of even order the form has a kernel, and the structures need not be periodic in the corresponding directions \cite[Proposition 2.18]{CS3}; for several poles of odd order the lattice of periodicity is smaller than the dual of the lattice of charges; and in positive genus the oper structures are multi-valued \cite{CS2}. These cases, the cells which contain no stability condition with finitely many stable objects, and the verification of the hypotheses of Theorem \ref{thm:introC} for differentials of higher degree, are discussed briefly in Section \ref{sec:other}. Nothing is proved about them.
+
+\subsection*{Conventions}
+
+We use the notation of\/ \cite{Res1}, which is that of\/ \cite{FE1}, and the conventions of\/ \cite{Bri07} for stability conditions: a semistable object of phase $\psi$ has central charge in $\bR_{>0}\,e^{i\pi\psi}$. A direction is a real number, and the direction of an object of phase $\psi$ is $\pi\psi$. Statement numbers in \cite{Res1}, \cite{FE3}, \cite{CS2} and \cite{CS3} refer to version 2 of those documents. The symbol $\sigma$ denotes a stability condition, except in Conjecture \ref{conj:main} and in the remarks on Donaldson--Thomas invariants, where it is a quadratic refinement.
+
+\section{The setting}\label{sec:setting}
+
+In this section we recall the notions of\/ \cite{Res1} which are used in the paper, and describe the class of Joyce structures to which our results apply.
+
+\subsection{Stokes data}\label{sec:stokes}
+
+Let $M$ be a complex manifold with a Joyce structure in the sense of\/ \cite[Definition 6.3]{FE1}, which may have poles as in \cite[Remark 6.6]{FE1}. We use the notation of\/ \cite[Section 2.1]{Res1}. Thus $\pi\colon X=T_M\to M$ is the tangent bundle, $X^0\subset X$ is the complement of the polar locus, $\Gamma$ is the lattice of the structure, which is a local system on $M$ with a unimodular form $\langle-,-\rangle$, and each class $\gamma\in\Gamma$ defines a central charge $z_\gamma$, which is a function on $M$, and a function $\theta_\gamma$ on $X$ which is linear on the fibres. The Poisson bracket on the fibres is $\{\theta_{\gamma_1},\theta_{\gamma_2}\}=\eta(\gamma_1,\gamma_2)=\pii\,\langle\gamma_1,\gamma_2\rangle$. We assume throughout that the formal Darboux co-ordinates
+\[x_\gamma=-\frac{z_\gamma}{\eps}+\theta_\gamma+\sum_{k\ge1}\eps^k\,x^{(k)}_\gamma\]
+exist, which is \cite[Assumption 9.3]{FE1}. Their coefficients are holomorphic functions on $X^0$.
+
+Let $z^0\in M$. We write $\sS(z^0)\subset\bR$ for the set of directions in which the formal Darboux co-ordinates are Borel summable near $z^0$ \cite[Definition 2.5]{Res1}, and $x^d_\gamma$ for the Borel sums in a direction $d\in\sS(z^0)$. These are holomorphic functions of the point of\/ $X^0$ over a neighbourhood of\/ $z^0$ and of\/ $\eps$ in a sector $S_{d,\alpha}=\{|\arg\eps-d|<\frac\pi2+\alpha\}$, for small\/ $|\eps|$, they are flat for the pencil of connections, and they are Gevrey asymptotic to the series $x_\gamma$ \cite[Lemma 4.2]{Res1}. We write $\sG(z^0)$ for the set of good directions at $z^0$ \cite[Definition 5.6]{Res1}. It is an open set, and $\sG(z^0)\subset\sS(z^0)$ by \cite[Theorem 5.8]{Res1}.
+
+A \emph{substitution} is a family $c=(c_\mu(\gamma))$ of complex numbers, additive in $\gamma$, which acts on systems of functions $y=(y_\gamma)$, additive in $\gamma$, by
+\[(c\cdot y)_\gamma=y_\gamma+\sum_\mu c_\mu(\gamma)\,e^{y_\mu},\]
+and substitutions are composed as maps: $(c'\circ c)\cdot y=c'\cdot(c\cdot y)$. For a formal sum $H=\sum_\mu\kappa_\mu\,e^{x_\mu}$ over the non-zero elements of a strictly convex cone of classes, $\exp\{H,-\}$ denotes the substitution $x_\gamma\mapsto\sum_{j\ge0}\frac1{j!}\{H,\{H,\cdots\{H,x_\gamma\}\cdots\}\}$, computed with the brackets $\{e^{x_\mu},x_\gamma\}=\eta(\mu,\gamma)\,e^{x_\mu}$ and $\{e^{x_\mu},e^{x_\nu}\}=\eta(\mu,\nu)\,e^{x_{\mu+\nu}}$. These are the substitutions which preserve the Poisson bracket, and $H$ is called the Hamiltonian \cite[Section 6.1]{Res1}.
+
+Suppose that the set\/ $\sS(z^0)$ is dense. We shall use the following facts, which are \cite[Proposition 6.2 and Remarks 6.3]{Res1}.
+
+\begin{itemize}
+\item[(a)] For directions $d<d'<d+\pi$ in $\sS(z^0)$ there is a unique substitution $\fS_{d,d'}$ such that $x^d=\fS_{d,d'}\cdot x^{d'}$ near $z^0$. It is of the form $\exp\{H,-\}$, and every class $\mu$ which occurs in it satisfies $\re(e^{-ia}z_\mu(z^0))\ge\rho\,\|\mu\|$ for all $a\in[d'-\frac\pi2,d+\frac\pi2]$, for some $\rho>0$. In particular the central charges of these classes have arguments in $(d,d')$. For $d<d'<d''<d+\pi$ in $\sS(z^0)$ we have $\fS_{d,d''}=\fS_{d,d'}\circ\fS_{d',d''}$.
+\item[(b)] There are unique numbers $a(\mu)$, for $\mu\in\Gamma\setminus\{0\}$, such that with
+\[\fS_\ell=\exp\{H_\ell,-\},\qquad H_\ell=\sum_{z_\mu\in\ell}a(\mu)\,e^{x_\mu},\]
+for each ray $\ell\subset\bC^*$, we have $\fS_{d,d'}=\prod^{\longrightarrow}_{d<\arg\ell<d'}\fS_\ell$ for all\/ $d<d'<d+\pi$ in $\sS(z^0)$, the product being taken in increasing order of the phase from left to right. A class $\mu$ is called \emph{active} if\/ $a(\mu)\neq0$. No active class has its phase in $\sS(z^0)$, and $a(-\mu)=a(\mu)$.
+\item[(c)] If\/ $d<d'<d+\pi$ are directions of\/ $\sS(z^0)$, then for every point $z$ in a neighbourhood of\/ $z^0$ at which the set\/ $\sS(z)$ is dense and contains $d$ and $d'$ the substitution $\fS_{d,d'}$ at $z$ coincides with that at $z^0$.
+\item[(d)] If\/ $d_-<d_+<d_-+\pi$ are directions of\/ $\sS(z^0)$, and $\ell$ is the only ray of an active class with phase in $[d_-,d_+]$, then $x^{d_-}=\fS_\ell\cdot x^{d_+}$.
+\end{itemize}
+
+In (c) the neighbourhood is one over which both Borel sums are defined; the statement holds because the Borel sums near $z$ are the restrictions of those near $z^0$, and the substitution relating them is unique. We refer to the family of the substitutions $\fS_\ell$ at a point as its \emph{Stokes data}. For $\beta\in\Gamma$ we write
+\begin{equation}\label{eq:E}
+\bE(\beta)=\exp\Big\{-\frac{1}{\pii}\,\Li_2\big(-e^{x_\beta}\big),-\Big\},\qquad\big(\bE(\beta)\cdot y\big)_\gamma=y_\gamma+\langle\beta,\gamma\rangle\,\log\big(1+e^{y_\beta}\big).
+\end{equation}
+Indeed, the Hamiltonian is $\sum_{k\ge1}a_k^\circ\,e^{k\,x_\beta}$ with $a^\circ_k=(-1)^{k+1}/\pii\,k^2$, the bracket of this series with $x_\gamma$ is $\langle\beta,\gamma\rangle\sum_k(-1)^{k+1}e^{k\,x_\beta}/k$, and the iterated brackets vanish. Thus $\fS_\ell=\bE(\beta)$ means that the active classes on $\ell$ are the positive multiples of\/ $\beta$, and that $a(k\beta)=(-1)^{k+1}/\pii\,k^2$. In the normalisation of\/ \cite[Remark 6.4]{Res1} this is the ray factor of a class with $\Omega(\beta)=1$ and $\sigma(\beta)=-1$, and it is the automorphism \eqref{eq:Eintro}. We record the pentagon identity, which is checked by applying both sides to a system of functions: if\/ $\langle\beta_2,\beta_1\rangle=1$ then
+\begin{equation}\label{eq:pentagon}
+\bE(\beta_1)\circ\bE(\beta_2)=\bE(\beta_2)\circ\bE(\beta_1+\beta_2)\circ\bE(\beta_1).
+\end{equation}
+In terms of the functions $Y_\gamma=e^{y_\gamma}$, both sides send $Y_\gamma$ to $Y_\gamma\,(1+Y_{\beta_2})^{\langle\beta_2,\gamma\rangle}\,(1+Y_{\beta_1}+Y_{\beta_1}Y_{\beta_2})^{\langle\beta_1,\gamma\rangle}$.
+
+\subsection{Stability conditions}\label{sec:stab}
+
+Let\/ $\cD$ be a triangulated category, linear over an algebraically closed field, in which the spaces $\Hom(E,F[i])$ have finite dimension, equipped with a surjective homomorphism from its Grothendieck group to a free abelian group $\Gamma$ of rank $n$. As in \cite[Section 5.6]{Res1} we denote by $\Stab(\cD)$ the space of stability conditions $\sigma=(Z,\cP)$ on $\cD$ whose central charge factors through $\Gamma$, and which satisfy the support property \cite{Bri07,KS}. It is a complex manifold, and the map sending a stability condition to its central charge is a local isomorphism $\Stab(\cD)\to\Hom(\Gamma,\bC)$. The group $\bC$ acts on $\Stab(\cD)$: an element $s$ multiplies the central charge by $e^{i\pi s}$, and replaces the slicing by $\psi\mapsto\cP(\psi-s)$.
+
+By a \emph{finite heart} we mean the heart\/ $\cA\subset\cD$ of a bounded t-structure which has finite length, and has $n$ simple objects $S_1,\cdots,S_n$ up to isomorphism, whose classes form a basis of\/ $\Gamma$. We write $N^+(\cA)\subset\Gamma$ for the set of the classes $\sum_in_i\,[S_i]$ with all\/ $n_i\ge0$, which contains the class of every object of\/ $\cA$. For a finite heart\/ $\cA$ and a direction $d$ we let
+\[H_d(\cA)=\big\{(Z,\cP)\in\Stab(\cD):\ \cP\big((d/\pi,d/\pi+1]\big)=\cA,\ \im\big(e^{-id}Z(S_i)\big)>0\text{ for all }i\big\}.\]
+By \cite[Proposition 5.10(i),(ii)]{Res1} this is an open subset of\/ $\Stab(\cD)$, which the central charge maps isomorphically onto the set of homomorphisms $Z$ with $\im(e^{-id}Z(S_i))>0$ for all\/ $i$; for an open interval $J$ of length less than $\pi$ the union $V_J(\cA)$ of the subsets $H_d(\cA)$ with $d\in J$ is connected, the central charge is injective on it, and a point of\/ $V_J(\cA)$ lies in $H_d(\cA)$, for $d\in J$, precisely if\/ $\im(e^{-id}Z(S_i))>0$ for all\/ $i$. We call $H_d(\cA)$ a \emph{cell}.
+
+\begin{definition}\label{def:finite}
+Let $\sigma=(Z,\cP)$ be a stability condition. A direction $d$ is \emph{finite} at $\sigma$ if the heart\/ $\cA=\cP((d/\pi,d/\pi+1])$ is a finite heart, and $\sigma\in H_d(\cA)$. We write $\sF(\sigma)\subset\bR$ for the set of finite directions at $\sigma$.
+\end{definition}
+
+The simple objects of the heart\/ $\cP((\psi,\psi+1])$ are stable, with phases in $(\psi,\psi+1]$. Hence the second condition in the definition holds as soon as no semistable object has phase $d/\pi$. Since $\cP((d/\pi+1,d/\pi+2])=\cA[1]$, a direction $d$ is finite precisely if\/ $d+\pi$ is.
+
+\begin{lemma}\label{lem:finiteopen}
+Let $d$ be a finite direction at $\sigma$, with heart\/ $\cA$, and let $\alpha'>0$ be such that the arguments of the numbers $e^{-id}Z(S_i)$ lie in $(\alpha',\pi-\alpha')$. Then every direction $d'$ with\/ $|d'-d|<\alpha'$ is finite at $\sigma$, with the same heart, and no semistable object of\/ $\sigma$ has its direction in $(d-\alpha',d+\alpha')$ modulo $\pi$. In particular\/ $\sF(\sigma)$ is open. Moreover, for every stability condition $\sigma'$ close to $\sigma$ the directions close to $d$ are finite at $\sigma'$, with heart\/ $\cA$.
+\end{lemma}
+
+\begin{proof}
+Every object of\/ $\cA$ is an iterated extension of the objects $S_i$, so the central charge of a non-zero object of\/ $\cA$ lies in the cone spanned by the numbers $Z(S_i)$, and its argument lies in $[d+\alpha',d+\pi-\alpha']$. Every semistable object is a shift of an object of\/ $\cA$. This gives the statement about the semistable objects, and shows that the heart\/ $\cP((d'/\pi,d'/\pi+1])$ is equal to $\cA$ when $|d'-d|<\alpha'$; then $\im(e^{-id'}Z(S_i))>0$, so that $\sigma\in H_{d'}(\cA)$. The last statement holds because $H_d(\cA)$ is open, and the first part applies to $\sigma'$ with a slightly smaller $\alpha'$.
+\end{proof}
+
+We can now describe the setting of Sections \ref{sec:good}, \ref{sec:reduction} and \ref{sec:finite}.
+
+\begin{assumption}\label{ass:setting}
+We are given a union $\Stab^\circ$ of connected components of\/ $\Stab(\cD)$, a complex manifold $M$ with a Joyce structure with poles whose lattice has rank $n$, for which the formal Darboux co-ordinates exist, and a local isomorphism of complex manifolds $\varpi\colon\Stab^\circ\to M$, together with an isomorphism between the pull-back of the lattice of the structure and the constant lattice $\Gamma$, such that $z_\gamma\circ\varpi=Z(\gamma)$ for all\/ $\gamma\in\Gamma$.
+\end{assumption}
+
+All the notions of Section \ref{sec:stokes} are local on $M$, and compatible with local isomorphisms. We may therefore pull the Joyce structure back by the map $\varpi$, and regard $\Stab^\circ$ itself as its base. Thus for $\sigma\in\Stab^\circ$ we have the sets\/ $\sG(\sigma)\subset\sS(\sigma)$, and, when $\sS(\sigma)$ is dense, the Stokes data of\/ $\sigma$, which are those of the point\/ $\varpi(\sigma)$ of\/ $M$, with the classes identified by the given isomorphism. The lattice is now constant, the central charges $Z(S_i)$ of the simple objects of a finite heart\/ $\cA$ are integral linear co-ordinates on each of the subsets $V_J(\cA)$, and these subsets are conic charts in the sense of\/ \cite[Section 5.2]{Res1}. Note that a cell which meets $\Stab^\circ$ is contained in it, because cells are connected.
+
+\subsection{Quadratic differentials}\label{sec:quad}
+
+We recall how the spaces of quadratic differentials fit into this setting \cite{BS}. Let $g$ and $m$ be as in the Introduction, with $l\ge1$, and suppose that the marked bordered surface $(S,M)$ which they determine is amenable \cite[Definition 9.3]{BS}. There is then a triangulated category $\cD=\cD(S,M)$ with the Calabi--Yau property, defined by the quivers with potential of the triangulations of the surface, whose Grothendieck group is identified with the hat-homology group $\Gamma$ of a differential, in such a way that the Euler form corresponds to the intersection form. There is a distinguished connected component\/ $\Stab_\triangle\subset\Stab(\cD)$, and a group $\operatorname{Aut}^0_\triangle$ of autoequivalences which acts freely on it and trivially on $\Gamma$, such that the quotient is isomorphic, as a complex manifold, to a connected component of the space of framed differentials, by an isomorphism $K$ which takes central charges to periods, and commutes with the actions of\/ $\bC$ \cite[Propositions 11.3 and 11.11]{BS}. An element $s\in\bC$ acts on differentials by multiplication by $e^{2\pi is}$.
+
+A differential is called \emph{saddle-free} if it has no horizontal saddle trajectory. Since $l\ge1$, a saddle-free differential has no closed or recurrent trajectories either \cite[Lemma 3.1]{BS}, and its horizontal trajectories decompose the surface into horizontal strips and half-planes. Each strip contains a unique saddle connection, the classes of these \emph{standard saddle connections}, oriented so that their periods lie in the upper half-plane, form a basis of\/ $\Gamma$ \cite[Lemma 3.2]{BS}, and the strips determine a triangulation of the surface, the WKB triangulation. The basic link between differentials and stability conditions is the following \cite[Lemma 10.6 and Section 11.2]{BS}.
+
+\begin{itemize}
+\item[(BS)] If a framed differential $\phi$ is saddle-free, then the stability conditions in the class $K(\phi)$ have a finite heart\/ $\cP((0,1])$, which is the image of the standard heart of the quiver with potential of the WKB triangulation under an equivalence of categories, and the central charges of its simple objects lie in the upper half-plane. If the triangulation has no self-folded triangles, the classes of the simple objects are the standard saddle classes \cite[Sections 8.4 and 10.2]{BS}.
+\end{itemize}
+
+We say that a direction $d$ is a \emph{saddle direction} of a differential $Q_0$ if\/ $e^{-2id}\,Q_0$ is not saddle-free, that is, if\/ $Q_0$ has a saddle trajectory of phase $d$. A saddle trajectory of phase $d$ has a class $\alpha\in\Gamma$ with $e^{-id}z_\alpha>0$. Hence the set of saddle directions is countable \cite[Lemma 4.11]{BS}.
+
+Suppose now that all the poles of the differentials have order at least three. Then the framed differentials considered in \cite{BS} have simple zeros and poles of the orders $m_i$, so that the composite of the quotient map, the inverse of\/ $K$, and the map which forgets the framing, is a local isomorphism
+\[\varpi\colon\Stab_\triangle\longrightarrow\Quad(g,m).\]
+If moreover $M=\Quad(g,m)$ carries a Joyce structure with poles, whose lattice is the hat-homology group with its intersection form, whose central charges are the periods, and for which the formal Darboux co-ordinates exist, then Assumption \ref{ass:setting} holds with $\Stab^\circ=\Stab_\triangle$. The results of\/ \cite{Res1} require the form to be unimodular, and the structure to be periodic with respect to the dual lattice. Among the oper structures of\/ \cite{CS2} whose form is non-degenerate this is the case precisely when $g=0$ and there is a single pole, of odd order $2e+5$ with $e\ge1$: these are Joyce structures on the space of the differentials $p(x)\,dx^2$, where $p$ is a polynomial of degree $2e+1$ with simple zeros, and their lattice $H_1(\Sigma,\bZ)$, the homology of the hyperelliptic curve $y^2=p(x)$, is unimodular of rank $2e$ \cite[Sections 1.4 and 1.6]{CS2}. The corresponding surface is a disc with $2e+3$ marked points on its boundary, which is amenable, and the category $\cD$ is that of a quiver of type $A_{2e}$ \cite[Section 12.1]{BS}. The other types are discussed in Section \ref{sec:other}.
+
+\section{Good directions}\label{sec:good}
+
+In this section we show that the finite directions of Definition \ref{def:finite} are good directions, and deduce the first part of Conjecture \ref{conj:main} for the structures described in Section \ref{sec:quad}.
+
+\begin{theorem}\label{thm:good}
+Suppose that Assumption \ref{ass:setting} holds, and let $\sigma\in\Stab^\circ$.
+\begin{itemize}
+\item[(i)] Every finite direction at $\sigma$ is a good direction: $\sF(\sigma)\subset\sG(\sigma)\subset\sS(\sigma)$. Thus the formal Darboux co-ordinates are Borel summable in every finite direction, locally uniformly near $\sigma$.
+\item[(ii)] Suppose that\/ $\sF(\sigma)$ is dense in $\bR$. Then $\sS(\sigma)$ is dense, the Stokes data of\/ $\sigma$ are defined, and they have the properties \textup{(a)--(d)} of Section \ref{sec:stokes}. The active classes satisfy the support property, and no active class has a finite direction. The Borel transforms of the formal Darboux co-ordinates, at the points of\/ $X^0$ over $\sigma$, are analytic on the complement of the half-lines $[1,\infty)\cdot z_\mu$ defined by the active classes, and can be continued analytically along every path which, after travelling a distance $L$, avoids the finite set of the sums $z_{\mu_1}+\cdots+z_{\mu_k}$ of central charges of active classes with $\sum_i|z_{\mu_i}|\le L$.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+Let $d$ be a finite direction at $\sigma$, with heart\/ $\cA$ and simple objects $S_i$. By Lemma \ref{lem:finiteopen} there is an open interval $J$ containing $d$ such that $\sigma\in H_{d'}(\cA)$ for all\/ $d'\in J$. The subset\/ $V_J(\cA)$ is contained in $\Stab^\circ$, and is a conic chart in which the functions $Z(S_i)$ are integral linear co-ordinates. By \cite[Proposition 5.10(iii)]{Res1} and \cite[Lemma 5.7(i)]{Res1} the direction $d$ is good at $\sigma$ in this chart. This proves (i), in view of\/ \cite[Theorem 5.8]{Res1}. Part (ii) follows from (i) and \cite[Proposition 6.2, Theorem 7.3 and Theorem 7.6]{Res1}; no active class has its direction in $\sS(\sigma)$, by the property (b).
+\end{proof}
+
+Note that when $\sF(\sigma)$ is dense it is the complement of a closed set with empty interior, by Lemma \ref{lem:finiteopen}, and that this closed set contains the directions of all the semistable objects.
+
+\begin{corollary}\label{cor:quadgood}
+Let $M=\Quad(g,m)$ be a space of quadratic differentials with a Joyce structure, as in Section \ref{sec:quad}, and let $Q_0\in M$.
+\begin{itemize}
+\item[(i)] Every direction which is not a saddle direction of\/ $Q_0$ is good at $Q_0$. The good directions at $Q_0$ form a dense open subset of\/ $\bR$, whose complement is countable.
+\item[(ii)] The formal Darboux co-ordinates are Borel summable in every direction which is not a saddle direction, locally uniformly near $Q_0$, and the conclusions of Theorem \ref{thm:good}\textup{(ii)} hold at $Q_0$. In particular every active class has the direction of a saddle trajectory of\/ $Q_0$.
+\end{itemize}
+\end{corollary}
+
+\begin{proof}
+Choose a framing of\/ $Q_0$, and a stability condition $\sigma\in\Stab_\triangle$ in the class $K(Q_0)$, so that $\varpi(\sigma)=Q_0$. Let $d$ be a direction which is not a saddle direction, so that the differential $\phi=e^{-2id}\,Q_0$ is saddle-free. The element $s=-d/\pi$ of\/ $\bC$ takes $Q_0$ to $\phi$, and since $K$ commutes with the actions of\/ $\bC$ it takes $\sigma$ to a stability condition $\sigma'=(Z',\cP')$ in the class $K(\phi)$. By the property (BS) of Section \ref{sec:quad} the heart\/ $\cP'((0,1])$ is finite, with simple objects $S_i$ such that $\im Z'(S_i)>0$. Since $Z'=e^{-id}Z$ and $\cP'(\psi)=\cP(\psi+d/\pi)$, this is the heart\/ $\cP((d/\pi,d/\pi+1])$, and\/ $\im(e^{-id}Z(S_i))>0$. Thus $d$ is a finite direction at $\sigma$. The saddle directions form a countable set, so the finite directions at $\sigma$ are dense, and the claims follow from Theorem \ref{thm:good}; the set of good directions is open by \cite[Lemma 5.7]{Res1}.
+\end{proof}
+
+\begin{remarks}\label{rem:good}
+(a) The proof of Borel summability in \cite{Res1} uses only the Joyce structure: neither the linear differential equations whose isomonodromic deformations define the structures of\/ \cite{CS2}, nor the poles of the structure, play any role. What is used about a non-saddle direction is that the corresponding stability conditions form a cell in which the central charges of finitely many objects move freely in a half-plane. In terms of the differentials this is the statement that the saddle-free differentials with a given horizontal strip decomposition are parametrised by the periods of the standard saddle connections, which take arbitrary values in the upper half-plane \cite[Proposition 4.9]{BS}.
+
+\smallskip\noindent(b) The corollary does not show that the active classes are classes of finite-length trajectories, as Conjecture \ref{conj:main}(i) asserts: it shows this for their directions. For a generic differential, on which the classes with central charge on a given ray are the multiples of a single class, the two statements differ only by the possibility that a multiple, or a rational multiple, of the class of a trajectory is active.
+
+\smallskip\noindent(c) For the polynomial differentials of Section \ref{sec:quad} every differential has finitely many saddle connections, since the category of a quiver of type $A_{2e}$ has finitely many indecomposable objects up to shift. Thus the formal Darboux co-ordinates are Borel summable in all but finitely many directions modulo $\pi$, there are finitely many rays of active classes, and each of them is isolated.
+\end{remarks}
+
+
+\section{Isolated stable objects}\label{sec:reduction}
+
+In this section we show that the Stokes factor of the ray of an isolated stable object does not change when the central charge of the object is shrunk to zero. Throughout the section Assumption \ref{ass:setting} is in force, and we suppose in addition that
+\begin{equation}\label{eq:dense}
+\text{the set\/ $\sF(\sigma)$ of finite directions is dense in $\bR$ for every $\sigma\in\Stab^\circ$.}
+\end{equation}
+By Theorem \ref{thm:good} the Stokes data are then defined at every point of\/ $\Stab^\circ$. By the proof of Corollary \ref{cor:quadgood} the condition \eqref{eq:dense} holds for the spaces of quadratic differentials of Section \ref{sec:quad}.
+
+\subsection{The path of a stable object}
+
+\begin{definition}\label{def:isolated}
+Let $\sigma=(Z,\cP)\in\Stab^\circ$. A stable object $S$ of phase $\varphi$ is \emph{isolated} if\/ $\Ext^1(S,S)=0$, and there is $\delta>0$ such that every stable object whose phase lies in $[\varphi-\delta,\varphi+\delta]$ is isomorphic to $S$.
+\end{definition}
+
+Let $S$ be an isolated stable object of\/ $\sigma$, of phase $\varphi$ and class $\beta$. Every object of\/ $\cP(\varphi)$ has a filtration whose factors are stable of phase $\varphi$, so that $\cP(\varphi)$ consists of the direct sums of copies of\/ $S$. By \eqref{eq:dense} and Lemma \ref{lem:finiteopen} there are finite directions $\pi(\psi-1)$ and $\pi(\psi'-1)$ with
+\[\varphi-\delta<\psi'<\varphi<\psi<\varphi+\delta,\]
+and we consider the finite hearts
+\[\cH=\cP\big((\psi-1,\psi]\big),\qquad\cH'=\cP\big((\psi'-1,\psi']\big).\]
+Since no stable object other than $S$ has its phase in $[\varphi-\delta,\varphi+\delta]$, these hearts do not depend on the choice of\/ $\psi$ and $\psi'$. The objects of\/ $\cH$ have phases in $(\varphi-1,\varphi]$, and $S$ is a simple object of\/ $\cH$: if\/ $A\subset S$ is a subobject in $\cH$ with quotient $B$, then the numbers $e^{-i\pi\varphi}Z(A)$ and $e^{-i\pi\varphi}Z(B)$ have non-positive imaginary parts and sum to a positive real number, so that $A$ and $B$ lie in $\cP(\varphi)$, and one of them vanishes. In particular the class $\beta$ is primitive. An object $E$ of\/ $\cH$ belongs to $\cH'$ precisely if its Harder--Narasimhan factors have phases at most $\psi'$, that is, if\/ $\Hom(S,E)=0$, and the objects of\/ $\cH'$ which do not belong to $\cH$ are the objects with phases in $(\psi'-1,\psi-1]$, which are the direct sums of copies of\/ $S[-1]$. Thus
+\begin{equation}\label{eq:tilt}
+\cH'=\big\langle S[-1],\ \{E\in\cH:\Hom(S,E)=0\}\big\rangle
+\end{equation}
+is the tilt of\/ $\cH$ at the simple object $S$; it is determined by the pair $(\cH,S)$.
+
+Let $S_1=S,S_2,\cdots,S_n$ be the simple objects of\/ $\cH$. For $0<t\le1$ we define $\sigma_t=(Z_t,\cP_t)$ to be the point of the cell $H_{\pi(\psi-1)}(\cH)$ with
+\begin{equation}\label{eq:path}
+Z_t(S)=t\cdot Z(S),\qquad Z_t(S_i)=Z(S_i)\quad\text{for }i\ge2.
+\end{equation}
+Thus $\sigma_1=\sigma$, the stability conditions $\sigma_t$ lie in $\Stab^\circ$, and\/ $\cP_t((\psi-1,\psi])=\cH$ for all\/ $t$. We call $t\mapsto\sigma_t$ the \emph{path of the object $S$}. It is the unique path in $\Stab^\circ$ starting at $\sigma$ whose central charge is given by \eqref{eq:path}, because the central charge is a local isomorphism.
+
+The following elementary fact is the reason why the object $S$ remains isolated along its path.
+
+\begin{lemma}\label{lem:ext}
+Let\/ $\cH$ be a finite-length abelian category with simple objects $S_1=S,S_2,\cdots,S_n$, such that\/ $\Ext^1(S,S)=0$ and the spaces $\Ext^1(S,S_i)$ have finite dimension. Let $E$ be an object of\/ $\cH$ with\/ $\Hom(S,E)=0$, and let $a$ and $b$ be the numbers of the factors of a composition series of\/ $E$ which are isomorphic to $S$, and which are not. Then $a\le C\,b$, where $C=\max_{i\ge2}\dim\Ext^1(S,S_i)$.
+\end{lemma}
+
+\begin{proof}
+We argue by induction on $b$. If\/ $b=0$ then $E$ is a direct sum of copies of\/ $S$, because $\Ext^1(S,S)=0$, and hence $E=0$. Let $b\ge1$. Then $E$ has a simple subobject, which is isomorphic to $S_i$ for some $i\ge2$. Let $E'=E/S_i$. The exact sequence $\Hom(S,E)\to\Hom(S,E')\to\Ext^1(S,S_i)$ shows that the dimension $m$ of\/ $\Hom(S,E')$ is at most $C$. The evaluation map $S\otimes\Hom(S,E')\to E'$ is injective, because $S$ is simple, and we let $E''$ be its cokernel. Since $\Ext^1(S,S)=0$, the exact sequence
+\[0\to\Hom(S,S^{\oplus m})\to\Hom(S,E')\to\Hom(S,E'')\to\Ext^1(S,S^{\oplus m})\]
+shows that\/ $\Hom(S,E'')=0$. The object $E''$ has $a-m$ factors isomorphic to $S$, and $b-1$ others. By the induction hypothesis $a-m\le C\,(b-1)$, and so $a\le C\,b$.
+\end{proof}
+
+\subsection{The Stokes factor along the path}
+
+\begin{theorem}\label{thm:reduction}
+Suppose that Assumption \ref{ass:setting} and the condition \eqref{eq:dense} hold. Let $S$ be an isolated stable object of a stability condition $\sigma\in\Stab^\circ$, of phase $\varphi$ and class $\beta$, and let $\sigma_t$, for $0<t\le1$, be the path of\/ $S$. Let $\ell=\bR_{>0}\,Z(S)$.
+\begin{itemize}
+\item[(i)] There is $\delta_1>0$ such that for all\/ $t\in(0,1]$ every stable object of\/ $\sigma_t$ which is not a shift of\/ $S$ has its phase outside the intervals $(\varphi-\delta_1,\varphi+\delta_1)+\bZ$, and every direction in the set\/ $(\pi\varphi-\pi\delta_1,\pi\varphi)\cup(\pi\varphi,\pi\varphi+\pi\delta_1)$ is finite at $\sigma_t$. In particular $S$ is an isolated stable object of\/ $\sigma_t$, of phase $\varphi$.
+\item[(ii)] The Stokes factor $\fS_\ell(\sigma_t)$ of the ray $\ell$ does not depend on $t\in(0,1]$, and for all directions $\pi\varphi-\pi\delta_1<d_-<\pi\varphi<d_+<\pi\varphi+\pi\delta_1$ it is the substitution $\fS_{d_-,d_+}(\sigma_t)$.
+\item[(iii)] The active classes of\/ $\sigma_t$ on the ray $\ell$ are positive multiples of\/ $\beta$:
+\[\fS_\ell(\sigma_t)=\exp\Big\{\sum_{k\ge1}a(k\beta)\,e^{k\,x_\beta},-\Big\},\]
+with numbers $a(k\beta)$ which do not depend on $t$.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+(i) Let $\cH$, $\cH'$, $\psi$ and $\psi'$ be as above. The objects $S_i$ with $i\ge2$ are stable objects of\/ $\sigma$ which lie in $\cH$ and are not isomorphic to $S$, so their phases lie in $(\psi-1,\varphi-\delta)$. Hence there is $\kappa>0$ such that the arguments of the numbers $e^{-i\pi\varphi}Z(S_i)$, for $i\ge2$, lie in $[-\pi+\kappa,-\kappa]$. Put $c=\min_{i\ge2}|Z(S_i)|\cdot\sin\kappa$ and $C_1=\max_{i\ge2}|Z(S_i)|$.
+
+Fix $t\in(0,1]$, and let $E$ be a non-zero object of\/ $\cH$, with $a$ factors isomorphic to $S$ and $b$ other factors in a composition series. Then
+\[e^{-i\pi\varphi}Z_t(E)=a\,t\,|Z(S)|+w,\qquad\im w\le-c\,b,\qquad|w|\le C_1\,b,\]
+where $w$ is the sum of the numbers $e^{-i\pi\varphi}Z(S_i)$ over the factors which are not isomorphic to $S$. Suppose that $E$ is stable for $\sigma_t$ and not isomorphic to $S$. Then $b\ge1$, since otherwise $E$ would be a direct sum of copies of\/ $S$. So $\im(e^{-i\pi\varphi}Z_t(E))<0$, and since the phase $\varphi_t(E)$ of\/ $E$ lies in $(\psi-1,\psi]$, it is less than $\varphi$, which is the phase of\/ $S$ for $\sigma_t$. As $S$ is a simple object of\/ $\cH$, a non-zero morphism $S\to E$ would make $S$ a subobject of\/ $E$ of larger phase, which is impossible for a stable object. So $\Hom(S,E)=0$, and Lemma \ref{lem:ext} gives $a\le C\,b$. Therefore
+\[\big|\re\big(e^{-i\pi\varphi}Z_t(E)\big)\big|\le\big(C\,|Z(S)|+C_1\big)\,b,\qquad-\im\big(e^{-i\pi\varphi}Z_t(E)\big)\ge c\,b,\]
+and the argument of\/ $e^{-i\pi\varphi}Z_t(E)$ lies in $[-\pi+\pi\delta_1,-\pi\delta_1]$, where $\delta_1>0$ is defined by $\tan(\pi\delta_1)=c/(C\,|Z(S)|+C_1)$; we decrease $\delta_1$, if necessary, so that $\delta_1<\min(\delta,\frac12)$. Thus the stable objects of\/ $\sigma_t$ which lie in $\cH$ are $S$, of phase $\varphi$, and objects whose phases lie in $[\varphi-1+\delta_1,\varphi-\delta_1]$. Every stable object is a shift of an object of\/ $\cH$, and the first statement of (i) follows.
+
+Let $\psi_1\in(\varphi,\varphi+\delta_1)$. We have $\cP_t((\psi-1,\psi])=\cH$, the stable objects of\/ $\sigma_t$ which lie in $\cH$ have phases at most $\varphi$, and no stable object of\/ $\sigma_t$ has its phase in $(\varphi,\varphi+\delta_1)$ or in $(\varphi-1,\varphi-1+\delta_1)$. Hence no semistable object of\/ $\sigma_t$ has its phase between $\psi$ and $\psi_1$, or between $\psi-1$ and $\psi_1-1$, so that\/ $\cP_t((\psi_1-1,\psi_1])=\cH$, and no semistable object has phase $\psi_1-1$. So $\pi(\psi_1-1)$ is a finite direction at $\sigma_t$, and hence so is $\pi\psi_1$. Now let $\psi_1'\in(\varphi-\delta_1,\varphi)$. The heart\/ $\cP_t((\psi_1'-1,\psi_1'])$ is obtained from $\cH=\cP_t((\psi_1-1,\psi_1])$ in the same way as $\cH'$ was obtained from $\cH$ above: the objects of\/ $\cH$ which belong to it are those whose Harder--Narasimhan factors for $\sigma_t$ have phases at most $\psi_1'$, that is, those with\/ $\Hom(S,E)=0$, and its other objects are the direct sums of copies of\/ $S[-1]$. By \eqref{eq:tilt} it is the heart\/ $\cH'$, which is finite. So $\pi(\psi_1'-1)$ and $\pi\psi_1'$ are finite directions at $\sigma_t$.
+
+\smallskip\noindent(ii) Let $d_\pm$ be as in the statement. By (i) and Theorem \ref{thm:good} these are good directions at $\sigma_t$, for every $t$, and every direction in $[d_-,d_+]$ other than $\pi\varphi$ is finite at $\sigma_t$. By the property (b) of Section \ref{sec:stokes} the ray $\ell$ is the only ray of an active class of\/ $\sigma_t$ whose direction lies in $[d_-,d_+]$, so that $\fS_{d_-,d_+}(\sigma_t)=\fS_\ell(\sigma_t)$. By the property (c) the substitution $\fS_{d_-,d_+}(\sigma_t)$ is a locally constant function of\/ $t$, and hence constant.
+
+\smallskip\noindent(iii) Fix $t$, and directions $d_\pm$ as in (ii). The simple objects of\/ $\cH$ other than $S$, and the simple objects of\/ $\cH'$ other than $S[-1]$, are stable objects of\/ $\sigma_t$ which are not shifts of\/ $S$, and they lie in $\cP_t((\varphi-1,\varphi))$. By (i) the directions of their central charges lie in $[\pi\varphi-\pi+\pi\delta_1,\pi\varphi-\pi\delta_1]$. Let $\sigma'=(Z',\cP')$ be a stability condition close to $\sigma_t$, and let $\pi\varphi'$ be the direction of\/ $Z'(S)$. By Lemma \ref{lem:finiteopen} and the description of the cells in Section \ref{sec:stab}, when $\sigma'$ is close enough to $\sigma_t$ it lies in the cell $H_{d''}(\cH)$ for every $d''$ such that the directions of the numbers $Z'(S_i)$ lie in $(d'',d''+\pi)$, and this holds for all\/ $d''$ with $d''+\pi\in(\pi\varphi',d_+]$. In the same way $\sigma'$ lies in the cell $H_{d''}(\cH')$ for all\/ $d''$ with $d''+\pi\in[d_-,\pi\varphi')$. Thus every direction in $[d_-,d_+]$ other than $\pi\varphi'$ is finite at $\sigma'$, and as in (ii) it follows that the substitution $\fS_{d_-,d_+}(\sigma')$ is the Stokes factor of the ray $\bR_{>0}\,Z'(S)$ at $\sigma'$. By the property (c) it is equal to $\fS_\ell(\sigma_t)$. Hence every class $\mu$ which occurs in the Hamiltonian of\/ $\fS_\ell(\sigma_t)$ satisfies $Z'(\mu)\in\bR_{>0}\,Z'(\beta)$ for all the central charges $Z'$ in an open subset of\/ $\Hom(\Gamma,\bC)$. The function $Z'(\mu)/Z'(\beta)$ is holomorphic and takes real values on this open set, so it is a constant $r>0$, and $\mu=r\,\beta$. Since $\beta$ is primitive, $\mu$ is a positive multiple of\/ $\beta$. The numbers $a(k\beta)$ do not depend on $t$ by (ii).
+\end{proof}
+
+\begin{remark}\label{rem:reduction}
+The proof shows more than is stated: for $t\in(0,1]$ every active class $\mu$ of\/ $\sigma_t$ whose central charge lies in the half-plane of the heart\/ $\cH$, and which is not a multiple of\/ $\beta$, has a direction in $[\pi\varphi-\pi+\pi\delta_1,\pi\varphi-\pi\delta_1]$. As $t\to0$ the central charge of\/ $S$ tends to zero, while those of the other simple objects of\/ $\cH$ are fixed. For the differentials of Section \ref{sec:quad}, a saddle connection with distinct ends of a generic differential, which is the only saddle trajectory of its phase, defines an isolated stable object \cite[proof of Proposition 11.7]{BS}, and along its path the two zeros which it joins approach one another, the rest of the horizontal strip decomposition of the rotated differential being unchanged.
+\end{remark}
+
+\section{The Stokes factor of a vanishing cycle}\label{sec:conifold}
+
+In this section we consider a Joyce structure near a conifold divisor, in the sense of\/ \cite{FE3}, and compute the Stokes factor of the ray of the vanishing cycle from the singular parts of the formal Darboux co-ordinates along the divisor. Stability conditions play no role here.
+
+\subsection{Conifold divisors}\label{sec:conifolddef}
+
+We recall the definitions and results of\/ \cite[Sections 2 and 3]{FE3} in the case of a Joyce structure, which is the case $K=0$ of that paper. Let\/ $\overline M$ be a complex manifold, $D\subset\overline M$ a smooth hypersurface, and suppose that $M=\overline M\setminus D$ carries a Joyce structure with poles, whose lattice $\Gamma$ is a local system on $M$. We assume that the formal Darboux co-ordinates exist over every simply-connected open subset of\/ $M$ \cite[Assumption 3.1]{FE3}.
+
+The hypersurface $D$ is a \emph{conifold divisor} \cite[Definition 2.1]{FE3} if each of its points has a neighbourhood $U$, with a symplectic basis $(\gamma_1,\cdots,\gamma_n)$ of\/ $\Gamma$ over the universal cover of\/ $U\setminus D$, two of whose elements are denoted $\gamma$ and $\gv$, with $\langle\gamma,\gv\rangle=1$, such that the elements other than $\gv$ are single-valued, their central charges extend holomorphically to $U$, we have $D\cap U=\{z_\gamma=0\}$, and the functions
+\[\check z_i=z_i\quad\text{for }i\neq\gv,\qquad\check z_{\gv}=z_{\gv}-\frac{z_\gamma}{\pii}\,\log z_\gamma,\]
+extend to a system of co-ordinates on $U$. Here and below the symbols $\gamma$ and $\gv$ are also used as indices. The class $\gamma$ is the \emph{vanishing cycle}, the monodromy of the lattice around $D$ is $\beta\mapsto\beta+\langle\gamma,\beta\rangle\,\gamma$, and the functions $\check z_i$ are the \emph{regular co-ordinates}. They induce linear co-ordinates $\check\theta_i$ on the fibres of the tangent bundle of\/ $\overline M$ over $U$, with $\check\theta_i=\theta_i$ for $i\neq\gv$ and $\check\theta_{\gv}=\theta_{\gv}-(\pii)^{-1}\theta_\gamma\,(\log z_\gamma+1)$. We take $U$ to be a \emph{conifold neighbourhood}, which the regular co-ordinates identify with the product of a disc $\{|z_\gamma|<r\}$ and a polydisc.
+
+A \emph{conifold chart} over $U$ is an open subset\/ $\overline\cU$ of the tangent bundle of\/ $\overline M$ over $U$ whose fibres are connected and invariant under the translations defined by the classes orthogonal to $\gamma$, which contains a point of every fibre, and such that\/ $\cU=\overline\cU\setminus\pi^{-1}(D)$ is contained in $X^0$. The structure is \emph{regular} on $\overline\cU$ if the second derivatives with respect to the co-ordinates $\check\theta_i$ of the function $W^\flat=W-\theta_\gamma^3/6\,(\pii)^2z_\gamma$ extend holomorphically to $\overline\cU$, where $W$ is the Pleba{\'n}ski function \cite[Definition 2.3]{FE3}. This is the condition that the pencil of connections extends holomorphically to $\overline\cU$ in the regular co-ordinates. A function on $\cU$, or a formal series with coefficients in $\cO(\cU)$, is called \emph{regular} if it, respectively each of its coefficients, extends holomorphically to $\overline\cU$.
+
+Suppose that the structure is regular on a conifold chart\/ $\overline\cU$ over $U$, and let $x_i$ be the formal Darboux co-ordinates of the classes $\gamma_i$. By \cite[Theorem 3.5 and Remark 3.6(a)]{FE3} the series $x_i$ with $i\neq\gv$ are single-valued and regular, and there are unique constants $a_k\in\bC$, for $k\ge1$, such that the series
+\begin{equation}\label{eq:hat}
+\hx_{\gv}=x_{\gv}-\fl(x_\gamma),\qquad\fl(x)=\frac{x}{\pii}\,\log(-\eps\,x)+\sum_{k\ge1}a_k\cdot(-x)^{-k},
+\end{equation}
+is single-valued and regular. Here the composite series are defined by expansion in powers of\/ $\eps$: writing $-\eps\,x_\gamma=z_\gamma-\eps\,(\theta_\gamma+\delta_\gamma)$ with $\delta_\gamma=\sum_{k\ge1}\eps^kx^{(k)}_\gamma$, we have
+\[\log(-\eps\,x_\gamma)=\log z_\gamma+\log\Big(1-\frac{\eps\,(\theta_\gamma+\delta_\gamma)}{z_\gamma}\Big),\qquad(-x_\gamma)^{-k}=\eps^k\,\big(z_\gamma-\eps\,(\theta_\gamma+\delta_\gamma)\big)^{-k}.\]
+We set $\hx_i=x_i$ for $i\neq\gv$, and call the series $\hx_i$ the regular co-ordinates. The constants $a_k$ are invariants of the structure along the divisor. The first of them is visible in the Pleba{\'n}ski function: the first derivatives along the fibres of the function $W-z_\gamma^{-1}\,(\theta_\gamma^3/6\,(\pii)^2-a_1\,\theta_\gamma/\pii)$ are regular. The others are not determined by the local analysis of\/ \cite[Section 3]{FE3}. The gap theorem \cite[Theorem 5.1]{FE3} states that, under hypotheses on the $\tau$-function of a family of Lagrangian submanifolds which extends across $D$, they are the coefficients of the Stirling series:
+\begin{equation}\label{eq:ak}
+a_k=-\frac{(\pii)^k\cdot B_{k+1}(\frac12)}{k\,(k+1)},\qquad k\ge1,
+\end{equation}
+where $B_n(x)$ is the Bernoulli polynomial. Thus $a_1=\pii/24$, and $a_k=0$ for $k$ even.
+
+\subsection{Gevrey bounds across the divisor}
+
+The Gevrey bounds of\/ \cite[Theorem 3.1]{Res1} hold locally uniformly on $X^0$, and so say nothing about the points over the divisor. For the regular co-ordinates they extend across it. We write $\cG(P)$ for the set of formal series with coefficients in $\cO(P)$ which are Gevrey of order one, locally uniformly on a complex manifold\/ $P$ \cite[Section 2.2]{Res1}.
+
+\begin{proposition}\label{prop:uniform}
+Suppose that the structure is regular on a conifold chart\/ $\overline\cU$ of a conifold divisor.
+\begin{itemize}
+\item[(i)] There are constants $C,K>0$ such that\/ $|a_k|\le C\,K^k\,k!$ for all\/ $k\ge1$.
+\item[(ii)] The regular co-ordinates $\hx_i$ belong to $\cG(\overline\cU)$: for every compact subset\/ $Q\subset\overline\cU$, which may meet the fibres over $D$, there are constants $C,K>0$ such that the coefficients satisfy $\sup_Q|\hx^{(k)}_i|\le C\,K^k\,k!$ for all\/ $k\ge1$.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1.} Let $f$ be a formal series with coefficients in $\cO(\overline\cU)$ whose restriction to $\cU$ belongs to $\cG(\cU)$. Then $f\in\cG(\overline\cU)$. Indeed, in the co-ordinates $(\check z_i,\check\theta_i)$ a point of\/ $\overline\cU$ over $D$ has a neighbourhood which is a product\/ $\Pi=\{|z_\gamma|\le r_0\}\times\Pi'$, with\/ $\Pi'$ a compact polydisc in the remaining co-ordinates, and\/ $\Pi\subset\overline\cU$. The subset\/ $\{|z_\gamma|=r_0\}\times\Pi'$ is a compact subset of\/ $\cU$, on which the coefficients of\/ $f$ are bounded by $C\,K^k\,k!$, and by the maximum principle in the variable $z_\gamma$ the same bounds hold on $\Pi$. In particular, by \cite[Theorem 3.1]{Res1} the series $\hx_i=x_i$ with $i\neq\gv$ belong to $\cG(\overline\cU)$, and so does the series $\delta_\gamma$.
+
+\smallskip\noindent\emph{Step 2.} Consider the series
+\[y=x_{\gv}-\frac{x_\gamma}{\pii}\,\log(-\eps\,x_\gamma)=\hx_{\gv}+\sum_{k\ge1}a_k\cdot(-x_\gamma)^{-k}.\]
+It is single-valued on $\cU$, since both terms on the left increase by $x_\gamma$ when the point moves once around $D$. The series $-\eps\,x_\gamma$ has no terms of negative degree, and its leading coefficient $z_\gamma$ has no zeros on $\cU$. By \cite[Theorem 3.1 and Lemma 2.1(i),(ii)]{Res1} it follows that $y\in\cG(\cU)$.
+
+\smallskip\noindent\emph{Step 3.} For a formal series $G$ with coefficients in $\cO(\cU)$ or in $\cO(\overline\cU)$ put
+\[\sT(G)=\sum_{j\ge0}\frac{\delta_\gamma^{\,j}}{j!}\cdot\Big(\pd{}{\check\theta_\gamma}\Big)^j(G).\]
+This is the substitution operator of\/ \cite[Lemma 2.1(iii)]{Res1}, for the co-ordinates $\check\theta_i$ on the fibres, and the series $\delta_\gamma$ in the direction of\/ $\check\theta_\gamma$ and zero in the other directions. By that lemma and Step 1, $\sT$ is an automorphism of the algebras of formal series with coefficients in $\cO(\cU)$ and in $\cO(\overline\cU)$, and it preserves the subsets\/ $\cG(\cU)$ and\/ $\cG(\overline\cU)$, as does its inverse. Since $\check\theta_\gamma=\theta_\gamma$, it acts on a series whose coefficients are functions of\/ $z_\gamma$ and $\theta_\gamma$ by replacing $\theta_\gamma$ by $\theta_\gamma+\delta_\gamma$. Hence
+\[\sum_{k\ge1}a_k\cdot(-x_\gamma)^{-k}=\sT(G_a),\qquad G_a=\sum_{k\ge1}a_k\,\eps^k\,\big(z_\gamma-\eps\,\theta_\gamma\big)^{-k}=\sum_{N\ge1}\eps^N\,\frac{p_N(\theta_\gamma)}{z_\gamma^{\,N}},\]
+where $p_N(\theta)=\sum_{k=1}^N\binom{N-1}{k-1}\,a_k\,\theta^{N-k}$. Applying the inverse of\/ $\sT$ to the relation of Step 2 gives
+\begin{equation}\label{eq:Tinv}
+\sT^{-1}(y)=\sT^{-1}(\hx_{\gv})+G_a.
+\end{equation}
+The series on the left belongs to $\cG(\cU)$, and the coefficients $r_N$ of the series $\sT^{-1}(\hx_{\gv})$ are regular.
+
+\smallskip\noindent\emph{Step 4.} Take a product\/ $\Pi=\{|z_\gamma|\le r_0\}\times\Pi'\subset\overline\cU$ as in Step 1, and let $Y_N$ be the coefficient of\/ $\eps^N$ in $\sT^{-1}(y)$. There are constants $C,K$ such that\/ $|Y_N|\le C\,K^N\,N!$ on $\{|z_\gamma|=r_0\}\times\Pi'$. Fix a point of\/ $\Pi'$, and let $\theta$ be the value of the co-ordinate $\check\theta_\gamma=\theta_\gamma$ there. By \eqref{eq:Tinv}, on the punctured disc $0<|z_\gamma|\le r_0$ we have $Y_N=r_N+p_N(\theta)\,z_\gamma^{-N}$, where $r_N$ is holomorphic on the whole disc. Hence
+\[p_N(\theta)=\frac{1}{\pii}\oint_{|z_\gamma|=r_0}Y_N\,z_\gamma^{\,N-1}\,dz_\gamma,\qquad\big|p_N(\theta)\big|\le C\,(r_0K)^N\,N!.\]
+Now the polynomials $p_N$ have the generating function
+\[\sum_{N\ge1}p_N(\theta)\,\frac{s^{N-1}}{(N-1)!}=e^{\theta s}\cdot\hat A(s),\qquad\hat A(s)=\sum_{k\ge1}a_k\,\frac{s^{k-1}}{(k-1)!}.\]
+The series on the left converges for $|s|<(r_0K)^{-1}$, so the series $\hat A$ has a positive radius of convergence, which is (i).
+
+\smallskip\noindent\emph{Step 5.} The Borel transform of the series $G_a$ with respect to $\eps$ is the function $z_\gamma^{-1}\,e^{\theta_\gamma\xi/z_\gamma}\,\hat A(\xi/z_\gamma)$, by the formula for the generating function. By (i) it is holomorphic and locally bounded for $\xi$ near $0$, so that $G_a\in\cG(\cU)$. By \eqref{eq:Tinv} the series $\sT^{-1}(\hx_{\gv})$ belongs to $\cG(\cU)$, and its coefficients are regular. By Step 1 it belongs to $\cG(\overline\cU)$, and by Step 3 so does $\hx_{\gv}$.
+\end{proof}
+
+\subsection{The Stirling series}
+
+We now consider the constants \eqref{eq:ak}. The following facts are classical; we give the proofs because the signs matter.
+
+\begin{lemma}\label{lem:stirling}
+Let $a_k$ be given by \eqref{eq:ak}.
+\begin{itemize}
+\item[(i)] The series $\hat A(s)=\sum_{k\ge1}a_k\,s^{k-1}/(k-1)!$ converges near $s=0$ to the function
+\[\hat A(s)=\frac{i}{2\pi s}\Big(\frac{\pi}{\sin\pi s}-\frac1s\Big),\]
+which is meromorphic on $\bC$, with simple poles at the non-zero integers $n$, and residues
+\[\Res_{s=n}\hat A=\frac{(-1)^{n+1}}{\pii\,n}.\]
+For every $\eta_0\in(0,\frac\pi2)$ it is bounded on the set of the points $s$ with $|s|\le\frac12$ or $\eta_0\le|\arg s|\le\pi-\eta_0$, and on the circles $|s|=N+\frac12$ with $N$ a positive integer.
+\item[(ii)] For $\vartheta\in(-\pi,0)\cup(0,\pi)$ the integral
+\[\int_0^{e^{i\vartheta}\infty}e^{xs}\,\hat A(s)\,ds\]
+converges for $\re(x\,e^{i\vartheta})<0$. For $\vartheta\in(0,\pi)$ these integrals define a single holomorphic function $A^+(x)$ on the complement of the half-line $-i\,\bR_{\ge0}$, and for $\vartheta\in(-\pi,0)$ a holomorphic function $A^-(x)$ on the complement of the half-line $i\,\bR_{\ge0}$.
+\item[(iii)] For $\re x<0$ we have $A^-(x)-A^+(x)=\log(1+e^x)$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(i) By the generating function $\sum_{m\ge0}B_m(\frac12)\,u^m/m!=u\,e^{u/2}/(e^u-1)=u/2\sinh(u/2)$, and since $B_0=1$ and $B_1(\frac12)=0$,
+\[\hat A(s)=-\sum_{k\ge1}\frac{(\pii)^k\,B_{k+1}(\frac12)\,s^{k-1}}{(k+1)!}=-\frac{1}{\pii\,s^2}\Big(\frac{\pi i\,s}{\sinh(\pi i\,s)}-1\Big),\]
+which is the stated function. Near $s=n$ we have $\sin\pi s=(-1)^n\pi\,(s-n)+\cdots$, which gives the residues, and the function is holomorphic at $s=0$. Since $|\sin\pi s|^2=\sin^2(\pi\re s)+\sinh^2(\pi\im s)$, the function $1/\sin\pi s$ is bounded on the sets in question, and tends to zero as $s\to\infty$ in the sectors $\eta_0\le|\arg s|\le\pi-\eta_0$.
+
+(ii) The integral converges because $\hat A$ is bounded on the ray, and by Cauchy's theorem and (i) the integrals for two values of\/ $\vartheta$ in the same interval agree where both converge. The half-planes $\re(x\,e^{i\vartheta})<0$ with $\vartheta\in(0,\pi)$ cover the complement of\/ $-i\,\bR_{\ge0}$, and those with $\vartheta\in(-\pi,0)$ the complement of\/ $i\,\bR_{\ge0}$.
+
+(iii) Let $0<\eta_0<\frac\pi2$, and let $x$ satisfy $|\arg(-x)|<\frac\pi2-\eta_0$. Then $\re(xs)\le-c\,|s|$ for all $s$ with $|\arg s|\le\eta_0$, for some $c>0$. The difference $A^-(x)-A^+(x)$ is the integral of\/ $e^{xs}\hat A(s)$ over the ray of argument $-\eta_0$, outwards, minus the integral over the ray of argument $\eta_0$. Closing the contour by the arcs $|s|=N+\frac12$, on which the integrand is bounded by a constant multiple of\/ $e^{-cN}$, we find that it is $\pii$ times the sum of the residues at the points $s=n\ge1$, which are encircled in the positive sense:
+\[A^-(x)-A^+(x)=\pii\sum_{n\ge1}\frac{(-1)^{n+1}}{\pii\,n}\,e^{nx}=\log(1+e^x).\]
+Since $\eta_0$ is arbitrary this holds for all $x$ with $\re x<0$.
+\end{proof}
+
+By (ii) the functions $A^\pm$ are the Borel sums of the series $\sum_ka_k\,(-x)^{-k}$, as a series in the variable $-1/x$, on the two sides of the direction in which $x$ is real and negative, and by (iii) the jump of this sum is that of the function $\log(1+e^x)$. In fact $A^-(x)=-\log\Gamma(\frac12+w)+w\log w-w+\frac12\log2\pi$, with $w=-x/\pii$, in agreement with \cite[Theorem 5.1(ii)]{FE3}, but we shall not need this.
+
+\subsection{The Stokes factor}
+
+\begin{theorem}\label{thm:conifold}
+Let\/ $D$ be a conifold divisor, let $U$ be a conifold neighbourhood with a frame adapted to $D$, and suppose that the structure is regular on a conifold chart over $U$, and that the constants $a_k$ are given by \eqref{eq:ak}. Let $b_j\in U\setminus D$ be a sequence of points which converges to a point of\/ $D\cap U$, and let $0<\eta<\frac\pi2$. Suppose that for each $j$ the set\/ $\sS(b_j)$ is dense and contains the directions $d_j^\pm=\arg z_\gamma(b_j)\pm\eta$, that the ray $\ell_j=\bR_{>0}\,z_\gamma(b_j)$ is the only ray of an active class of\/ $b_j$ whose direction lies in $[d_j^-,d_j^+]$, and that
+\[\fS_{\ell_j}=\exp\Big\{\sum_{k\ge1}a(k\gamma)\,e^{k\,x_\gamma},-\Big\}\]
+with numbers $a(k\gamma)$ which do not depend on $j$. Then $\fS_{\ell_j}=\bE(\gamma)$, that is,
+\[a(k\gamma)=\frac{(-1)^{k+1}}{\pii\,k^2}\qquad\text{for all }k\ge1.\]
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1.} Fix $j$, write $b=b_j$, $d^\pm=d_j^\pm$ and $\ell=\ell_j$, and choose a branch of the class $\gv$ and of\/ $\log z_\gamma$ near $b$. Let $X^\pm_i$ be the Borel sums of the series $x_i$ in the directions $d^\pm$, which are defined at the points of\/ $X^0$ over a ball\/ $M'\subset U\setminus D$ around $b$. By the property (d) of Section \ref{sec:stokes} we have $X^-=\fS_\ell\cdot X^+$. Computing the brackets, this means that $X^-_i=X^+_i$ for $i\neq\gv$, and that
+\begin{equation}\label{eq:jumpF}
+X^-_{\gv}=X^+_{\gv}+F\big(e^{X_\gamma}\big),\qquad F(q)=\pii\sum_{k\ge1}k\,a(k\gamma)\,q^k,
+\end{equation}
+where $X_\gamma=X^\pm_\gamma$, and we used $\eta(\gamma,\gv)=\pii$. These relations hold at the points of a compact subset of\/ $X^0$ over $M'$, for small\/ $\eps$ in the closed sector $\Sigma=\{|\arg\eps-\arg z_\gamma(b)|\le\frac\pi2-\eta\}$, and the series $F$ has a positive radius of convergence \cite[Proposition 4.3(i)]{Res1}. On this sector $\re(z_\gamma/\eps)\ge|z_\gamma|\,|\eps|^{-1}\sin\eta$, so that $e^{X_\gamma}\to0$ as $\eps\to0$.
+
+\smallskip\noindent\emph{Step 2.} We claim that the series $\hx_{\gv}$ is Borel summable in the directions $d^\pm$, locally uniformly on the part\/ $\cU_{M'}$ of\/ $\cU$ over $M'$, and that its Borel sums are the functions
+\begin{equation}\label{eq:Ypm}
+\hat Y^\pm=X^\pm_{\gv}-\frac{X_\gamma}{\pii}\,\log(-\eps\,X_\gamma)-A^\pm(X_\gamma),
+\end{equation}
+where $\log(-\eps\,X_\gamma)$ is the branch which tends to the chosen value of\/ $\log z_\gamma$ as $\eps\to0$. Let\/ $W^\pm$ be a cone $\{0\}\cup\{|\arg\xi-d^\pm|\le\alpha\}$, with $0<\alpha<\eta$ small enough for the series $x_i$ to belong to the class $\cG_{W^\pm}$ of\/ \cite[Section 2.2]{Res1}. By \cite[Lemma 2.1(i),(ii)]{Res1} the series $x_\gamma\log(-\eps\,x_\gamma)$ belongs to $\cG_{W^\pm}(\cU_{M'})$, and by \cite[(2.9)]{Res1} and the remarks which precede it, its Borel sum is $X_\gamma\log(-\eps\,X_\gamma)$. Next, the Borel transform of the series $G_a$ of the proof of Proposition \ref{prop:uniform} is
+\[\hat G_a(\xi)=z_\gamma^{-1}\,e^{\theta_\gamma\xi/z_\gamma}\,\hat A(\xi/z_\gamma).\]
+Its poles lie at the non-zero integer multiples of\/ $z_\gamma$, and for $z_\gamma$ near $z_\gamma(b)$ they stay away from a neighbourhood of the cone $W^\pm$, since $\alpha<\eta$. By Lemma \ref{lem:stirling}(i) the function $\hat G_a$ is bounded by a constant multiple of\/ $e^{B|\xi|}$ there. So $G_a\in\cG_{W^\pm}(\cU_{M'})$, and substituting $s=\xi/z_\gamma$ in the Laplace integral shows that its Borel sum in the direction $d^\pm$ is the function $A^\pm(-z_\gamma/\eps+\theta_\gamma)$: the direction of\/ $s$ is $d^\pm-\arg z_\gamma=\pm\eta$. By \cite[Lemma 2.1(iii)]{Res1} the series $\sT(G_a)=\sum_ka_k\,(-x_\gamma)^{-k}$ belongs to $\cG_{W^\pm}(\cU_{M'})$. Moreover, by the estimate in the proof of that lemma, the Borel transform of the term $\delta_\gamma^{\,j}\,\partial^jG_a/j!$ of\/ $\sT(G_a)$ is bounded by $A_0\,e^{B|\xi|}(A_0|\xi|/r_1)^j/j!$ near $W^\pm$, for suitable constants, so that the Laplace integral of the Borel transform of\/ $\sT(G_a)$ may be computed term by term. The Borel sum of the term with index $j$ is the product of the $j$-th power of the Borel sum $\delta^\pm_\gamma$ of\/ $\delta_\gamma$ and of the $j$-th derivative of the function $A^\pm(-z_\gamma/\eps+\theta_\gamma)$ with respect to $\theta_\gamma$, divided by $j!$. Summing the Taylor series, the Borel sum of\/ $\sT(G_a)$ is $A^\pm(-z_\gamma/\eps+\theta_\gamma+\delta^\pm_\gamma)=A^\pm(X_\gamma)$. Since $\hx_{\gv}=x_{\gv}-(\pii)^{-1}x_\gamma\log(-\eps\,x_\gamma)-\sT(G_a)$, the claim follows.
+
+\smallskip\noindent\emph{Step 3.} By \eqref{eq:jumpF}, \eqref{eq:Ypm} and Lemma \ref{lem:stirling}(iii), for small\/ $\eps\in\Sigma$ we have
+\begin{equation}\label{eq:gdef}
+\hat Y^--\hat Y^+=g\big(e^{X_\gamma}\big),\qquad g(q)=F(q)-\log(1+q).
+\end{equation}
+The function $g$ is holomorphic near $q=0$, vanishes there, and by hypothesis does not depend on $j$. We must show that $g=0$.
+
+\smallskip\noindent\emph{Step 4.} Let $b_\infty\in D\cap U$ be the limit of the points $b_j$. Choose a point of the conifold chart over $b_\infty$, and a neighbourhood\/ $\Pi$ of it as in Step 1 of the proof of Proposition \ref{prop:uniform}. By that proposition there are constants $C,K$ such that the coefficients of\/ $\hx_{\gv}$ are bounded by $C\,K^k\,k!$ on $\Pi$. For large $j$ there is a point $p_j\in\Pi$ over $b_j$, with the same regular fibre co-ordinates as the chosen point. Put\/ $\varrho'=1/2K$. The Borel transform $\hat B_j(\xi)$ of\/ $\hx_{\gv}$ at $p_j$ is holomorphic in the disc $|\xi|<1/K$, and bounded on the disc $|\xi|\le\varrho'$ by a constant $C'$ which does not depend on $j$. By Step 2 it extends holomorphically to a neighbourhood of the two rays of directions $d_j^\pm$, with a bound\/ $|\hat B_j(\xi)|\le A_j\,e^{B_j|\xi|}$, and since the terms of degree at most $0$ of the series $\hx_{\gv}$ are the same for both sums,
+\[\hat Y^-(p_j,\eps)-\hat Y^+(p_j,\eps)=\int_0^{e^{id_j^-}\infty}e^{-\xi/\eps}\,\hat B_j(\xi)\,d\xi-\int_0^{e^{id_j^+}\infty}e^{-\xi/\eps}\,\hat B_j(\xi)\,d\xi.\]
+Take $\eps=r\,e^{i\arg z_\gamma(b_j)}$ with $r>0$ small. By Cauchy's theorem the contributions of the segments $|\xi|\le\varrho'$ of the two rays differ by the integral over the arc of the circle $|\xi|=\varrho'$ between them, on which $|e^{-\xi/\eps}|\le e^{-\varrho'\cos\eta/r}$. The contribution of the part\/ $|\xi|\ge\varrho'$ of each ray is bounded by $\int_{\varrho'}^\infty A_j\,e^{B_ju}\,e^{-u\cos\eta/r}\,du$. Hence there is a constant $C_j$ such that
+\begin{equation}\label{eq:upper}
+\big|\hat Y^-(p_j,\eps)-\hat Y^+(p_j,\eps)\big|\le C_j\,e^{-\varrho'\cos\eta/r}\qquad\text{for small }r.
+\end{equation}
+
+\smallskip\noindent\emph{Step 5.} Suppose that $g\neq0$, and let $k_0\ge1$ be the order of vanishing of\/ $g$ at $q=0$. For $\eps=r\,e^{i\arg z_\gamma(b_j)}$ we have $X_\gamma(p_j,\eps)=-|z_\gamma(b_j)|/r+\theta_\gamma(p_j)+o(1)$ as $r\to0$, so that
+\[\big|g\big(e^{X_\gamma}\big)\big|\ge c_j\,e^{-k_0|z_\gamma(b_j)|/r}\]
+for small\/ $r$, with a constant $c_j>0$. Comparing with \eqref{eq:gdef} and \eqref{eq:upper}, and letting $r\to0$, we find that $k_0\,|z_\gamma(b_j)|\ge\varrho'\cos\eta$. This holds for all large $j$, and $z_\gamma(b_j)\to0$, which is a contradiction. Hence $g=0$, so that $F(q)=\log(1+q)$, and comparing coefficients in \eqref{eq:jumpF} gives $\pii\,k\,a(k\gamma)=(-1)^{k+1}/k$.
+\end{proof}
+
+\begin{remarks}\label{rem:conifold}
+(a) The proof uses the two facts that the regular series $\hx_{\gv}$ is Borel summable in the directions on either side of the ray of the vanishing cycle, and that its Borel transform is analytic in a disc which does not shrink as the divisor is approached. The singularities of the Borel transform of\/ $x_{\gv}$ on the ray, which by \cite[Theorem 7.3]{Res1} lie at the points $k\,z_\gamma$, are therefore those of the Borel transform of the series $\fl(x_\gamma)$, as long as they lie in the disc, and more and more of them do so as $z_\gamma\to0$.
+
+\smallskip\noindent(b) The conventions are those of\/ \cite{FE3} for the vanishing cycle, according to which $\partial z_{\gv}/\partial z_\gamma$ has imaginary part tending to $+\infty$ at the divisor, and those of\/ \cite{Res1} for the Stokes factors, recalled in Section \ref{sec:stokes}. Replacing the pair $(\gamma,\gv)$ by $(-\gamma,-\gv)$ gives another frame adapted to $D$, and the theorem then gives the Stokes factor $\bE(-\gamma)$ of the opposite ray, in agreement with the symmetry $a(-\mu)=a(\mu)$. In the normalisation of\/ \cite[Remark 6.4]{Res1} the conclusion is that $\Omega(\gamma)=1$ and that the quadratic refinement takes the value $\sigma(\gamma)=-1$, which is the value found in \cite[Theorem 5.1(i)]{FE3}.
+
+\smallskip\noindent(c) The hypothesis that the constants $a_k$ are the Stirling values is used only through Lemma \ref{lem:stirling}: what is needed is the analytic continuation of the function $\hat A$, which by Proposition \ref{prop:uniform} is in any case holomorphic near the origin, and the difference of its two Laplace transforms.
+\end{remarks}
+
+\begin{corollary}\label{cor:star}
+Suppose that Assumption \ref{ass:setting} and the condition \eqref{eq:dense} hold, that $M$ is the complement of a conifold divisor $D$ in a manifold\/ $\overline M$, and let $S$ be an isolated stable object of a stability condition $\sigma\in\Stab^\circ$, of class $\beta$, with path $\sigma_t$. Suppose that for small\/ $t$ the points $\varpi(\sigma_t)$ lie in a conifold neighbourhood\/ $U$ of a point of\/ $D$, and converge as $t\to0$ to a point of\/ $D\cap U$; that along the path the class $\beta$ is the vanishing cycle of a frame adapted to $D$; that the structure is regular on a conifold chart over $U$; and that the constants $a_k$ are given by \eqref{eq:ak}. Then the Stokes factor of the ray $\ell=\bR_{>0}\,Z(S)$ at $\sigma$ is $\fS_\ell=\bE(\beta)$.
+\end{corollary}
+
+\begin{proof}
+Let $\delta_1$ be as in Theorem \ref{thm:reduction}, take $0<\eta<\min(\pi\delta_1,\frac\pi2)$, and let $t_j\to0$. By Theorem \ref{thm:reduction} the points $b_j=\varpi(\sigma_{t_j})$ satisfy the hypotheses of Theorem \ref{thm:conifold}, with $z_\gamma(b_j)=t_j\,Z(S)$, and the Stokes factor at $\sigma$ is that at $\sigma_{t_j}$.
+\end{proof}
+
+\section{Finite chambers}\label{sec:finite}
+
+In this section Assumption \ref{ass:setting} and the condition \eqref{eq:dense} are in force. We show that the product of all the Stokes factors in a half-plane is constant on a cell, and use this to determine the Stokes data on the cells which contain a stability condition with finitely many stable objects.
+
+\subsection{The element of a cell}
+
+Let\/ $\cA$ be a finite heart, with simple objects $S_i$, and let $d$ be a direction such that the cell $H_d(\cA)$ is contained in $\Stab^\circ$. For $\sigma\in H_d(\cA)$ let $\alpha'(\sigma)>0$ be the largest number such that the arguments of the numbers $e^{-id}Z(S_i)$ lie in $[\alpha',\pi-\alpha']$.
+
+\begin{proposition}\label{prop:Phi}
+\begin{itemize}
+\item[(i)] Let $\sigma\in H_d(\cA)$, and let $d_1,d_2$ be directions with\/ $|d_1-d|<\alpha'(\sigma)$, $|d_2-d-\pi|<\alpha'(\sigma)$ and $d_2-d_1<\pi$. Then $d_1,d_2\in\sS(\sigma)$, and the substitution
+\[\Phi_d(\cA)=\fS_{d_1,d_2}(\sigma)\]
+depends neither on the choice of\/ $d_1$ and $d_2$, nor on the point $\sigma$ of the cell.
+\item[(ii)] The classes which occur in the Hamiltonian of\/ $\Phi_d(\cA)$ belong to $N^+(\cA)\setminus\{0\}$.
+\item[(iii)] For every $\sigma\in H_d(\cA)$ we have
+\[\Phi_d(\cA)=\prod^{\longrightarrow}_{d<\arg\ell<d+\pi}\fS_\ell(\sigma),\]
+the product of the Stokes factors of\/ $\sigma$ in increasing order of the phase, and the factors are determined by the element\/ $\Phi_d(\cA)$ and the central charge of\/ $\sigma$: if\/ $\Phi_d(\cA)$ is the product, in increasing order of the phase, of substitutions $\exp\{H'_\ell,-\}$ whose Hamiltonians $H'_\ell$ are sums over classes in $N^+(\cA)$ with central charge on the ray $\ell$, then $\exp\{H'_\ell,-\}=\fS_\ell(\sigma)$ for all\/ $\ell$.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+(i) By Lemma \ref{lem:finiteopen} every direction in the intervals $(d-\alpha'(\sigma),d+\alpha'(\sigma))$ and $(d+\pi-\alpha'(\sigma),d+\pi+\alpha'(\sigma))$ is finite at $\sigma$, and hence lies in $\sS(\sigma)$, by Theorem \ref{thm:good}. No active class has its direction in these intervals. By the properties (a) and (b) of Section \ref{sec:stokes} the substitution $\fS_{d_1,d_2}(\sigma)$ is the ordered product of the Stokes factors of the rays with directions in $(d_1,d_2)$, and so does not change when $d_1$ and $d_2$ move in the intervals. Now let $\sigma_0,\sigma_1\in H_d(\cA)$. In terms of the central charges of the objects $S_i$ the cell is a product of half-planes, and the function $\alpha'$ is bounded below by a positive constant on the segment joining $\sigma_0$ to $\sigma_1$. We can therefore use the same directions $d_1,d_2$ at all points of the segment, and the property (c) shows that the substitution is constant along it.
+
+(ii) Take $d_1>d$ and $d_2<d+\pi$ in (i). By the property (a), every class $\mu$ which occurs in the substitution satisfies $\re(e^{-ia}Z(\mu))>0$ for $a=d+\frac\pi2$, where $Z$ is the central charge of any point of the cell. Thus $\im(e^{-id}Z(\mu))>0$ for every homomorphism $Z$ such that $\im(e^{-id}Z(S_i))>0$ for all\/ $i$. Writing $\mu=\sum_in_i\,[S_i]$, this means that\/ $\sum_in_i\,y_i>0$ for all positive real numbers $y_i$, so that $n_i\ge0$ for all\/ $i$, and $\mu\neq0$. The classes of the Hamiltonian are sums of such classes \cite[Proposition 4.3(iv)]{Res1}.
+
+(iii) The formula is the property (b), since the rays of the active classes with central charge in the half-plane have directions in $[d+\alpha'(\sigma),d+\pi-\alpha'(\sigma)]$. For the uniqueness, note that for $Z$ in the cell and $a$ in a closed interval $I$ around $d+\frac\pi2$ of length less than $2\alpha'(\sigma)$ we have $\re(e^{-ia}Z(\mu))\ge\rho\,\|\mu\|$ for all\/ $\mu\in N^+(\cA)$, with $\rho>0$. The substitutions in question therefore belong to the group $G_{C(I,\rho)}$ of\/ \cite[Section 6.1]{Res1}, in which the factorisation into ray factors is unique \cite[Lemma 6.1]{Res1}.
+\end{proof}
+
+Thus a cell has a single invariant\/ $\Phi_d(\cA)$, an element of the pro-unipotent group of the Poisson substitutions supported on the cone $N^+(\cA)$, and the Stokes data of a point of the cell, for the rays in the half-plane, are its factors with respect to the central charge of the point. The factors of the rays in the opposite half-plane are obtained from these by the symmetry $a(-\mu)=a(\mu)$. This is the wall-crossing formula of\/ \cite{KS}, within a cell.
+
+\subsection{Cells with a finite chamber}
+
+\begin{theorem}\label{thm:finite}
+Let $\sigma_0$ be a point of a cell $H_d(\cA)\subset\Stab^\circ$ at which the heart\/ $\cA$ has only finitely many stable objects $E_1,\cdots,E_N$ up to isomorphism, with phases $\varphi_1<\cdots<\varphi_N$ and classes $\beta_1,\cdots,\beta_N$. Suppose that for each $j$ the Stokes factor of the ray $\ell_j=\bR_{>0}\,Z_0(E_j)$ at $\sigma_0$ is $\bE(\beta_j)$. Then
+\begin{equation}\label{eq:product}
+\Phi_d(\cA)=\bE(\beta_1)\circ\bE(\beta_2)\circ\cdots\circ\bE(\beta_N),
+\end{equation}
+and at every point $\sigma$ of the cell the Stokes factors of the rays in the half-plane $d<\arg\ell<d+\pi$ are the factors of this element with respect to the central charge of\/ $\sigma$, in the sense of Proposition \ref{prop:Phi}\textup{(iii)}.
+\end{theorem}
+
+\begin{proof}
+Let $d'\in(d,d+\pi)$ be a direction which is not one of the directions $\pi\varphi_j$. No semistable object of\/ $\sigma_0$ has its direction in a neighbourhood of\/ $d'$, and by \eqref{eq:dense} this neighbourhood contains a finite direction $d''$. The hearts\/ $\cP_0((d'/\pi,d'/\pi+1])$ and\/ $\cP_0((d''/\pi,d''/\pi+1])$ coincide, so $d'$ is a finite direction at $\sigma_0$. Hence the rays of the active classes of\/ $\sigma_0$ in the half-plane are among the rays $\ell_j$, and Proposition \ref{prop:Phi}\textup{(iii)} gives \eqref{eq:product}, and the last statement.
+\end{proof}
+
+The hypothesis on the Stokes factors is the conclusion of Corollary \ref{cor:star}. If the phases of the stable objects at $\sigma_0$ are distinct, and\/ $\Ext^1(E_j,E_j)=0$, then each $E_j$ is an isolated stable object in the sense of Definition \ref{def:isolated}. So Theorem \ref{thm:finite} applies whenever the paths of the objects $E_j$ end on conifold divisors along which the hypotheses of Theorem \ref{thm:conifold} hold. Note that the theorem determines the active classes at all points of the cell, without any knowledge of the stable objects at these points.
+
+\begin{remark}\label{rem:DT}
+The right-hand side of \eqref{eq:product} is the element which Donaldson--Thomas theory attaches to the heart\/ $\cA$. For a stability condition $\sigma$ on a category with the Calabi--Yau property, the Donaldson--Thomas invariants $\Omega_\sigma(\mu)$ of\/ \cite{JS,KS} define ray factors as in Conjecture \ref{conj:main}(ii), and the wall-crossing formula states that the ordered product of the factors of the rays in a half-plane depends only on the corresponding heart: it is the image, under the integration map, of the element of the motivic Hall algebra defined by all the objects of the heart. If the stable objects of\/ $\cA$ at $\sigma_0$ are finitely many objects $E_j$ with $\Ext^1(E_j,E_j)=0$ and distinct phases, then the semistable objects are the direct sums of copies of a single $E_j$, the invariants are $\Omega(\pm\beta_j)=1$, with all others zero, and for the quadratic refinement with $\sigma(\beta_j)=-1$ the factor of the ray of\/ $E_j$ is $\bE(\beta_j)$. Under the hypotheses of Theorem \ref{thm:finite} the Stokes data of the Joyce structure therefore coincide with the Donaldson--Thomas data at all points of the cell, provided that the identification of the lattices takes the form $\langle-,-\rangle$ and the ordering of the factors used here to those of\/ \cite{KS}. We do not go through this comparison of conventions in general. For cubic differentials the result of Theorem \ref{thm:finite} is made explicit in the next section, and is seen to agree with the known structure of the stable objects.
+\end{remark}
+
+
+\section{Cubic differentials}\label{sec:cubic}
+
+In this section we consider the Joyce structure on the space of cubic polynomials of\/ \cite{BM}, which is the subject of\/ \cite[Section 11]{FE1}, and is the oper structure of type $(7)$ in the terminology of\/ \cite{CS3}. We show that all the hypotheses of the preceding sections can be verified for it; for the existence of the formal Darboux co-ordinates and the determination of the constants $a_k$ with $k\ge2$ we rely on \cite{CS11} and \cite{FE3}.
+
+\subsection{The structure}\label{sec:cubicstructure}
+
+Let $M$ be the space of the polynomials $Q_0=x^3+tx+H$ with simple zeros, that is, the set of the points $b=(t,H)\in\bC^2$ with $\Delta=4t^3+27H^2\neq0$. We identify the polynomial $Q_0$ with the quadratic differential $Q_0\,dx^2$ on $\bP^1$, and use the same symbol for both. For $b\in M$ let\/ $\Sigma_b$ be the elliptic curve $y^2=Q_0(x)$, let\/ $\Gamma_b=H_1(\Sigma_b,\bZ)$ with its intersection form, and for $\gamma\in\Gamma_b$ let
+\[z_\gamma=\oint_\gamma y\,dx,\qquad\omega_\gamma=\pd{z_\gamma}{H}=\oint_\gamma\frac{dx}{2y},\qquad\eta_\gamma=-\pd{z_\gamma}{t}.\]
+We recall the following facts from \cite[Sections 11.1 and 11.2]{FE1}. The periods $z_\gamma$ are the central charges of a Joyce structure with poles on $M$, with lattice $\Gamma$, whose Pleba{\'n}ski function is given by \cite[(11.4)]{FE1}; it is the function of\/ \cite[Theorem 3.3]{CS3}. If\/ $(\gamma_1,\gamma_2)$ is a basis with $\langle\gamma_1,\gamma_2\rangle=1$ then
+\begin{equation}\label{eq:legendre}
+dt\wedge dH=-\frac{1}{\pii}\,dz_{\gamma_1}\wedge dz_{\gamma_2},\qquad\im\big(\omega_{\gamma_2}/\omega_{\gamma_1}\big)>0.
+\end{equation}
+The fibre of the tangent bundle over $b$ has the linear co-ordinates $(\theta_t,\theta_H)$ induced by $(t,H)$, with $\theta_\gamma=-\eta_\gamma\,\theta_t+\omega_\gamma\,\theta_H$, and it is parametrised by triples $(q,p,r)$ with $p^2=Q_0(q)$ by
+\begin{equation}\label{eq:weierstrass}
+\theta_t=v,\qquad\theta_H=\zeta(v)-2\,p\,r,\qquad(q,p)=\big(\wp(v),\tfrac12\wp'(v)\big),
+\end{equation}
+where $\wp$ and $\zeta$ are the Weierstrass functions with invariants $g_2=-4t$ and $g_3=-4H$. A translation of the fibre by an element of the lattice changes $v$ by a period $\omega_\gamma$ and $\theta_H$ by the quasi-period $\eta_\gamma$, and does not change $(q,p,r)$. In these terms the Pleba{\'n}ski function is $p/2\Delta$ times a polynomial in $(t,H,q,r)$ \cite[Theorem 3.3]{CS3}, and it is holomorphic at the points of the fibres at which $p\neq0$; its poles lie over the zeros of\/ $Q_0$. The structure is homogeneous for the action of\/ $\bC^*$ with weights $(4,6,2,3,-2)$ on $(t,H,q,p,r)$, the Pleba{\'n}ski function having weight $-5$. In particular it is invariant under the group $\mu_5$ of the fifth roots of unity, which acts freely on $\bC^2\setminus\{0\}$. The action of\/ $\mu_5$ on $M$ is the action on the differentials $Q_0\,dx^2$ of the substitutions $x\mapsto ux$ with $u^5=1$, and the quotient $M'=M/\mu_5$ is the space of quadratic differentials on $\bP^1$ with simple zeros and a single pole of order seven, up to isomorphism \cite[Section 12.1]{BS}. The Joyce structure descends to $M'$.
+
+The corresponding marked bordered surface is a disc with five marked points on its boundary, and the category $\cD$ is that of the quiver of type $A_2$. By \cite[Theorem 1.3 and Section 12.1]{BS} there is a connected component\/ $\Stab_\triangle\subset\Stab(\cD)$ and a group $\operatorname{Aut}_\triangle$ of autoequivalences, such that $M'$ is the quotient of\/ $\Stab_\triangle$ by $\operatorname{Aut}_\triangle$, and the quotient map $\varpi\colon\Stab_\triangle\to M'$ is a local isomorphism which takes central charges to periods. Thus, if the formal Darboux co-ordinates of the structure exist, Assumption \ref{ass:setting} holds for $(\Stab_\triangle,M',\varpi)$, and by the proof of Corollary \ref{cor:quadgood} so does the condition \eqref{eq:dense}. The triangulations of the surface are the five triangulations of a pentagon, which have no self-folded triangles, and they are permuted transitively by the mapping class group $\bZ/5$. By \cite[Theorems 9.8 and 9.9]{BS} the group $\operatorname{Aut}_\triangle$ therefore acts transitively on the finite hearts which occur in the property (BS) of Section \ref{sec:quad}.
+
+\subsection{The discriminant}
+
+Let\/ $\overline M=\bC^2\setminus\{0\}$, and let $D\subset\overline M$ be the hypersurface $\Delta=0$. At a point $b_0=(-3x_0^2,2x_0^3)$ of\/ $D$ the curve $\Sigma_{b_0}$ has a node at $x=x_0$. Let $\gamma$ be the class of the cycle which vanishes at the node, which is defined up to sign on a neighbourhood $N$ of\/ $b_0$. The functions $z_\gamma$, $\omega_\gamma$ and $\eta_\gamma$ are holomorphic on $N$, the function $z_\gamma$ vanishes on $D$, and $\omega_\gamma(b_0)\neq0$ \cite[Section 11.5]{FE1}.
+
+\begin{proposition}\label{prop:cubicconifold}
+\begin{itemize}
+\item[(i)] The hypersurface $D$ is a conifold divisor of the Joyce structure, with vanishing cycle $\gamma$.
+\item[(ii)] Every point of\/ $D$ has a conifold neighbourhood\/ $U$ such that the set\/ $\overline\cU$ of the points of the tangent bundle of\/ $\overline M$ over $U$ at which $v=\theta_t$ is not a zero of the Weierstrass functions $\sigma_{\rm W}(v)$ or $\wp'(v)$ is a conifold chart, and the structure is regular on it.
+\item[(iii)] If the formal Darboux co-ordinates exist, the first of the constants of the divisor is $a_1=\pii/24$.
+\end{itemize}
+The same holds for the image of\/ $D$ in the quotient\/ $\overline M/\mu_5$.
+\end{proposition}
+
+\begin{proof}
+(i) Let $\gv$ be a class with $\langle\gamma,\gv\rangle=1$, defined over the universal cover of\/ $N\setminus D$. By the Picard--Lefschetz formula the monodromy around $D$ takes $\gv$ to $\gv\pm\gamma$, so that the function $z_{\gv}\mp(\pii)^{-1}z_\gamma\log z_\gamma$ is single-valued on $N\setminus D$. It is bounded near $D$, because the integrand $y\,dx$ is bounded on the cycles, and therefore extends holomorphically to $N$. Differentiating with respect to $H$ gives
+\[\frac{\omega_{\gv}}{\omega_\gamma}=\pm\frac{1}{\pii}\,\log z_\gamma+O(1),\]
+whose imaginary part is $\mp(2\pi)^{-1}\log|z_\gamma|+O(1)$. By \eqref{eq:legendre} it is positive, so the upper sign holds: the function $\check z_{\gv}=z_{\gv}-(\pii)^{-1}z_\gamma\log z_\gamma$ is holomorphic on $N$. By \eqref{eq:legendre} again, $dz_\gamma\wedge d\check z_{\gv}=dz_\gamma\wedge dz_{\gv}=-\pii\,dt\wedge dH$ on $N\setminus D$, and hence on $N$. Thus $(z_\gamma,\check z_{\gv})$ are co-ordinates near $b_0$, in which $D$ is the locus $z_\gamma=0$, and the conditions of\/ \cite[Definition 2.1]{FE3} hold.
+
+(ii) Let $U\subset N$ be a conifold neighbourhood of\/ $b_0$. The regular co-ordinates $(\check\theta_\gamma,\check\theta_{\gv})$ on the fibres are obtained from $(\theta_t,\theta_H)$ by a linear transformation which depends holomorphically on the point of\/ $U$. The Weierstrass function $\sigma_{\rm W}(v)$ is an entire function of\/ $(v,g_2,g_3)$, so the functions $\zeta=\sigma_{\rm W}'/\sigma_{\rm W}$, $\wp=-\zeta'$ and $\wp'$ are meromorphic functions of\/ $(v,t,H)\in\bC\times\bC^2$, with poles along the zero locus of\/ $\sigma_{\rm W}$. Hence \eqref{eq:weierstrass} defines a holomorphic map from $\overline\cU$ to the space of the points $(t,H,q,p,r)$ with $p^2=Q_0(q)$ and $p\neq0$, also over the points of\/ $D$. The set\/ $\overline\cU$ is open, its fibres are complements of proper analytic subsets of\/ $\bC^2$, and so are connected, and they are invariant under the translations by the periods $(\omega_\gamma,\eta_\gamma)$ of the vanishing cycle, which are the translations defined by the classes orthogonal to $\gamma$: for the points over $D$ this holds by continuity. The part of\/ $\overline\cU$ over $U\setminus D$ lies in the complement of the polar locus, since $p\neq0$ there, and every fibre of\/ $\overline\cU$ is non-empty. So $\overline\cU$ is a conifold chart. By \cite[Theorem 4.1]{CS3}, the function
+\[W-\frac{1}{z_\gamma}\Big(\frac{\theta_\gamma^3}{6\,(\pii)^2}-\frac{\theta_\gamma}{24}\Big)\]
+extends holomorphically across the locus $\Delta=0$, as a function of\/ $(t,H,q,p,r)$, near the points at which $p\neq0$. Its pull-back to $\overline\cU$ is therefore holomorphic. Since $\theta_\gamma=\check\theta_\gamma$ is one of the regular co-ordinates, it has the same second derivatives with respect to these co-ordinates as the function $W^\flat$ of Section \ref{sec:conifolddef}. So the structure is regular on $\overline\cU$.
+
+(iii) By \cite[Theorem 3.5(iii)]{FE3} the derivatives along the fibres of the function $W-z_\gamma^{-1}(\theta_\gamma^3/6\,(\pii)^2-a_1\theta_\gamma/\pii)$ are regular. Comparing with (ii), the function $(a_1/\pii-1/24)\,z_\gamma^{-1}$ is regular, which gives the claim. The last statement holds because all the conditions are local, and\/ $\mu_5$ acts freely.
+\end{proof}
+
+By (iii) the first constant is the Stirling value \eqref{eq:ak}, for every Joyce structure whose Pleba{\'n}ski function has the singular part found in \cite{CS3}. The gap theorem \cite[Theorem 5.1]{FE3} gives all the constants, under three hypotheses. The first is the existence of the formal Darboux co-ordinates. The second is a Lagrangian family along which the structure is theta-flat, and which extends across the divisor in the sense of\/ \cite[Assumption 4.1]{FE3}. Here we take the family of the curves $t=\mathrm{const}$, with the quadratic refinement which takes the value $-1$ on the primitive classes: by \cite[Proposition 11.1]{FE1} the structure is theta-flat along it, and $H\,dt$ is an adapted potential. This family extends across $D$: the function $t$ is a submersion on $\overline M$; the functions $(t,z_\gamma)$ are co-ordinates near each point of\/ $D$, because $\omega_\gamma=\partial z_\gamma/\partial H$ does not vanish there; the form $H\,dt$ is holomorphic; and the conifold chart of Proposition \ref{prop:cubicconifold}, being open, contains the product of a neighbourhood of any of its points over $D$ with an open set of values of the regular co-ordinates on the fibres. The third hypothesis is that the coefficients of the reduced $\tau$-function of this family have no poles \cite[Assumption 6.3]{FE2}. The first and the third hypotheses are proved in \cite[Proposition 6.5 and Theorem 8.2]{CS11}: for cubic polynomials the family of the curves $t=\mathrm{const}$ is the Hitchin family considered there, and the quadratic refinement is the canonical one \cite[Remark 4.7]{CS11}. Hence the constants $a_k$ of the divisor $D$ are given by \eqref{eq:ak} for all $k$.
+
+\subsection{Differentials with collinear zeros}
+
+We say that a point of\/ $M$ has \emph{collinear zeros} if the zeros $e_1,e_2,e_3$ of\/ $Q_0$ lie on a real line in $\bC$, in this order. For real zeros $e_1<e_2<e_3$ the function $y$ is real on the segment $[e_1,e_2]$ and imaginary on $[e_2,e_3]$, and we let $\gamma_a,\gamma_b\in\Gamma_b$ be the classes of the lifts to $\Sigma_b$ of loops around these segments, oriented so that
+\begin{equation}\label{eq:zab}
+z_a=z_{\gamma_a}=2\int_{e_1}^{e_2}\sqrt{Q_0}\,dx>0,\qquad z_b=z_{\gamma_b}=2i\int_{e_2}^{e_3}\sqrt{-Q_0}\,dx\in i\,\bR_{>0}.
+\end{equation}
+If the zeros lie on a line of direction $\nu$, the substitution $x\mapsto e^{i\nu}x$ takes $Q_0\,dx^2$ to $e^{5i\nu}$ times a differential with real zeros. Thus the differentials with collinear zeros are the rotations $e^{2i\chi}Q_0$ of the differentials with real zeros, and we define the classes $\gamma_a$ and $\gamma_b$ for them by continuity in $\chi$, so that $z_a\in\bR_{>0}\,e^{i\chi}$ and $z_b\in i\,\bR_{>0}\,e^{i\chi}$.
+
+\begin{proposition}\label{prop:collinear}
+Let $Q_0$ be a differential with collinear zeros, with $z_a\in\bR_{>0}\,e^{i\chi}$.
+\begin{itemize}
+\item[(i)] The differential $Q_0$ has exactly two saddle connections, the segments $[e_1,e_2]$ and\/ $[e_2,e_3]$. Their classes are $\pm\gamma_a$ and $\pm\gamma_b$, and their directions are $\chi$ and $\chi+\frac\pi2$ modulo $\pi$.
+\item[(ii)] We have $\langle\gamma_b,\gamma_a\rangle=1$.
+\item[(iii)] The map $Q_0\mapsto(|z_a|,|z_b|)$ is a diffeomorphism from the set of the differentials with collinear zeros on lines of a given direction onto $\bR_{>0}^2$. Along the path on which $z_b$ is fixed and $z_a$ is multiplied by $t\in(0,1]$, the differential converges as $t\to0$ to a point of\/ $D$ at which $e_1=e_2$, and near this point $\gamma_a$ is a vanishing cycle. The same holds with the roles of\/ $\gamma_a$ and $\gamma_b$ exchanged, the limit being a point of\/ $D$ at which $e_2=e_3$.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+It is enough to consider differentials with real zeros $e_1<e_2<e_3$.
+
+(i) The metric $|Q_0|\,|dx|^2$ on $\bC$ is flat, with conical singularities of angle $3\pi$ at the zeros, and it is complete, since $|Q_0|^{1/2}$ grows like $|x|^{3/2}$ at infinity. A simply-connected complete flat surface whose conical singularities have angles greater than $2\pi$ is a space of non-positive curvature in the sense of Alexandrov, in which any two points are joined by a unique geodesic, and every local geodesic is a geodesic \cite[Chapter II]{BH}. A saddle connection is a geodesic which joins two zeros and has no zero in its interior. The segments $[e_1,e_2]$ and $[e_2,e_3]$ are straight in the flat co-ordinate $\int\!\sqrt{Q_0}\,dx$, since $Q_0$ is real on the real axis, so they are the geodesics joining their end points, and they are saddle connections, of directions $0$ and $\frac\pi2$. Their union is a local geodesic: at the point $e_2$ the two segments make an angle $\pi$ in the co-ordinate $x$, on either side, and hence an angle $\frac32\pi\ge\pi$ in the flat metric. So this union is the geodesic from $e_1$ to $e_3$, and since it passes through $e_2$ there is no saddle connection joining $e_1$ and $e_3$. There is none which joins a zero to itself, since the only geodesic from a point to itself is constant. The classes are those of the lifts of loops around the segments.
+
+(ii) The cycles $\gamma_a$ and $\gamma_b$ meet in a single point, transversally, so $\langle\gamma_b,\gamma_a\rangle=\pm1$. Differentiating \eqref{eq:zab} with respect to $H$ gives $\omega_{\gamma_a}=\int_{e_1}^{e_2}dx/\sqrt{Q_0}>0$ and $\omega_{\gamma_b}=-i\int_{e_2}^{e_3}dx/\sqrt{-Q_0}\in-i\,\bR_{>0}$. So $\omega_{\gamma_a}/\omega_{\gamma_b}$ has positive imaginary part, and the sign is $+$ by \eqref{eq:legendre}.
+
+(iii) The differentials with real zeros form the set $M_\bR$ of the real points $(t,H)$ with $\Delta<0$, which is connected, and by \eqref{eq:legendre} the map $P=(z_a,z_b/i)\colon M_\bR\to\bR^2_{>0}$ is a local diffeomorphism. Put $R=e_3-e_1$ and $u=(e_2-e_1)/R\in(0,1)$. By homogeneity $z_a=R^{5/2}f_a(u)$ and $z_b/i=R^{5/2}f_b(u)$, where $f_a$ and $f_b$ are continuous functions on $[0,1]$ which are positive on $(0,1)$, with $f_a(0)=0<f_b(0)$ and $f_b(1)=0<f_a(1)$. Hence $P$ is proper, and a proper local diffeomorphism onto a simply-connected manifold is a diffeomorphism. Along the path in question $z_a/|z_b|\to0$, so that $u\to0$, and $R^{5/2}\to|z_b|/f_b(0)$. Thus the zeros converge, to a configuration with $e_1=e_2\neq e_3$, which is a point of\/ $D$, and $\gamma_a$ is the class of the lift of a loop around the two zeros which collide.
+\end{proof}
+
+\subsection{The Stokes data}
+
+Let $Q_0$ be a differential with collinear zeros, with $z_a\in\bR_{>0}\,e^{i\chi}$, and let $\sigma_0\in\Stab_\triangle$ be a stability condition with $\varpi(\sigma_0)=Q_0$. We identify the lattice $\Gamma$ with $\Gamma_b$ near $\sigma_0$. By Proposition \ref{prop:collinear}(i) every direction $d$ other than $\chi$ and $\chi+\frac\pi2$ modulo $\pi$ is a finite direction at $\sigma_0$. By the property (BS) of Section \ref{sec:quad} the simple objects of the heart\/ $\cP_0((d/\pi,d/\pi+1])$ have as their classes the classes of the two saddle connections, oriented so that their central charges lie in the half-plane. These objects are stable, and they are the only stable objects of the heart: the differential is generic, since $z_b/z_a$ is not real, and by \cite[Theorem 11.6]{BS} the stable objects of a given phase correspond to the saddle trajectories of that phase. By \cite[proof of Proposition 11.7]{BS} they are spherical. We say that a cell $H_d(\cA)\subset\Stab_\triangle$ is \emph{of collinear type} if it contains such a point $\sigma_0$. We write $\gamma_1,\gamma_2$ for the classes of the simple objects of\/ $\cA$, labelled so that\/ $\langle\gamma_2,\gamma_1\rangle=1$. Thus $(\gamma_1,\gamma_2)$ is $(\gamma_a,\gamma_b)$ if\/ $d\in(\chi-\frac\pi2,\chi)$, and $(\gamma_b,-\gamma_a)$ if\/ $d\in(\chi,\chi+\frac\pi2)$, and so on; in each case the central charges at $\sigma_0$ satisfy $\arg Z_0(\gamma_1)<\arg Z_0(\gamma_2)$, with arguments in $(d,d+\pi)$.
+
+\begin{theorem}\label{thm:cubic}
+Suppose that the formal Darboux co-ordinates of the Joyce structure on $M$ exist, and that the constants $a_k$ of the conifold divisor $D$ are given by \eqref{eq:ak}.
+\begin{itemize}
+\item[(i)] At every point of\/ $M$ the formal Darboux co-ordinates are Borel summable in every direction which is not the direction of a saddle connection, and the conclusions of Theorem \ref{thm:good}\textup{(ii)} hold.
+\item[(ii)] Let $H_d(\cA)$ be a cell of collinear type, with $\gamma_1,\gamma_2$ as above. Then
+\[\Phi_d(\cA)=\bE(\gamma_1)\circ\bE(\gamma_2).\]
+\item[(iii)] Let $\sigma=(Z,\cP)$ be a point of this cell, and write $z_i=Z(\gamma_i)$, with arguments in $(d,d+\pi)$. If\/ $\arg z_1<\arg z_2$, the active classes of\/ $\sigma$ with central charge in the half-plane are the positive multiples of\/ $\gamma_1$ and $\gamma_2$, and the Stokes factors of their rays are $\bE(\gamma_1)$ and $\bE(\gamma_2)$. If\/ $\arg z_2<\arg z_1$, the active classes are the positive multiples of\/ $\gamma_2$, $\gamma_1+\gamma_2$ and $\gamma_1$, and the Stokes factors of their rays are $\bE(\gamma_2)$, $\bE(\gamma_1+\gamma_2)$ and $\bE(\gamma_1)$. If\/ $\arg z_1=\arg z_2$ there is a single ray of active classes in the half-plane, with Stokes factor $\bE(\gamma_1)\circ\bE(\gamma_2)$.
+\item[(iv)] Every cell $H_d(\cA)\subset\Stab_\triangle$ for which $\cA$ is one of the hearts of the property \textup{(BS)} is the image of a cell of collinear type under an element of the group $\operatorname{Aut}_\triangle$, which preserves the map $\varpi$. Hence \textup{(ii)} and \textup{(iii)} describe the Stokes data at every point of\/ $M$ and for every saddle-free rotation: if\/ $e^{-2id}Q_0$ is saddle-free, and $\gamma_1,\gamma_2$ are its standard saddle classes, labelled so that $\langle\gamma_2,\gamma_1\rangle=1$, then the Stokes data of\/ $Q_0$ in the half-plane $d<\arg\ell<d+\pi$ are given by \textup{(iii)}.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+Part (i) is Corollary \ref{cor:quadgood}, applied to $M'$; the statement is local, and holds on $M$. For (ii), let $\sigma_0$ be a point of the cell which lies over a differential with collinear zeros, and let $S$ be one of the two simple objects of\/ $\cA$, of class $\beta\in\{\pm\gamma_a,\pm\gamma_b\}$. As we have seen, $S$ is an isolated stable object of\/ $\sigma_0$. The hearts $\cH$ and $\cH'$ of Section \ref{sec:reduction} are hearts\/ $\cP_0((d'/\pi,d'/\pi+1])$ for directions $d'$ which are not saddle directions, so the simple objects of\/ $\cH$ are $S$ and a shift of the other stable object, and along the path $\sigma_t$ of\/ $S$ the central charge of\/ $\beta$ is multiplied by $t$, and that of the other class of the pair $(\gamma_a,\gamma_b)$ is fixed. The path of differentials with collinear zeros of Proposition \ref{prop:collinear}(iii) has the same periods, and the same initial point, as the path $\varpi(\sigma_t)$. Since the periods are local co-ordinates, the two paths coincide. Hence $\varpi(\sigma_t)$ converges to a point of the image of\/ $D$, near which $\beta$ is a vanishing cycle; replacing the frame $(\gamma,\gv)$ by $(-\gamma,-\gv)$ if necessary, $\beta$ is the vanishing cycle of a frame adapted to $D$. By Proposition \ref{prop:cubicconifold} and the hypothesis on the constants $a_k$, Corollary \ref{cor:star} applies, and shows that the Stokes factor of the ray of\/ $S$ at $\sigma_0$ is $\bE(\beta)$. Theorem \ref{thm:finite} now gives (ii), since at $\sigma_0$ the direction of\/ $\gamma_1$ is less than that of\/ $\gamma_2$.
+
+(iii) If\/ $\arg z_1<\arg z_2$ then (ii) is a factorisation of\/ $\Phi_d(\cA)$ of the kind considered in Proposition \ref{prop:Phi}(iii), and the claim follows from that result. If\/ $\arg z_2<\arg z_1$, the pentagon identity \eqref{eq:pentagon}, with $\beta_i=\gamma_i$, gives the factorisation
+\[\Phi_d(\cA)=\bE(\gamma_2)\circ\bE(\gamma_1+\gamma_2)\circ\bE(\gamma_1),\]
+in which the directions of the three classes increase from left to right, and the claim follows in the same way. If the two arguments are equal, all the classes of\/ $N^+(\cA)$ have their central charges on one ray, and the element\/ $\Phi_d(\cA)$ is the Stokes factor of this ray.
+
+(iv) Let\/ $\cA$ be a heart as in (BS). By the last paragraph of Section \ref{sec:cubicstructure} there is an element\/ $\Psi$ of\/ $\operatorname{Aut}_\triangle$ which takes the heart\/ $\cA_0$ of a cell of collinear type to $\cA$. The cell $H_d(\cA_0)$ is again of collinear type, because the rotations of a differential with collinear zeros have collinear zeros, and\/ $\Psi$ takes it to $H_d(\cA)$. Moreover $\Psi$ acts on $\Gamma$ by an automorphism which preserves the form, and $\varpi\circ\Psi=\varpi$. So the Stokes data at a point $\sigma$ of\/ $H_d(\cA)$ are those of the point $\Psi^{-1}(\sigma)$, with the classes transported by $\Psi$, and the simple objects of\/ $\cA$ are the images of those of the first heart. The last statement follows, by the proof of Corollary \ref{cor:quadgood} and the property (BS).
+\end{proof}
+
+\begin{remarks}\label{rem:cubic}
+(a) By \cite[Theorem 11.6]{BS} a generic point of a cell has two or three stable objects with phases in the half-plane, which correspond to the saddle connections of the differential, and a stability condition on the category of the $A_2$ quiver with heart\/ $\cA$ has three stable objects in $\cA$ precisely when the two simple objects have an extension which is stable. The theorem says which case occurs in terms of the form: there are three active classes when $\arg z_2<\arg z_1$, where $\langle\gamma_2,\gamma_1\rangle=1$. That this is the correct case is checked by Proposition \ref{prop:collinear}: at a differential with collinear zeros there are two saddle connections, and $\arg z_1<\arg z_2$. So at a generic point the active classes are the multiples of the classes of the saddle connections, and the Stokes factors are those of the invariants $\Omega=1$ for these classes, with $\sigma=-1$, as predicted by Conjecture \ref{conj:main}; here $\sigma$ is the quadratic refinement which takes the value $-1$ on every primitive class, which is the one used in \cite[Proposition 11.1]{FE1}.
+
+\smallskip\noindent(b) The first hypothesis of the theorem is \cite[Assumption 9.3]{FE1}. By the discussion following Proposition \ref{prop:cubicconifold}, the second hypothesis holds if in addition the reduced $\tau$-function of the family of Lagrangians $t=\mathrm{const}$ has no poles. In \cite[Section 11.3]{FE1} these two properties were left open for this example; they are proved in \cite[Proposition 6.5 and Theorem 8.2]{CS11}. Thus both hypotheses of the theorem hold.
+
+\smallskip\noindent(c) The pencil of flat connections of this Joyce structure is the family of isomonodromic deformations of the deformed cubic oscillator, and in \cite{BM} the logarithms of the Fock--Goncharov co-ordinates of its monodromy data were shown to be Darboux co-ordinates whose asymptotic expansions are given by WKB periods \cite[Section 11.3]{FE1}. The substitutions $\bE(\beta)$ are the cluster transformations which relate the Fock--Goncharov co-ordinates of two triangulations of the pentagon differing by a flip, so that Theorem \ref{thm:cubic} is consistent with the expectation that the Borel sums of the formal Darboux co-ordinates are these functions. The proof given here uses neither the linear problem nor exact WKB analysis.
+\end{remarks}
+
+\section{Other types}\label{sec:other}
+
+We end with some remarks on the cases which are not covered by the results above. Nothing in this section is proved.
+
+\begin{remarks}\label{rem:other}
+(a) \emph{The hypotheses of Theorem \ref{thm:conifold} in higher degree.} For the differentials $p(x)\,dx^2$ with $p$ of degree $2e+1\ge5$ the discriminant is again a hypersurface along which, at its general points, a single cycle vanishes. For nine of the ten types of genus $0$ related to the Painlev{\'e} equations, the cubic differentials among them, the singular part of the Pleba{\'n}ski function along the discriminant is the one required by regularity \cite[Theorem 4.1]{CS3}, and the same is to be expected in general. To apply Corollary \ref{cor:star} to the polynomial differentials of higher degree one needs the analogue of Proposition \ref{prop:cubicconifold}, with a parametrisation of the fibres which extends across the discriminant, as the Weierstrass functions do for cubic polynomials, and the statement that the path of every isolated stable object ends at a general point of the discriminant, as in Proposition \ref{prop:collinear}(iii). Since every stability condition on the category of a quiver of type $A_{2e}$ has finitely many stable objects, Theorem \ref{thm:finite} would then determine the Stokes data at all points.
+
+\smallskip\noindent(b) \emph{The constants $a_k$.} In Theorem \ref{thm:conifold} the constants are assumed to be the Stirling values. The proof of this in \cite{FE3} uses the $\tau$-function, and needs the reduced $\tau$-function to be regular. For the oper structures of\/ \cite{CS2} there is another possibility. For the polynomial differentials of odd degree the formal Darboux co-ordinates of these structures are the periods of the formal solution of a Riccati equation \cite[Proposition 6.5]{CS11}, and the same is to be expected in general \cite[Remark 6.6]{CS11}; the constants $a_k$ are then the coefficients of the singular part of the period of the class $\gv$ as two turning points merge. For a Schr{\"o}dinger equation with a merging pair of simple turning points the corresponding singular part is known: the equation can be reduced to the Weber equation by a formal transformation, and the Voros coefficient of the Weber equation is given by the Bernoulli numbers \cite{Takei}. Carrying this out for the opers with apparent singularities of\/ \cite{CS2} would give the constants $a_k$ by a formal computation, which involves no summability, and would make Theorem \ref{thm:conifold} independent of the $\tau$-function.
+
+\smallskip\noindent(c) \emph{Several poles of odd order.} If\/ $g=0$ and there are $s\ge2$ poles of odd order, and none of even order, the form on the hat-homology group $\Gamma$ is non-degenerate but not unimodular: $\Gamma$ has index $2^{s-1}$ in the lattice $H=H_1(\Sigma,\bZ)$, which is unimodular, and the oper structure is periodic with respect to the lattice dual to $H$, and to no larger one in general \cite[Sections 1.6 and 1.7]{CS2}. It is a Joyce structure in the sense of\/ \cite{FE1} with lattice $H$. The notions of a conic chart and of a good direction involve only the real structure defined by the lattice, which is the same for $\Gamma$ and for $H$, so the argument of Section \ref{sec:good} applies and the finite directions are again good; but the Stokes data are now indexed by the classes of\/ $H$, and Conjecture \ref{conj:main} includes the statement that the classes outside $\Gamma$ are not active.
+
+\smallskip\noindent(d) \emph{Poles of even order.} When some $m_i$ is even the form on $\Gamma$ has a kernel $K$, spanned by the classes of loops around the poles of even order, the structures are Poisson Joyce structures \cite{Def1,CS2}, and for the types related to the Painlev{\'e} equations their fibres are not periodic in the directions dual to $K$ \cite[Proposition 2.18]{CS3}. The construction of Borel sums in \cite{Res1} does not apply as it stands \cite[Remark 5.11(b)]{Res1}: it moves all the central charges, whereas those of the classes in $K$ are constant on the symplectic leaves, and it uses the compactness of the fibres modulo the lattice. A version of the theory on the symplectic leaves is needed. The statement to be expected is simpler than it might seem, because the classes of\/ $K$ are central: in the Lie algebra spanned by the functions $e^{x_\mu}$ the elements with $\mu\in K$ commute with everything, the classes outside $K$ span a complementary ideal, and the ray factors of the classes in $K$ act trivially on the co-ordinates $x_\gamma$. So Conjecture \ref{conj:main} concerns the invariants $\Omega(\beta)$ of the classes outside $K$ only. A conifold divisor is transverse to the symplectic leaves, and the results of\/ \cite{FE3} recalled in Section \ref{sec:conifolddef} hold for Poisson Joyce structures, with functions of the Casimir co-ordinates in place of the constants $a_k$ \cite[Theorem 3.5]{FE3}.
+
+\smallskip\noindent(e) \emph{Positive genus, and the connection structures.} For $g\ge1$ the connection of the oper structure is in general a multi-valued object on the quotient of the tangent bundle by the lattice of periods, with $2^g$ values \cite[Theorem 1.4]{CS2}, and the argument of\/ \cite{Res1} which shows that two systems of Darboux co-ordinates differ by a substitution with constant coefficients would have to be adapted. For the connection structures of\/ \cite{CS1} the behaviour along the discriminant has not been studied.
+
+\smallskip\noindent(f) \emph{Cells without finite chambers.} Theorem \ref{thm:finite} needs a stability condition with finitely many stable objects in the cell. In general one can still compare the elements of two cells: if\/ $\cA'$ is the tilt of a finite heart\/ $\cA$ at a simple object $S$ with $\Ext^1(S,S)=0$, of class $\beta$, then at a point of the cell of\/ $\cA$ at which $S$ is isolated and has the smallest phase, both hearts are of the form $\cP((\psi,\psi+1])$, and Proposition \ref{prop:Phi}\textup{(iii)} gives
+\[\Phi(\cA)=\fS\circ R,\qquad\Phi(\cA')=R\circ\fS',\]
+where $\fS$ and $\fS'$ are the Stokes factors of the rays of\/ $S$ and of\/ $S[1]$, and $R$ is supported on the classes common to $N^+(\cA)$ and $N^+(\cA')$. If the factors $\fS$ are the substitutions $\bE(\beta)$, a sequence of tilts leading from $\cA$ to $\cA[1]$ should give $\Phi(\cA)$ as the product of the corresponding substitutions, as it does for the Donaldson--Thomas invariants; the quivers of triangulated surfaces have such sequences, except for closed surfaces with one puncture \cite{Mills}. To deduce this from the relations above one needs to compose them, and for this a setting is required in which all the elements act together. The natural candidate is a scattering diagram in the space of real characters of the lattice, attached to the Joyce structure, to be compared with the stability scattering diagram of\/ \cite{Sc}, which for quivers with such sequences is the cluster scattering diagram \cite{Mou}; a consistent scattering diagram is determined by its initial walls \cite{AB}. We do not know how to construct such a diagram from the Joyce structure.
+\end{remarks}
+
+
+\begin{thebibliography}{Res1}
+
+\bibitem[AB]{AB} H.~Arg{\"u}z and P.~Bousseau, \emph{The flow tree formula for Donaldson--Thomas invariants of quivers with potentials}, Compos. Math. 158 (2022), 2206--2249.
+
+\bibitem[Bri07]{Bri07} T.~Bridgeland, \emph{Stability conditions on triangulated categories}, Ann. of Math. 166 (2007), 317--345.
+
+\bibitem[Bri17]{Sc} T.~Bridgeland, \emph{Scattering diagrams, Hall algebras and stability conditions}, Algebr. Geom. 4 (2017), 523--561.
+
+\bibitem[BM]{BM} T.~Bridgeland and D.~Masoero, \emph{On the monodromy of the deformed cubic oscillator}, Math. Ann. 385 (2023), 193--258.
+
+\bibitem[BS]{BS} T.~Bridgeland and I.~Smith, \emph{Quadratic differentials as stability conditions}, Publ. Math. Inst. Hautes \'Etudes Sci. 121 (2015), 155--278.
+
+\bibitem[BH]{BH} M.~R.~Bridson and A.~Haefliger, \emph{Metric spaces of non-positive curvature}, Grundlehren der mathematischen Wissenschaften 319, Springer, 1999.
+
+\bibitem[CS1]{CS1} \emph{Joyce structures on spaces of meromorphic quadratic differentials: the connection construction}, notes (2026), document [CS1] of the Joyce structures website, version 2.
+
+\bibitem[CS2]{CS2} \emph{Poisson Joyce structures on spaces of meromorphic quadratic differentials: the oper construction}, notes (2026), document [CS2] of the Joyce structures website, version 2.
+
+\bibitem[CS3]{CS3} T.~Bridgeland, \emph{Oper Joyce structures and the Painlev\'e equations}, notes (2026), document [CS3] of the Joyce structures website, version 2.
+
+\bibitem[CS11]{CS11} \emph{Towards the free energies in class $S[A_1]$}, notes (2026), document [CS11] of the Joyce structures website, version 2.
+
+\bibitem[Def1]{Def1} T.~Bridgeland, \emph{Poisson Joyce structures}, notes (2026), document [Def1] of the Joyce structures website, version 2.
+
+\bibitem[FE1]{FE1} T.~Bridgeland and I.~Tulli, \emph{Joyce structures and genus expansions}, draft (2026), document [FE1] of the Joyce structures website.
+
+\bibitem[FE2]{FE2} T.~Bridgeland, \emph{The Zak transform and the free energies: families and Poisson Joyce structures}, notes (2026), document [FE2] of the Joyce structures website, version 2.
+
+\bibitem[FE3]{FE3} T.~Bridgeland, \emph{Boundary conditions for the free energies}, notes (2026), document [FE3] of the Joyce structures website, version 2.
+
+\bibitem[JS]{JS} D.~Joyce and Y.~Song, \emph{A theory of generalized Donaldson--Thomas invariants}, Mem. Amer. Math. Soc. 217 (2012), no.~1020.
+
+\bibitem[KS]{KS} M.~Kontsevich and Y.~Soibelman, \emph{Stability structures, motivic Donaldson--Thomas invariants and cluster transformations}, arXiv:0811.2435.
+
+\bibitem[Mills]{Mills} M.~R.~Mills, \emph{Maximal green sequences for quivers of finite mutation type}, arXiv:1606.03799.
+
+\bibitem[Mou]{Mou} L.~Mou, \emph{Scattering diagrams of quivers with potentials and mutations}, arXiv:1910.13714.
+
+\bibitem[Res1]{Res1} \emph{Joyce structures and resurgence}, notes (2026), document [Res1] of the Joyce structures website, version 2.
+
+\bibitem[Takei]{Takei} Y.~Takei, \emph{Sato's conjecture for the Weber equation and transformation theory for Schr\"odinger equations with a merging pair of turning points}, RIMS K\^oky\^uroku Bessatsu B10 (2008), 205--224.
+
+\end{thebibliography}
+\end{document}
